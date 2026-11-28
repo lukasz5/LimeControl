@@ -51,8 +51,8 @@ export const ROUTES = {
   themes: { pl: '/szablony.html', en: '/en/themes.html', de: '/de/designs.html' },
   templates: { pl: '/ankiety.html', en: '/en/templates.html', de: '/de/vorlagen.html' },
   plugins: { pl: '/wtyczki.html', en: '/en/plugins.html', de: '/de/plugins.html' },
-  election: { pl: '/sondaze-wyborcze/', en: '/en/election-polls/', de: '/de/wahlumfragen/' },
-  electionPoland: { pl: '/sondaze-wyborcze/polska/', en: '/en/election-polls/poland/', de: '/de/wahlumfragen/polen/' },
+  election: { pl: '/elections/', en: '/en/elections/', de: '/de/elections/' },
+  electionPoland: { pl: '/elections/poland/', en: '/en/elections/poland/', de: '/de/elections/poland/' },
   docs: { pl: '/docs.html', en: '/en/docs.html', de: '/de/docs.html' },
   privacy: { pl: '/prywatnosc.html', en: '/en/privacy.html', de: '/de/datenschutz.html' },
 };

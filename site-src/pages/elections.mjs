@@ -75,30 +75,62 @@ const copy = {
   },
 };
 
+const preview = {
+  pl: {
+    category: 'Planer kampanii wyborczej', moduleName: 'Moduł Polska', explore: 'Zobacz funkcje wersji 0.13.0',
+    status: 'Podgląd wersji 0.13.0', statusNote: `Wersję 0.13.0 sprawdziliśmy lokalnie na LimeSurvey CE 6.17.19 i 7.11.0. Publicznie dostępny instalator ma wersję ${electionRelease.version}.`,
+    mapTitle: 'Wynik wyborów i trasa sztabu', mapAlt: 'Polska podzielona na 85 okręgów sejmikowych. Przykładowa trasa prowadzi z Gdańska przez Warszawę do Łodzi.',
+    vote: 'Udział KO w ważnych głosach do sejmików w 2024 r.', routeKey: 'Przykładowa trasa i przystanki', eventKey: 'Wydarzenie w Warszawie', sources: 'Wyniki PKW', boundaries: 'Granice GUGiK',
+    map: 'Co wydarzyło się w tym okręgu?', mapBody: 'Kliknij okręg, wybierz listę lub kandydata i ustaw daty kampanii. Obok historycznego wyniku zobaczysz wydarzenia i trasy, które miały tam przystanek. W mazowieckim okręgu nr 1 KO zdobyła 131 121 z 261 250 ważnych głosów (50,19%). Pokazana trasa i wydarzenie są przykładowe.',
+    coverage: 'Mapa obejmuje 35 zestawów wyborów lub tur w 29 krajach. W Niemczech pokazuje drugie głosy w 299 okręgach Bundestagu z 2025 r., a w USA głosy powszechne w 50 stanach i Dystrykcie Kolumbii z 2024 r. W Hiszpanii dostępna jest frekwencja, w Luksemburgu udział w mandatach. W Grecji mapa obejmuje Ateny A, w Rumunii trzy jednostki regionalne. Przy każdej warstwie podano źródło i zakres granic.',
+    hq: 'Centrala i lokalne sztaby', hqBody: 'Sztab kandydata prowadzi własny kalendarz, budżet i trasy. Centrala może przydzielić mu budżet i przekazać wytyczne. Przed odprawą sztab wybiera wydarzenia i zatwierdzone dni tras, sprawdza podgląd i publikuje zestawienie. Centrala widzi na mapie działania wszystkich zespołów lub jednego wskazanego sztabu. Sztab może wycofać publikację.',
+    materials: 'Wspólne materiały do pracy', materialsBody: 'Centrala może przekazać zespołom link do folderu lub szablonu, a sztab zapisać w planerze plakat, ulotkę albo dokument. Wersja 0.13.0 ma także integracje z Nextcloud i Canva wymagające konfiguracji przez administratora. Przeglądanie plików i tworzenie projektów sprawdziliśmy w testach lokalnych. Połączenie z kontami dostawców wymaga weryfikacji przy wdrożeniu.',
+  },
+  en: {
+    category: 'Election campaign planner', moduleName: 'Poland module', explore: 'Explore version 0.13.0',
+    status: 'Version 0.13.0 preview', statusNote: `We tested version 0.13.0 locally on LimeSurvey CE 6.17.19 and 7.11.0. The public installer is version ${electionRelease.version}.`,
+    mapTitle: 'Election results and a campaign route', mapAlt: 'Poland’s 85 regional assembly constituencies. A sample route connects Gdańsk, Warsaw and Łódź.',
+    vote: 'Civic Coalition share of valid votes in the 2024 regional assembly elections', routeKey: 'Sample route and stops', eventKey: 'Event in Warsaw', sources: 'PKW results', boundaries: 'GUGiK boundaries',
+    map: 'Which events took place in this constituency?', mapBody: 'Select a constituency and a party list or candidate, then set the campaign dates. The map shows the historical result alongside events and routes that stopped there. Civic Coalition received 131,121 of 261,250 valid votes (50.19%) in Mazowieckie constituency 1. The route and event shown here are examples.',
+    coverage: 'The map covers 35 election or round datasets across 29 countries. Germany shows second votes in all 299 constituencies in the 2025 Bundestag election. The US shows the 2024 popular vote in the 50 states and DC. Spain shows turnout and Luxembourg shows seat shares. Coverage in Greece is limited to Athens A and in Romania to three counties. Each layer gives its geographic scope and source.',
+    hq: 'Headquarters and local teams', hqBody: 'Candidates’ teams manage their own calendars, routes and budgets. Headquarters can allocate funds and share a brief. For a campaign meeting, each team selects events and approved route days, checks the preview and shares its report. Headquarters can view all participating teams on the same map or select one. Each team can withdraw its report.',
+    materials: 'Campaign materials', materialsBody: 'Headquarters can share a folder or template. Each team can keep links to leaflets, posters and documents in its planner. Version 0.13.0 also includes administrator-configured Nextcloud and Canva integrations. File browsing and design creation have been tested locally. Live provider accounts still need verification during setup.',
+  },
+  de: {
+    category: 'Planer für den Wahlkampf', moduleName: 'Modul Polen', explore: 'Funktionen der Version 0.13.0 ansehen',
+    status: 'Vorschau auf Version 0.13.0', statusNote: `Version 0.13.0 wurde lokal mit LimeSurvey CE 6.17.19 und 7.11.0 getestet. Öffentlich zum Download steht Version ${electionRelease.version} bereit.`,
+    mapTitle: 'Wahlergebnis und Wahlkampfroute', mapAlt: 'Polen mit den 85 Wahlkreisen für die Regionalparlamente. Eine Beispielroute verbindet Gdańsk, Warschau und Łódź.',
+    vote: 'Anteil der Bürgerkoalition an den gültigen Stimmen bei den polnischen Regionalwahlen 2024', routeKey: 'Beispielroute mit Stationen', eventKey: 'Veranstaltung in Warschau', sources: 'Ergebnisse der PKW', boundaries: 'Grenzen des GUGiK',
+    map: 'Welche Termine lagen in diesem Wahlkreis?', mapBody: 'Wählen Sie einen Wahlkreis, eine Liste oder eine Person und den Zeitraum des Wahlkampfs. Neben dem früheren Ergebnis sehen Sie Termine und Routen mit einem Halt im Wahlkreis. Im masowischen Wahlkreis 1 erhielt die Bürgerkoalition 131.121 von 261.250 gültigen Stimmen (50,19 %). Die gezeigte Route und die Veranstaltung sind Beispiele.',
+    coverage: 'Die Karte umfasst 35 Datensätze zu Wahlen oder Wahlgängen in 29 Ländern. Für Deutschland zeigt sie die Zweitstimmen in allen 299 Wahlkreisen der Bundestagswahl 2025, für die USA die Wählerstimmen 2024 in den 50 Bundesstaaten und Washington, D.C. Spanien zeigt die Wahlbeteiligung, Luxemburg die Sitzanteile. Für Griechenland ist Athen A erfasst, für Rumänien sind es drei Kreise. Jede Kartenebene nennt Quelle und Gebietsstand.',
+    hq: 'Zentrale und örtliche Wahlkampfteams', hqBody: 'Die Teams der Kandidierenden führen eigene Kalender, Routen und Budgets. Die Zentrale kann Mittel zuweisen und Arbeitsaufträge teilen. Vor der Lagebesprechung wählt das Team Veranstaltungen und bestätigte Tagesrouten aus, prüft die Vorschau und gibt den Bericht frei. Die Zentrale sieht alle beteiligten Teams oder ein einzelnes Team auf der Karte. Das Team kann seine Freigabe zurückziehen.',
+    materials: 'Materialien für den Wahlkampf', materialsBody: 'Die Zentrale kann einen Ordner oder eine Vorlage freigeben. Die Teams sammeln Links zu Flyern, Plakaten und Dokumenten im Planer. Version 0.13.0 enthält außerdem Anbindungen an Nextcloud und Canva, die administrativ eingerichtet werden. Dateizugriff und Entwurfserstellung wurden lokal getestet. Die Verbindung zu echten Anbieterkonten wird bei der Einrichtung geprüft.',
+  },
+};
+
 export function renderElections(lang) {
   const t = copy[lang];
+  const v = preview[lang];
   const moduleUrl = ROUTES.electionPoland[lang];
   const body = `<main id="main" class="elections-home">
     <header class="elections-intro">
       <div class="container elections-intro-grid">
         <div>
+          <p class="elections-kicker">${esc(v.category)}</p>
           <h1>${product}</h1>
           <p class="elections-lead">${esc(t.lead)}</p>
           <p class="muted">${esc(t.setup)}</p>
-          <p id="download"><a class="btn btn-primary" href="${esc(electionRelease.directory + electionRelease.zip)}" download>${esc(t.downloadZip)} ${esc(electionRelease.version)} (ZIP)</a></p>
+          <p id="download"><a class="btn btn-primary" href="${esc(electionRelease.directory + electionRelease.zip)}" download>${esc(t.downloadZip)} ${esc(electionRelease.version)} (ZIP)</a> <a class="btn btn-ghost" href="#preview">${esc(v.explore)}</a></p>
+          <p class="elections-release">${esc(v.statusNote)} <a href="${moduleUrl}">${esc(v.moduleName)}</a></p>
         </div>
-        <aside class="card elections-country" aria-labelledby="country-title">
-          <div class="card-body">
-            <p class="elections-module-label">${esc(t.available)}</p>
-            <h2 class="card-title" id="country-title"><a href="${moduleUrl}">${esc(t.country)}</a></h2>
-            <p>${esc(t.module)}</p>
-            <div class="card-actions">
-              <a class="btn btn-primary" href="${moduleUrl}#planner">${esc(t.planner)}</a>
-              <a href="${moduleUrl}#route">${esc(t.route)}</a>
-              <a href="${moduleUrl}#download">${esc(t.files)}</a>
-            </div>
-          </div>
-        </aside>
+        <figure id="map" class="elections-map">
+          <figcaption><span>${esc(v.status)}</span><strong>${esc(v.mapTitle)}</strong></figcaption>
+          <img src="/assets/screens/elections/map-PL.webp" alt="${esc(v.mapAlt)}" width="800" height="720" />
+          <p>${esc(v.vote)}</p>
+          <ul class="elections-scale">${['&lt;10%', '10–&lt;25%', '25–&lt;50%', '50–&lt;75%', '75–100%'].map((key, i) => `<li><i class="elections-bin-${i}"></i>${key}</li>`).join('')}</ul>
+          <p class="elections-key"><span>●―● ${esc(v.routeKey)}</span><span>◆ ${esc(v.eventKey)}</span></p>
+          <p class="elections-sources"><a href="https://samorzad2024.pkw.gov.pl/samorzad2024/pl/sejmik_wojewodztwa/okregi/140000">${esc(v.sources)}</a> · <a href="https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/">${esc(v.boundaries)}</a></p>
+        </figure>
       </div>
     </header>
     <div class="container">
@@ -111,12 +143,32 @@ export function renderElections(lang) {
           </div>`).join('')}
         </div>
       </section>
+      <section id="preview" class="elections-preview">
+        <p class="elections-kicker">${esc(v.status)}</p><h2>${esc(v.hq)}</h2><p>${esc(v.hqBody)}</p>
+        <div class="elections-details">
+          <div><h3>${esc(v.map)}</h3><p>${esc(v.mapBody)}</p></div>
+          <div><h3>${esc(v.materials)}</h3><p>${esc(v.materialsBody)}</p></div>
+        </div>
+      </section>
       <section class="elections-report" aria-labelledby="archive-title">
         <h2 id="archive-title">${esc(t.archives)}</h2>
         <div><p>${esc(t.archiveScope)}</p>
           <p class="elections-research-note">${esc(t.examples)}</p>
+          <p class="elections-research-note"><strong>${esc(v.status)}</strong> · ${esc(v.coverage)}</p>
         </div>
       </section>
+        <aside class="card elections-country" aria-labelledby="country-title">
+          <div class="card-body">
+            <p class="elections-module-label">${esc(t.available)}</p>
+            <h2 class="card-title" id="country-title"><a href="${moduleUrl}">${esc(t.country)}</a></h2>
+            <p>${esc(t.module)}</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="${moduleUrl}#planner">${esc(t.planner)}</a>
+              <a href="${moduleUrl}#route">${esc(t.route)}</a>
+              <a href="${moduleUrl}#download">${esc(t.files)}</a>
+            </div>
+          </div>
+        </aside>
       <section id="report" class="elections-report" aria-labelledby="report-title">
         <h2 id="report-title">${esc(t.reportHeading)}</h2>
         <div>
@@ -130,6 +182,6 @@ export function renderElections(lang) {
   return {
     path: outputPath('election', lang),
     html: layout({ lang, page: 'election', title: t.title, description: t.description, body,
-      extraHead: '<link rel="stylesheet" href="/assets/elections.css?v=2" />' }),
+      extraHead: '<link rel="stylesheet" href="/assets/elections.css?v=3" />' }),
   };
 }

@@ -25,9 +25,9 @@ const PLUGINS = [
     kind: 'plugin',
     title: 'LimeControl Elections',
     lead: {
-      pl: 'Planer kampanii dla komitetu wyborczego. Wpisz wydarzenia do kalendarza, przydziel zadania i porównaj wydatki z planem. Moduł Polska pozwala także zestawić te działania z wynikami dwóch fal sondażu.',
-      en: 'A campaign planner for election committees. Schedule events, assign tasks and compare actual spending with the budget. The Poland module also shows campaign activities alongside two waves of polling.',
-      de: 'Ein Wahlkampfplaner für Wahlkomitees. Tragen Sie Termine ein, verteilen Sie Aufgaben und vergleichen Sie Ausgaben mit dem geplanten Budget. Im Modul Polen können Sie die Aktivitäten auch neben den Ergebnissen zweier Befragungswellen betrachten.',
+      pl: 'Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Zobacz też podgląd mapy historycznych wyników i współpracy lokalnych sztabów z centralą w wersji 0.13.0.',
+      en: 'A shared planner for the team’s calendar, tasks, budget and routes. Preview the historical results map and coordination between local teams and headquarters in version 0.13.0.',
+      de: 'Kalender, Aufgaben, Budget und Routen in einem Wahlkampfplaner. Die Vorschau auf Version 0.13.0 zeigt historische Wahlergebnisse auf der Karte und die Zusammenarbeit der örtlichen Teams mit der Zentrale.',
     },
     action: { pl: 'Zobacz planer kampanii', en: 'Explore the campaign planner', de: 'Zum Wahlkampfplaner' },
     page: 'election',
