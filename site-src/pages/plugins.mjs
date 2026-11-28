@@ -25,9 +25,9 @@ const PLUGINS = [
     kind: 'plugin',
     title: 'LimeControl Elections',
     lead: {
-      pl: 'Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Zobacz też podgląd mapy historycznych wyników i współpracy lokalnych sztabów z centralą w wersji 0.13.0.',
-      en: 'A shared planner for the team’s calendar, tasks, budget and routes. Preview the historical results map and coordination between local teams and headquarters in version 0.13.0.',
-      de: 'Kalender, Aufgaben, Budget und Routen in einem Wahlkampfplaner. Die Vorschau auf Version 0.13.0 zeigt historische Wahlergebnisse auf der Karte und die Zusammenarbeit der örtlichen Teams mit der Zentrale.',
+      pl: 'Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Na mapie wyników wcześniejszych wyborów centrala widzi wydarzenia i trasy udostępnione przez lokalne sztaby.',
+      en: 'A shared planner for the team’s calendar, tasks, budget and routes. Headquarters can view events and routes shared by local teams on a map of past election results.',
+      de: 'Kalender, Aufgaben, Budget und Routen in einem Wahlkampfplaner. Auf der Karte mit früheren Wahlergebnissen sieht die Zentrale Veranstaltungen und Routen, die örtliche Teams freigegeben haben.',
     },
     action: { pl: 'Zobacz planer kampanii', en: 'Explore the campaign planner', de: 'Zum Wahlkampfplaner' },
     page: 'election',

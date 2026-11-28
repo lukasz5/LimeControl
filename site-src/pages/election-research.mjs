@@ -1,13 +1,14 @@
 import { CONTACT_EMAIL, ROUTES, esc, layout, outputPath } from '../chrome.mjs';
 
 const repository = 'https://github.com/lukasz5/limecontrol-election-polls';
-const version = '0.11.0';
+const version = '0.13.0';
 
 export const electionRelease = {
   version,
   repository,
   zip: `LimeControlElectionPolls-${version}.zip`,
-  sha256: 'a959488a254ac8dcb9a5f2e52c312033ab4ac0de14ac87126e178a85f66656fc',
+  bytes: 21934236,
+  sha256: '0549ec33c6b064143c6e3b29abbe2c28a75e83e27968fc9793aa89565e5d7604',
   directory: `${repository}/releases/download/v${version}/`,
 };
 
@@ -43,7 +44,7 @@ const copy = {
     exitSteps: ['Wylosuj obwody w warstwach i ustal, co którą osobę zapraszać po wyjściu z lokalu. Krok można dostosować do wielkości obwodu.', 'Rozlicz anonimowe karty i odmowy na każdej zmianie. Odczytaj przedział uwzględniający losowanie obwodów i sprawdź, jak odmienne preferencje osób odmawiających zmieniłyby szacunek.', 'Po uzyskaniu zweryfikowanego protokołu zastąp nim szacunek dla tego obwodu w late poll. Pierwotny szacunek pozostaje do porównania.'],
     source: 'Kod źródłowy i instrukcja wtyczki na GitHubie',
     files: 'Uruchom planer w LimeSurvey', install: 'Zainstaluj ZIP w panelu wtyczek i aktywuj wtyczkę. Otwórz Planery kampanii, wybierz Polskę i wskaż obszar kampanii w wykazie PKW. Wpisz pierwsze wydarzenie, zaplanuj zadania i przystanki na trasie. Aby później przećwiczyć sondaż, zaimportuj i aktywuj obie przykładowe ankiety, a następnie podłącz fale w tej kampanii.',
-    zip: 'Wtyczka z archiwum PKW', lss1: 'Przykładowa ankieta · fala 1', lss2: 'Przykładowa ankieta · fala 2', sums: 'Sumy kontrolne', tested: 'Testy lokalne na danych ćwiczeniowych', licence: 'Licencja kodu',
+    zip: 'Wtyczka z mapami i planerem dla centrali', lss1: 'Przykładowa ankieta · fala 1', lss2: 'Przykładowa ankieta · fala 2', sums: 'Sumy kontrolne', tested: 'Testy lokalne na danych ćwiczeniowych', licence: 'Licencja kodu',
     pilot: 'Pilotaż planera dla komitetu', paid: 'Zakładamy kampanię i nadajemy zespołowi dostęp do planera. Koordynator ćwiczy na jednym dniu kampanii. Wpisuje spotkanie i zadania, układa kolejność przystanków i rozlicza wydatki. Fale sondażu można dołączyć później.',
     enquiry: 'Do wyceny podaj wersję LimeSurvey, termin wdrożenia i wydarzenie, które chcesz przećwiczyć. Jeśli prowadzicie sondaże, zapraszamy pracownię do przygotowania raportu po obu falach.',
   },
@@ -78,7 +79,7 @@ const copy = {
     exitSteps: ['Draw polling districts within strata and set the interval for inviting voters as they leave. The interval can vary with district size.', 'Record anonymous ballots and refusals by shift. Read an interval that accounts for district sampling and check how different preferences among people who declined would change the estimate.', 'Once a verified official tally is available, use it in place of the district estimate in the late poll. The original exit poll remains available for comparison.'],
     source: 'Plugin source code and setup guide on GitHub',
     files: 'Set up the planner in LimeSurvey', install: 'Install and activate the ZIP in the plugin manager. Open Planery kampanii (Campaign planners), choose Polska (Poland) and select your area from the Polish electoral commission’s territorial directory. Schedule an event, assign tasks and plan your stops. To practise linking waves later, import and activate the two example surveys and attach them to the same campaign.',
-    zip: 'Plugin and official results archive', lss1: 'Example survey · wave 1', lss2: 'Example survey · wave 2', sums: 'Checksums', tested: 'Tested locally with example data', licence: 'Code licence',
+    zip: 'Plugin with election maps and headquarters planner', lss1: 'Example survey · wave 1', lss2: 'Example survey · wave 2', sums: 'Checksums', tested: 'Tested locally with example data', licence: 'Code licence',
     pilot: 'Campaign planner pilot for your committee', paid: 'We set up a campaign and give the committee access to its planner. The coordinator practises with one campaign day, scheduling a meeting, assigning tasks, ordering stops and checking spending against the budget. Survey waves can be linked later.',
     enquiry: 'For a quote, tell us your LimeSurvey version, preferred start date and the event you want to work through. If you run polls, your research agency can join you to prepare the report after both waves.',
   },
@@ -113,16 +114,16 @@ const copy = {
     exitSteps: ['Ziehen Sie Stimmbezirke innerhalb der Schichten und legen Sie fest, jede wievielte Person beim Verlassen des Wahllokals eingeladen wird. Der Abstand lässt sich an die Größe des Bezirks anpassen.', 'Erfassen Sie anonyme Stimmzettel und Teilnahmeverweigerungen je Schicht. Das Intervall berücksichtigt die Bezirksauswahl. Eine Sensitivitätsanalyse zeigt, wie andere Präferenzen der Personen, die die Teilnahme abgelehnt haben, die Schätzung verändern würden.', 'Liegt eine geprüfte amtliche Niederschrift vor, ersetzt sie im Late Poll die Schätzung für diesen Bezirk. Der ursprüngliche Exit Poll bleibt zum Vergleich verfügbar.'],
     source: 'Quellcode und Installationsanleitung des Plugins auf GitHub',
     files: 'Planer in LimeSurvey einrichten', install: 'Installieren und aktivieren Sie die ZIP-Datei in der Plugin-Verwaltung. Öffnen Sie Planery kampanii (Wahlkampfplaner), wählen Sie Polska (Polen) und bestimmen Sie Ihr Wahlkampfgebiet aus dem Verzeichnis der polnischen Wahlkommission. Planen Sie Termine, Aufgaben und Haltestellen. Die beiden Beispielumfragen können Sie später importieren, aktivieren und als Wellen mit dem Wahlkampf verknüpfen.',
-    zip: 'Plugin mit amtlichem Wahlarchiv', lss1: 'Beispielumfrage · Welle 1', lss2: 'Beispielumfrage · Welle 2', sums: 'Prüfsummen', tested: 'Lokal mit Beispieldaten getestet', licence: 'Lizenz des Codes',
+    zip: 'Plugin mit Wahlkarten und Planer für die Zentrale', lss1: 'Beispielumfrage · Welle 1', lss2: 'Beispielumfrage · Welle 2', sums: 'Prüfsummen', tested: 'Lokal mit Beispieldaten getestet', licence: 'Lizenz des Codes',
     pilot: 'Pilotprojekt für Ihr Wahlkomitee', paid: 'Wir legen einen Wahlkampf an und richten den Zugang für das Team ein. Anhand eines Wahlkampftages plant die Koordination einen Termin, verteilt Aufgaben, ordnet die Stationen der Tagesroute und gleicht die Ausgaben mit dem Budget ab. Befragungswellen können später hinzukommen.',
     enquiry: 'Für ein Angebot nennen Sie uns Ihre LimeSurvey-Version, den gewünschten Starttermin und eine Veranstaltung für den Probelauf. Bei einer Befragung kann Ihr Institut nach beiden Wellen den Bericht mit Ihnen erstellen.',
   },
 };
 
 const historicalMaps = {
-  pl: ['Granice okręgów w roku wyborów', 'W podglądzie wersji 0.13.0 możesz przełączyć się między 85 okręgami sejmikowymi z 2018 r. a 85 z 2024 r. Przykładowo powiat miechowski w 2018 r. należał do okręgu nr 2 w Małopolsce, a w 2024 r. do okręgu nr 1. Po wybraniu okresu sztab zobaczy, które wydarzenia i przystanki znalazły się w granicach wybranego okręgu. Wyniki rad i wyborów włodarzy są dostępne w tabelach archiwum.', 'Zobacz mapę sejmików 2024'],
-  en: ['Constituency boundaries for each election year', 'In the version 0.13.0 preview, you can switch between the 85 regional assembly constituencies from 2018 and the 85 from 2024. For example, Miechów county belonged to Małopolskie constituency 2 in 2018 and constituency 1 in 2024. Set the campaign dates to see events and route stops inside the selected constituency. Council and mayoral results are available in the archive tables.', 'View the 2024 regional assembly map'],
-  de: ['Wahlkreisgrenzen im jeweiligen Wahljahr', 'In der Vorschau auf Version 0.13.0 können Sie zwischen den 85 Wahlkreisen der polnischen Regionalwahlen 2018 und den 85 von 2024 wechseln. Der Kreis Miechów gehörte 2018 zum Wahlkreis 2 in Kleinpolen, 2024 zum Wahlkreis 1. Wählen Sie den Zeitraum, um Veranstaltungen und Haltestellen im Wahlkreis zu sehen. Ergebnisse der Rats- und Bürgermeisterwahlen stehen in den Archivtabellen.', 'Karte der Regionalwahlen 2024 ansehen'],
+  pl: ['Granice okręgów w roku wyborów', 'Na mapie kampanii możesz przełączyć się między 85 okręgami sejmikowymi z 2018 r. a 85 z 2024 r. Przykładowo powiat miechowski w 2018 r. należał do okręgu nr 2 w Małopolsce, a w 2024 r. do okręgu nr 1. Po wybraniu okresu sztab zobaczy, które wydarzenia i przystanki znalazły się w granicach wybranego okręgu. Wyniki rad i wyborów włodarzy są dostępne w tabelach archiwum.', 'Zobacz mapę sejmików 2024'],
+  en: ['Constituency boundaries for each election year', 'On the campaign map, you can switch between the 85 regional assembly constituencies from 2018 and the 85 from 2024. For example, Miechów county belonged to Małopolskie constituency 2 in 2018 and constituency 1 in 2024. Set the campaign dates to see events and route stops inside the selected constituency. Council and mayoral results are available in the archive tables.', 'View the 2024 regional assembly map'],
+  de: ['Wahlkreisgrenzen im jeweiligen Wahljahr', 'Auf der Wahlkampfkarte können Sie zwischen den 85 Wahlkreisen der polnischen Regionalwahlen 2018 und den 85 von 2024 wechseln. Der Kreis Miechów gehörte 2018 zum Wahlkreis 2 in Kleinpolen, 2024 zum Wahlkreis 1. Wählen Sie den Zeitraum, um Veranstaltungen und Haltestellen im Wahlkreis zu sehen. Ergebnisse der Rats- und Bürgermeisterwahlen stehen in den Archivtabellen.', 'Karte der Regionalwahlen 2024 ansehen'],
 };
 
 const comparison = [
@@ -183,6 +184,7 @@ export function renderElectionPoland(lang) {
   const release = electionRelease;
   const t = copy[lang];
   const email = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.subject)}`;
+  const zipSize = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(release.bytes / (1024 ** 2));
   const files = [[release.zip, t.zip, 'ZIP'], ['fala-1.lss', t.lss1, 'LSS'], ['fala-2.lss', t.lss2, 'LSS'], ['SHA256SUMS', t.sums, 'SHA-256']];
   const body = `<main id="main" class="er-page">
     <header class="er-hero"><div class="container er-hero-grid">
@@ -220,7 +222,7 @@ export function renderElectionPoland(lang) {
       <section class="er-block er-split" id="download"><div><h2>${esc(t.files)}</h2><p>${esc(t.install)}</p></div><div>
         <ul class="er-files">${files.map(([file, label, type]) => `<li><a href="${esc(release.directory + file)}" download>${esc(label)}<span>${type} ↓</span></a></li>`).join('')}</ul>
         <p><a href="${esc(release.repository)}">${esc(t.source)}</a></p>
-        <p class="er-meta">ZIP · SHA-256<br><samp>${release.sha256.match(/.{8}/g).map(esc).join('<wbr>')}</samp></p>
+        <p class="er-meta">ZIP · ${zipSize} MiB · SHA-256<br><samp>${release.sha256.match(/.{8}/g).map(esc).join('<wbr>')}</samp></p>
         <p class="er-meta">v${esc(release.version)} · ${esc(t.licence)} GPL-2.0-or-later<br>${esc(t.tested)} · LimeSurvey CE 6.17.19 / 7.11.0</p>
       </div></section>
     </div>
