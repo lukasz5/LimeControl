@@ -6,6 +6,14 @@ const version = '0.13.0';
 export const electionRelease = {
   version,
   repository,
+  guide: {
+    url: `${repository}/blob/main/README.en.md`,
+    label: {
+      pl: 'Instrukcja wtyczki po angielsku',
+      en: 'English plugin guide',
+      de: 'Anleitung zum Plugin (Englisch)',
+    },
+  },
   zip: `LimeControlElectionPolls-${version}.zip`,
   bytes: 21934236,
   sha256: '0549ec33c6b064143c6e3b29abbe2c28a75e83e27968fc9793aa89565e5d7604',
@@ -42,7 +50,7 @@ const copy = {
     caveat: 'Archiwum działa lokalnie po instalacji. W 2014 r. szczegółowość kończy się na gminie lub okręgu. Porównując lata, sprawdź granice i skład list.',
     exit: 'Exit poll w dniu głosowania', exitLead: 'Pracownia może przygotować odrębne badanie dla konkretnej karty i tury.',
     exitSteps: ['Wylosuj obwody w warstwach i ustal, co którą osobę zapraszać po wyjściu z lokalu. Krok można dostosować do wielkości obwodu.', 'Rozlicz anonimowe karty i odmowy na każdej zmianie. Odczytaj przedział uwzględniający losowanie obwodów i sprawdź, jak odmienne preferencje osób odmawiających zmieniłyby szacunek.', 'Po uzyskaniu zweryfikowanego protokołu zastąp nim szacunek dla tego obwodu w late poll. Pierwotny szacunek pozostaje do porównania.'],
-    source: 'Kod źródłowy i instrukcja wtyczki na GitHubie',
+    source: 'Kod źródłowy na GitHubie',
     files: 'Uruchom planer w LimeSurvey', install: 'Zainstaluj ZIP w panelu wtyczek i aktywuj wtyczkę. Otwórz Planery kampanii, wybierz Polskę i wskaż obszar kampanii w wykazie PKW. Wpisz pierwsze wydarzenie, zaplanuj zadania i przystanki na trasie. Aby później przećwiczyć sondaż, zaimportuj i aktywuj obie przykładowe ankiety, a następnie podłącz fale w tej kampanii.',
     zip: 'Wtyczka z mapami i planerem dla centrali', lss1: 'Przykładowa ankieta · fala 1', lss2: 'Przykładowa ankieta · fala 2', sums: 'Sumy kontrolne', tested: 'Testy lokalne na danych ćwiczeniowych', licence: 'Licencja kodu',
     pilot: 'Pilotaż planera dla komitetu', paid: 'Zakładamy kampanię i nadajemy zespołowi dostęp do planera. Koordynator ćwiczy na jednym dniu kampanii. Wpisuje spotkanie i zadania, układa kolejność przystanków i rozlicza wydatki. Fale sondażu można dołączyć później.',
@@ -77,7 +85,7 @@ const copy = {
     caveat: 'The archive works offline after installation. For 2014 the finest available level is the municipality or constituency. Check boundaries and list composition before comparing election years.',
     exit: 'Election day exit polling', exitLead: 'A research agency can set up a separate study for a particular ballot and round.',
     exitSteps: ['Draw polling districts within strata and set the interval for inviting voters as they leave. The interval can vary with district size.', 'Record anonymous ballots and refusals by shift. Read an interval that accounts for district sampling and check how different preferences among people who declined would change the estimate.', 'Once a verified official tally is available, use it in place of the district estimate in the late poll. The original exit poll remains available for comparison.'],
-    source: 'Plugin source code and setup guide on GitHub',
+    source: 'Source code on GitHub',
     files: 'Set up the planner in LimeSurvey', install: 'Install and activate the ZIP in the plugin manager. Open Planery kampanii (Campaign planners), choose Polska (Poland) and select your area from the Polish electoral commission’s territorial directory. Schedule an event, assign tasks and plan your stops. To practise linking waves later, import and activate the two example surveys and attach them to the same campaign.',
     zip: 'Plugin with election maps and headquarters planner', lss1: 'Example survey · wave 1', lss2: 'Example survey · wave 2', sums: 'Checksums', tested: 'Tested locally with example data', licence: 'Code licence',
     pilot: 'Campaign planner pilot for your committee', paid: 'We set up a campaign and give the committee access to its planner. The coordinator practises with one campaign day, scheduling a meeting, assigning tasks, ordering stops and checking spending against the budget. Survey waves can be linked later.',
@@ -112,7 +120,7 @@ const copy = {
     caveat: 'Das Archiv ist nach der Installation offline nutzbar. Für 2014 reichen die Angaben bis zur Gemeinde oder zum Wahlkreis. Prüfen Sie vor Jahresvergleichen die Gebietsgrenzen und die Zusammensetzung der Listen.',
     exit: 'Nachwahlbefragung am Wahltag', exitLead: 'Das Institut kann für einen bestimmten Stimmzettel und Wahlgang eine eigene Studie anlegen.',
     exitSteps: ['Ziehen Sie Stimmbezirke innerhalb der Schichten und legen Sie fest, jede wievielte Person beim Verlassen des Wahllokals eingeladen wird. Der Abstand lässt sich an die Größe des Bezirks anpassen.', 'Erfassen Sie anonyme Stimmzettel und Teilnahmeverweigerungen je Schicht. Das Intervall berücksichtigt die Bezirksauswahl. Eine Sensitivitätsanalyse zeigt, wie andere Präferenzen der Personen, die die Teilnahme abgelehnt haben, die Schätzung verändern würden.', 'Liegt eine geprüfte amtliche Niederschrift vor, ersetzt sie im Late Poll die Schätzung für diesen Bezirk. Der ursprüngliche Exit Poll bleibt zum Vergleich verfügbar.'],
-    source: 'Quellcode und Installationsanleitung des Plugins auf GitHub',
+    source: 'Quellcode auf GitHub',
     files: 'Planer in LimeSurvey einrichten', install: 'Installieren und aktivieren Sie die ZIP-Datei in der Plugin-Verwaltung. Öffnen Sie Planery kampanii (Wahlkampfplaner), wählen Sie Polska (Polen) und bestimmen Sie Ihr Wahlkampfgebiet aus dem Verzeichnis der polnischen Wahlkommission. Planen Sie Termine, Aufgaben und Haltestellen. Die beiden Beispielumfragen können Sie später importieren, aktivieren und als Wellen mit dem Wahlkampf verknüpfen.',
     zip: 'Plugin mit Wahlkarten und Planer für die Zentrale', lss1: 'Beispielumfrage · Welle 1', lss2: 'Beispielumfrage · Welle 2', sums: 'Prüfsummen', tested: 'Lokal mit Beispieldaten getestet', licence: 'Lizenz des Codes',
     pilot: 'Pilotprojekt für Ihr Wahlkomitee', paid: 'Wir legen einen Wahlkampf an und richten den Zugang für das Team ein. Anhand eines Wahlkampftages plant die Koordination einen Termin, verteilt Aufgaben, ordnet die Stationen der Tagesroute und gleicht die Ausgaben mit dem Budget ab. Befragungswellen können später hinzukommen.',
@@ -221,7 +229,7 @@ export function renderElectionPoland(lang) {
       </div></section>
       <section class="er-block er-split" id="download"><div><h2>${esc(t.files)}</h2><p>${esc(t.install)}</p></div><div>
         <ul class="er-files">${files.map(([file, label, type]) => `<li><a href="${esc(release.directory + file)}" download>${esc(label)}<span>${type} ↓</span></a></li>`).join('')}</ul>
-        <p><a href="${esc(release.repository)}">${esc(t.source)}</a></p>
+        <p><a href="${esc(release.guide.url)}" hreflang="en">${esc(release.guide.label[lang])}</a> · <a href="${esc(release.repository)}">${esc(t.source)}</a></p>
         <p class="er-meta">ZIP · ${zipSize} MiB · SHA-256<br><samp>${release.sha256.match(/.{8}/g).map(esc).join('<wbr>')}</samp></p>
         <p class="er-meta">v${esc(release.version)} · ${esc(t.licence)} GPL-2.0-or-later<br>${esc(t.tested)} · LimeSurvey CE 6.17.19 / 7.11.0</p>
       </div></section>

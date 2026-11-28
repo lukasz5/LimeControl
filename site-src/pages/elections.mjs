@@ -120,7 +120,10 @@ export function renderElections(lang) {
           <h1>${product}</h1>
           <p class="elections-lead">${esc(t.lead)}</p>
           <p class="muted">${esc(t.setup)}</p>
-          <p id="download"><a class="btn btn-primary" href="${esc(electionRelease.directory + electionRelease.zip)}" download>${esc(t.downloadZip)} ${esc(electionRelease.version)} (ZIP)</a> <a class="btn btn-ghost" href="#preview">${esc(v.explore)}</a></p>
+          <div id="download">
+            <p><a class="btn btn-primary" href="${esc(electionRelease.directory + electionRelease.zip)}" download>${esc(t.downloadZip)} ${esc(electionRelease.version)} (ZIP)</a> <a class="btn btn-ghost" href="#preview">${esc(v.explore)}</a></p>
+            <p><a href="${esc(electionRelease.guide.url)}" hreflang="en">${esc(electionRelease.guide.label[lang])}</a></p>
+          </div>
           <p class="elections-release">${esc(v.statusNote)} <a href="${moduleUrl}">${esc(v.moduleName)}</a></p>
         </div>
         <figure id="map" class="elections-map">
