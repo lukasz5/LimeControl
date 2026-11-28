@@ -119,6 +119,12 @@ const copy = {
   },
 };
 
+const historicalMaps = {
+  pl: ['Granice okręgów w roku wyborów', 'W podglądzie wersji 0.13.0 możesz przełączyć się między 85 okręgami sejmikowymi z 2018 r. a 85 z 2024 r. Przykładowo powiat miechowski w 2018 r. należał do okręgu nr 2 w Małopolsce, a w 2024 r. do okręgu nr 1. Po wybraniu okresu sztab zobaczy, które wydarzenia i przystanki znalazły się w granicach wybranego okręgu. Wyniki rad i wyborów włodarzy są dostępne w tabelach archiwum.', 'Zobacz mapę sejmików 2024'],
+  en: ['Constituency boundaries for each election year', 'In the version 0.13.0 preview, you can switch between the 85 regional assembly constituencies from 2018 and the 85 from 2024. For example, Miechów county belonged to Małopolskie constituency 2 in 2018 and constituency 1 in 2024. Set the campaign dates to see events and route stops inside the selected constituency. Council and mayoral results are available in the archive tables.', 'View the 2024 regional assembly map'],
+  de: ['Wahlkreisgrenzen im jeweiligen Wahljahr', 'In der Vorschau auf Version 0.13.0 können Sie zwischen den 85 Wahlkreisen der polnischen Regionalwahlen 2018 und den 85 von 2024 wechseln. Der Kreis Miechów gehörte 2018 zum Wahlkreis 2 in Kleinpolen, 2024 zum Wahlkreis 1. Wählen Sie den Zeitraum, um Veranstaltungen und Haltestellen im Wahlkreis zu sehen. Ergebnisse der Rats- und Bürgermeisterwahlen stehen in den Archivtabellen.', 'Karte der Regionalwahlen 2024 ansehen'],
+};
+
 const comparison = [
   { counts: [5, 20], planned: 1450.35, actual: 1650.15 },
   { counts: [15, 10], planned: 90.16, actual: null },
@@ -195,6 +201,9 @@ export function renderElectionPoland(lang) {
       </section>
       <section class="er-block" id="route"><h2>${esc(t.routeHeading)}</h2>
         <p class="er-intro">${esc(t.routeExample)}</p><p class="er-meta">${esc(t.routeEstimate)}</p>
+      </section>
+      <section class="er-block" id="maps"><h2>${esc(historicalMaps[lang][0])}</h2>
+        <p class="er-intro">${esc(historicalMaps[lang][1])}</p><a href="${ROUTES.election[lang]}#map">${esc(historicalMaps[lang][2])}</a>
       </section>
       <section class="er-block" id="report"><h2>${esc(t.report)}</h2><p class="er-intro">${esc(t.context)}</p>
         ${table(t, lang)}

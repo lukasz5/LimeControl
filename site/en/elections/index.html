@@ -7,16 +7,16 @@
   <meta name="description" content="Choose a country and campaign area, schedule events and tasks, set a budget and look up official election results in 29 country archives." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
-  <link rel="canonical" href="https://limecontrol.eu/en/election-polls/" />
-  <link rel="alternate" hreflang="pl" href="https://limecontrol.eu/sondaze-wyborcze/" />
-  <link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/election-polls/" />
-  <link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/wahlumfragen/" />
-  <link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/election-polls/" />
+  <link rel="canonical" href="https://limecontrol.eu/en/elections/" />
+  <link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/" />
+  <link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/" />
+  <link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/" />
+  <link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/" />
   <meta name="theme-color" content="#1b5e36" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LimeControl" />
-  <meta property="og:url" content="https://limecontrol.eu/en/election-polls/" />
+  <meta property="og:url" content="https://limecontrol.eu/en/elections/" />
   <meta property="og:title" content="LimeControl Elections – campaign planner for election committees" />
   <meta property="og:description" content="Choose a country and campaign area, schedule events and tasks, set a budget and look up official election results in 29 country archives." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/en.png?v=9" />
@@ -58,11 +58,11 @@
         "@type": "ListItem",
         "position": 3,
         "name": "LimeControl Elections",
-        "item": "https://limecontrol.eu/en/election-polls/"
+        "item": "https://limecontrol.eu/en/elections/"
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/elections.css?v=2" />
+  </script><link rel="stylesheet" href="/assets/elections.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -87,9 +87,9 @@
         <li class="lang-menu">
           <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list" aria-label="Language: English"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <ul class="lang-list" id="lang-list" aria-label="Language">
-            <li><a href="/sondaze-wyborcze/" hreflang="pl" lang="pl" aria-label="Wersja polska"><b>PL</b><span>Polski</span></a></li>
-            <li><a href="/en/election-polls/" hreflang="en" lang="en" aria-current="true"><b>EN</b><span>English</span></a></li>
-            <li><a href="/de/wahlumfragen/" hreflang="de" lang="de" aria-label="Deutsche Version"><b>DE</b><span>Deutsch</span></a></li>
+            <li><a href="/elections/" hreflang="pl" lang="pl" aria-label="Wersja polska"><b>PL</b><span>Polski</span></a></li>
+            <li><a href="/en/elections/" hreflang="en" lang="en" aria-current="true"><b>EN</b><span>English</span></a></li>
+            <li><a href="/de/elections/" hreflang="de" lang="de" aria-label="Deutsche Version"><b>DE</b><span>Deutsch</span></a></li>
           </ul>
         </li>
         <li><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">Open the app</a></li>
@@ -102,23 +102,21 @@
     <header class="elections-intro">
       <div class="container elections-intro-grid">
         <div>
+          <p class="elections-kicker">Election campaign planner</p>
           <h1>LimeControl Elections</h1>
           <p class="elections-lead">Run your committee’s campaign from one calendar. For each event, see who is responsible, what is due and how actual spending compares with the budget.</p>
           <p class="muted">When you create a campaign, choose the country and the area you cover. You can plan a daily route and assign events to places in that country’s directory. You can link two polling waves later. The planner interface is in Polish.</p>
-          <p id="download"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.11.0/LimeControlElectionPolls-0.11.0.zip" download>Download the plugin 0.11.0 (ZIP)</a></p>
+          <p id="download"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.11.0/LimeControlElectionPolls-0.11.0.zip" download>Download the plugin 0.11.0 (ZIP)</a> <a class="btn btn-ghost" href="#preview">Explore version 0.13.0</a></p>
+          <p class="elections-release">We tested version 0.13.0 locally on LimeSurvey CE 6.17.19 and 7.11.0. The public installer is version 0.11.0. <a href="/en/elections/poland/">Poland module</a></p>
         </div>
-        <aside class="card elections-country" aria-labelledby="country-title">
-          <div class="card-body">
-            <p class="elections-module-label">Campaign example</p>
-            <h2 class="card-title" id="country-title"><a href="/en/election-polls/poland/">Poland</a></h2>
-            <p>See how a committee prepares for a debate and shares the approved route with selected team members. They sign in on their phones, open directions and mark each stop as visited.</p>
-            <div class="card-actions">
-              <a class="btn btn-primary" href="/en/election-polls/poland/#planner">See the planner example</a>
-              <a href="/en/election-polls/poland/#route">See a day’s route</a>
-              <a href="/en/election-polls/poland/#download">Download the plugin and examples</a>
-            </div>
-          </div>
-        </aside>
+        <figure id="map" class="elections-map">
+          <figcaption><span>Version 0.13.0 preview</span><strong>Election results and a campaign route</strong></figcaption>
+          <img src="/assets/screens/elections/map-PL.webp" alt="Poland’s 85 regional assembly constituencies. A sample route connects Gdańsk, Warsaw and Łódź." width="800" height="720" />
+          <p>Civic Coalition share of valid votes in the 2024 regional assembly elections</p>
+          <ul class="elections-scale"><li><i class="elections-bin-0"></i>&lt;10%</li><li><i class="elections-bin-1"></i>10–&lt;25%</li><li><i class="elections-bin-2"></i>25–&lt;50%</li><li><i class="elections-bin-3"></i>50–&lt;75%</li><li><i class="elections-bin-4"></i>75–100%</li></ul>
+          <p class="elections-key"><span>●―● Sample route and stops</span><span>◆ Event in Warsaw</span></p>
+          <p class="elections-sources"><a href="https://samorzad2024.pkw.gov.pl/samorzad2024/pl/sejmik_wojewodztwa/okregi/140000">PKW results</a> · <a href="https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/">GUGiK boundaries</a></p>
+        </figure>
       </div>
     </header>
     <div class="container">
@@ -139,17 +137,37 @@
           </div>
         </div>
       </section>
+      <section id="preview" class="elections-preview">
+        <p class="elections-kicker">Version 0.13.0 preview</p><h2>Headquarters and local teams</h2><p>Candidates’ teams manage their own calendars, routes and budgets. Headquarters can allocate funds and share a brief. For a campaign meeting, each team selects events and approved route days, checks the preview and shares its report. Headquarters can view all participating teams on the same map or select one. Each team can withdraw its report.</p>
+        <div class="elections-details">
+          <div><h3>Which events took place in this constituency?</h3><p>Select a constituency and a party list or candidate, then set the campaign dates. The map shows the historical result alongside events and routes that stopped there. Civic Coalition received 131,121 of 261,250 valid votes (50.19%) in Mazowieckie constituency 1. The route and event shown here are examples.</p></div>
+          <div><h3>Campaign materials</h3><p>Headquarters can share a folder or template. Each team can keep links to leaflets, posters and documents in its planner. Version 0.13.0 also includes administrator-configured Nextcloud and Canva integrations. File browsing and design creation have been tested locally. Live provider accounts still need verification during setup.</p></div>
+        </div>
+      </section>
       <section class="elections-report" aria-labelledby="archive-title">
         <h2 id="archive-title">Which election results can you look up?</h2>
         <div><p>The planner covers all 27 EU countries, Switzerland and the United States. Select an election and an area in the campaign archive. Each results table links to its official source.</p>
           <p class="elections-research-note">Germany’s 2025 Bundestag election includes first and second votes nationwide, for all 16 states and for all 299 constituencies. France’s 2022 presidential election covers both rounds and all 107 units in each official departmental file. The Romanian 2025 presidential runoff includes the national result and a sample of three counties (județe).</p>
+          <p class="elections-research-note"><strong>Version 0.13.0 preview</strong> · The map covers 35 election or round datasets across 29 countries. Germany shows second votes in all 299 constituencies in the 2025 Bundestag election. The US shows the 2024 popular vote in the 50 states and DC. Spain shows turnout and Luxembourg shows seat shares. Coverage in Greece is limited to Athens A and in Romania to three counties. Each layer gives its geographic scope and source.</p>
         </div>
       </section>
+        <aside class="card elections-country" aria-labelledby="country-title">
+          <div class="card-body">
+            <p class="elections-module-label">Campaign example</p>
+            <h2 class="card-title" id="country-title"><a href="/en/elections/poland/">Poland</a></h2>
+            <p>See how a committee prepares for a debate and shares the approved route with selected team members. They sign in on their phones, open directions and mark each stop as visited.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="/en/elections/poland/#planner">See the planner example</a>
+              <a href="/en/elections/poland/#route">See a day’s route</a>
+              <a href="/en/elections/poland/#download">Download the plugin and examples</a>
+            </div>
+          </div>
+        </aside>
       <section id="report" class="elections-report" aria-labelledby="report-title">
         <h2 id="report-title">A committee report after two polling waves</h2>
         <div>
           <p>After both surveys, compare the change in support across the campaign area with the dates and costs of your activities. The Poland module also supports comparisons between selected counties or municipalities when both surveys use matching geography questions.</p>
-          <a href="/en/election-polls/poland/#report">See a report for two Polish counties</a>
+          <a href="/en/elections/poland/#report">See a report for two Polish counties</a>
           <p class="elections-research-note">In Poland, the polling team can also run an exit poll with a stratified sample of polling districts.</p>
         </div>
       </section>
@@ -200,9 +218,9 @@
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> LimeControl · Made with ♥ by <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a>.</p>
       <ul class="footer-langs" aria-label="Language">
-        <li><a href="/sondaze-wyborcze/" hreflang="pl" lang="pl">Polski</a></li>
-        <li><a href="/en/election-polls/" hreflang="en" lang="en" aria-current="true">English</a></li>
-        <li><a href="/de/wahlumfragen/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/elections/" hreflang="pl" lang="pl">Polski</a></li>
+        <li><a href="/en/elections/" hreflang="en" lang="en" aria-current="true">English</a></li>
+        <li><a href="/de/elections/" hreflang="de" lang="de">Deutsch</a></li>
       </ul>
     </div>
     <div class="container footer-legal">

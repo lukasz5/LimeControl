@@ -109,56 +109,56 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://limecontrol.eu/sondaze-wyborcze/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/sondaze-wyborcze/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/election-polls/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/wahlumfragen/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/election-polls/" />
+    <loc>https://limecontrol.eu/elections/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://limecontrol.eu/en/election-polls/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/sondaze-wyborcze/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/election-polls/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/wahlumfragen/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/election-polls/" />
+    <loc>https://limecontrol.eu/en/elections/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://limecontrol.eu/de/wahlumfragen/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/sondaze-wyborcze/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/election-polls/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/wahlumfragen/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/election-polls/" />
+    <loc>https://limecontrol.eu/de/elections/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://limecontrol.eu/sondaze-wyborcze/polska/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/sondaze-wyborcze/polska/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/election-polls/poland/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/wahlumfragen/polen/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/election-polls/poland/" />
+    <loc>https://limecontrol.eu/elections/poland/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/poland/" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://limecontrol.eu/en/election-polls/poland/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/sondaze-wyborcze/polska/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/election-polls/poland/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/wahlumfragen/polen/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/election-polls/poland/" />
+    <loc>https://limecontrol.eu/en/elections/poland/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/poland/" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://limecontrol.eu/de/wahlumfragen/polen/</loc>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/sondaze-wyborcze/polska/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/election-polls/poland/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/wahlumfragen/polen/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/election-polls/poland/" />
+    <loc>https://limecontrol.eu/de/elections/poland/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/poland/" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

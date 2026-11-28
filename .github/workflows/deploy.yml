@@ -73,6 +73,16 @@ jobs:
           curl -fsS "$site/en/plugins.html" -o "$RUNNER_TEMP/catalog.en.html"
           curl -fsS -D "$RUNNER_TEMP/sitemap.headers" "$site/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"
           grep -Eiq '^Content-Type: application/xml([[:space:];]|$)' "$RUNNER_TEMP/sitemap.headers"
+          for pair in 'sondaze-wyborcze elections' 'sondaze-wyborcze/polska elections/poland' 'en/election-polls en/elections' 'en/election-polls/poland en/elections/poland' 'de/wahlumfragen de/elections' 'de/wahlumfragen/polen de/elections/poland'; do
+            read -r old current <<< "$pair"
+            for alias in "$old" "$old/" "$old/index.html" "$current" "$current/index.html"; do
+              status=$(curl -sS -D "$RUNNER_TEMP/election.headers" -o /dev/null -w '%{http_code}' "$site/$alias?ref=site")
+              test "$status" = 301
+              tr -d '\r' < "$RUNNER_TEMP/election.headers" | grep -Fxi "Location: /$current/?ref=site"
+            done
+            curl -fsS "$site/$current/" -o "$RUNNER_TEMP/election.html"
+            grep -Fq "rel=\"canonical\" href=\"https://limecontrol.eu/$current/\"" "$RUNNER_TEMP/election.html"
+          done
           for demo in /pytania-json/ /pytania-json/en/; do
             canonical="https://limecontrol.eu$demo"
             grep -Fq "<loc>$canonical</loc>" "$RUNNER_TEMP/sitemap.xml"

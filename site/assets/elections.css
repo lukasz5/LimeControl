@@ -34,3 +34,27 @@
 @media (max-width: 720px) {
   .elections-intro-grid, .elections-phases, .elections-report { grid-template-columns: 1fr; }
 }
+.elections-home #download { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-top:1.5rem; }
+.elections-kicker, .elections-map figcaption span { color:var(--accent-strong); font-size:.88rem; font-weight:650; margin:0 0 .4rem; }
+.elections-map { margin:0; padding:clamp(1rem,2vw,1.45rem); background:var(--surface,var(--bg)); border:1px solid var(--border); border-radius:1rem; }
+.elections-map figcaption span, .elections-map figcaption strong { display:block; }
+.elections-map figcaption strong { font-size:1.3rem; line-height:1.25; }
+.elections-map img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; background:#f3f8f7; border-radius:.6rem; margin:.8rem 0; }
+.elections-map p, .elections-map ul { margin:.55rem 0 0; font-size:.82rem; line-height:1.45; }
+.elections-scale, .elections-key { display:flex; flex-wrap:wrap; gap:.25rem .8rem; }
+.elections-scale { padding:0; list-style:none; }
+.elections-scale i { display:inline-block; width:.75rem; height:.75rem; margin-right:.25rem; vertical-align:-.08rem; border:1px solid #466366; }
+.elections-bin-0 { background:#e6f0f0; } .elections-bin-1 { background:#b1d5d1; } .elections-bin-2 { background:#65aba9; }
+.elections-bin-3 { background:#217372; } .elections-bin-4 { background:#074c50; }
+.elections-key span:first-child { color:#514698; } .elections-key span:last-child { color:#963d12; }
+@media (prefers-color-scheme:dark) { .elections-key span:first-child { color:#afa9f4; } .elections-key span:last-child { color:#ffc193; } }
+.elections-preview { border-block-start:1px solid var(--border); padding-block:clamp(2rem,5vw,4rem); scroll-margin-top:5rem; }
+.elections-preview > p:not(.elections-kicker) { color:var(--text-muted); max-width:75ch; }
+.elections-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem 2.2rem; align-items:start; }
+.elections-details p { margin:0; }
+.elections-country { margin-block:1rem 2rem; }
+@media (max-width:720px) { .elections-details { grid-template-columns:1fr; } }
+
+.elections-release { color:var(--text-muted); font-size:.88rem; max-width:64ch; }
+.elections-release a { font-weight:650; }
+.elections-details { margin-top:1.6rem; }
