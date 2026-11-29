@@ -569,9 +569,9 @@ const S = {
 };
 
 const pilot = {
-  pl: ['Pilotaż dla gmin i NGO', 'Zaplanuj kampanię społeczną i sprawdź, co zmieniło się po jej zakończeniu. Zobacz przykładowy raport i pobierz pakiet do pomiaru.', 'Zobacz raport i nabór do pilotażu'],
-  en: ['Pilot for municipalities and NGOs', 'Plan a public information campaign and measure what changed afterwards. Explore the sample report and download the evaluation kit.', 'Explore the report and pilot'],
-  de: ['Pilotprojekt für Kommunen und NGOs', 'Planen Sie eine Informationskampagne und erfassen Sie, was sich danach verändert hat. Entdecken Sie den Musterbericht und die Erhebungsvorlagen.', 'Zum Musterbericht und zur Pilotbewerbung'],
+  pl: ['Pilotaż dla gmin i NGO', 'Zestaw wyniki ankiet przed kampanią i po niej z danymi o korzystaniu z usługi. W tym samym raporcie pokaż działania i wydatki.', 'Pobierz pakiet lub zgłoś kampanię do pilotażu'],
+  en: ['Pilot for municipalities and NGOs', 'Bring before-and-after survey results, service use, campaign activities and spending together in one report.', 'Get the kit or apply for the pilot'],
+  de: ['Pilotprojekt für Kommunen und NGOs', 'Vergleichen Sie Umfrageergebnisse und Nutzung des Angebots vor und nach der Kampagne. Der Musterbericht zeigt dazu die Maßnahmen und Ausgaben.', 'Materialpaket herunterladen oder zum Pilotprojekt anmelden'],
 };
 
 export function renderPluginsPage(lang) {
