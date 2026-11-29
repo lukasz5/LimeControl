@@ -12,6 +12,8 @@ import {
   MoreVertical,
   Play,
   RefreshCw,
+  BellOff,
+  BellRing,
   Search,
   Server,
   Users,
@@ -65,6 +67,9 @@ interface SurveysViewProps {
   /** Aplikacja mobilna: ostatnio pobrana lista ankiet, pokazywana przed połączeniem. */
   snapshot?: SurveySnapshot | null;
   onConnectSnapshotProfile?: () => void;
+  /** Aplikacja mobilna: przypomnienia o terminach ankiet (bez tej funkcji przycisk jest ukryty). */
+  remindersOn?: boolean;
+  onToggleReminders?: () => void;
 }
 
 type StatusFilter = 'all' | 'active' | 'inactive';
@@ -82,6 +87,8 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
   onFocusHandled,
   snapshot = null,
   onConnectSnapshotProfile,
+  remindersOn = false,
+  onToggleReminders,
 }) => {
   const { notify } = useNotifications();
   const { pull, refreshing } = usePullToRefresh(Boolean(activeSession), onRefreshSurveys);
@@ -956,6 +963,21 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
             >
               <GitCompareArrows className="h-4 w-4" aria-hidden="true" />
               <span>{compareOpen ? t('Ukryj porównanie') : t('Porównaj ankiety')}</span>
+            </button>
+          )}
+
+          {onToggleReminders && (
+            <button
+              type="button"
+              aria-pressed={remindersOn}
+              onClick={onToggleReminders}
+              title={t('Powiadomienie dobę przed wygaśnięciem ankiety i w chwili rozpoczęcia zbierania odpowiedzi.')}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors ${remindersOn
+                  ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+            >
+              {remindersOn ? <BellRing className="h-4 w-4" aria-hidden="true" /> : <BellOff className="h-4 w-4" aria-hidden="true" />}
+              <span>{t('Przypomnienia o terminach')}</span>
             </button>
           )}
 

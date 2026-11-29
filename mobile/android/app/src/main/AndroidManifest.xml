@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Profile i ustawienia zostają wyłącznie na urządzeniu: bez kopii w chmurze Google. -->
     <application
@@ -53,4 +54,7 @@
     <!-- Skanowanie kodu QR z adresem serwera — na żądanie użytkownika. Aparat nie jest wymagany do instalacji. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Przypomnienia o terminach ankiet (powiadomienia lokalne). Dokładne alarmy nie są potrzebne:
+         przypomnienie dobę przed terminem może przyjść z kilkuminutowym opóźnieniem. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

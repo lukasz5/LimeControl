@@ -52,7 +52,8 @@ key fingerprint), testing on physical devices and the store release.
 ## Version 1.3: the app keeps you informed (about 6–8 weeks)
 
 1. **Local notifications** without a server: "survey expires tomorrow", "reminder due", computed on the
-   device from survey dates.
+   device from survey dates. *Status (29 November 2026): expiry and start reminders are in the code
+   (CHANGELOG, "Unreleased"); invitation reminders are not yet.*
 2. **Background refresh** (BackgroundFetch / WorkManager): a few times a day, check response counts and
    notify, e.g. "+12 responses in NPS Q4". The OS limits background work, so notifications are delayed and
    not guaranteed — the app must say so.

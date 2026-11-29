@@ -583,4 +583,12 @@ export const de: Record<string, string> = {
   "Połącz z {0}": "Mit {0} verbinden",
   "Hasło LimeSurvey jest zapisane w pęku kluczy urządzenia": "Das LimeSurvey-Passwort liegt im Schlüsselbund dieses Geräts",
   "Wpisz hasło": "Passwort eingeben",
+  "Przypomnienia o terminach": "Terminerinnerungen",
+  "Powiadomienie dobę przed wygaśnięciem ankiety i w chwili rozpoczęcia zbierania odpowiedzi.": "Eine Mitteilung einen Tag bevor eine Umfrage abläuft und wenn sie beginnt, Antworten zu sammeln.",
+  "Ankieta „{0}” wygasa jutro o {1}.": "Die Umfrage „{0}“ läuft morgen um {1} ab.",
+  "Ankieta „{0}” zaczyna zbierać odpowiedzi.": "Die Umfrage „{0}“ beginnt, Antworten zu sammeln.",
+  "Przypomnienia o terminach ankiet są wyłączone.": "Terminerinnerungen für Umfragen sind ausgeschaltet.",
+  "Brak zgody na powiadomienia. Włącz je dla LimeControl w ustawieniach systemu.": "Mitteilungen sind nicht erlaubt. Schalten Sie sie für LimeControl in den Systemeinstellungen ein.",
+  "Powiadomienia nie są dostępne na tym urządzeniu.": "Mitteilungen sind auf diesem Gerät nicht verfügbar.",
+  "Przypomnienia włączone. Zaplanowane dla tej instancji: {0}.": "Erinnerungen sind eingeschaltet. Für diese Instanz geplant: {0}.",
 };

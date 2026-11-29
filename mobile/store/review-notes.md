@@ -61,15 +61,18 @@ WHAT TO LOOK AT
   use of the camera. Scanning is optional — the form can be filled in by hand.
 - Pull the survey list down to refresh it. After a connection, the last survey list stays
   visible on the "Surveys" tab even before signing in again.
+- "Deadline reminders" button on the "Surveys" tab (optional): asks for notification permission and
+  schedules local notifications a day before a survey expires and when it starts. In the demo
+  instance, set an expiry date on a survey and refresh the list to schedule one.
 
 NATIVE FUNCTIONALITY
 
 The app is not a wrapper around a website: there is no LimeControl web service behind it. It
 connects directly from the device to the user's server through the native networking layer,
 stores server profiles in native storage, keeps the password (optionally) in the Keychain behind
-Face ID / Touch ID, scans QR codes with the camera, opens limecontrol:// links, shares links and
-exports files through the system share sheet, follows the system light or dark appearance, uses a
-split layout on iPad and respects the screen's safe areas.
+Face ID / Touch ID, scans QR codes with the camera, schedules local deadline notifications, opens
+limecontrol:// links, shares links and exports files through the system share sheet, follows the
+system light or dark appearance, uses a split layout on iPad and respects the screen's safe areas.
 
 TRADEMARK NOTE
 

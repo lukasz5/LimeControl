@@ -54,7 +54,8 @@ podpisu Google Play), test na fizycznych urządzeniach i wydanie w sklepach.
 ## Wersja 1.3: aplikacja informuje użytkownika (około 6–8 tygodni)
 
 1. **Powiadomienia lokalne** bez serwera: „ankieta wygasa jutro”, „przypomnienie o wysyłce”, liczone na
-   urządzeniu z dat ankiety.
+   urządzeniu z dat ankiety. *Stan (29 listopada 2026 r.): przypomnienia o wygaśnięciu i starcie ankiety
+   są w kodzie (CHANGELOG, „Unreleased”); przypomnienia o wysyłce zaproszeń jeszcze nie.*
 2. **Odświeżanie w tle** (BackgroundFetch / WorkManager): kilka razy dziennie sprawdzenie liczby odpowiedzi
    i powiadomienie, np. „+12 odpowiedzi w NPS Q4”. System ogranicza zadania w tle, więc powiadomienia
    przychodzą z opóźnieniem i nie są gwarantowane — aplikacja musi to mówić.
