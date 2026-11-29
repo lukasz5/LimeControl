@@ -96,6 +96,19 @@ for (const page of Object.keys(ROUTES)) {
   }
 }
 
+// Each Campaigns page must link to its own language's preview, report and pilot kit.
+for (const lang of LANGS) {
+  const file = join(SITE, outputPath('campaigns', lang));
+  const main = pages.get(file)?.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+  const assets = [...main.matchAll(/<(?:a|img)\b[^>]*\s(?:href|src)="([^"]+\.(pdf|webp|zip))"[^>]*>/g)];
+  if (new Set(assets.map(([, , ext]) => ext)).size !== 3) report(file, 'brak podglądu, raportu lub pakietu Campaigns');
+  for (const [tag, url, ext] of assets) {
+    if (!url.startsWith(ROUTES.campaigns[lang]) || (ext === 'pdf' && !tag.includes(`hreflang="${lang}"`))) {
+      report(file, `materiał Campaigns w niewłaściwej wersji językowej: ${url}`);
+    }
+  }
+}
+
 // The catalog tile opens the product, which leads to the country-specific release.
 const pluginRepository = 'https://github.com/lukasz5/limecontrol-election-polls';
 const releaseDirectory = `${pluginRepository}/releases/download/v${electionRelease.version}/`;

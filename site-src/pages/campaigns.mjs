@@ -1,8 +1,8 @@
 import { ROUTES, esc, layout, outputPath } from '../chrome.mjs';
 
-const examples = '/campaigns/elektroodpady/';
 const copy = {
   pl: {
+    folder: 'elektroodpady', report: 'raport', archive: 'pakiet-elektroodpady.zip',
     title: 'LimeControl Campaigns – pilotaż ewaluacji kampanii społecznych',
     description: 'Zgłoś gminę lub NGO do pilotażu. Zobacz raport z przykładowej zbiórki elektroodpadów, pobierz dwie ankiety LimeSurvey i wzór rejestru CSV.',
     audience: 'Pilotaż dla gmin i organizacji pozarządowych',
@@ -27,13 +27,14 @@ const copy = {
     submit: 'Wyślij zgłoszenie', privacy: 'Dane wykorzystamy do obsługi zgłoszenia i kontaktu w sprawie pilotażu.', privacyLink: 'Prywatność zgłoszeń',
   },
   en: {
+    folder: 'e-waste', report: 'report', archive: 'e-waste-pilot-kit.zip',
     title: 'LimeControl Campaigns – pilot for community campaign evaluation',
     description: 'Apply for a pilot with your municipality or NGO. Explore a sample e-waste report and download two LimeSurvey surveys and a CSV log.',
     audience: 'Pilot for municipalities and NGOs',
     lead: 'Is a community campaign worth running again? In the pilot, we help your team choose a measure, collect data before and after the campaign, and review the results alongside activities and spending.',
     apply: 'Apply for the pilot', seeKit: 'Explore the kit',
-    preview: 'Sample municipal report', openPdf: 'Open PDF in Polish',
-    alt: 'Preview of the one-page municipal e-waste report in Polish, showing example results and spending.',
+    preview: 'Sample municipal report', openPdf: 'Open PDF',
+    alt: 'One-page e-waste collection report showing drop-offs, residents’ knowledge of the recycling centre and campaign spending.',
     example: 'Example with fictional data', caseTitle: 'A municipal e-waste collection campaign',
     caseIntro: 'After four information sessions and two public notices, the municipality checks whether residents know the collection point’s address and opening hours, and how often people drop off equipment.',
     metric: 'Measure', before: 'Before', after: 'After',
@@ -43,7 +44,7 @@ const copy = {
     interpretation: 'Two independent groups answered the same questions. The operator recorded drop-offs over 12 days open before the campaign and 15 after it. Seasonal patterns or other collections may also have influenced the change.',
     kit: 'Download the pilot kit', kitLead: 'Use the sample data to work through the report yourself.',
     kitFiles: ['One-page PDF report', 'Two anonymous surveys to import into LimeSurvey (.lss)', 'Blank CSV log and nine weeks of sample entries', 'Guide to calculating the measures'],
-    zip: 'Download the kit (ZIP)', zipMeta: '6 files in Polish',
+    zip: 'Download the kit (ZIP)', zipMeta: '6 files in English',
     pilot: 'Apply for the pilot', intro: 'The pilot covers one campaign run by a municipality or NGO. We will discuss your goal, available data and reporting date. We will agree on the scope and fee with you before starting.',
     formHelp: 'Tell us the campaign goal and the decision the report should inform. Share only information about the project.',
     type: 'Organisation type', choose: 'Select a type', municipal: 'Municipality or municipal agency', ngo: 'Non-governmental organisation',
@@ -51,13 +52,14 @@ const copy = {
     submit: 'Submit application', privacy: 'We will use these details to handle your application and contact you about the pilot.', privacyLink: 'Application privacy details',
   },
   de: {
+    folder: 'elektroaltgeraete', report: 'bericht', archive: 'pilotpaket-elektroaltgeraete.zip',
     title: 'LimeControl Campaigns – Pilotprojekt zur Auswertung sozialer Kampagnen',
     description: 'Melden Sie Ihre Kommune oder NGO zum Pilotprojekt an. Laden Sie den Beispielbericht zur Elektroschrottsammlung, zwei LimeSurvey-Umfragen und eine CSV-Vorlage herunter.',
     audience: 'Pilotprojekt für Kommunen und NGOs',
     lead: 'Lohnt es sich, eine Kampagne zu wiederholen? Im Pilotprojekt wählen wir mit Ihrem Team eine Kennzahl aus, erheben Daten vor und nach der Aktion und stellen sie den durchgeführten Maßnahmen und den Kosten gegenüber.',
     apply: 'Kampagne zum Pilotprojekt anmelden', seeKit: 'Beispielpaket ansehen',
-    preview: 'Kommunaler Beispielbericht', openPdf: 'PDF auf Polnisch öffnen',
-    alt: 'Vorschau des einseitigen polnischen Berichts zur kommunalen Elektroschrottsammlung mit Beispieldaten und Ausgaben.',
+    preview: 'Kommunaler Beispielbericht', openPdf: 'PDF öffnen',
+    alt: 'Einseitiger Bericht über die Abgabe von Elektroaltgeräten, die Bekanntheit des Wertstoffhofs und die Ausgaben der Kommune.',
     example: 'Beispiel mit fiktiven Daten', caseTitle: 'Eine Kommune sammelt Elektroschrott',
     caseIntro: 'Nach vier Infoterminen und zwei Mitteilungen prüft die Kommune, ob die Befragten Adresse und Öffnungszeiten der Sammelstelle kennen und wie oft dort Altgeräte abgegeben werden.',
     metric: 'Kennzahl', before: 'Vorher', after: 'Nachher',
@@ -67,7 +69,7 @@ const copy = {
     interpretation: 'Zwei unabhängige Gruppen beantworteten dieselben Fragen. Die Sammelstelle zählte die Abgaben an 12 Öffnungstagen vor und 15 nach der Aktion. Auch die Jahreszeit oder andere Sammlungen können den Unterschied beeinflusst haben.',
     kit: 'Beispielpaket herunterladen', kitLead: 'Vollziehen Sie die Auswertung mit den Beispieldaten selbst nach.',
     kitFiles: ['Einseitiger Bericht als PDF', 'Zwei anonyme Umfragen für den Import in LimeSurvey (.lss)', 'Leere CSV-Vorlage und Beispieldaten für neun Wochen', 'Anleitung zur Berechnung der Kennzahlen'],
-    zip: 'Paket herunterladen (ZIP)', zipMeta: '6 Dateien auf Polnisch',
+    zip: 'Paket herunterladen (ZIP)', zipMeta: '6 Dateien auf Deutsch',
     pilot: 'Zum Pilotprojekt anmelden', intro: 'Das Pilotprojekt umfasst eine Kampagne Ihrer Kommune oder NGO. Nach der Anmeldung besprechen wir Ihr Ziel, die verfügbaren Daten und den Termin für den Bericht. Umfang und Preis vereinbaren wir vor Beginn.',
     formHelp: 'Beschreiben Sie das Ziel der Kampagne und die Entscheidung, für die Sie den Bericht brauchen. Geben Sie nur Informationen zum Projekt an.',
     type: 'Art der Organisation', choose: 'Bitte auswählen', municipal: 'Kommune oder kommunale Einrichtung', ngo: 'Nichtregierungsorganisation',
@@ -78,6 +80,7 @@ const copy = {
 
 export function renderCampaigns(lang) {
   const t = copy[lang];
+  const examples = ROUTES.campaigns[lang] + t.folder + '/';
   const body = `<main class="campaigns" id="main">
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
@@ -90,8 +93,8 @@ export function renderCampaigns(lang) {
         </div>
       </div>
       <figure class="campaigns-paper">
-        <a href="${examples}raport.pdf" hreflang="pl" type="application/pdf">
-          <div class="campaigns-sheet"><img src="${examples}raport.webp" alt="${esc(t.alt)}" width="595" height="842" fetchpriority="high"></div>
+        <a href="${examples}${t.report}.pdf" hreflang="${lang}" type="application/pdf">
+          <div class="campaigns-sheet"><img src="${examples}${t.report}.webp" alt="${esc(t.alt)}" width="595" height="842" fetchpriority="high"></div>
           <div class="campaigns-paper-caption"><strong>${esc(t.preview)}</strong><span>${esc(t.openPdf)}</span></div>
         </a>
       </figure>
@@ -111,7 +114,7 @@ export function renderCampaigns(lang) {
         <h2 id="kit-title">${esc(t.kit)}</h2>
         <p>${esc(t.kitLead)}</p>
         <ul>${t.kitFiles.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
-        <a class="btn btn-primary" href="${examples}pakiet-elektroodpady.zip" download>${esc(t.zip)}</a>
+        <a class="btn btn-primary" href="${examples}${t.archive}" download>${esc(t.zip)}</a>
         <small>${esc(t.zipMeta)}</small>
       </aside>
     </div></section>
