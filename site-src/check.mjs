@@ -97,22 +97,26 @@ for (const page of Object.keys(ROUTES)) {
   }
 }
 
-// Each Campaigns page must link to its own language's preview, report and practice kit.
+// Check the current installer and each localized example separately.
 for (const lang of LANGS) {
   const file = join(SITE, outputPath('campaigns', lang));
   const main = pages.get(file)?.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
   if (/<form\b/i.test(main) || !main.includes('id="start"')) {
     report(file, 'strona Campaigns powinna prowadzić do samodzielnego startu bez formularza');
   }
-  const assets = [...main.matchAll(/<(?:a|img)\b[^>]*\s(?:href|src)="([^"]+\.(pdf|webp|zip))"[^>]*>/g)];
-  const installLinks = assets.filter(([, url]) => url === campaignsInstaller);
-  if (!installLinks.length) report(file, 'brak instalatora aktualnego wydania Campaigns');
+  const editions = main.match(/<section id="editions"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+  const single = main.match(/<section id="report"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+  if (!main.includes('href="#editions"') || !editions.includes(`-${campaignsVersion}.pdf"`) || !editions.includes('2027.csv"')) {
+    report(file, 'brak przykładu dwóch edycji Campaigns, raportu PDF lub rejestru CSV');
+  }
+  if (!single.includes('-0.2.0.pdf"')) report(file, 'brak raportu trzech etapów kampanii 2026');
+  const assets = [...main.matchAll(/<(?:a|img)\b[^>]*\s(?:href|src)="([^"]+\.(pdf|webp|zip|csv))"[^>]*>/g)];
+  if (!assets.some(([, url]) => url === campaignsInstaller)) report(file, 'brak aktualnego instalatora Campaigns');
   const materials = assets.filter(([, url]) => url !== campaignsInstaller);
-  if (new Set(materials.map(([, , ext]) => ext)).size !== 3) report(file, 'brak podglądu, raportu lub pakietu Campaigns');
+  if (!materials.some(([, url]) => url.endsWith(`-${campaignsVersion}.webp`)) || !materials.some(([, , ext]) => ext === 'zip')) {
+    report(file, 'brak podglądu dwóch edycji lub pakietu ćwiczeniowego Campaigns');
+  }
   for (const [tag, url, ext] of materials) {
-    if (ext !== 'zip' && !url.endsWith(`-${campaignsVersion}.${ext}`)) {
-      report(file, `nieaktualny podgląd raportu Campaigns: ${url}`);
-    }
     if (!url.startsWith(ROUTES.campaigns[lang]) || (ext === 'pdf' && !tag.includes(`hreflang="${lang}"`))) {
       report(file, `materiał Campaigns w niewłaściwej wersji językowej: ${url}`);
     }

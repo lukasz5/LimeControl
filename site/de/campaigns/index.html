@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>LimeControl Campaigns – Befragungen, Maßnahmen und Kampagnenkosten</title>
-  <meta name="description" content="Laden Sie LimeControl Campaigns für LimeSurvey herunter. Ein kommunaler Beispielbericht zeigt Befragungsergebnisse, Nutzung, Maßnahmen und Kosten in drei Phasen." />
+  <meta name="description" content="Laden Sie LimeControl Campaigns 0.3.0 für LimeSurvey herunter. Eine kommunale Altgerätesammlung zeigt, wie Sie einen Plan übernehmen und die Ergebnisse zweier Kampagnenrunden vergleichen." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/de/campaigns/" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/de/campaigns/" />
   <meta property="og:title" content="LimeControl Campaigns – Befragungen, Maßnahmen und Kampagnenkosten" />
-  <meta property="og:description" content="Laden Sie LimeControl Campaigns für LimeSurvey herunter. Ein kommunaler Beispielbericht zeigt Befragungsergebnisse, Nutzung, Maßnahmen und Kosten in drei Phasen." />
+  <meta property="og:description" content="Laden Sie LimeControl Campaigns 0.3.0 für LimeSurvey herunter. Eine kommunale Altgerätesammlung zeigt, wie Sie einen Plan übernehmen und die Ergebnisse zweier Kampagnenrunden vergleichen." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/de.png?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=4" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=5" />
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -103,36 +103,73 @@
       <div class="campaigns-introduction">
         <p class="campaigns-kicker">LimeControl Campaigns · Für Kommunen und NGOs</p>
         <h1>Eine Kampagne planen und sehen, was sich verändert</h1>
-        <p class="campaigns-lead">Das Plugin ergänzt LimeSurvey um Kalender, Aufgaben und Budget. Sie können schon vor der ersten Befragung mit der Planung beginnen. Später sehen Sie Befragungsergebnisse, Besuche in Ihrer Einrichtung und die Kosten der Maßnahmen in einem Bericht.</p>
+        <p class="campaigns-lead">Das Plugin ergänzt LimeSurvey um Kalender, Aufgaben und Budget. Sie können schon vor der ersten Befragung mit der Planung beginnen. Wenn Sie die Kampagne wiederholen, können Sie den Plan übernehmen und Befragungsergebnisse, Besuche und Kosten beider Runden vergleichen.</p>
         <div class="campaigns-actions">
-          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Plugin herunterladen 0.2.0 (ZIP)</a>
-          <a href="#report" class="campaigns-inline">Bericht mit drei Phasen ansehen</a>
+          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.3.0/LimeControlCampaigns-0.3.0.zip" class="btn btn-primary">Plugin herunterladen 0.3.0 (ZIP)</a>
+          <a href="#editions" class="campaigns-inline">Zwei Kampagnenrunden im Vergleich</a>
         </div>
       </div>
       <figure class="campaigns-paper">
-        <a href="/de/campaigns/elektroaltgeraete/bericht-0.2.0.pdf" hreflang="de" type="application/pdf">
-          <div class="campaigns-sheet"><img src="/de/campaigns/elektroaltgeraete/bericht-0.2.0.webp" alt="Kommunaler Bericht mit drei Erhebungen zur Bekanntheit der Sammelstelle, zur Zahl der Abgaben und zu den Kosten." width="595" height="842" fetchpriority="high"></div>
-          <div class="campaigns-paper-caption"><strong>Kampagnenbericht mit drei Phasen</strong><span>PDF öffnen</span></div>
+        <a href="/de/campaigns/elektroaltgeraete/bericht-0.3.0.pdf" hreflang="de" type="application/pdf">
+          <div class="campaigns-sheet"><img src="/de/campaigns/elektroaltgeraete/bericht-0.3.0.webp" alt="Vergleich der Sammlungen 2026 und 2027. Der Anteil der Befragten, die Adresse und Öffnungszeiten kannten, stieg von 55 auf 60 Prozent." width="595" height="842" fetchpriority="high"></div>
+          <div class="campaigns-paper-caption"><strong>Altgerätesammlung 2026 und 2027</strong><span>PDF öffnen</span></div>
         </a>
       </figure>
     </div></header>
+    <section id="editions" class="campaigns-section campaigns-editions" aria-labelledby="editions-title">
+    <div class="container">
+      <h2 id="editions-title">Wie lässt sich die Altgerätesammlung im nächsten Jahr wiederholen?</h2>
+      <p>Eine Kommune plant die Sammlung 2027 auf Grundlage ihrer Kampagne von 2026. Die Daten in diesem Beispiel sind fiktiv.</p>
+      <div class="campaigns-editions-grid">
+        <div><ol class="campaigns-editions-steps">
+          <li><h3>Plan übernehmen</h3><p>Öffnen Sie die Kampagne von 2026 und wählen Sie „Kampagne wiederholen oder vergleichen“. Nennen Sie die neue Runde „Altgerätesammlung 2027“. Ziel, Termine, Aufgaben, Zuständigkeiten, geplante Kosten und die Definition der Kennzahl werden übernommen.</p></li>
+          <li><h3>Termine verschieben</h3><p>Der früheste Termin im Plan war der 1. Oktober 2026. Geben Sie den 1. Oktober 2027 ein und wählen Sie „Neue Runde anlegen“. Die Ex-post-Bewertung verschiebt sich vom 1. Dezember 2026 auf den 1. Dezember 2027.</p></li>
+          <li><h3>Daten für 2027 erfassen</h3><p>Alle Maßnahmen beginnen im Status „Geplant“. Verknüpfen Sie die Umfrage von 2027 auf der Ex-post-Karte und importieren Sie die Wochenwerte im Bericht als CSV-Datei. Istkosten, Ausgangswerte, Befunde und Entscheidungen erfassen Sie für die neue Runde.</p></li>
+        </ol>
+          <p class="campaigns-editions-download"><a class="campaigns-inline" href="/de/campaigns/elektroaltgeraete/register-2027.csv" download hreflang="de">Register der Sammlung 2027 herunterladen (CSV)</a><small>Im Register stehen 15 Abgaben an 5 Öffnungstagen. Das Ergebnis von 60 unter 100 Befragten stammt aus der gesonderten Ex-post-Erhebung 2027.</small></p>
+        </div>
+        <div class="campaigns-editions-comparison">
+          <h3 id="editions-comparison-title">Die beiden Kampagnenrunden im Ex-post-Vergleich</h3>
+          <p>Wählen Sie in der Runde 2027 erneut „Kampagne wiederholen oder vergleichen“. Jede Zeile zeigt die Werte beider Runden in derselben Phase.</p>
+          <table class="table campaigns-results campaigns-editions-table" aria-labelledby="editions-comparison-title">
+            <thead><tr><th scope="col">Kennzahl</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">Änderung</th></tr></thead>
+            <tbody><tr><th scope="row">Befragte, die Adresse und Öffnungszeiten kannten</th>
+              <td data-label="2026">55 %<small>55 / 100</small></td>
+              <td data-label="2027">60 %<small>60 / 100</small></td>
+              <td data-label="Änderung">+5 Prozentpunkte</td></tr><tr><th scope="row">Abgaben je Öffnungstag</th>
+              <td data-label="2026">2,60<small>39 / 15</small></td>
+              <td data-label="2027">3,00<small>15 / 5</small></td>
+              <td data-label="Änderung">+0,40</td></tr><tr><th scope="row">Plankosten (EUR)</th>
+              <td data-label="2026">120</td>
+              <td data-label="2027">120</td>
+              <td data-label="Änderung">0</td></tr><tr><th scope="row">Istkosten (EUR)</th>
+              <td data-label="2026">109</td>
+              <td data-label="2027">Noch offen</td>
+              <td data-label="Änderung">—</td></tr></tbody>
+          </table>
+          <p>Ein größerer Anteil der Befragten kannte die Sammelstelle. Auch die Zahl der Abgaben je Öffnungstag stieg. Die Ausgaben lassen sich vergleichen, sobald die Kosten für 2027 abgerechnet sind.</p>
+          <a class="campaigns-inline" href="/de/campaigns/elektroaltgeraete/bericht-0.3.0.pdf" hreflang="de" type="application/pdf">Vergleich der Runden 2026 und 2027 herunterladen (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
       <h2 id="workflow-title">Wie hilft das Plugin im Arbeitsalltag?</h2>
       <p>Ein Verein mit kostenloser Beratung kann prüfen, ob nach einer Informationskampagne mehr Befragte die Sprechzeiten kennen und wie viele Beratungen pro Öffnungstag stattfinden.</p>
       <ul class="campaigns-steps"><li><h3>Zuständigkeiten und Fristen überblicken</h3><p>Legen Sie eine Kampagne an, tragen Sie Termine ein und weisen Sie Aufgaben und Fristen zu. Erfassen Sie für jede Maßnahme die geplanten Kosten und später die tatsächlichen Ausgaben.</p></li><li><h3>Sehen, wie sich die Nutzung verändert</h3><p>Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.</p></li><li><h3>Kosten prüfen und die nächste Aktion planen</h3><p>Vergleichen Sie die Messwerte mit dem Ausgangswert. Prüfen Sie Maßnahmen, Ausgaben und offene Abrechnungen. Halten Sie Ihre Entscheidung fest, drucken Sie den Bericht oder exportieren Sie die Kennzahlen als CSV.</p></li></ul>
-      <p>Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19 und 7.11.0 getestet. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Version auf GitHub</a></p>
+      <p>Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19 und 7.11.0 getestet. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.3.0">Version auf GitHub</a></p>
     </div></section>
     <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
         <p class="campaigns-kicker">Beispiel mit fiktiven Daten</p>
-        <h2 id="case-title">Eine Kommune sammelt Elektroaltgeräte</h2>
+        <h2 id="case-title">Die drei Phasen der Altgerätesammlung 2026</h2>
         <p>Die Kommune möchte wissen, ob die Befragten Adresse und Öffnungszeiten der Sammelstelle kennen und ob dort häufiger Altgeräte abgegeben werden.</p>
         <table class="table campaigns-results" aria-labelledby="case-title">
           <thead><tr><th scope="col">Kennzahl</th><th scope="col">Vorher<small>Ex ante</small></th><th scope="col">Im Verlauf<small>Mid-term</small></th><th scope="col">Nachher<small>Ex post</small></th></tr></thead>
           <tbody><tr><th scope="row">Adresse und Öffnungszeiten bekannt</th><td>42 %</td><td>50 %</td><td>55 %</td></tr><tr><th scope="row">Abgaben je Öffnungstag</th><td>2,00<small>24 / 12</small></td><td>2,33<small>7 / 3</small></td><td>2,60<small>39 / 15</small></td></tr><tr><th scope="row">Einträge im Planer</th><td>1</td><td>1</td><td>2</td></tr><tr><th scope="row">Geplante Kosten (EUR)</th><td>40,00</td><td>20,50</td><td>120,00</td></tr><tr><th scope="row">Istkosten (EUR)</th><td>Noch offen</td><td>0,00</td><td>109,00</td></tr></tbody>
         </table>
         <p>Am Ende lag der Anteil der Befragten, die Adresse und Öffnungszeiten kannten, um 13 Prozentpunkte höher als zu Beginn. Pro Öffnungstag gab es 0,60 Abgaben mehr. Für die nächste Kampagne lohnt es sich zu prüfen, ob dieser Anstieg in den Folgewochen anhält.</p><p class="campaigns-note">Jede Erhebung umfasst 100 abgeschlossene Befragungen von Personen, die die Auswahlkriterien erfüllten. Für die Nutzungsrate wurden die Abgaben durch die Zahl der Öffnungstage geteilt. Auch Jahreszeit und andere Sammelaktionen können die Veränderung erklären.</p>
-        <p><a href="/de/campaigns/elektroaltgeraete/bericht-0.2.0.pdf" type="application/pdf" hreflang="de">PDF öffnen · Kampagnenbericht mit drei Phasen</a></p>
+        <p><a href="/de/campaigns/elektroaltgeraete/bericht-0.2.0.pdf" type="application/pdf" hreflang="de">PDF öffnen · Bericht zu den drei Phasen der Kampagne 2026</a></p>
       </div>
       <aside id="pakiet" class="campaigns-kit" aria-labelledby="kit-title">
         <h2 id="kit-title">Übungspaket</h2>
@@ -148,7 +185,7 @@
       <p>Laden Sie die ZIP-Datei in der Plugin-Verwaltung von LimeSurvey hoch und aktivieren Sie LimeControl Campaigns. Öffnen Sie den Planer im Verwaltungsmenü und tragen Sie das Kampagnenziel ein. Jetzt können Sie einen Termin, eine Frist und die geplanten Kosten erfassen.</p>
       <p>Möchten Sie zuerst die Auswertung ausprobieren? Entpacken Sie das Übungspaket. Die Anleitung erklärt den Import der Umfragen und die Arbeit mit der CSV-Beispieldatei.</p>
       <div class="campaigns-actions">
-        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Plugin herunterladen 0.2.0 (ZIP)</a>
+        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.3.0/LimeControlCampaigns-0.3.0.zip" class="btn btn-primary">Plugin herunterladen 0.3.0 (ZIP)</a>
         <a href="/de/campaigns/elektroaltgeraete/uebungspaket-elektroaltgeraete.zip" download class="campaigns-inline">Übungspaket herunterladen</a>
       </div>
     </div></section>

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej</title>
-  <meta name="description" content="Pobierz wtyczkę LimeControl Campaigns do LimeSurvey i zobacz przykładowy raport gminy. Porównaj trzy etapy kampanii, korzystanie z usługi, działania i wydatki." />
+  <meta name="description" content="Pobierz LimeControl Campaigns 0.3.0 do LimeSurvey. Na przykładzie zbiórki elektroodpadów zobacz, jak powtórzyć plan kampanii i porównać wyniki oraz koszty dwóch edycji." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/campaigns/" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/campaigns/" />
   <meta property="og:title" content="LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej" />
-  <meta property="og:description" content="Pobierz wtyczkę LimeControl Campaigns do LimeSurvey i zobacz przykładowy raport gminy. Porównaj trzy etapy kampanii, korzystanie z usługi, działania i wydatki." />
+  <meta property="og:description" content="Pobierz LimeControl Campaigns 0.3.0 do LimeSurvey. Na przykładzie zbiórki elektroodpadów zobacz, jak powtórzyć plan kampanii i porównać wyniki oraz koszty dwóch edycji." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/pl.png?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=4" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=5" />
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -103,36 +103,73 @@
       <div class="campaigns-introduction">
         <p class="campaigns-kicker">LimeControl Campaigns · Dla gmin i organizacji pozarządowych</p>
         <h1>Zaplanuj kampanię społeczną i sprawdź, co się zmieniło</h1>
-        <p class="campaigns-lead">Wtyczka dodaje do LimeSurvey kalendarz, zadania i budżet. Kampanię zaczniesz bez ankiety. Później w jednym raporcie porównasz odpowiedzi uczestników, liczbę wizyt w placówce i koszty działań.</p>
+        <p class="campaigns-lead">Wtyczka dodaje do LimeSurvey kalendarz, zadania i budżet. Kampanię zaczniesz bez ankiety. Gdy powtórzysz akcję, możesz wykorzystać jej plan ponownie i porównać wyniki ankiet, liczbę wizyt oraz koszty obu edycji.</p>
         <div class="campaigns-actions">
-          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Pobierz wtyczkę 0.2.0 (ZIP)</a>
-          <a href="#report" class="campaigns-inline">Zobacz raport z trzech etapów</a>
+          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.3.0/LimeControlCampaigns-0.3.0.zip" class="btn btn-primary">Pobierz wtyczkę 0.3.0 (ZIP)</a>
+          <a href="#editions" class="campaigns-inline">Zobacz, jak powtórzyć kampanię</a>
         </div>
       </div>
       <figure class="campaigns-paper">
-        <a href="/campaigns/elektroodpady/raport-0.2.0.pdf" hreflang="pl" type="application/pdf">
-          <div class="campaigns-sheet"><img src="/campaigns/elektroodpady/raport-0.2.0.webp" alt="Raport gminy z trzema pomiarami znajomości punktu zbiórki, liczbą przyjęć i kosztami działań." width="595" height="842" fetchpriority="high"></div>
-          <div class="campaigns-paper-caption"><strong>Raport z trzech etapów kampanii</strong><span>Otwórz PDF</span></div>
+        <a href="/campaigns/elektroodpady/raport-0.3.0.pdf" hreflang="pl" type="application/pdf">
+          <div class="campaigns-sheet"><img src="/campaigns/elektroodpady/raport-0.3.0.webp" alt="Porównanie zbiórek z 2026 i 2027 roku. Adres i godziny punktu znało odpowiednio 55% i 60% badanych." width="595" height="842" fetchpriority="high"></div>
+          <div class="campaigns-paper-caption"><strong>Zbiórka elektroodpadów 2026 i 2027</strong><span>Otwórz PDF</span></div>
         </a>
       </figure>
     </div></header>
+    <section id="editions" class="campaigns-section campaigns-editions" aria-labelledby="editions-title">
+    <div class="container">
+      <h2 id="editions-title">Jak powtórzyć zbiórkę elektroodpadów w kolejnym roku?</h2>
+      <p>Gmina przygotowuje edycję 2027 na podstawie kampanii z 2026 roku. Przykład wykorzystuje dane fikcyjne.</p>
+      <div class="campaigns-editions-grid">
+        <div><ol class="campaigns-editions-steps">
+          <li><h3>Skopiuj plan</h3><p>Otwórz kampanię z 2026 roku i wybierz „Powtórz lub porównaj kampanię”. Wpisz nazwę „Zbiórka elektroodpadów 2027”. Nowa edycja przejmie cel, wydarzenia, zadania, osoby odpowiedzialne, plan wydatków i definicję wskaźnika.</p></li>
+          <li><h3>Przesuń terminy</h3><p>Najwcześniejszy termin w planie przypadał 1 października 2026. Wpisz 1 października 2027 i kliknij „Utwórz kolejną edycję”. Termin oceny ex post przesunie się z 1 grudnia 2026 na 1 grudnia 2027.</p></li>
+          <li><h3>Dodaj dane z 2027 roku</h3><p>Wszystkie działania znów mają status zaplanowanych. W karcie ex post podłącz ankietę z 2027 roku, a w raporcie wczytaj tygodniowy rejestr CSV. Koszty rzeczywiste, wartości bazowe, ustalenia i decyzje uzupełnisz dla tej edycji.</p></li>
+        </ol>
+          <p class="campaigns-editions-download"><a class="campaigns-inline" href="/campaigns/elektroodpady/rejestr-2027.csv" download hreflang="pl">Pobierz rejestr zbiórki 2027 (CSV)</a><small>Rejestr zawiera 15 przyjęć przez 5 dni otwarcia. Wynik 60 ze 100 pochodzi z odrębnej ankiety ex post za 2027 rok.</small></p>
+        </div>
+        <div class="campaigns-editions-comparison">
+          <h3 id="editions-comparison-title">Porównanie po kampanii (ex post)</h3>
+          <p>W edycji 2027 ponownie wybierz „Powtórz lub porównaj kampanię”. Każdy wiersz zestawia ten sam etap obu edycji.</p>
+          <table class="table campaigns-results campaigns-editions-table" aria-labelledby="editions-comparison-title">
+            <thead><tr><th scope="col">Wskaźnik</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">Zmiana</th></tr></thead>
+            <tbody><tr><th scope="row">Badani znający adres i godziny otwarcia</th>
+              <td data-label="2026">55%<small>55 / 100</small></td>
+              <td data-label="2027">60%<small>60 / 100</small></td>
+              <td data-label="Zmiana">+5 p.p.</td></tr><tr><th scope="row">Przyjęcia na dzień otwarcia</th>
+              <td data-label="2026">2,60<small>39 / 15</small></td>
+              <td data-label="2027">3,00<small>15 / 5</small></td>
+              <td data-label="Zmiana">+0,40</td></tr><tr><th scope="row">Koszt planowany (EUR)</th>
+              <td data-label="2026">120</td>
+              <td data-label="2027">120</td>
+              <td data-label="Zmiana">0</td></tr><tr><th scope="row">Koszt rzeczywisty (EUR)</th>
+              <td data-label="2026">109</td>
+              <td data-label="2027">Do rozliczenia</td>
+              <td data-label="Zmiana">—</td></tr></tbody>
+          </table>
+          <p>Większy odsetek badanych znał punkt, a liczba przyjęć na dzień otwarcia wzrosła. Różnicę wydatków będzie można ocenić po rozliczeniu edycji 2027.</p>
+          <a class="campaigns-inline" href="/campaigns/elektroodpady/raport-0.3.0.pdf" hreflang="pl" type="application/pdf">Pobierz porównanie edycji 2026 i 2027 (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
       <h2 id="workflow-title">Co ułatwia wtyczka w codziennej pracy?</h2>
       <p>Fundacja prowadząca bezpłatne porady może sprawdzić, czy po akcji informacyjnej więcej badanych zna godziny dyżurów i ile konsultacji przypada na dzień otwarcia.</p>
       <ul class="campaigns-steps"><li><h3>Sprawdź, kto za co odpowiada i na kiedy</h3><p>Załóż kampanię, wpisz wydarzenia do kalendarza, przydziel zadania i określ terminy. Przy każdym działaniu zapisz koszt planowany, a po rozliczeniu rzeczywisty.</p></li><li><h3>Sprawdź, jak zmienia się korzystanie z usługi</h3><p>Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.</p></li><li><h3>Rozlicz koszty i zdecyduj, co powtórzyć</h3><p>Porównaj kolejne wyniki z pomiarem początkowym. Sprawdź działania, wydatki i nierozliczone pozycje. Zapisz wniosek, wydrukuj raport lub pobierz zbiorcze wyniki w CSV.</p></li></ul>
-      <p>Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19 i 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Opis wydania na GitHubie</a></p>
+      <p>Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19 i 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.3.0">Opis wydania na GitHubie</a></p>
     </div></section>
     <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
         <p class="campaigns-kicker">Przykład na danych fikcyjnych</p>
-        <h2 id="case-title">Gminna zbiórka elektroodpadów</h2>
+        <h2 id="case-title">Trzy etapy zbiórki w 2026 roku</h2>
         <p>Gmina chce sprawdzić, czy mieszkańcy potrafią podać adres i godziny otwarcia punktu oraz czy częściej oddają tam zużyty sprzęt.</p>
         <table class="table campaigns-results" aria-labelledby="case-title">
           <thead><tr><th scope="col">Wskaźnik</th><th scope="col">Przed kampanią<small>Ex ante</small></th><th scope="col">W trakcie<small>Mid-term</small></th><th scope="col">Po kampanii<small>Ex post</small></th></tr></thead>
           <tbody><tr><th scope="row">Znają adres i godziny</th><td>42%</td><td>50%</td><td>55%</td></tr><tr><th scope="row">Przyjęcia na dzień otwarcia</th><td>2,00<small>24 / 12</small></td><td>2,33<small>7 / 3</small></td><td>2,60<small>39 / 15</small></td></tr><tr><th scope="row">Pozycje w planerze</th><td>1</td><td>1</td><td>2</td></tr><tr><th scope="row">Koszt planowany (EUR)</th><td>40,00</td><td>20,50</td><td>120,00</td></tr><tr><th scope="row">Koszt rzeczywisty (EUR)</th><td>Do rozliczenia</td><td>0,00</td><td>109,00</td></tr></tbody>
         </table>
         <p>Po kampanii adres i godziny znało o 13 punktów procentowych więcej badanych, a na dzień otwarcia przypadało o 0,60 przyjęcia więcej niż na początku. Przed kolejną akcją warto sprawdzić, czy wzrost utrzymuje się w kolejnych tygodniach.</p><p class="campaigns-note">W każdej fali uwzględniono 100 ukończonych ankiet spełniających kryteria. W rejestrze przyjęcia podzielono przez liczbę dni otwarcia. Różnice między etapami mogą zależeć także od sezonu i innych zbiórek.</p>
-        <p><a href="/campaigns/elektroodpady/raport-0.2.0.pdf" type="application/pdf" hreflang="pl">Otwórz PDF · Raport z trzech etapów kampanii</a></p>
+        <p><a href="/campaigns/elektroodpady/raport-0.2.0.pdf" type="application/pdf" hreflang="pl">Otwórz PDF · Raport z trzech etapów kampanii 2026</a></p>
       </div>
       <aside id="pakiet" class="campaigns-kit" aria-labelledby="kit-title">
         <h2 id="kit-title">Pakiet ćwiczeniowy</h2>
@@ -148,7 +185,7 @@
       <p>W menedżerze wtyczek LimeSurvey wgraj ZIP i aktywuj LimeControl Campaigns. Następnie otwórz planer z menu administracyjnego i wpisz cel kampanii. Możesz od razu dodać wydarzenie, termin i planowany koszt.</p>
       <p>Chcesz najpierw wypróbować pomiar? Rozpakuj pakiet ćwiczeniowy. Dołączona instrukcja pokazuje, jak zaimportować ankiety i użyć przykładowego rejestru CSV.</p>
       <div class="campaigns-actions">
-        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Pobierz wtyczkę 0.2.0 (ZIP)</a>
+        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.3.0/LimeControlCampaigns-0.3.0.zip" class="btn btn-primary">Pobierz wtyczkę 0.3.0 (ZIP)</a>
         <a href="/campaigns/elektroodpady/elektroodpady-cwiczenie.zip" download class="campaigns-inline">Pobierz pakiet ćwiczeniowy</a>
       </div>
     </div></section>
