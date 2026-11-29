@@ -278,7 +278,7 @@ the definitions in each form before confirming them.
 |---|---|---|
 | App Store: App Privacy | **Data Not Collected** | The publisher receives no data: no accounts, analytics or ads. The app connects only to the server the user enters. The keychain password, the camera image and the last survey list never leave the device, so they are not “collected” as the form defines it. |
 | Google Play: Data safety | Collects and shares no data | As above. Sign-in details go only to the user's own server, at the user's request; the publisher has no access to them. |
-| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.2 covers the camera, biometrics and the saved list. |
+| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.3 covers the camera, biometrics and the saved list. |
 | Encryption (App Store) | No proprietary cryptography | `ITSAppUsesNonExemptEncryption = false` in `Info.plist`; the app only uses the system's HTTPS. |
 | Age rating | Lowest (every answer “no”) | No sensitive content, chat, user-generated content, gambling or web browser. |
 | Target audience (Google Play) | 18 and over | A professional tool; not directed at children. |

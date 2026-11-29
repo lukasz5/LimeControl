@@ -109,6 +109,87 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://limecontrol.eu/campaigns/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/campaigns/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/campaigns/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/campaigns/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/campaigns/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/campaigns/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/campaigns/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/elections/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/elections/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/elections/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/elections/poland/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/poland/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/elections/poland/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/poland/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/elections/poland/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/elections/poland/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/elections/poland/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://limecontrol.eu/docs.html</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/docs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/docs.html" />
@@ -161,5 +242,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/privacy.html" />
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/pytania-json/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/pytania-json/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/pytania-json/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/pytania-json/en/" />
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/pytania-json/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/pytania-json/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/pytania-json/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/pytania-json/en/" />
   </url>
 </urlset>

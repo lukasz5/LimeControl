@@ -61,7 +61,7 @@ a tablet layout and a German interface.
 **Store listings and website**
 - German App Store and Google Play listings and German screenshots in `mobile/store/screenshots.mjs`.
 - Mobile app roadmap (`mobile/ROADMAP.md`, `mobile/ROADMAP.en.md`).
-- Privacy policy 1.2 (PL, EN, DE): camera, biometrics and the saved survey list in the mobile app.
+- Privacy policy 1.3 (PL, EN, DE): camera, biometrics and the saved survey list in the mobile app.
 
 ### Changed
 

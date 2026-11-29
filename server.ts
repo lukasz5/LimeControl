@@ -71,6 +71,18 @@ async function startServer(): Promise<void> {
     res.setHeader('X-Frame-Options', 'DENY');
     next();
   });
+  if (process.env.CAMPAIGNS_PILOT_ENABLED === '1') {
+    const { mountCampaignPilot, PilotRegister } = await import('./server/campaignPilot.ts');
+    const pilot = new PilotRegister(config.dataDir);
+    mountCampaignPilot(app, pilot);
+    setInterval(() => {
+      try {
+        pilot.purge();
+      } catch {
+        console.error('Could not expire Campaigns pilot applications.');
+      }
+    }, 60 * 60_000).unref();
+  }
   app.use(express.json({ limit: '16mb' }));
 
   app.get('/api/health', (_req, res) => {

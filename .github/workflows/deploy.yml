@@ -60,7 +60,7 @@ jobs:
 
       - name: Smoke-test images locally
         run: |
-          docker run -d --name app -p 18080:8080 limecontrol-app:${{ github.sha }}
+          docker run -d --name app -e CAMPAIGNS_PILOT_ENABLED=1 -p 18080:8080 limecontrol-app:${{ github.sha }}
           docker run -d --name site -p 18081:8080 limecontrol-site:${{ github.sha }}
           for i in $(seq 1 20); do
             curl -fsS http://127.0.0.1:18080/api/health && break; sleep 1
@@ -69,8 +69,41 @@ jobs:
           curl -fsS http://127.0.0.1:18080/ | grep -q '<div id="root"'
           curl -fsS http://127.0.0.1:18081/ | grep -q 'LimeControl'
           site=http://127.0.0.1:18081
+          # Exercise the same intake and SQLite runtime used by the production image.
+          curl -fsS http://127.0.0.1:18080/api/campaigns/pilot \
+            -H 'Host: limecontrol.eu' -H 'Origin: https://limecontrol.eu' -H 'Accept: application/json' \
+            --data 'lang=pl&organisationType=gmina&organisation=Gmina+Demo&email=demo%40example.invalid&description=Synthetic+container+test' \
+            -o "$RUNNER_TEMP/pilot-receipt.json"
+          jq -e '.ok == true and (.reference | type == "string")' "$RUNNER_TEMP/pilot-receipt.json" > /dev/null
+          for path in campaigns en/campaigns de/campaigns; do
+            curl -fsS "$site/$path/" -o "$RUNNER_TEMP/campaigns.html"
+            grep -Fq 'action="/api/campaigns/pilot"' "$RUNNER_TEMP/campaigns.html"
+          done
+          curl -fsS "$site/campaigns/elektroodpady/pakiet-elektroodpady.zip" -o "$RUNNER_TEMP/pilot.zip"
+          unzip -tq "$RUNNER_TEMP/pilot.zip"
           curl -fsS "$site/wtyczki.html" -o "$RUNNER_TEMP/catalog.html"
           curl -fsS "$site/en/plugins.html" -o "$RUNNER_TEMP/catalog.en.html"
+          curl -fsS -D "$RUNNER_TEMP/sitemap.headers" "$site/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"
+          grep -Eiq '^Content-Type: application/xml([[:space:];]|$)' "$RUNNER_TEMP/sitemap.headers"
+          for pair in 'sondaze-wyborcze elections' 'sondaze-wyborcze/polska elections/poland' 'en/election-polls en/elections' 'en/election-polls/poland en/elections/poland' 'de/wahlumfragen de/elections' 'de/wahlumfragen/polen de/elections/poland'; do
+            read -r old current <<< "$pair"
+            for alias in "$old" "$old/" "$old/index.html" "$current" "$current/index.html"; do
+              status=$(curl -sS -D "$RUNNER_TEMP/election.headers" -o /dev/null -w '%{http_code}' "$site/$alias?ref=site")
+              test "$status" = 301
+              tr -d '\r' < "$RUNNER_TEMP/election.headers" | grep -Fxi "Location: /$current/?ref=site"
+            done
+            curl -fsS "$site/$current/" -o "$RUNNER_TEMP/election.html"
+            grep -Fq "rel=\"canonical\" href=\"https://limecontrol.eu/$current/\"" "$RUNNER_TEMP/election.html"
+          done
+          for demo in /pytania-json/ /pytania-json/en/; do
+            canonical="https://limecontrol.eu$demo"
+            grep -Fq "<loc>$canonical</loc>" "$RUNNER_TEMP/sitemap.xml"
+            curl -fsS "$site${demo}?example=equipment" -o "$RUNNER_TEMP/demo-seo.html"
+            grep -Fq "rel=\"canonical\" href=\"$canonical\"" "$RUNNER_TEMP/demo-seo.html"
+            curl -fsS -D "$RUNNER_TEMP/redirect.headers" "$site${demo}index.html?example=equipment" -o /dev/null
+            grep -Eq '^HTTP/1\.1 301 ' "$RUNNER_TEMP/redirect.headers"
+            grep -Fiq "Location: ${demo}?example=equipment" "$RUNNER_TEMP/redirect.headers"
+          done
           for example in fieldwork equipment; do
             path="/pytania-json/?example=$example"
             grep -Fq "href=\"$path\"" "$RUNNER_TEMP/catalog.html"

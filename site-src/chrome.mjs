@@ -51,6 +51,9 @@ export const ROUTES = {
   themes: { pl: '/szablony.html', en: '/en/themes.html', de: '/de/designs.html' },
   templates: { pl: '/ankiety.html', en: '/en/templates.html', de: '/de/vorlagen.html' },
   plugins: { pl: '/wtyczki.html', en: '/en/plugins.html', de: '/de/plugins.html' },
+  campaigns: { pl: '/campaigns/', en: '/en/campaigns/', de: '/de/campaigns/' },
+  election: { pl: '/elections/', en: '/en/elections/', de: '/de/elections/' },
+  electionPoland: { pl: '/elections/poland/', en: '/en/elections/poland/', de: '/de/elections/poland/' },
   docs: { pl: '/docs.html', en: '/en/docs.html', de: '/de/docs.html' },
   privacy: { pl: '/prywatnosc.html', en: '/en/privacy.html', de: '/de/datenschutz.html' },
 };
@@ -223,11 +226,13 @@ ${[jsonLd, breadcrumbs(lang, page)].filter(Boolean).map((data) => `\n  <script t
 /** Okruszki (schema.org BreadcrumbList) dla podstron: Strona główna › podstrona. */
 function breadcrumbs(lang, page) {
   if (page === 'home') return null;
-  const names = { ...T[lang].footer, home: 'LimeControl' };
+  const poland = { pl: 'Moduł Polska', en: 'Poland module', de: 'Modul Polen' };
+  const names = { ...T[lang].footer, home: 'LimeControl', campaigns: 'LimeControl Campaigns', election: 'LimeControl Elections', electionPoland: poland[lang] };
+  const parents = { campaigns: ['home', 'plugins'], election: ['home', 'plugins'], electionPoland: ['home', 'plugins', 'election'] };
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: ['home', page].map((p, i) => ({
+    itemListElement: [...(parents[page] ?? ['home']), page].map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: names[p],

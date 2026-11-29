@@ -20,6 +20,19 @@ const SUITE = { version: '0.9', testedOn: '6.15 i 7.10', testedOnEn: '6.15 and 7
  */
 const PLUGINS = [
   {
+    id: 'LimeControlElectionPolls',
+    group: 'open',
+    kind: 'plugin',
+    title: 'LimeControl Elections',
+    lead: {
+      pl: 'Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Na mapie wyników wcześniejszych wyborów centrala widzi wydarzenia i trasy udostępnione przez lokalne sztaby.',
+      en: 'A shared planner for the team’s calendar, tasks, budget and routes. Headquarters can view events and routes shared by local teams on a map of past election results.',
+      de: 'Kalender, Aufgaben, Budget und Routen in einem Wahlkampfplaner. Auf der Karte mit früheren Wahlergebnissen sieht die Zentrale Veranstaltungen und Routen, die örtliche Teams freigegeben haben.',
+    },
+    action: { pl: 'Zobacz planer kampanii', en: 'Explore the campaign planner', de: 'Zum Wahlkampfplaner' },
+    page: 'election',
+  },
+  {
     id: 'StrefaSurveyExchange',
     group: 'open',
     kind: 'plugin',
@@ -555,6 +568,12 @@ const S = {
   },
 };
 
+const pilot = {
+  pl: ['Pilotaż dla gmin i NGO', 'Zaplanuj kampanię społeczną i sprawdź, co zmieniło się po jej zakończeniu. Zobacz przykładowy raport i pobierz pakiet do pomiaru.', 'Zobacz raport i nabór do pilotażu'],
+  en: ['Pilot for municipalities and NGOs', 'Plan a public information campaign and measure what changed afterwards. Explore the sample report and download the evaluation kit.', 'Explore the report and pilot'],
+  de: ['Pilotprojekt für Kommunen und NGOs', 'Planen Sie eine Informationskampagne und erfassen Sie, was sich danach verändert hat. Entdecken Sie den Musterbericht und die Erhebungsvorlagen.', 'Zum Musterbericht und zur Pilotbewerbung'],
+};
+
 export function renderPluginsPage(lang) {
   const s = S[lang];
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(s.mailSubject)}`;
@@ -562,7 +581,14 @@ export function renderPluginsPage(lang) {
     ? `<a class="btn btn-primary" href="${PLUGINS_URL}" target="_blank" rel="noopener">${s.ctaDownload}</a>`
     : `<a class="btn btn-primary" href="${mailto}">${s.ctaAsk}</a>`;
   const panel = (p) => (p.release ? downloadPanel(p.release, lang) : p.suite ? suitePanel(p.suite, lang) : '');
-  const card = (p) => `<article class="card pcard is-${p.group}${panel(p) ? ' pcard-with-download' : ''}" id="${p.id}">${panel(p) ? '<div class="pcard-description">' : ''}
+  const card = (p) => {
+    if (p.page) return `<a class="card pcard is-open pcard-product" id="${p.id}" href="${ROUTES[p.page][lang]}" aria-labelledby="${p.id}-title">
+            <span class="status is-free">${s.kind[p.kind]}</span>
+            <h3 class="card-title" id="${p.id}-title">${esc(p.title)}</h3>
+            <p>${esc(p.lead[lang])}</p>
+            <strong class="pcard-foot">${esc(p.action[lang])} <b aria-hidden="true">→</b></strong>
+          </a>`;
+    return `<article class="card pcard is-${p.group}${panel(p) ? ' pcard-with-download' : ''}" id="${p.id}">${panel(p) ? '<div class="pcard-description">' : ''}
             <span class="status${p.group === 'open' ? ' is-free' : ''}">${s.kind[p.kind]}</span>
             <h3>${esc(p.title[lang])}</h3>
             <code class="pname">${p.id}</code>
@@ -572,6 +598,7 @@ export function renderPluginsPage(lang) {
             </ul>
             ${p.more ? `<p><a href="${p.more.href[lang]}">${esc(p.more.label[lang])}</a></p>\n            ` : ''}<p class="pcard-foot"><span>${s.whereLabel[p.group]}</span> ${esc(p.where[lang])}</p>${panel(p) ? `</div>\n            ${panel(p)}` : ''}
           </article>`;
+  };
   const pluginGroup = (group, id, eyebrow, h, p, cls, after = '') => `<section id="${id}"${cls ? ` class="${cls}"` : ''} aria-labelledby="${id}-h">
       <div class="container">
         <div class="section-head">
@@ -604,6 +631,15 @@ export function renderPluginsPage(lang) {
         </div>
       </div>
     </section>
+
+    <aside class="container" aria-labelledby="campaigns-title">
+      <a class="card pcard pcard-product" href="${ROUTES.campaigns[lang]}" aria-labelledby="campaigns-title">
+        <span class="status">${pilot[lang][0]}</span>
+        <h2 class="card-title" id="campaigns-title">LimeControl Campaigns</h2>
+        <p>${pilot[lang][1]}</p>
+        <strong class="pcard-foot">${pilot[lang][2]}</strong>
+      </a>
+    </aside>
 
     ${pluginGroup('open', s.ids.plugins, s.openEyebrow, s.openH, s.openP, '')}
 
@@ -735,6 +771,7 @@ export function renderPluginsPage(lang) {
     description: s.description,
     ogTitle: s.ogTitle,
     ogDescription: s.ogDescription,
+    extraHead: '<link rel="stylesheet" href="/assets/plugin-catalog.css?v=1" />',
     body,
     footerNote: s.footerNote,
   });
