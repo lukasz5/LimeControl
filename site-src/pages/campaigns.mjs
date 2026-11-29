@@ -7,19 +7,20 @@ const release = `${repository}/releases/tag/v${campaignsVersion}`;
 
 const copy = {
   pl: {
-    folder: 'elektroodpady', report: 'raport', archive: 'pakiet-elektroodpady.zip',
+    folder: 'elektroodpady', report: 'raport', archive: 'elektroodpady-cwiczenie.zip',
     title: 'LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej',
     description: 'Pobierz wtyczkę LimeControl Campaigns do LimeSurvey i zobacz przykładowy raport gminy. Porównaj trzy etapy kampanii, korzystanie z usługi, działania i wydatki.',
     audience: 'Dla gmin i organizacji pozarządowych',
-    heading: 'Zestaw wyniki ankiet z działaniami i kosztami kampanii',
-    lead: 'Zaplanuj kampanię w LimeSurvey, zanim powstanie pierwsza ankieta. W trakcie kampanii i po jej zakończeniu sprawdzisz w jednym raporcie, co wiedzą mieszkańcy, jak korzystają z usługi i ile kosztowały działania.',
+    heading: 'Zaplanuj kampanię społeczną i sprawdź, co się zmieniło',
+    lead: 'Wtyczka dodaje do LimeSurvey kalendarz, zadania i budżet. Kampanię zaczniesz bez ankiety. Później w jednym raporcie porównasz odpowiedzi uczestników, liczbę wizyt w placówce i koszty działań.',
     download: 'Pobierz wtyczkę', seeReport: 'Zobacz raport z trzech etapów', release: 'Opis wydania na GitHubie',
-    workflow: 'Od pierwszego zadania do oceny kampanii',
+    workflow: 'Co ułatwia wtyczka w codziennej pracy?',
+    useCase: 'Fundacja prowadząca bezpłatne porady może sprawdzić, czy po akcji informacyjnej więcej badanych zna godziny dyżurów i ile konsultacji przypada na dzień otwarcia.',
     scope: 'Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19 i 7.11.0.',
     steps: [
-      ['Zaplanuj działania', 'Załóż kampanię, wpisz wydarzenia do kalendarza, przydziel zadania i określ terminy. Przy każdym działaniu zapisz koszt planowany, a po rozliczeniu rzeczywisty.'],
-      ['Podłącz pomiary', 'Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.'],
-      ['Podejmij decyzję', 'Porównaj kolejne wyniki z pomiarem początkowym. Sprawdź działania, wydatki i nierozliczone pozycje. Zapisz wniosek, wydrukuj raport lub pobierz zbiorcze wyniki w CSV.'],
+      ['Sprawdź, kto za co odpowiada i na kiedy', 'Załóż kampanię, wpisz wydarzenia do kalendarza, przydziel zadania i określ terminy. Przy każdym działaniu zapisz koszt planowany, a po rozliczeniu rzeczywisty.'],
+      ['Sprawdź, jak zmienia się korzystanie z usługi', 'Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.'],
+      ['Rozlicz koszty i zdecyduj, co powtórzyć', 'Porównaj kolejne wyniki z pomiarem początkowym. Sprawdź działania, wydatki i nierozliczone pozycje. Zapisz wniosek, wydrukuj raport lub pobierz zbiorcze wyniki w CSV.'],
     ],
     preview: 'Raport z trzech etapów kampanii', openPdf: 'Otwórz PDF',
     alt: 'Raport gminy z trzema pomiarami znajomości punktu zbiórki, liczbą przyjęć i kosztami działań.',
@@ -32,26 +33,24 @@ const copy = {
     kit: 'Pakiet ćwiczeniowy', kitLead: 'Dwie ankiety i tygodniowy rejestr do przećwiczenia pomiaru przed kampanią i po niej.',
     kitFiles: ['Jednostronicowy raport PDF', 'Dwie anonimowe ankiety do importu w LimeSurvey (.lss)', 'Pusty rejestr CSV i przykład z dziewięciu tygodni', 'Instrukcja obliczania wskaźników'],
     zip: 'Pobierz pakiet (ZIP)', zipMeta: '6 plików w języku polskim',
-    pilot: 'Zgłoszenie do pilotażu', intro: 'Pilotaż obejmuje jedną kampanię gminy lub NGO. Po zgłoszeniu omówimy cel, dostępne dane i termin raportu. Zakres prac i cenę uzgodnimy przed rozpoczęciem.',
-    formHelp: 'W opisie wystarczą cel kampanii i decyzja, w której ma pomóc raport. Podaj wyłącznie informacje o projekcie.',
-    type: 'Rodzaj organizacji', choose: 'Wybierz rodzaj', municipal: 'Gmina lub jednostka gminna', ngo: 'Organizacja pozarządowa',
-    organisation: 'Nazwa organizacji', email: 'Kontaktowy adres e-mail', goal: 'Co chcecie osiągnąć lub sprawdzić?',
-    submit: 'Wyślij zgłoszenie', privacy: 'Dane wykorzystamy do obsługi zgłoszenia i kontaktu w sprawie pilotażu.', privacyLink: 'Prywatność zgłoszeń',
+    start: 'Jak zacząć?', startHeading: 'Utwórz pierwszą kampanię',
+    first: 'W menedżerze wtyczek LimeSurvey wgraj ZIP i aktywuj LimeControl Campaigns. Następnie otwórz planer z menu administracyjnego i wpisz cel kampanii. Możesz od razu dodać wydarzenie, termin i planowany koszt.', practice: 'Chcesz najpierw wypróbować pomiar? Rozpakuj pakiet ćwiczeniowy. Dołączona instrukcja pokazuje, jak zaimportować ankiety i użyć przykładowego rejestru CSV.', kitDownload: 'Pobierz pakiet ćwiczeniowy',
   },
   en: {
-    folder: 'e-waste', report: 'report', archive: 'e-waste-pilot-kit.zip',
+    folder: 'e-waste', report: 'report', archive: 'e-waste-practice-kit.zip',
     title: 'LimeControl Campaigns – surveys, activities and community campaign costs',
     description: 'Download LimeControl Campaigns for LimeSurvey and explore a municipal sample report. Compare three stages of a campaign, service use, activities and spending.',
     audience: 'For municipalities and NGOs',
-    heading: 'Put survey results alongside campaign activities and costs',
-    lead: 'Start planning in LimeSurvey before you have a survey. During and after the campaign, use one report to see what residents know, how often they use the service and what the activities cost.',
+    heading: 'Plan a community campaign and see what changed',
+    lead: 'The plugin adds a calendar, tasks and a budget to LimeSurvey. Start your campaign before you have a survey. Later, compare survey responses, visits to your service and activity costs in one report.',
     download: 'Download the plugin', seeReport: 'View the three-stage report', release: 'Release on GitHub',
-    workflow: 'From the first task to campaign evaluation',
+    workflow: 'How does the plugin help with day-to-day work?',
+    useCase: 'A charity offering free advice can check whether more respondents know its opening hours after a publicity campaign and how many consultations it delivers per day open.',
     scope: 'Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19 and 7.11.0.',
     steps: [
-      ['Plan the work', 'Create a campaign, schedule events and assign tasks and deadlines. Record the planned cost of each activity and add the actual amount when it is known.'],
-      ['Connect the measurements', 'Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.'],
-      ['Decide what to do next', 'Compare each result with the baseline. Review activities, spending and costs still to be confirmed. Record your decision, print the report or export the aggregate figures to CSV.'],
+      ['See who is responsible and what is due', 'Create a campaign, schedule events and assign tasks and deadlines. Record the planned cost of each activity and add the actual amount when it is known.'],
+      ['Track changes in service use', 'Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.'],
+      ['Review costs and decide what to repeat', 'Compare each result with the baseline. Review activities, spending and costs still to be confirmed. Record your decision, print the report or export the aggregate figures to CSV.'],
     ],
     preview: 'Three-stage campaign report', openPdf: 'Open PDF',
     alt: 'Municipal report showing three measurements of residents’ knowledge, e-waste drop-offs and activity costs.',
@@ -64,26 +63,24 @@ const copy = {
     kit: 'Practice kit', kitLead: 'Use two surveys and a weekly log to practise measuring service use before and after a campaign.',
     kitFiles: ['One-page PDF report', 'Two anonymous surveys to import into LimeSurvey (.lss)', 'Blank CSV log and nine weeks of sample entries', 'Guide to calculating the measures'],
     zip: 'Download the kit (ZIP)', zipMeta: '6 files in English',
-    pilot: 'Apply for the pilot', intro: 'The pilot covers one campaign run by a municipality or NGO. We will discuss your goal, available data and reporting date. We will agree on the scope and fee with you before starting.',
-    formHelp: 'Tell us the campaign goal and the decision the report should inform. Share only information about the project.',
-    type: 'Organisation type', choose: 'Select a type', municipal: 'Municipality or municipal agency', ngo: 'Non-governmental organisation',
-    organisation: 'Organisation name', email: 'Contact email address', goal: 'What do you want to achieve or find out?',
-    submit: 'Submit application', privacy: 'We will use these details to handle your application and contact you about the pilot.', privacyLink: 'Application privacy details',
+    start: 'Getting started', startHeading: 'Create your first campaign',
+    first: 'Upload the ZIP through the LimeSurvey plugin manager and activate LimeControl Campaigns. Open the planner from the administration menu and enter your campaign goal. You can add an event, a deadline and a planned cost straight away.', practice: 'To try out the measurements first, unzip the practice kit. Its guide explains how to import the surveys and use the sample CSV log.', kitDownload: 'Download the practice kit',
   },
   de: {
-    folder: 'elektroaltgeraete', report: 'bericht', archive: 'pilotpaket-elektroaltgeraete.zip',
+    folder: 'elektroaltgeraete', report: 'bericht', archive: 'uebungspaket-elektroaltgeraete.zip',
     title: 'LimeControl Campaigns – Befragungen, Maßnahmen und Kampagnenkosten',
     description: 'Laden Sie LimeControl Campaigns für LimeSurvey herunter. Ein kommunaler Beispielbericht zeigt Befragungsergebnisse, Nutzung, Maßnahmen und Kosten in drei Phasen.',
     audience: 'Für Kommunen und NGOs',
-    heading: 'Befragungen, Maßnahmen und Kosten gemeinsam auswerten',
-    lead: 'Planen Sie Ihre Kampagne in LimeSurvey schon vor der ersten Befragung. Während und nach der Kampagne zeigt ein Bericht, was die Menschen vor Ort wissen, wie oft sie das Angebot nutzen und was die Maßnahmen kosten.',
+    heading: 'Eine Kampagne planen und sehen, was sich verändert',
+    lead: 'Das Plugin ergänzt LimeSurvey um Kalender, Aufgaben und Budget. Sie können schon vor der ersten Befragung mit der Planung beginnen. Später sehen Sie Befragungsergebnisse, Besuche in Ihrer Einrichtung und die Kosten der Maßnahmen in einem Bericht.',
     download: 'Plugin herunterladen', seeReport: 'Bericht mit drei Phasen ansehen', release: 'Version auf GitHub',
-    workflow: 'Von der ersten Aufgabe bis zur Auswertung',
+    workflow: 'Wie hilft das Plugin im Arbeitsalltag?',
+    useCase: 'Ein Verein mit kostenloser Beratung kann prüfen, ob nach einer Informationskampagne mehr Befragte die Sprechzeiten kennen und wie viele Beratungen pro Öffnungstag stattfinden.',
     scope: 'Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19 und 7.11.0 getestet.',
     steps: [
-      ['Maßnahmen planen', 'Legen Sie eine Kampagne an, tragen Sie Termine ein und weisen Sie Aufgaben und Fristen zu. Erfassen Sie für jede Maßnahme die geplanten Kosten und später die tatsächlichen Ausgaben.'],
-      ['Messungen verknüpfen', 'Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.'],
-      ['Die nächsten Schritte festlegen', 'Vergleichen Sie die Messwerte mit dem Ausgangswert. Prüfen Sie Maßnahmen, Ausgaben und offene Abrechnungen. Halten Sie Ihre Entscheidung fest, drucken Sie den Bericht oder exportieren Sie die Kennzahlen als CSV.'],
+      ['Zuständigkeiten und Fristen überblicken', 'Legen Sie eine Kampagne an, tragen Sie Termine ein und weisen Sie Aufgaben und Fristen zu. Erfassen Sie für jede Maßnahme die geplanten Kosten und später die tatsächlichen Ausgaben.'],
+      ['Sehen, wie sich die Nutzung verändert', 'Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.'],
+      ['Kosten prüfen und die nächste Aktion planen', 'Vergleichen Sie die Messwerte mit dem Ausgangswert. Prüfen Sie Maßnahmen, Ausgaben und offene Abrechnungen. Halten Sie Ihre Entscheidung fest, drucken Sie den Bericht oder exportieren Sie die Kennzahlen als CSV.'],
     ],
     preview: 'Kampagnenbericht mit drei Phasen', openPdf: 'PDF öffnen',
     alt: 'Kommunaler Bericht mit drei Erhebungen zur Bekanntheit der Sammelstelle, zur Zahl der Abgaben und zu den Kosten.',
@@ -96,11 +93,8 @@ const copy = {
     kit: 'Übungspaket', kitLead: 'Mit zwei Umfragen und einem Wochenprotokoll können Sie die Auswertung vor und nach einer Kampagne selbst erproben.',
     kitFiles: ['Einseitiger Bericht als PDF', 'Zwei anonyme Umfragen für den Import in LimeSurvey (.lss)', 'Leere CSV-Vorlage und Beispieldaten für neun Wochen', 'Anleitung zur Berechnung der Kennzahlen'],
     zip: 'Paket herunterladen (ZIP)', zipMeta: '6 Dateien auf Deutsch',
-    pilot: 'Zum Pilotprojekt anmelden', intro: 'Das Pilotprojekt umfasst eine Kampagne Ihrer Kommune oder NGO. Nach der Anmeldung besprechen wir Ihr Ziel, die verfügbaren Daten und den Termin für den Bericht. Umfang und Preis vereinbaren wir vor Beginn.',
-    formHelp: 'Beschreiben Sie das Ziel der Kampagne und die Entscheidung, für die Sie den Bericht brauchen. Geben Sie nur Informationen zum Projekt an.',
-    type: 'Art der Organisation', choose: 'Bitte auswählen', municipal: 'Kommune oder kommunale Einrichtung', ngo: 'Nichtregierungsorganisation',
-    organisation: 'Name der Organisation', email: 'E-Mail-Adresse für Rückfragen', goal: 'Was möchten Sie erreichen oder herausfinden?',
-    submit: 'Anmeldung absenden', privacy: 'Wir verwenden diese Angaben, um Ihre Anmeldung zu bearbeiten und Sie zum Pilotprojekt zu kontaktieren.', privacyLink: 'Datenschutz bei der Anmeldung',
+    start: 'Erste Schritte', startHeading: 'Die erste Kampagne anlegen',
+    first: 'Laden Sie die ZIP-Datei in der Plugin-Verwaltung von LimeSurvey hoch und aktivieren Sie LimeControl Campaigns. Öffnen Sie den Planer im Verwaltungsmenü und tragen Sie das Kampagnenziel ein. Jetzt können Sie einen Termin, eine Frist und die geplanten Kosten erfassen.', practice: 'Möchten Sie zuerst die Auswertung ausprobieren? Entpacken Sie das Übungspaket. Die Anleitung erklärt den Import der Umfragen und die Arbeit mit der CSV-Beispieldatei.', kitDownload: 'Übungspaket herunterladen',
   },
 };
 
@@ -137,8 +131,9 @@ export function renderCampaigns(lang) {
     </div></header>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
       <h2 id="workflow-title">${esc(t.workflow)}</h2>
-      <p>${esc(t.scope)} <a href="${release}">${esc(t.release)}</a></p>
+      <p>${esc(t.useCase)}</p>
       <ul class="campaigns-steps">${t.steps.map(([heading, detail]) => `<li><h3>${esc(heading)}</h3><p>${esc(detail)}</p></li>`).join('')}</ul>
+      <p>${esc(t.scope)} <a href="${release}">${esc(t.release)}</a></p>
     </div></section>
     <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
@@ -158,32 +153,22 @@ export function renderCampaigns(lang) {
         <ul>${t.kitFiles.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
         <a class="btn btn-ghost" href="${examples}${t.archive}" download>${esc(t.zip)}</a>
         <small>${esc(t.zipMeta)}</small>
-        <p><a href="#pilot">${esc(t.pilot)}</a></p>
+        <p><a href="#start">${esc(t.start)}</a></p>
       </aside>
     </div></section>
-    <section id="pilot" class="campaigns-section campaigns-pilot" aria-labelledby="pilot-title"><div class="container campaigns-application">
-      <div class="campaigns-brief"><h2 id="pilot-title">${esc(t.pilot)}</h2><p>${esc(t.intro)}</p></div>
-      <form action="/api/campaigns/pilot" method="post" class="campaigns-form" aria-labelledby="pilot-title">
-        <input type="hidden" name="lang" value="${lang}">
-        <div hidden><input aria-label="Website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="campaigns-field"><label for="campaign-kind">${esc(t.type)}</label>
-          <select class="select" id="campaign-kind" name="organisationType" required>
-            <option value="">${esc(t.choose)}</option><option value="gmina">${esc(t.municipal)}</option><option value="ngo">${esc(t.ngo)}</option>
-          </select>
-        </div>
-        <div class="campaigns-field"><label for="campaign-org">${esc(t.organisation)}</label><input class="input" id="campaign-org" name="organisation" type="text" minlength="2" maxlength="160" autocomplete="organization" required></div>
-        <div class="campaigns-field"><label for="campaign-email">${esc(t.email)}</label><input class="input" id="campaign-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
-        <div class="campaigns-field"><label for="campaign-goal">${esc(t.goal)}</label><p class="campaigns-hint" id="campaign-hint">${esc(t.formHelp)}</p>
-          <textarea class="textarea" id="campaign-goal" name="description" minlength="10" maxlength="2000" rows="4" aria-describedby="campaign-hint" required></textarea>
-        </div>
-        <p class="campaigns-privacy">${esc(t.privacy)} <a href="${ROUTES.privacy[lang]}#campaigns">${esc(t.privacyLink)}</a></p>
-        <button type="submit" class="btn btn-primary">${esc(t.submit)}</button>
-      </form>
+    <section id="start" class="campaigns-section campaigns-start" aria-labelledby="start-title"><div class="container" id="pilot">
+      <h2 id="start-title">${esc(t.startHeading)}</h2>
+      <p>${esc(t.first)}</p>
+      <p>${esc(t.practice)}</p>
+      <div class="campaigns-actions">
+        <a href="${campaignsInstaller}" class="btn btn-primary">${esc(t.download)} ${campaignsVersion} (ZIP)</a>
+        <a href="${examples}${t.archive}" download class="campaigns-inline">${esc(t.kitDownload)}</a>
+      </div>
     </div></section>
   </main>`;
   return {
     path: outputPath('campaigns', lang),
     html: layout({ lang, page: 'campaigns', title: t.title, description: t.description, body,
-      extraHead: '<link rel="stylesheet" href="/assets/campaigns.css?v=3" />' }),
+      extraHead: '<link rel="stylesheet" href="/assets/campaigns.css?v=4" />' }),
   };
 }
