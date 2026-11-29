@@ -14,6 +14,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, ROUTES, SITE_URL, outputPath } from './chrome.mjs';
+import { campaignsInstaller, campaignsVersion } from './pages/campaigns.mjs';
 import { electionRelease } from './pages/election-research.mjs';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
@@ -101,8 +102,14 @@ for (const lang of LANGS) {
   const file = join(SITE, outputPath('campaigns', lang));
   const main = pages.get(file)?.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
   const assets = [...main.matchAll(/<(?:a|img)\b[^>]*\s(?:href|src)="([^"]+\.(pdf|webp|zip))"[^>]*>/g)];
-  if (new Set(assets.map(([, , ext]) => ext)).size !== 3) report(file, 'brak podglądu, raportu lub pakietu Campaigns');
-  for (const [tag, url, ext] of assets) {
+  const installLinks = assets.filter(([, url]) => url === campaignsInstaller);
+  if (!installLinks.length) report(file, 'brak instalatora aktualnego wydania Campaigns');
+  const materials = assets.filter(([, url]) => url !== campaignsInstaller);
+  if (new Set(materials.map(([, , ext]) => ext)).size !== 3) report(file, 'brak podglądu, raportu lub pakietu Campaigns');
+  for (const [tag, url, ext] of materials) {
+    if (ext !== 'zip' && !url.endsWith(`-${campaignsVersion}.${ext}`)) {
+      report(file, `nieaktualny podgląd raportu Campaigns: ${url}`);
+    }
     if (!url.startsWith(ROUTES.campaigns[lang]) || (ext === 'pdf' && !tag.includes(`hreflang="${lang}"`))) {
       report(file, `materiał Campaigns w niewłaściwej wersji językowej: ${url}`);
     }

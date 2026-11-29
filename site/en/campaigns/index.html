@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>LimeControl Campaigns – surveys, activities and community campaign costs</title>
-  <meta name="description" content="Compare LimeSurvey responses with campaign activities, spending and service use. Download the pilot kit and explore the planned plugin for municipalities and NGOs." />
+  <meta name="description" content="Download LimeControl Campaigns for LimeSurvey and explore a municipal sample report. Compare three stages of a campaign, service use, activities and spending." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/en/campaigns/" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/en/campaigns/" />
   <meta property="og:title" content="LimeControl Campaigns – surveys, activities and community campaign costs" />
-  <meta property="og:description" content="Compare LimeSurvey responses with campaign activities, spending and service use. Download the pilot kit and explore the planned plugin for municipalities and NGOs." />
+  <meta property="og:description" content="Download LimeControl Campaigns for LimeSurvey and explore a municipal sample report. Compare three stages of a campaign, service use, activities and spending." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/en.png?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=2" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -101,43 +101,45 @@
 <main class="campaigns" id="main">
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
-        <p class="campaigns-kicker">LimeControl Campaigns · Pilot for municipalities and NGOs</p>
+        <p class="campaigns-kicker">LimeControl Campaigns · For municipalities and NGOs</p>
         <h1>Put survey results alongside campaign activities and costs</h1>
-        <p class="campaigns-lead">LimeSurvey collects responses and shows survey statistics. Use the Campaigns kit to compare two rounds of responses with service use and spending. The planned plugin will also let you manage the calendar, tasks and budget for the same campaign in LimeSurvey.</p>
+        <p class="campaigns-lead">Start planning in LimeSurvey before you have a survey. During and after the campaign, use one report to see what residents know, how often they use the service and what the activities cost.</p>
         <div class="campaigns-actions">
-          <a href="#pilot" class="btn btn-primary">Apply for the pilot</a>
-          <a href="#plugin" class="campaigns-inline">Explore the planned plugin</a>
+          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Download the plugin 0.2.0 (ZIP)</a>
+          <a href="#report" class="campaigns-inline">View the three-stage report</a>
         </div>
       </div>
       <figure class="campaigns-paper">
-        <a href="/en/campaigns/e-waste/report.pdf" hreflang="en" type="application/pdf">
-          <div class="campaigns-sheet"><img src="/en/campaigns/e-waste/report.webp" alt="One-page e-waste collection report showing drop-offs, residents’ knowledge of the recycling centre and campaign spending." width="595" height="842" fetchpriority="high"></div>
-          <div class="campaigns-paper-caption"><strong>Sample municipal report</strong><span>Open PDF</span></div>
+        <a href="/en/campaigns/e-waste/report-0.2.0.pdf" hreflang="en" type="application/pdf">
+          <div class="campaigns-sheet"><img src="/en/campaigns/e-waste/report-0.2.0.webp" alt="Municipal report showing three measurements of residents’ knowledge, e-waste drop-offs and activity costs." width="595" height="842" fetchpriority="high"></div>
+          <div class="campaigns-paper-caption"><strong>Three-stage campaign report</strong><span>Open PDF</span></div>
         </a>
       </figure>
     </div></header>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
-      <h2 id="workflow-title">What will the plugin add to LimeSurvey?</h2>
-      <p>You can download two surveys, a CSV log, a guide and a sample report today. In the pilot, we want to bring this work together in a single campaign workspace in LimeSurvey. <a href="#pakiet">Explore the pilot kit</a></p>
-      <ul class="campaigns-steps"><li><h3>Plan the campaign before the first survey</h3><p>The coordinator will set the goal, schedule activities and assign tasks, deadlines and budgets to partners.</p></li><li><h3>Add measurements to the same campaign</h3><p>The team will link the before and after surveys and import weekly figures from service sites. Each measure will have a source, a baseline and a target.</p></li><li><h3>Review delivery and record a decision</h3><p>The project lead will compare completed activities with the plan, spending with the budget and results with the target. The report will record what to repeat or change next time.</p></li></ul>
+      <h2 id="workflow-title">From the first task to campaign evaluation</h2>
+      <p>Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19 and 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Release on GitHub</a></p>
+      <ul class="campaigns-steps"><li><h3>Plan the work</h3><p>Create a campaign, schedule events and assign tasks and deadlines. Record the planned cost of each activity and add the actual amount when it is known.</p></li><li><h3>Connect the measurements</h3><p>Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.</p></li><li><h3>Decide what to do next</h3><p>Compare each result with the baseline. Review activities, spending and costs still to be confirmed. Record your decision, print the report or export the aggregate figures to CSV.</p></li></ul>
     </div></section>
-    <section id="pakiet" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
+    <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
         <p class="campaigns-kicker">Example with fictional data</p>
         <h2 id="case-title">A municipal e-waste collection campaign</h2>
-        <p>After four information sessions and two public notices, the municipality checks whether residents know the collection point’s address and opening hours, and how often people drop off equipment.</p>
-        <table class="campaigns-results" aria-labelledby="case-title">
-          <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-          <tbody><tr><th scope="row">Drop-offs per day open</th><td>2.0</td><td>2.6</td></tr><tr><th scope="row">People who identified the address and hours</th><td>42 of 100</td><td>55 of 100</td></tr></tbody>
+        <p>The municipality wants to know whether residents can identify the collection point’s address and opening hours and whether they drop off equipment more often.</p>
+        <table class="table campaigns-results" aria-labelledby="case-title">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Before<small>Ex ante</small></th><th scope="col">During<small>Mid-term</small></th><th scope="col">After<small>Ex post</small></th></tr></thead>
+          <tbody><tr><th scope="row">Knew the address and hours</th><td>42%</td><td>50%</td><td>55%</td></tr><tr><th scope="row">Drop-offs per day open</th><td>2.00<small>24 / 12</small></td><td>2.33<small>7 / 3</small></td><td>2.60<small>39 / 15</small></td></tr><tr><th scope="row">Planner entries</th><td>1</td><td>1</td><td>2</td></tr><tr><th scope="row">Planned cost (EUR)</th><td>40.00</td><td>20.50</td><td>120.00</td></tr><tr><th scope="row">Actual cost (EUR)</th><td>Pending</td><td>0.00</td><td>109.00</td></tr></tbody>
         </table>
-        <p>The team spent PLN 2,280 of its PLN 2,400 budget.</p><p>What should the municipality do next? Drop-offs exceeded the target of 2.5 per day open. Only 55% of respondents knew the address and hours, against a 60% target. The next notice should repeat those details.</p><p class="campaigns-note">Two independent groups answered the same questions. The operator recorded drop-offs over 12 days open before the campaign and 15 after it. Seasonal patterns or other collections may also have influenced the change.</p>
+        <p>By the final stage, knowledge of the address and hours was 13 percentage points higher, and the site recorded 0.60 more drop-offs per day open than at baseline. Check whether the increase lasts in the following weeks before planning the next campaign.</p><p class="campaigns-note">Each wave includes 100 eligible, completed surveys. The service rate divides recorded drop-offs by days open. Seasonal patterns and other collections may also explain some of the change.</p>
+        <p><a href="/en/campaigns/e-waste/report-0.2.0.pdf" type="application/pdf" hreflang="en">Open PDF · Three-stage campaign report</a></p>
       </div>
-      <aside class="campaigns-kit" aria-labelledby="kit-title">
-        <h2 id="kit-title">Download the pilot kit</h2>
-        <p>Use the sample data to work through the report yourself.</p>
+      <aside id="pakiet" class="campaigns-kit" aria-labelledby="kit-title">
+        <h2 id="kit-title">Practice kit</h2>
+        <p>Use two surveys and a weekly log to practise measuring service use before and after a campaign.</p>
         <ul><li>One-page PDF report</li><li>Two anonymous surveys to import into LimeSurvey (.lss)</li><li>Blank CSV log and nine weeks of sample entries</li><li>Guide to calculating the measures</li></ul>
-        <a class="btn btn-primary" href="/en/campaigns/e-waste/e-waste-pilot-kit.zip" download>Download the kit (ZIP)</a>
+        <a class="btn btn-ghost" href="/en/campaigns/e-waste/e-waste-pilot-kit.zip" download>Download the kit (ZIP)</a>
         <small>6 files in English</small>
+        <p><a href="#pilot">Apply for the pilot</a></p>
       </aside>
     </div></section>
     <section id="pilot" class="campaigns-section campaigns-pilot" aria-labelledby="pilot-title"><div class="container campaigns-application">

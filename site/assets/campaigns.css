@@ -1,4 +1,4 @@
-/* Product page for the community campaign pilot. */
+/* Community campaign planner and evaluation report. */
 .campaigns {
   --cp-pine: #123f33;
   --cp-mint: #bde79b;
@@ -136,6 +136,14 @@
 .campaigns-results tr > :first-child { text-align: left; padding-left: 0; }
 .campaigns-results thead th { color: var(--text-muted); font-size: .89rem; }
 .campaigns-results th { white-space: normal; }
+.campaigns-results small {
+  display: block;
+  font-size: .78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.campaigns-results :is(th, td) { hyphens: auto; }
+.campaigns-kit > p:last-child { margin: 1.2rem 0 0; }
 .campaigns-results tbody th { font-family: inherit; background: transparent; font-weight: 500; max-width: 14rem; }
 .campaigns-results td { white-space: nowrap; }
 .campaigns-results td:last-child { font-weight: 700; color: var(--accent-strong); }
@@ -195,7 +203,9 @@
   .campaigns-application { gap: .75rem; }
 }
 @media (max-width: 410px) {
-  .campaigns-results { font-size: .94rem; }
+  .campaigns-results { font-size: .87rem; table-layout: fixed; }
+  .campaigns-results thead th:first-child { width: 34%; }
+  .campaigns-results thead th { font-size: .8rem; overflow-wrap: anywhere; }
   .campaigns-results th, .campaigns-results td { padding-inline: .25rem; }
   .campaigns-results td { white-space: normal; }
 }
