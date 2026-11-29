@@ -37,6 +37,7 @@ import {
   absolute, esc, layout, outputPath,
 } from './chrome.mjs';
 import { renderPluginsPage } from './pages/plugins.mjs';
+import { renderCampaigns } from './pages/campaigns.mjs';
 import { renderElections } from './pages/elections.mjs';
 import { renderElectionPoland } from './pages/election-research.mjs';
 import { renderTemplatesPage } from './pages/templates.mjs';
@@ -234,6 +235,7 @@ for (const lang of LANGS) {
   for (const page of ['home', 'docs', 'privacy']) write(outputPath(page, lang), renderFragment(page, lang));
   for (const rendered of [
     renderPluginsPage(lang),
+    renderCampaigns(lang),
     renderElections(lang),
     renderElectionPoland(lang),
     renderThemesPage({ ...themes, lang }),
@@ -242,7 +244,7 @@ for (const lang of LANGS) {
 }
 
 // ---------- 4: sitemap.xml — każda podstrona w każdym języku, z alternatywami hreflang ----------
-const PRIORITY = { home: '1.0', themes: '0.9', templates: '0.9', plugins: '0.8', election: '0.8', electionPoland: '0.8', docs: '0.8', privacy: '0.3' };
+const PRIORITY = { home: '1.0', themes: '0.9', templates: '0.9', plugins: '0.8', campaigns: '0.8', election: '0.8', electionPoland: '0.8', docs: '0.8', privacy: '0.3' };
 const localizedUrls = (routes) => Object.entries(routes).map(([lang, path]) =>
   `    <xhtml:link rel="alternate" hreflang="${lang}" href="${absolute(path)}" />`).join('\n');
 

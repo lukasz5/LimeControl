@@ -547,6 +547,12 @@ const S = {
   },
 };
 
+const pilot = {
+  pl: ['Pilotaż dla gmin i NGO', 'Zaplanuj kampanię społeczną i sprawdź, co zmieniło się po jej zakończeniu. Zobacz przykładowy raport i pobierz pakiet do pomiaru.', 'Zobacz raport i nabór do pilotażu'],
+  en: ['Pilot for municipalities and NGOs', 'Plan a public information campaign and measure what changed afterwards. Explore the sample report and download the evaluation kit.', 'Explore the report and pilot'],
+  de: ['Pilotprojekt für Kommunen und NGOs', 'Planen Sie eine Informationskampagne und erfassen Sie, was sich danach verändert hat. Entdecken Sie den Musterbericht und die Erhebungsvorlagen.', 'Zum Musterbericht und zur Pilotbewerbung'],
+};
+
 export function renderPluginsPage(lang) {
   const s = S[lang];
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(s.mailSubject)}`;
@@ -604,6 +610,15 @@ export function renderPluginsPage(lang) {
         </div>
       </div>
     </section>
+
+    <aside class="container" aria-labelledby="campaigns-title">
+      <a class="card pcard pcard-product" href="${ROUTES.campaigns[lang]}" aria-labelledby="campaigns-title">
+        <span class="status">${pilot[lang][0]}</span>
+        <h2 class="card-title" id="campaigns-title">LimeControl Campaigns</h2>
+        <p>${pilot[lang][1]}</p>
+        <strong class="pcard-foot">${pilot[lang][2]}</strong>
+      </a>
+    </aside>
 
     ${pluginGroup('open', s.ids.plugins, s.openEyebrow, s.openH, s.openP, '')}
 

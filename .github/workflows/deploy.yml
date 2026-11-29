@@ -60,7 +60,7 @@ jobs:
 
       - name: Smoke-test images locally
         run: |
-          docker run -d --name app -p 18080:8080 limecontrol-app:${{ github.sha }}
+          docker run -d --name app -e CAMPAIGNS_PILOT_ENABLED=1 -p 18080:8080 limecontrol-app:${{ github.sha }}
           docker run -d --name site -p 18081:8080 limecontrol-site:${{ github.sha }}
           for i in $(seq 1 20); do
             curl -fsS http://127.0.0.1:18080/api/health && break; sleep 1
@@ -69,6 +69,18 @@ jobs:
           curl -fsS http://127.0.0.1:18080/ | grep -q '<div id="root"'
           curl -fsS http://127.0.0.1:18081/ | grep -q 'LimeControl'
           site=http://127.0.0.1:18081
+          # Exercise the same intake and SQLite runtime used by the production image.
+          curl -fsS http://127.0.0.1:18080/api/campaigns/pilot \
+            -H 'Host: limecontrol.eu' -H 'Origin: https://limecontrol.eu' -H 'Accept: application/json' \
+            --data 'lang=pl&organisationType=gmina&organisation=Gmina+Demo&email=demo%40example.invalid&description=Synthetic+container+test' \
+            -o "$RUNNER_TEMP/pilot-receipt.json"
+          jq -e '.ok == true and (.reference | type == "string")' "$RUNNER_TEMP/pilot-receipt.json" > /dev/null
+          for path in campaigns en/campaigns de/campaigns; do
+            curl -fsS "$site/$path/" -o "$RUNNER_TEMP/campaigns.html"
+            grep -Fq 'action="/api/campaigns/pilot"' "$RUNNER_TEMP/campaigns.html"
+          done
+          curl -fsS "$site/campaigns/elektroodpady/pakiet-elektroodpady.zip" -o "$RUNNER_TEMP/pilot.zip"
+          unzip -tq "$RUNNER_TEMP/pilot.zip"
           curl -fsS "$site/wtyczki.html" -o "$RUNNER_TEMP/catalog.html"
           curl -fsS "$site/en/plugins.html" -o "$RUNNER_TEMP/catalog.en.html"
           curl -fsS -D "$RUNNER_TEMP/sitemap.headers" "$site/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"

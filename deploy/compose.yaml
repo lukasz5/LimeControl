@@ -7,6 +7,8 @@ services:
     image: ${APP_IMAGE:?APP_IMAGE is required}
     restart: unless-stopped
     init: true
+    environment:
+      CAMPAIGNS_PILOT_ENABLED: "1"
     read_only: true
     tmpfs:
       - /tmp
@@ -26,6 +28,12 @@ services:
       traefik.http.routers.limecontrol-app.tls.certresolver: le
       traefik.http.routers.limecontrol-app.service: limecontrol-app
       traefik.http.services.limecontrol-app.loadbalancer.server.port: "8080"
+      traefik.http.routers.limecontrol-campaigns-pilot.rule: Host(`limecontrol.eu`) && Path(`/api/campaigns/pilot`)
+      traefik.http.routers.limecontrol-campaigns-pilot.priority: "200"
+      traefik.http.routers.limecontrol-campaigns-pilot.entrypoints: websecure
+      traefik.http.routers.limecontrol-campaigns-pilot.tls: "true"
+      traefik.http.routers.limecontrol-campaigns-pilot.tls.certresolver: le
+      traefik.http.routers.limecontrol-campaigns-pilot.service: limecontrol-app
 
   site:
     image: ${SITE_IMAGE:?SITE_IMAGE is required}
