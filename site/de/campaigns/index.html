@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=3" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=4" />
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -102,8 +102,8 @@
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
         <p class="campaigns-kicker">LimeControl Campaigns · Für Kommunen und NGOs</p>
-        <h1>Befragungen, Maßnahmen und Kosten gemeinsam auswerten</h1>
-        <p class="campaigns-lead">Planen Sie Ihre Kampagne in LimeSurvey schon vor der ersten Befragung. Während und nach der Kampagne zeigt ein Bericht, was die Menschen vor Ort wissen, wie oft sie das Angebot nutzen und was die Maßnahmen kosten.</p>
+        <h1>Eine Kampagne planen und sehen, was sich verändert</h1>
+        <p class="campaigns-lead">Das Plugin ergänzt LimeSurvey um Kalender, Aufgaben und Budget. Sie können schon vor der ersten Befragung mit der Planung beginnen. Später sehen Sie Befragungsergebnisse, Besuche in Ihrer Einrichtung und die Kosten der Maßnahmen in einem Bericht.</p>
         <div class="campaigns-actions">
           <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Plugin herunterladen 0.2.0 (ZIP)</a>
           <a href="#report" class="campaigns-inline">Bericht mit drei Phasen ansehen</a>
@@ -117,9 +117,10 @@
       </figure>
     </div></header>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
-      <h2 id="workflow-title">Von der ersten Aufgabe bis zur Auswertung</h2>
+      <h2 id="workflow-title">Wie hilft das Plugin im Arbeitsalltag?</h2>
+      <p>Ein Verein mit kostenloser Beratung kann prüfen, ob nach einer Informationskampagne mehr Befragte die Sprechzeiten kennen und wie viele Beratungen pro Öffnungstag stattfinden.</p>
+      <ul class="campaigns-steps"><li><h3>Zuständigkeiten und Fristen überblicken</h3><p>Legen Sie eine Kampagne an, tragen Sie Termine ein und weisen Sie Aufgaben und Fristen zu. Erfassen Sie für jede Maßnahme die geplanten Kosten und später die tatsächlichen Ausgaben.</p></li><li><h3>Sehen, wie sich die Nutzung verändert</h3><p>Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.</p></li><li><h3>Kosten prüfen und die nächste Aktion planen</h3><p>Vergleichen Sie die Messwerte mit dem Ausgangswert. Prüfen Sie Maßnahmen, Ausgaben und offene Abrechnungen. Halten Sie Ihre Entscheidung fest, drucken Sie den Bericht oder exportieren Sie die Kennzahlen als CSV.</p></li></ul>
       <p>Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19 und 7.11.0 getestet. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Version auf GitHub</a></p>
-      <ul class="campaigns-steps"><li><h3>Maßnahmen planen</h3><p>Legen Sie eine Kampagne an, tragen Sie Termine ein und weisen Sie Aufgaben und Fristen zu. Erfassen Sie für jede Maßnahme die geplanten Kosten und später die tatsächlichen Ausgaben.</p></li><li><h3>Messungen verknüpfen</h3><p>Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.</p></li><li><h3>Die nächsten Schritte festlegen</h3><p>Vergleichen Sie die Messwerte mit dem Ausgangswert. Prüfen Sie Maßnahmen, Ausgaben und offene Abrechnungen. Halten Sie Ihre Entscheidung fest, drucken Sie den Bericht oder exportieren Sie die Kennzahlen als CSV.</p></li></ul>
     </div></section>
     <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
@@ -137,29 +138,19 @@
         <h2 id="kit-title">Übungspaket</h2>
         <p>Mit zwei Umfragen und einem Wochenprotokoll können Sie die Auswertung vor und nach einer Kampagne selbst erproben.</p>
         <ul><li>Einseitiger Bericht als PDF</li><li>Zwei anonyme Umfragen für den Import in LimeSurvey (.lss)</li><li>Leere CSV-Vorlage und Beispieldaten für neun Wochen</li><li>Anleitung zur Berechnung der Kennzahlen</li></ul>
-        <a class="btn btn-ghost" href="/de/campaigns/elektroaltgeraete/pilotpaket-elektroaltgeraete.zip" download>Paket herunterladen (ZIP)</a>
+        <a class="btn btn-ghost" href="/de/campaigns/elektroaltgeraete/uebungspaket-elektroaltgeraete.zip" download>Paket herunterladen (ZIP)</a>
         <small>6 Dateien auf Deutsch</small>
-        <p><a href="#pilot">Zum Pilotprojekt anmelden</a></p>
+        <p><a href="#start">Erste Schritte</a></p>
       </aside>
     </div></section>
-    <section id="pilot" class="campaigns-section campaigns-pilot" aria-labelledby="pilot-title"><div class="container campaigns-application">
-      <div class="campaigns-brief"><h2 id="pilot-title">Zum Pilotprojekt anmelden</h2><p>Das Pilotprojekt umfasst eine Kampagne Ihrer Kommune oder NGO. Nach der Anmeldung besprechen wir Ihr Ziel, die verfügbaren Daten und den Termin für den Bericht. Umfang und Preis vereinbaren wir vor Beginn.</p></div>
-      <form action="/api/campaigns/pilot" method="post" class="campaigns-form" aria-labelledby="pilot-title">
-        <input type="hidden" name="lang" value="de">
-        <div hidden><input aria-label="Website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="campaigns-field"><label for="campaign-kind">Art der Organisation</label>
-          <select class="select" id="campaign-kind" name="organisationType" required>
-            <option value="">Bitte auswählen</option><option value="gmina">Kommune oder kommunale Einrichtung</option><option value="ngo">Nichtregierungsorganisation</option>
-          </select>
-        </div>
-        <div class="campaigns-field"><label for="campaign-org">Name der Organisation</label><input class="input" id="campaign-org" name="organisation" type="text" minlength="2" maxlength="160" autocomplete="organization" required></div>
-        <div class="campaigns-field"><label for="campaign-email">E-Mail-Adresse für Rückfragen</label><input class="input" id="campaign-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
-        <div class="campaigns-field"><label for="campaign-goal">Was möchten Sie erreichen oder herausfinden?</label><p class="campaigns-hint" id="campaign-hint">Beschreiben Sie das Ziel der Kampagne und die Entscheidung, für die Sie den Bericht brauchen. Geben Sie nur Informationen zum Projekt an.</p>
-          <textarea class="textarea" id="campaign-goal" name="description" minlength="10" maxlength="2000" rows="4" aria-describedby="campaign-hint" required></textarea>
-        </div>
-        <p class="campaigns-privacy">Wir verwenden diese Angaben, um Ihre Anmeldung zu bearbeiten und Sie zum Pilotprojekt zu kontaktieren. <a href="/de/datenschutz.html#campaigns">Datenschutz bei der Anmeldung</a></p>
-        <button type="submit" class="btn btn-primary">Anmeldung absenden</button>
-      </form>
+    <section id="start" class="campaigns-section campaigns-start" aria-labelledby="start-title"><div class="container" id="pilot">
+      <h2 id="start-title">Die erste Kampagne anlegen</h2>
+      <p>Laden Sie die ZIP-Datei in der Plugin-Verwaltung von LimeSurvey hoch und aktivieren Sie LimeControl Campaigns. Öffnen Sie den Planer im Verwaltungsmenü und tragen Sie das Kampagnenziel ein. Jetzt können Sie einen Termin, eine Frist und die geplanten Kosten erfassen.</p>
+      <p>Möchten Sie zuerst die Auswertung ausprobieren? Entpacken Sie das Übungspaket. Die Anleitung erklärt den Import der Umfragen und die Arbeit mit der CSV-Beispieldatei.</p>
+      <div class="campaigns-actions">
+        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Plugin herunterladen 0.2.0 (ZIP)</a>
+        <a href="/de/campaigns/elektroaltgeraete/uebungspaket-elektroaltgeraete.zip" download class="campaigns-inline">Übungspaket herunterladen</a>
+      </div>
     </div></section>
   </main>
 

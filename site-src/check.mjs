@@ -97,10 +97,13 @@ for (const page of Object.keys(ROUTES)) {
   }
 }
 
-// Each Campaigns page must link to its own language's preview, report and pilot kit.
+// Each Campaigns page must link to its own language's preview, report and practice kit.
 for (const lang of LANGS) {
   const file = join(SITE, outputPath('campaigns', lang));
   const main = pages.get(file)?.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+  if (/<form\b/i.test(main) || !main.includes('id="start"')) {
+    report(file, 'strona Campaigns powinna prowadzić do samodzielnego startu bez formularza');
+  }
   const assets = [...main.matchAll(/<(?:a|img)\b[^>]*\s(?:href|src)="([^"]+\.(pdf|webp|zip))"[^>]*>/g)];
   const installLinks = assets.filter(([, url]) => url === campaignsInstaller);
   if (!installLinks.length) report(file, 'brak instalatora aktualnego wydania Campaigns');

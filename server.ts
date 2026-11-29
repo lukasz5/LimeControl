@@ -71,10 +71,18 @@ async function startServer(): Promise<void> {
     res.setHeader('X-Frame-Options', 'DENY');
     next();
   });
-  if (process.env.CAMPAIGNS_PILOT_ENABLED === '1') {
+  const pilotMode = process.env.CAMPAIGNS_PILOT_ENABLED;
+  if (pilotMode === 'archive' || pilotMode === '1') {
     const { mountCampaignPilot, PilotRegister } = await import('./server/campaignPilot.ts');
     const pilot = new PilotRegister(config.dataDir);
-    mountCampaignPilot(app, pilot);
+    if (pilotMode === 'archive') {
+      // Old forms and bookmarks receive a terminal response before any body parser runs.
+      app.all('/api/campaigns/pilot', (_req, res) => {
+        res.set('Cache-Control', 'no-store').sendStatus(410);
+      });
+    } else {
+      mountCampaignPilot(app, pilot);
+    }
     setInterval(() => {
       try {
         pilot.purge();

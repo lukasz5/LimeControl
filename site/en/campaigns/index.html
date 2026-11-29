@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=3" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=4" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -102,8 +102,8 @@
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
         <p class="campaigns-kicker">LimeControl Campaigns · For municipalities and NGOs</p>
-        <h1>Put survey results alongside campaign activities and costs</h1>
-        <p class="campaigns-lead">Start planning in LimeSurvey before you have a survey. During and after the campaign, use one report to see what residents know, how often they use the service and what the activities cost.</p>
+        <h1>Plan a community campaign and see what changed</h1>
+        <p class="campaigns-lead">The plugin adds a calendar, tasks and a budget to LimeSurvey. Start your campaign before you have a survey. Later, compare survey responses, visits to your service and activity costs in one report.</p>
         <div class="campaigns-actions">
           <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Download the plugin 0.2.0 (ZIP)</a>
           <a href="#report" class="campaigns-inline">View the three-stage report</a>
@@ -117,9 +117,10 @@
       </figure>
     </div></header>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
-      <h2 id="workflow-title">From the first task to campaign evaluation</h2>
+      <h2 id="workflow-title">How does the plugin help with day-to-day work?</h2>
+      <p>A charity offering free advice can check whether more respondents know its opening hours after a publicity campaign and how many consultations it delivers per day open.</p>
+      <ul class="campaigns-steps"><li><h3>See who is responsible and what is due</h3><p>Create a campaign, schedule events and assign tasks and deadlines. Record the planned cost of each activity and add the actual amount when it is known.</p></li><li><h3>Track changes in service use</h3><p>Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.</p></li><li><h3>Review costs and decide what to repeat</h3><p>Compare each result with the baseline. Review activities, spending and costs still to be confirmed. Record your decision, print the report or export the aggregate figures to CSV.</p></li></ul>
       <p>Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19 and 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Release on GitHub</a></p>
-      <ul class="campaigns-steps"><li><h3>Plan the work</h3><p>Create a campaign, schedule events and assign tasks and deadlines. Record the planned cost of each activity and add the actual amount when it is known.</p></li><li><h3>Connect the measurements</h3><p>Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.</p></li><li><h3>Decide what to do next</h3><p>Compare each result with the baseline. Review activities, spending and costs still to be confirmed. Record your decision, print the report or export the aggregate figures to CSV.</p></li></ul>
     </div></section>
     <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
@@ -137,29 +138,19 @@
         <h2 id="kit-title">Practice kit</h2>
         <p>Use two surveys and a weekly log to practise measuring service use before and after a campaign.</p>
         <ul><li>One-page PDF report</li><li>Two anonymous surveys to import into LimeSurvey (.lss)</li><li>Blank CSV log and nine weeks of sample entries</li><li>Guide to calculating the measures</li></ul>
-        <a class="btn btn-ghost" href="/en/campaigns/e-waste/e-waste-pilot-kit.zip" download>Download the kit (ZIP)</a>
+        <a class="btn btn-ghost" href="/en/campaigns/e-waste/e-waste-practice-kit.zip" download>Download the kit (ZIP)</a>
         <small>6 files in English</small>
-        <p><a href="#pilot">Apply for the pilot</a></p>
+        <p><a href="#start">Getting started</a></p>
       </aside>
     </div></section>
-    <section id="pilot" class="campaigns-section campaigns-pilot" aria-labelledby="pilot-title"><div class="container campaigns-application">
-      <div class="campaigns-brief"><h2 id="pilot-title">Apply for the pilot</h2><p>The pilot covers one campaign run by a municipality or NGO. We will discuss your goal, available data and reporting date. We will agree on the scope and fee with you before starting.</p></div>
-      <form action="/api/campaigns/pilot" method="post" class="campaigns-form" aria-labelledby="pilot-title">
-        <input type="hidden" name="lang" value="en">
-        <div hidden><input aria-label="Website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="campaigns-field"><label for="campaign-kind">Organisation type</label>
-          <select class="select" id="campaign-kind" name="organisationType" required>
-            <option value="">Select a type</option><option value="gmina">Municipality or municipal agency</option><option value="ngo">Non-governmental organisation</option>
-          </select>
-        </div>
-        <div class="campaigns-field"><label for="campaign-org">Organisation name</label><input class="input" id="campaign-org" name="organisation" type="text" minlength="2" maxlength="160" autocomplete="organization" required></div>
-        <div class="campaigns-field"><label for="campaign-email">Contact email address</label><input class="input" id="campaign-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
-        <div class="campaigns-field"><label for="campaign-goal">What do you want to achieve or find out?</label><p class="campaigns-hint" id="campaign-hint">Tell us the campaign goal and the decision the report should inform. Share only information about the project.</p>
-          <textarea class="textarea" id="campaign-goal" name="description" minlength="10" maxlength="2000" rows="4" aria-describedby="campaign-hint" required></textarea>
-        </div>
-        <p class="campaigns-privacy">We will use these details to handle your application and contact you about the pilot. <a href="/en/privacy.html#campaigns">Application privacy details</a></p>
-        <button type="submit" class="btn btn-primary">Submit application</button>
-      </form>
+    <section id="start" class="campaigns-section campaigns-start" aria-labelledby="start-title"><div class="container" id="pilot">
+      <h2 id="start-title">Create your first campaign</h2>
+      <p>Upload the ZIP through the LimeSurvey plugin manager and activate LimeControl Campaigns. Open the planner from the administration menu and enter your campaign goal. You can add an event, a deadline and a planned cost straight away.</p>
+      <p>To try out the measurements first, unzip the practice kit. Its guide explains how to import the surveys and use the sample CSV log.</p>
+      <div class="campaigns-actions">
+        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Download the plugin 0.2.0 (ZIP)</a>
+        <a href="/en/campaigns/e-waste/e-waste-practice-kit.zip" download class="campaigns-inline">Download the practice kit</a>
+      </div>
     </div></section>
   </main>
 

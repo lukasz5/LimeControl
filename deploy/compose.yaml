@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
     init: true
     environment:
-      CAMPAIGNS_PILOT_ENABLED: "1"
+      CAMPAIGNS_PILOT_ENABLED: "archive"
     read_only: true
     tmpfs:
       - /tmp

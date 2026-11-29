@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=3" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=4" />
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -102,8 +102,8 @@
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
         <p class="campaigns-kicker">LimeControl Campaigns · Dla gmin i organizacji pozarządowych</p>
-        <h1>Zestaw wyniki ankiet z działaniami i kosztami kampanii</h1>
-        <p class="campaigns-lead">Zaplanuj kampanię w LimeSurvey, zanim powstanie pierwsza ankieta. W trakcie kampanii i po jej zakończeniu sprawdzisz w jednym raporcie, co wiedzą mieszkańcy, jak korzystają z usługi i ile kosztowały działania.</p>
+        <h1>Zaplanuj kampanię społeczną i sprawdź, co się zmieniło</h1>
+        <p class="campaigns-lead">Wtyczka dodaje do LimeSurvey kalendarz, zadania i budżet. Kampanię zaczniesz bez ankiety. Później w jednym raporcie porównasz odpowiedzi uczestników, liczbę wizyt w placówce i koszty działań.</p>
         <div class="campaigns-actions">
           <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Pobierz wtyczkę 0.2.0 (ZIP)</a>
           <a href="#report" class="campaigns-inline">Zobacz raport z trzech etapów</a>
@@ -117,9 +117,10 @@
       </figure>
     </div></header>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
-      <h2 id="workflow-title">Od pierwszego zadania do oceny kampanii</h2>
+      <h2 id="workflow-title">Co ułatwia wtyczka w codziennej pracy?</h2>
+      <p>Fundacja prowadząca bezpłatne porady może sprawdzić, czy po akcji informacyjnej więcej badanych zna godziny dyżurów i ile konsultacji przypada na dzień otwarcia.</p>
+      <ul class="campaigns-steps"><li><h3>Sprawdź, kto za co odpowiada i na kiedy</h3><p>Załóż kampanię, wpisz wydarzenia do kalendarza, przydziel zadania i określ terminy. Przy każdym działaniu zapisz koszt planowany, a po rozliczeniu rzeczywisty.</p></li><li><h3>Sprawdź, jak zmienia się korzystanie z usługi</h3><p>Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.</p></li><li><h3>Rozlicz koszty i zdecyduj, co powtórzyć</h3><p>Porównaj kolejne wyniki z pomiarem początkowym. Sprawdź działania, wydatki i nierozliczone pozycje. Zapisz wniosek, wydrukuj raport lub pobierz zbiorcze wyniki w CSV.</p></li></ul>
       <p>Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19 i 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Opis wydania na GitHubie</a></p>
-      <ul class="campaigns-steps"><li><h3>Zaplanuj działania</h3><p>Załóż kampanię, wpisz wydarzenia do kalendarza, przydziel zadania i określ terminy. Przy każdym działaniu zapisz koszt planowany, a po rozliczeniu rzeczywisty.</p></li><li><h3>Podłącz pomiary</h3><p>Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.</p></li><li><h3>Podejmij decyzję</h3><p>Porównaj kolejne wyniki z pomiarem początkowym. Sprawdź działania, wydatki i nierozliczone pozycje. Zapisz wniosek, wydrukuj raport lub pobierz zbiorcze wyniki w CSV.</p></li></ul>
     </div></section>
     <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
@@ -137,29 +138,19 @@
         <h2 id="kit-title">Pakiet ćwiczeniowy</h2>
         <p>Dwie ankiety i tygodniowy rejestr do przećwiczenia pomiaru przed kampanią i po niej.</p>
         <ul><li>Jednostronicowy raport PDF</li><li>Dwie anonimowe ankiety do importu w LimeSurvey (.lss)</li><li>Pusty rejestr CSV i przykład z dziewięciu tygodni</li><li>Instrukcja obliczania wskaźników</li></ul>
-        <a class="btn btn-ghost" href="/campaigns/elektroodpady/pakiet-elektroodpady.zip" download>Pobierz pakiet (ZIP)</a>
+        <a class="btn btn-ghost" href="/campaigns/elektroodpady/elektroodpady-cwiczenie.zip" download>Pobierz pakiet (ZIP)</a>
         <small>6 plików w języku polskim</small>
-        <p><a href="#pilot">Zgłoszenie do pilotażu</a></p>
+        <p><a href="#start">Jak zacząć?</a></p>
       </aside>
     </div></section>
-    <section id="pilot" class="campaigns-section campaigns-pilot" aria-labelledby="pilot-title"><div class="container campaigns-application">
-      <div class="campaigns-brief"><h2 id="pilot-title">Zgłoszenie do pilotażu</h2><p>Pilotaż obejmuje jedną kampanię gminy lub NGO. Po zgłoszeniu omówimy cel, dostępne dane i termin raportu. Zakres prac i cenę uzgodnimy przed rozpoczęciem.</p></div>
-      <form action="/api/campaigns/pilot" method="post" class="campaigns-form" aria-labelledby="pilot-title">
-        <input type="hidden" name="lang" value="pl">
-        <div hidden><input aria-label="Website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="campaigns-field"><label for="campaign-kind">Rodzaj organizacji</label>
-          <select class="select" id="campaign-kind" name="organisationType" required>
-            <option value="">Wybierz rodzaj</option><option value="gmina">Gmina lub jednostka gminna</option><option value="ngo">Organizacja pozarządowa</option>
-          </select>
-        </div>
-        <div class="campaigns-field"><label for="campaign-org">Nazwa organizacji</label><input class="input" id="campaign-org" name="organisation" type="text" minlength="2" maxlength="160" autocomplete="organization" required></div>
-        <div class="campaigns-field"><label for="campaign-email">Kontaktowy adres e-mail</label><input class="input" id="campaign-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
-        <div class="campaigns-field"><label for="campaign-goal">Co chcecie osiągnąć lub sprawdzić?</label><p class="campaigns-hint" id="campaign-hint">W opisie wystarczą cel kampanii i decyzja, w której ma pomóc raport. Podaj wyłącznie informacje o projekcie.</p>
-          <textarea class="textarea" id="campaign-goal" name="description" minlength="10" maxlength="2000" rows="4" aria-describedby="campaign-hint" required></textarea>
-        </div>
-        <p class="campaigns-privacy">Dane wykorzystamy do obsługi zgłoszenia i kontaktu w sprawie pilotażu. <a href="/prywatnosc.html#campaigns">Prywatność zgłoszeń</a></p>
-        <button type="submit" class="btn btn-primary">Wyślij zgłoszenie</button>
-      </form>
+    <section id="start" class="campaigns-section campaigns-start" aria-labelledby="start-title"><div class="container" id="pilot">
+      <h2 id="start-title">Utwórz pierwszą kampanię</h2>
+      <p>W menedżerze wtyczek LimeSurvey wgraj ZIP i aktywuj LimeControl Campaigns. Następnie otwórz planer z menu administracyjnego i wpisz cel kampanii. Możesz od razu dodać wydarzenie, termin i planowany koszt.</p>
+      <p>Chcesz najpierw wypróbować pomiar? Rozpakuj pakiet ćwiczeniowy. Dołączona instrukcja pokazuje, jak zaimportować ankiety i użyć przykładowego rejestru CSV.</p>
+      <div class="campaigns-actions">
+        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Pobierz wtyczkę 0.2.0 (ZIP)</a>
+        <a href="/campaigns/elektroodpady/elektroodpady-cwiczenie.zip" download class="campaigns-inline">Pobierz pakiet ćwiczeniowy</a>
+      </div>
     </div></section>
   </main>
 
