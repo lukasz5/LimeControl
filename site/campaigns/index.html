@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>LimeControl Campaigns – pilotaż ewaluacji kampanii społecznych</title>
-  <meta name="description" content="Zgłoś gminę lub NGO do pilotażu. Zobacz raport z przykładowej zbiórki elektroodpadów, pobierz dwie ankiety LimeSurvey i wzór rejestru CSV." />
+  <title>LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej</title>
+  <meta name="description" content="Zestaw odpowiedzi z LimeSurvey z wykonanymi działaniami, wydatkami i danymi z terenu. Pobierz pakiet pomiarowy i poznaj plan wtyczki dla gmin i NGO." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/campaigns/" />
@@ -17,8 +17,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/campaigns/" />
-  <meta property="og:title" content="LimeControl Campaigns – pilotaż ewaluacji kampanii społecznych" />
-  <meta property="og:description" content="Zgłoś gminę lub NGO do pilotażu. Zobacz raport z przykładowej zbiórki elektroodpadów, pobierz dwie ankiety LimeSurvey i wzór rejestru CSV." />
+  <meta property="og:title" content="LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej" />
+  <meta property="og:description" content="Zestaw odpowiedzi z LimeSurvey z wykonanymi działaniami, wydatkami i danymi z terenu. Pobierz pakiet pomiarowy i poznaj plan wtyczki dla gmin i NGO." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/pl.png?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=1" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=2" />
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -101,12 +101,12 @@
 <main class="campaigns" id="main">
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
-        <p class="campaigns-kicker">Pilotaż dla gmin i organizacji pozarządowych</p>
-        <h1>LimeControl <span>Campaigns</span></h1>
-        <p class="campaigns-lead">Czy warto powtórzyć kampanię społeczną? W pilotażu wybierzemy z Twoim zespołem wskaźnik, zbierzemy dane przed akcją i po niej oraz zestawimy wynik z działaniami i budżetem.</p>
+        <p class="campaigns-kicker">LimeControl Campaigns · Pilotaż dla gmin i organizacji pozarządowych</p>
+        <h1>Zestaw wyniki ankiet z działaniami i kosztami kampanii</h1>
+        <p class="campaigns-lead">W LimeSurvey zbierasz odpowiedzi i sprawdzasz statystyki ankiety. Z pakietem Campaigns zestawisz dwa pomiary z danymi o korzystaniu z usługi i wydatkami. W projektowanej wtyczce poprowadzisz też kalendarz, zadania i budżet tej samej kampanii.</p>
         <div class="campaigns-actions">
           <a href="#pilot" class="btn btn-primary">Zgłoś kampanię do pilotażu</a>
-          <a href="#pakiet" class="campaigns-inline">Zobacz pakiet</a>
+          <a href="#plugin" class="campaigns-inline">Co wniesie wtyczka?</a>
         </div>
       </div>
       <figure class="campaigns-paper">
@@ -116,6 +116,11 @@
         </a>
       </figure>
     </div></header>
+    <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
+      <h2 id="workflow-title">Co będzie można zrobić we wtyczce do LimeSurvey?</h2>
+      <p>Dziś możesz pobrać dwie ankiety, rejestr CSV, instrukcję i przykładowy raport. W pilotażu chcemy przenieść tę pracę do jednego panelu kampanii w LimeSurvey. <a href="#pakiet">Zobacz pakiet pilotażowy</a></p>
+      <ul class="campaigns-steps"><li><h3>Założyć kampanię przed pierwszą ankietą</h3><p>Koordynator określi cel, wpisze działania do kalendarza i przydzieli partnerom zadania, terminy oraz budżet.</p></li><li><h3>Dołączyć pomiar do tej samej kampanii</h3><p>Zespół podłączy ankiety sprzed akcji i po niej oraz wczyta tygodniowe dane z placówek. Każdy wskaźnik będzie miał źródło, wartość początkową i cel.</p></li><li><h3>Rozliczyć działania i zapisać decyzję</h3><p>Kierownik porówna plan z wykonaniem, wydatki z budżetem i wyniki z celem. W raporcie zapisze, co powtórzyć lub zmienić w kolejnej kampanii.</p></li></ul>
+    </div></section>
     <section id="pakiet" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
         <p class="campaigns-kicker">Przykład na danych fikcyjnych</p>
@@ -125,7 +130,7 @@
           <thead><tr><th scope="col">Wskaźnik</th><th scope="col">Przed akcją</th><th scope="col">Po akcji</th></tr></thead>
           <tbody><tr><th scope="row">Przyjęcia elektroodpadów na dzień otwarcia</th><td>2,0</td><td>2,6</td></tr><tr><th scope="row">Osoby, które podały adres i godziny</th><td>42 ze 100</td><td>55 ze 100</td></tr></tbody>
         </table>
-        <p>Na działania wydano 2 280 zł z zaplanowanych 2 400 zł.</p><p class="campaigns-note">W dwóch niezależnych ankietach pytano o to samo. Średnie obliczono z wpisów operatora za 12 dni otwarcia przed akcją i 15 po niej. Na zmianę mogła wpłynąć także pora roku lub inna zbiórka.</p>
+        <p>Na działania wydano 2 280 zł z zaplanowanych 2 400 zł.</p><p>Co z tego wynika? Punkt przekroczył cel 2,5 przyjęcia dziennie. Adres i godziny znało 55% badanych przy celu 60%. Gmina ma więc powód, by powtórzyć tę informację w kolejnym komunikacie.</p><p class="campaigns-note">W dwóch niezależnych ankietach pytano o to samo. Średnie obliczono z wpisów operatora za 12 dni otwarcia przed akcją i 15 po niej. Na zmianę mogła wpłynąć także pora roku lub inna zbiórka.</p>
       </div>
       <aside class="campaigns-kit" aria-labelledby="kit-title">
         <h2 id="kit-title">Pakiet do pobrania</h2>
