@@ -568,10 +568,10 @@ const S = {
   },
 };
 
-const pilot = {
-  pl: ['Pilotaż dla gmin i NGO', 'Zestaw wyniki ankiet przed kampanią i po niej z danymi o korzystaniu z usługi. W tym samym raporcie pokaż działania i wydatki.', 'Pobierz pakiet lub zgłoś kampanię do pilotażu'],
-  en: ['Pilot for municipalities and NGOs', 'Bring before-and-after survey results, service use, campaign activities and spending together in one report.', 'Get the kit or apply for the pilot'],
-  de: ['Pilotprojekt für Kommunen und NGOs', 'Vergleichen Sie Umfrageergebnisse und Nutzung des Angebots vor und nach der Kampagne. Der Musterbericht zeigt dazu die Maßnahmen und Ausgaben.', 'Materialpaket herunterladen oder zum Pilotprojekt anmelden'],
+const campaignsTile = {
+  pl: ['Wtyczka dla gmin i NGO', 'Zaplanuj działania i budżet. Porównaj wyniki ankiet i dane z placówek przed kampanią, w trakcie i po jej zakończeniu.', 'Pobierz wtyczkę i zobacz przykładowy raport'],
+  en: ['Plugin for municipalities and NGOs', 'Plan activities and costs. Compare survey results and service records before, during and after your campaign.', 'Download the plugin and view the sample report'],
+  de: ['Plugin für Kommunen und NGOs', 'Planen Sie Maßnahmen und Kosten. Vergleichen Sie Befragungsergebnisse und Nutzungszahlen vor, während und nach Ihrer Kampagne.', 'Plugin herunterladen und Beispielbericht ansehen'],
 };
 
 export function renderPluginsPage(lang) {
@@ -634,10 +634,10 @@ export function renderPluginsPage(lang) {
 
     <aside class="container" aria-labelledby="campaigns-title">
       <a class="card pcard pcard-product" href="${ROUTES.campaigns[lang]}" aria-labelledby="campaigns-title">
-        <span class="status">${pilot[lang][0]}</span>
+        <span class="status">${campaignsTile[lang][0]}</span>
         <h2 class="card-title" id="campaigns-title">LimeControl Campaigns</h2>
-        <p>${pilot[lang][1]}</p>
-        <strong class="pcard-foot">${pilot[lang][2]}</strong>
+        <p>${campaignsTile[lang][1]}</p>
+        <strong class="pcard-foot">${campaignsTile[lang][2]}</strong>
       </a>
     </aside>
 

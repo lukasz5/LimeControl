@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej</title>
-  <meta name="description" content="Zestaw odpowiedzi z LimeSurvey z wykonanymi działaniami, wydatkami i danymi z terenu. Pobierz pakiet pomiarowy i poznaj plan wtyczki dla gmin i NGO." />
+  <meta name="description" content="Pobierz wtyczkę LimeControl Campaigns do LimeSurvey i zobacz przykładowy raport gminy. Porównaj trzy etapy kampanii, korzystanie z usługi, działania i wydatki." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/campaigns/" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/campaigns/" />
   <meta property="og:title" content="LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej" />
-  <meta property="og:description" content="Zestaw odpowiedzi z LimeSurvey z wykonanymi działaniami, wydatkami i danymi z terenu. Pobierz pakiet pomiarowy i poznaj plan wtyczki dla gmin i NGO." />
+  <meta property="og:description" content="Pobierz wtyczkę LimeControl Campaigns do LimeSurvey i zobacz przykładowy raport gminy. Porównaj trzy etapy kampanii, korzystanie z usługi, działania i wydatki." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/pl.png?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=2" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -101,43 +101,45 @@
 <main class="campaigns" id="main">
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
-        <p class="campaigns-kicker">LimeControl Campaigns · Pilotaż dla gmin i organizacji pozarządowych</p>
+        <p class="campaigns-kicker">LimeControl Campaigns · Dla gmin i organizacji pozarządowych</p>
         <h1>Zestaw wyniki ankiet z działaniami i kosztami kampanii</h1>
-        <p class="campaigns-lead">W LimeSurvey zbierasz odpowiedzi i sprawdzasz statystyki ankiety. Z pakietem Campaigns zestawisz dwa pomiary z danymi o korzystaniu z usługi i wydatkami. W projektowanej wtyczce poprowadzisz też kalendarz, zadania i budżet tej samej kampanii.</p>
+        <p class="campaigns-lead">Zaplanuj kampanię w LimeSurvey, zanim powstanie pierwsza ankieta. W trakcie kampanii i po jej zakończeniu sprawdzisz w jednym raporcie, co wiedzą mieszkańcy, jak korzystają z usługi i ile kosztowały działania.</p>
         <div class="campaigns-actions">
-          <a href="#pilot" class="btn btn-primary">Zgłoś kampanię do pilotażu</a>
-          <a href="#plugin" class="campaigns-inline">Co wniesie wtyczka?</a>
+          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Pobierz wtyczkę 0.2.0 (ZIP)</a>
+          <a href="#report" class="campaigns-inline">Zobacz raport z trzech etapów</a>
         </div>
       </div>
       <figure class="campaigns-paper">
-        <a href="/campaigns/elektroodpady/raport.pdf" hreflang="pl" type="application/pdf">
-          <div class="campaigns-sheet"><img src="/campaigns/elektroodpady/raport.webp" alt="Podgląd jednostronicowego raportu o gminnej zbiórce elektroodpadów z przykładowymi wynikami i budżetem." width="595" height="842" fetchpriority="high"></div>
-          <div class="campaigns-paper-caption"><strong>Przykładowy raport gminny</strong><span>Otwórz PDF</span></div>
+        <a href="/campaigns/elektroodpady/raport-0.2.0.pdf" hreflang="pl" type="application/pdf">
+          <div class="campaigns-sheet"><img src="/campaigns/elektroodpady/raport-0.2.0.webp" alt="Raport gminy z trzema pomiarami znajomości punktu zbiórki, liczbą przyjęć i kosztami działań." width="595" height="842" fetchpriority="high"></div>
+          <div class="campaigns-paper-caption"><strong>Raport z trzech etapów kampanii</strong><span>Otwórz PDF</span></div>
         </a>
       </figure>
     </div></header>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
-      <h2 id="workflow-title">Co będzie można zrobić we wtyczce do LimeSurvey?</h2>
-      <p>Dziś możesz pobrać dwie ankiety, rejestr CSV, instrukcję i przykładowy raport. W pilotażu chcemy przenieść tę pracę do jednego panelu kampanii w LimeSurvey. <a href="#pakiet">Zobacz pakiet pilotażowy</a></p>
-      <ul class="campaigns-steps"><li><h3>Założyć kampanię przed pierwszą ankietą</h3><p>Koordynator określi cel, wpisze działania do kalendarza i przydzieli partnerom zadania, terminy oraz budżet.</p></li><li><h3>Dołączyć pomiar do tej samej kampanii</h3><p>Zespół podłączy ankiety sprzed akcji i po niej oraz wczyta tygodniowe dane z placówek. Każdy wskaźnik będzie miał źródło, wartość początkową i cel.</p></li><li><h3>Rozliczyć działania i zapisać decyzję</h3><p>Kierownik porówna plan z wykonaniem, wydatki z budżetem i wyniki z celem. W raporcie zapisze, co powtórzyć lub zmienić w kolejnej kampanii.</p></li></ul>
+      <h2 id="workflow-title">Od pierwszego zadania do oceny kampanii</h2>
+      <p>Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19 i 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Opis wydania na GitHubie</a></p>
+      <ul class="campaigns-steps"><li><h3>Zaplanuj działania</h3><p>Załóż kampanię, wpisz wydarzenia do kalendarza, przydziel zadania i określ terminy. Przy każdym działaniu zapisz koszt planowany, a po rozliczeniu rzeczywisty.</p></li><li><h3>Podłącz pomiary</h3><p>Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.</p></li><li><h3>Podejmij decyzję</h3><p>Porównaj kolejne wyniki z pomiarem początkowym. Sprawdź działania, wydatki i nierozliczone pozycje. Zapisz wniosek, wydrukuj raport lub pobierz zbiorcze wyniki w CSV.</p></li></ul>
     </div></section>
-    <section id="pakiet" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
+    <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
         <p class="campaigns-kicker">Przykład na danych fikcyjnych</p>
-        <h2 id="case-title">Zbiórka elektroodpadów w gminie</h2>
-        <p>Po czterech dyżurach informacyjnych i dwóch komunikatach gmina sprawdza, czy mieszkańcy znają adres i godziny otwarcia punktu zbiórki oraz jak często oddają sprzęt.</p>
-        <table class="campaigns-results" aria-labelledby="case-title">
-          <thead><tr><th scope="col">Wskaźnik</th><th scope="col">Przed akcją</th><th scope="col">Po akcji</th></tr></thead>
-          <tbody><tr><th scope="row">Przyjęcia elektroodpadów na dzień otwarcia</th><td>2,0</td><td>2,6</td></tr><tr><th scope="row">Osoby, które podały adres i godziny</th><td>42 ze 100</td><td>55 ze 100</td></tr></tbody>
+        <h2 id="case-title">Gminna zbiórka elektroodpadów</h2>
+        <p>Gmina chce sprawdzić, czy mieszkańcy potrafią podać adres i godziny otwarcia punktu oraz czy częściej oddają tam zużyty sprzęt.</p>
+        <table class="table campaigns-results" aria-labelledby="case-title">
+          <thead><tr><th scope="col">Wskaźnik</th><th scope="col">Przed kampanią<small>Ex ante</small></th><th scope="col">W trakcie<small>Mid-term</small></th><th scope="col">Po kampanii<small>Ex post</small></th></tr></thead>
+          <tbody><tr><th scope="row">Znają adres i godziny</th><td>42%</td><td>50%</td><td>55%</td></tr><tr><th scope="row">Przyjęcia na dzień otwarcia</th><td>2,00<small>24 / 12</small></td><td>2,33<small>7 / 3</small></td><td>2,60<small>39 / 15</small></td></tr><tr><th scope="row">Pozycje w planerze</th><td>1</td><td>1</td><td>2</td></tr><tr><th scope="row">Koszt planowany (EUR)</th><td>40,00</td><td>20,50</td><td>120,00</td></tr><tr><th scope="row">Koszt rzeczywisty (EUR)</th><td>Do rozliczenia</td><td>0,00</td><td>109,00</td></tr></tbody>
         </table>
-        <p>Na działania wydano 2 280 zł z zaplanowanych 2 400 zł.</p><p>Co z tego wynika? Punkt przekroczył cel 2,5 przyjęcia dziennie. Adres i godziny znało 55% badanych przy celu 60%. Gmina ma więc powód, by powtórzyć tę informację w kolejnym komunikacie.</p><p class="campaigns-note">W dwóch niezależnych ankietach pytano o to samo. Średnie obliczono z wpisów operatora za 12 dni otwarcia przed akcją i 15 po niej. Na zmianę mogła wpłynąć także pora roku lub inna zbiórka.</p>
+        <p>Po kampanii adres i godziny znało o 13 punktów procentowych więcej badanych, a na dzień otwarcia przypadało o 0,60 przyjęcia więcej niż na początku. Przed kolejną akcją warto sprawdzić, czy wzrost utrzymuje się w kolejnych tygodniach.</p><p class="campaigns-note">W każdej fali uwzględniono 100 ukończonych ankiet spełniających kryteria. W rejestrze przyjęcia podzielono przez liczbę dni otwarcia. Różnice między etapami mogą zależeć także od sezonu i innych zbiórek.</p>
+        <p><a href="/campaigns/elektroodpady/raport-0.2.0.pdf" type="application/pdf" hreflang="pl">Otwórz PDF · Raport z trzech etapów kampanii</a></p>
       </div>
-      <aside class="campaigns-kit" aria-labelledby="kit-title">
-        <h2 id="kit-title">Pakiet do pobrania</h2>
-        <p>Przećwicz przygotowanie raportu na tych samych danych.</p>
+      <aside id="pakiet" class="campaigns-kit" aria-labelledby="kit-title">
+        <h2 id="kit-title">Pakiet ćwiczeniowy</h2>
+        <p>Dwie ankiety i tygodniowy rejestr do przećwiczenia pomiaru przed kampanią i po niej.</p>
         <ul><li>Jednostronicowy raport PDF</li><li>Dwie anonimowe ankiety do importu w LimeSurvey (.lss)</li><li>Pusty rejestr CSV i przykład z dziewięciu tygodni</li><li>Instrukcja obliczania wskaźników</li></ul>
-        <a class="btn btn-primary" href="/campaigns/elektroodpady/pakiet-elektroodpady.zip" download>Pobierz pakiet (ZIP)</a>
+        <a class="btn btn-ghost" href="/campaigns/elektroodpady/pakiet-elektroodpady.zip" download>Pobierz pakiet (ZIP)</a>
         <small>6 plików w języku polskim</small>
+        <p><a href="#pilot">Zgłoszenie do pilotażu</a></p>
       </aside>
     </div></section>
     <section id="pilot" class="campaigns-section campaigns-pilot" aria-labelledby="pilot-title"><div class="container campaigns-application">

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>LimeControl Campaigns – Befragungen, Maßnahmen und Kampagnenkosten</title>
-  <meta name="description" content="Werten Sie Befragungen in LimeSurvey zusammen mit Nutzungszahlen, Maßnahmen und Ausgaben aus. Entdecken Sie das Pilotpaket und das geplante Plugin für Kommunen und NGOs." />
+  <meta name="description" content="Laden Sie LimeControl Campaigns für LimeSurvey herunter. Ein kommunaler Beispielbericht zeigt Befragungsergebnisse, Nutzung, Maßnahmen und Kosten in drei Phasen." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/de/campaigns/" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/de/campaigns/" />
   <meta property="og:title" content="LimeControl Campaigns – Befragungen, Maßnahmen und Kampagnenkosten" />
-  <meta property="og:description" content="Werten Sie Befragungen in LimeSurvey zusammen mit Nutzungszahlen, Maßnahmen und Ausgaben aus. Entdecken Sie das Pilotpaket und das geplante Plugin für Kommunen und NGOs." />
+  <meta property="og:description" content="Laden Sie LimeControl Campaigns für LimeSurvey herunter. Ein kommunaler Beispielbericht zeigt Befragungsergebnisse, Nutzung, Maßnahmen und Kosten in drei Phasen." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/de.png?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=2" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -101,43 +101,45 @@
 <main class="campaigns" id="main">
     <header class="campaigns-intro"><div class="container campaigns-cover">
       <div class="campaigns-introduction">
-        <p class="campaigns-kicker">LimeControl Campaigns · Pilotprojekt für Kommunen und NGOs</p>
-        <h1>Umfragen, Maßnahmen und Kosten gemeinsam auswerten</h1>
-        <p class="campaigns-lead">In LimeSurvey erheben Sie Antworten und werten Ihre Umfrage aus. Mit dem Campaigns-Paket vergleichen Sie zwei Befragungen und ziehen Nutzungszahlen und Ausgaben hinzu. Mit dem geplanten Plugin sollen Sie auch Termine, Aufgaben und Budget derselben Kampagne in LimeSurvey verwalten können.</p>
+        <p class="campaigns-kicker">LimeControl Campaigns · Für Kommunen und NGOs</p>
+        <h1>Befragungen, Maßnahmen und Kosten gemeinsam auswerten</h1>
+        <p class="campaigns-lead">Planen Sie Ihre Kampagne in LimeSurvey schon vor der ersten Befragung. Während und nach der Kampagne zeigt ein Bericht, was die Menschen vor Ort wissen, wie oft sie das Angebot nutzen und was die Maßnahmen kosten.</p>
         <div class="campaigns-actions">
-          <a href="#pilot" class="btn btn-primary">Kampagne zum Pilotprojekt anmelden</a>
-          <a href="#plugin" class="campaigns-inline">Zum geplanten Plugin</a>
+          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.2.0/LimeControlCampaigns-0.2.0.zip" class="btn btn-primary">Plugin herunterladen 0.2.0 (ZIP)</a>
+          <a href="#report" class="campaigns-inline">Bericht mit drei Phasen ansehen</a>
         </div>
       </div>
       <figure class="campaigns-paper">
-        <a href="/de/campaigns/elektroaltgeraete/bericht.pdf" hreflang="de" type="application/pdf">
-          <div class="campaigns-sheet"><img src="/de/campaigns/elektroaltgeraete/bericht.webp" alt="Einseitiger Bericht über die Abgabe von Elektroaltgeräten, die Bekanntheit des Wertstoffhofs und die Ausgaben der Kommune." width="595" height="842" fetchpriority="high"></div>
-          <div class="campaigns-paper-caption"><strong>Kommunaler Beispielbericht</strong><span>PDF öffnen</span></div>
+        <a href="/de/campaigns/elektroaltgeraete/bericht-0.2.0.pdf" hreflang="de" type="application/pdf">
+          <div class="campaigns-sheet"><img src="/de/campaigns/elektroaltgeraete/bericht-0.2.0.webp" alt="Kommunaler Bericht mit drei Erhebungen zur Bekanntheit der Sammelstelle, zur Zahl der Abgaben und zu den Kosten." width="595" height="842" fetchpriority="high"></div>
+          <div class="campaigns-paper-caption"><strong>Kampagnenbericht mit drei Phasen</strong><span>PDF öffnen</span></div>
         </a>
       </figure>
     </div></header>
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
-      <h2 id="workflow-title">Wie soll das Plugin LimeSurvey erweitern?</h2>
-      <p>Zwei Umfragen, eine CSV-Vorlage mit Beispieldaten, eine Anleitung und ein Beispielbericht stehen bereits zum Download. Im Pilotprojekt wollen wir diese Arbeit in einer gemeinsamen Kampagnenansicht in LimeSurvey zusammenführen. <a href="#pakiet">Pilotpaket ansehen</a></p>
-      <ul class="campaigns-steps"><li><h3>Die Kampagne vor der ersten Befragung planen</h3><p>Die Koordination soll das Ziel festlegen, Maßnahmen in den Kalender eintragen und den Partnern Aufgaben, Fristen und Budgets zuweisen können.</p></li><li><h3>Befragungen und Nutzungszahlen zusammenführen</h3><p>Das Team soll beide Befragungen mit derselben Kampagne verknüpfen und Wochenzahlen der Einrichtungen einlesen können. Jede Kennzahl erhält eine Datenquelle, einen Ausgangs- und einen Zielwert.</p></li><li><h3>Umsetzung prüfen und eine Entscheidung festhalten</h3><p>Die Projektleitung soll Maßnahmen, Ausgaben und Ergebnisse mit der Planung vergleichen können. Im Bericht hält sie fest, was sie bei der nächsten Kampagne wiederholen oder ändern will.</p></li></ul>
+      <h2 id="workflow-title">Von der ersten Aufgabe bis zur Auswertung</h2>
+      <p>Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19 und 7.11.0 getestet. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.2.0">Version auf GitHub</a></p>
+      <ul class="campaigns-steps"><li><h3>Maßnahmen planen</h3><p>Legen Sie eine Kampagne an, tragen Sie Termine ein und weisen Sie Aufgaben und Fristen zu. Erfassen Sie für jede Maßnahme die geplanten Kosten und später die tatsächlichen Ausgaben.</p></li><li><h3>Messungen verknüpfen</h3><p>Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.</p></li><li><h3>Die nächsten Schritte festlegen</h3><p>Vergleichen Sie die Messwerte mit dem Ausgangswert. Prüfen Sie Maßnahmen, Ausgaben und offene Abrechnungen. Halten Sie Ihre Entscheidung fest, drucken Sie den Bericht oder exportieren Sie die Kennzahlen als CSV.</p></li></ul>
     </div></section>
-    <section id="pakiet" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
+    <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
         <p class="campaigns-kicker">Beispiel mit fiktiven Daten</p>
-        <h2 id="case-title">Eine Kommune sammelt Elektroschrott</h2>
-        <p>Nach vier Infoterminen und zwei Mitteilungen prüft die Kommune, ob die Befragten Adresse und Öffnungszeiten der Sammelstelle kennen und wie oft dort Altgeräte abgegeben werden.</p>
-        <table class="campaigns-results" aria-labelledby="case-title">
-          <thead><tr><th scope="col">Kennzahl</th><th scope="col">Vorher</th><th scope="col">Nachher</th></tr></thead>
-          <tbody><tr><th scope="row">Abgaben von Altgeräten je Öffnungstag</th><td>2,0</td><td>2,6</td></tr><tr><th scope="row">Befragte mit richtiger Adresse und Öffnungszeit</th><td>42 von 100</td><td>55 von 100</td></tr></tbody>
+        <h2 id="case-title">Eine Kommune sammelt Elektroaltgeräte</h2>
+        <p>Die Kommune möchte wissen, ob die Befragten Adresse und Öffnungszeiten der Sammelstelle kennen und ob dort häufiger Altgeräte abgegeben werden.</p>
+        <table class="table campaigns-results" aria-labelledby="case-title">
+          <thead><tr><th scope="col">Kennzahl</th><th scope="col">Vorher<small>Ex ante</small></th><th scope="col">Im Verlauf<small>Mid-term</small></th><th scope="col">Nachher<small>Ex post</small></th></tr></thead>
+          <tbody><tr><th scope="row">Adresse und Öffnungszeiten bekannt</th><td>42 %</td><td>50 %</td><td>55 %</td></tr><tr><th scope="row">Abgaben je Öffnungstag</th><td>2,00<small>24 / 12</small></td><td>2,33<small>7 / 3</small></td><td>2,60<small>39 / 15</small></td></tr><tr><th scope="row">Einträge im Planer</th><td>1</td><td>1</td><td>2</td></tr><tr><th scope="row">Geplante Kosten (EUR)</th><td>40,00</td><td>20,50</td><td>120,00</td></tr><tr><th scope="row">Istkosten (EUR)</th><td>Noch offen</td><td>0,00</td><td>109,00</td></tr></tbody>
         </table>
-        <p>Von den geplanten 2.400 PLN wurden 2.280 PLN ausgegeben.</p><p>Was folgt daraus? Die Sammelstelle übertraf ihr Ziel von 2,5 Abgaben je Öffnungstag. Adresse und Öffnungszeiten kannten 55 % der Befragten, angestrebt waren 60 %. Die Gemeinde sollte beides in der nächsten Mitteilung erneut nennen.</p><p class="campaigns-note">Zwei unabhängige Gruppen beantworteten dieselben Fragen. Die Sammelstelle zählte die Abgaben an 12 Öffnungstagen vor und 15 nach der Aktion. Auch die Jahreszeit oder andere Sammlungen können den Unterschied beeinflusst haben.</p>
+        <p>Am Ende lag der Anteil der Befragten, die Adresse und Öffnungszeiten kannten, um 13 Prozentpunkte höher als zu Beginn. Pro Öffnungstag gab es 0,60 Abgaben mehr. Für die nächste Kampagne lohnt es sich zu prüfen, ob dieser Anstieg in den Folgewochen anhält.</p><p class="campaigns-note">Jede Erhebung umfasst 100 abgeschlossene Befragungen von Personen, die die Auswahlkriterien erfüllten. Für die Nutzungsrate wurden die Abgaben durch die Zahl der Öffnungstage geteilt. Auch Jahreszeit und andere Sammelaktionen können die Veränderung erklären.</p>
+        <p><a href="/de/campaigns/elektroaltgeraete/bericht-0.2.0.pdf" type="application/pdf" hreflang="de">PDF öffnen · Kampagnenbericht mit drei Phasen</a></p>
       </div>
-      <aside class="campaigns-kit" aria-labelledby="kit-title">
-        <h2 id="kit-title">Beispielpaket herunterladen</h2>
-        <p>Vollziehen Sie die Auswertung mit den Beispieldaten selbst nach.</p>
+      <aside id="pakiet" class="campaigns-kit" aria-labelledby="kit-title">
+        <h2 id="kit-title">Übungspaket</h2>
+        <p>Mit zwei Umfragen und einem Wochenprotokoll können Sie die Auswertung vor und nach einer Kampagne selbst erproben.</p>
         <ul><li>Einseitiger Bericht als PDF</li><li>Zwei anonyme Umfragen für den Import in LimeSurvey (.lss)</li><li>Leere CSV-Vorlage und Beispieldaten für neun Wochen</li><li>Anleitung zur Berechnung der Kennzahlen</li></ul>
-        <a class="btn btn-primary" href="/de/campaigns/elektroaltgeraete/pilotpaket-elektroaltgeraete.zip" download>Paket herunterladen (ZIP)</a>
+        <a class="btn btn-ghost" href="/de/campaigns/elektroaltgeraete/pilotpaket-elektroaltgeraete.zip" download>Paket herunterladen (ZIP)</a>
         <small>6 Dateien auf Deutsch</small>
+        <p><a href="#pilot">Zum Pilotprojekt anmelden</a></p>
       </aside>
     </div></section>
     <section id="pilot" class="campaigns-section campaigns-pilot" aria-labelledby="pilot-title"><div class="container campaigns-application">
