@@ -43,6 +43,20 @@ i wydanie — krok po kroku, razem z odpowiedziami do formularzy obu sklepów.
   `https://limecontrol.eu/…`) wymagają identyfikatora zespołu Apple i odcisku klucza podpisu Google
   Play — to kolejny krok.
 
+## Przypomnienia o terminach
+
+- **Włączanie:** przycisk „Przypomnienia o terminach” na liście ankiet (tylko w aplikacji mobilnej).
+  Przy pierwszym włączeniu system pyta o zgodę na powiadomienia; odmowa zostawia funkcję wyłączoną.
+- **Co i kiedy** (`src/services/surveyReminders.ts`, wtyczka `@capacitor/local-notifications`):
+  dobę przed `expires` i w chwili `startdate` aktywnych ankiet, najwyżej 20 najbliższych na instancję
+  (iOS przechowuje do 64 zaplanowanych powiadomień aplikacji). Daty LimeSurvey 7 są w UTC, starszych
+  wersji — w czasie urządzenia.
+- **Odświeżanie:** przypomnienia instancji są planowane od nowa przy każdym pobraniu listy ankiet;
+  usunięcie profilu albo wyłączenie funkcji kasuje zaplanowane powiadomienia.
+- **Dotknięcie** powiadomienia otwiera ankietę przez ten sam link `limecontrol://open?…&sid=…` co kod QR.
+- **Android:** bez `SCHEDULE_EXACT_ALARM` (usunięte w `AndroidManifest.xml`), więc system może opóźnić
+  powiadomienie o kilka minut. Ikona w pasku stanu: `res/drawable/ic_stat_limecontrol.xml`.
+
 Paczkę dla aplikacji mobilnej buduje `VITE_PLATFORM=native` — bez Firebase, bez service workera
 i bez czcionek pobieranych z internetu.
 
@@ -277,7 +291,7 @@ definicje w formularzu, zanim je potwierdzisz.
 |---|---|---|
 | App Store: App Privacy | **Data Not Collected** | Wydawca nie otrzymuje żadnych danych: brak kont, analityki i reklam. Aplikacja łączy się wyłącznie z serwerem podanym przez użytkownika. Hasło w pęku kluczy, obraz z aparatu i ostatnia lista ankiet nie opuszczają urządzenia, więc nie są „zbierane” w rozumieniu formularza. |
 | Google Play: Data safety | Nie zbiera i nie udostępnia danych | Jak wyżej. Dane logowania trafiają tylko do serwera użytkownika, na jego żądanie; wydawca nie ma do nich dostępu. |
-| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.3 opisuje aparat, biometrię i zapamiętaną listę. |
+| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.4 opisuje aparat, biometrię, zapamiętaną listę i przypomnienia. |
 | Szyfrowanie (App Store) | Brak własnej kryptografii | `ITSAppUsesNonExemptEncryption = false` w `Info.plist`; aplikacja używa wyłącznie HTTPS systemu. |
 | Klasyfikacja wiekowa | Najniższa (wszystkie odpowiedzi „nie”) | Brak treści wrażliwych, czatu, treści użytkowników, hazardu i przeglądarki. |
 | Grupa docelowa (Google Play) | 18 lat i więcej | Narzędzie zawodowe; nie jest kierowane do dzieci. |
@@ -285,7 +299,7 @@ definicje w formularzu, zanim je potwierdzisz.
 | Zakupy w aplikacji | Nie | Aplikacja jest bezpłatna; nie sprzedaje i nie odblokowuje niczego. |
 | Dostęp do aplikacji / konto demo | Wymaga logowania — podaj dane instancji demonstracyjnej | Tekst: [`store/review-notes.md`](store/review-notes.md). |
 | Kategoria | Biznes (dodatkowa: Produktywność) | — |
-| Uprawnienia (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC` (oraz dołączane przez biblioteki `USE_FINGERPRINT` i `ACCESS_NETWORK_STATE`) | Aparat tylko do skanowania kodu QR na żądanie (`android.hardware.camera` nie jest wymagany), biometria tylko do odblokowania zapisanego hasła. Brak dostępu do lokalizacji, kontaktów i plików. |
+| Uprawnienia (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (oraz dołączane przez biblioteki `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` i `WAKE_LOCK`) | Aparat tylko do skanowania kodu QR na żądanie (`android.hardware.camera` nie jest wymagany), biometria tylko do odblokowania zapisanego hasła, powiadomienia tylko dla włączonych przypomnień o terminach (`RECEIVE_BOOT_COMPLETED` przywraca je po restarcie telefonu). Brak dostępu do lokalizacji, kontaktów i plików. |
 | Uprawnienia (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription` | Teksty po polsku, angielsku i niemiecku w `App/<język>.lproj/InfoPlist.strings`. |
 
 ## Zasady sklepów uwzględnione w aplikacji

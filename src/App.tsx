@@ -21,6 +21,7 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 import { ScheduleView } from './components/ScheduleView';
 import { SurveysView } from './components/SurveysView';
 import { getBackend, type BackendUser } from './backend';
+import { LOCAL_USER } from './backend/profileStore';
 import {
   getSessionKey,
   getSiteSettings,
@@ -53,6 +54,7 @@ import { syncStatusBar } from './services/nativeBridge';
 import { findProfileForLink, type AppLink } from './services/appLinks';
 import { forgetPassword, isInvalidCredentialsError, readPassword, storePassword } from './services/secureCredentials';
 import { clearSurveySnapshot, loadSurveySnapshot, saveSurveySnapshot, type SurveySnapshot } from './services/surveyCache';
+import { clearReminders, remindersEnabled, setRemindersEnabled, syncReminders } from './services/surveyReminders';
 import { useAppLinks } from './hooks/useAppLinks';
 import { t, useLang } from './i18n';
 
@@ -93,8 +95,10 @@ function AppContent() {
   );
 
   const backend = getBackend();
-  const [authUser, setAuthUser] = useState<BackendUser | null>(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  // Tryb „na urządzeniu” nie ma logowania: użytkownik jest znany od razu, więc ekran logowania
+  // nie mignie przy starcie aplikacji mobilnej (onAuthChange poda go dopiero w mikrozadaniu).
+  const [authUser, setAuthUser] = useState<BackendUser | null>(() => (backend.mode === 'device' ? LOCAL_USER : null));
+  const [authLoading, setAuthLoading] = useState(() => backend.mode !== 'device');
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [tab, setTab] = useState<AppTab>('instances');
@@ -123,6 +127,8 @@ function AppContent() {
   const pendingSurveyRef = useRef<{ profileId: string; sid: number } | null>(null);
   const [focusSurveyId, setFocusSurveyId] = useState<number | null>(null);
   const [surveySnapshot, setSurveySnapshot] = useState<SurveySnapshot | null>(null);
+  /** Aplikacja mobilna: przypomnienia o terminach ankiet (powiadomienia lokalne). */
+  const [remindersOn, setRemindersOn] = useState(false);
   // Aplikacja mobilna: gdy klawiatura ekranowa jest otwarta, dolna nawigacja zasłaniałaby formularz.
   const typing = useTextEntryActive(isNativeApp());
   useAndroidBackButton(tab === 'surveys', () => setTab('surveys'));
@@ -231,6 +237,7 @@ function AppContent() {
 
   useEffect(() => {
     void loadSurveySnapshot().then(setSurveySnapshot);
+    void remindersEnabled().then(setRemindersOn);
   }, []);
 
   useAppLinks((link) => setIncomingLink(link));
@@ -347,7 +354,7 @@ function AppContent() {
     };
   }, [authUser, backend, notify]);
 
-  async function refreshSurveysForSession(session: ActiveSession) {
+  async function refreshSurveysForSession(session: ActiveSession, knownProfile?: InstanceProfile) {
     setLoadingSurveys(true);
     try {
       const list = await listSurveys(
@@ -360,6 +367,9 @@ function AppContent() {
       void saveSurveySnapshot(session.profileId, session.profileName, list).then((snapshot) => {
         if (snapshot) setSurveySnapshot(snapshot);
       });
+      // Świeżo dodany profil może jeszcze nie być w stanie `profiles` — wtedy podaje go wywołujący.
+      const profile = knownProfile ?? profiles.find((p) => p.id === session.profileId);
+      if (profile) void syncReminders(profile, list);
     } finally {
       setLoadingSurveys(false);
     }
@@ -455,7 +465,7 @@ function AppContent() {
           .catch(() => null);
       }
 
-      await refreshSurveysForSession(session);
+      await refreshSurveysForSession(session, profile);
       notify({
         type: 'success',
         title: t('Połączono z instancją LimeSurvey'),
@@ -516,11 +526,41 @@ function AppContent() {
     });
   }
 
+  async function handleToggleReminders() {
+    if (remindersOn) {
+      await setRemindersEnabled(false);
+      setRemindersOn(false);
+      notify({ type: 'info', title: t('Przypomnienia o terminach'), message: t('Przypomnienia o terminach ankiet są wyłączone.') });
+      return;
+    }
+    const permission = await setRemindersEnabled(true);
+    if (permission !== 'granted') {
+      notify({
+        type: 'error',
+        title: t('Przypomnienia o terminach'),
+        message:
+          permission === 'denied'
+            ? t('Brak zgody na powiadomienia. Włącz je dla LimeControl w ustawieniach systemu.')
+            : t('Powiadomienia nie są dostępne na tym urządzeniu.'),
+      });
+      return;
+    }
+    setRemindersOn(true);
+    const profile = activeSession ? profiles.find((p) => p.id === activeSession.profileId) : undefined;
+    const count = profile ? await syncReminders(profile, surveys) : 0;
+    notify({
+      type: 'success',
+      title: t('Przypomnienia o terminach'),
+      message: t('Przypomnienia włączone. Zaplanowane dla tej instancji: {0}.', count ?? 0),
+    });
+  }
+
   async function handleDeleteProfile(profileId: string) {
     if (!authUser) return;
     delete runtimePasswordsRef.current[profileId];
     await forgetPassword(profileId);
     await clearSurveySnapshot(profileId);
+    await clearReminders(profileId);
     if (surveySnapshot?.profileId === profileId) setSurveySnapshot(null);
     await backend.deleteInstance(authUser.uid, profileId);
     if (activeSession?.profileId === profileId) {
@@ -706,6 +746,8 @@ function AppContent() {
             onRefreshSurveys={async () => {
               if (activeSession) await refreshSurveysForSession(activeSession);
             }}
+            remindersOn={remindersOn}
+            onToggleReminders={isNativeApp() ? () => void handleToggleReminders() : undefined}
             onScheduleSurvey={(sid) => {
               setPreselectedSid(sid);
               setTab('schedule');

@@ -8,6 +8,13 @@ The survey themes and the survey templates carry their own version numbers, note
 
 ### Added
 
+**Mobile app (iOS and Android)**
+- Deadline reminders: an optional switch on the survey list schedules local notifications a day before a
+  survey expires and when it starts collecting responses, computed on the device from the survey dates
+  (`@capacitor/local-notifications`, at most 20 per instance). Tapping a reminder opens the survey. No push
+  service and no server are involved.
+- Privacy policy 1.4 (PL, EN, DE): deadline reminders in the mobile app.
+
 **Survey themes 1.2.0**
 - Eight themes with their own typefaces: Editorial (Literata), Civic (Brygada 1918 and Noto Sans), Product
   (Geist), Studio (Bricolage Grotesque and DM Sans), Logistics (Barlow Condensed and Barlow), Finance
@@ -28,6 +35,8 @@ The survey themes and the survey templates carry their own version numbers, note
 
 ### Fixed
 
+- Mobile app: the Google sign-in screen no longer flashes for a moment when the app starts without a
+  LimeControl server.
 - Survey themes: validation hints were near-black in dark themes, and the header accent stripe was hidden,
   both by high-specificity rules in Fruity TwentyThree.
 

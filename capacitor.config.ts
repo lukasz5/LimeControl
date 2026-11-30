@@ -23,6 +23,11 @@ const config: CapacitorConfig = {
     CapacitorHttp: {
       enabled: true,
     },
+    // Przypomnienia o terminach ankiet: jednobarwna ikona w pasku stanu Androida i kolor marki.
+    LocalNotifications: {
+      smallIcon: 'ic_stat_limecontrol',
+      iconColor: '#15803D',
+    },
   },
 };
 

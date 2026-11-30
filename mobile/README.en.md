@@ -43,6 +43,21 @@ releasing — step by step, including suggested answers to both stores' forms.
   (`https://limecontrol.eu/…` addresses) need the Apple team ID and the Google Play signing key
   fingerprint — that is the next step.
 
+## Deadline reminders
+
+- **Turning them on:** the "Deadline reminders" button on the survey list (mobile app only). The first
+  time, the system asks for permission to show notifications; if it is refused, the feature stays off.
+- **What and when** (`src/services/surveyReminders.ts`, the `@capacitor/local-notifications` plugin):
+  a day before `expires` and at `startdate` of active surveys, the 20 nearest per instance at most (iOS
+  keeps up to 64 scheduled notifications per app). LimeSurvey 7 dates are UTC, older versions use the
+  device time.
+- **Refreshing:** an instance's reminders are rescheduled every time its survey list is downloaded;
+  deleting the profile or turning the feature off cancels the scheduled notifications.
+- **Tapping** a notification opens the survey through the same `limecontrol://open?…&sid=…` link as the
+  QR code.
+- **Android:** no `SCHEDULE_EXACT_ALARM` (removed in `AndroidManifest.xml`), so the system may deliver a
+  notification a few minutes late. Status bar icon: `res/drawable/ic_stat_limecontrol.xml`.
+
 The mobile bundle is built with `VITE_PLATFORM=native` — without Firebase, without a service worker
 and without fonts loaded from the internet.
 
@@ -278,7 +293,7 @@ the definitions in each form before confirming them.
 |---|---|---|
 | App Store: App Privacy | **Data Not Collected** | The publisher receives no data: no accounts, analytics or ads. The app connects only to the server the user enters. The keychain password, the camera image and the last survey list never leave the device, so they are not “collected” as the form defines it. |
 | Google Play: Data safety | Collects and shares no data | As above. Sign-in details go only to the user's own server, at the user's request; the publisher has no access to them. |
-| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.3 covers the camera, biometrics and the saved list. |
+| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.4 covers the camera, biometrics, the saved list and reminders. |
 | Encryption (App Store) | No proprietary cryptography | `ITSAppUsesNonExemptEncryption = false` in `Info.plist`; the app only uses the system's HTTPS. |
 | Age rating | Lowest (every answer “no”) | No sensitive content, chat, user-generated content, gambling or web browser. |
 | Target audience (Google Play) | 18 and over | A professional tool; not directed at children. |
@@ -286,7 +301,7 @@ the definitions in each form before confirming them.
 | In-app purchases | No | The app is free; it sells and unlocks nothing. |
 | App access / demo account | Sign-in required — provide the demo instance details | Text: [`store/review-notes.md`](store/review-notes.md). |
 | Category | Business (secondary: Productivity) | — |
-| Permissions (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC` (plus `USE_FINGERPRINT` and `ACCESS_NETWORK_STATE` added by libraries) | The camera only scans a QR code on request (`android.hardware.camera` is not required); biometrics only unlock a saved password. No access to location, contacts or files. |
+| Permissions (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (plus `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK` added by libraries) | The camera only scans a QR code on request (`android.hardware.camera` is not required); biometrics only unlock a saved password; notifications only for deadline reminders the user turned on (`RECEIVE_BOOT_COMPLETED` restores them after a reboot). No access to location, contacts or files. |
 | Permissions (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription` | Texts in Polish, English and German in `App/<language>.lproj/InfoPlist.strings`. |
 
 ## Store rules reflected in the app
