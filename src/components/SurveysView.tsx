@@ -971,7 +971,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
               type="button"
               aria-pressed={remindersOn}
               onClick={onToggleReminders}
-              title={t('Powiadomienie dobę przed wygaśnięciem ankiety i w chwili rozpoczęcia zbierania odpowiedzi.')}
+              title={t('Powiadomienie dobę przed wygaśnięciem ankiety, w chwili rozpoczęcia zbierania odpowiedzi i 3 dni po zaproszeniu osób, które nie odpowiedziały.')}
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors ${remindersOn
                   ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
                   : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}

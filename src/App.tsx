@@ -124,7 +124,7 @@ function AppContent() {
   /** Prośba o połączenie z zapisanym profilem (z linku) — obsługuje ją widok instancji. */
   const [connectRequest, setConnectRequest] = useState<{ profileId: string; nonce: number } | null>(null);
   /** Ankieta do otwarcia po połączeniu (z linku). profileId '*' = dowolny, świeżo dodany profil. */
-  const pendingSurveyRef = useRef<{ profileId: string; sid: number } | null>(null);
+  const pendingSurveyRef = useRef<{ profileId: string; sid: number; view?: AppLink['view'] } | null>(null);
   const [focusSurveyId, setFocusSurveyId] = useState<number | null>(null);
   const [surveySnapshot, setSurveySnapshot] = useState<SurveySnapshot | null>(null);
   /** Aplikacja mobilna: przypomnienia o terminach ankiet (powiadomienia lokalne). */
@@ -242,6 +242,17 @@ function AppContent() {
 
   useAppLinks((link) => setIncomingLink(link));
 
+  /** Ankieta z linku (kod QR, powiadomienie): lista ankiet z podświetleniem albo jej lista uczestników. */
+  function openLinkedSurvey(sid: number, view?: AppLink['view']) {
+    if (view === 'participants') {
+      setPreselectedSid(sid);
+      setTab('participants');
+      return;
+    }
+    setFocusSurveyId(sid);
+    setTab('surveys');
+  }
+
   // Link z aplikacji lub z kodu QR: otwórz pasujący profil (i ankietę) albo wypełnij formularz nowej instancji.
   useEffect(() => {
     if (!incomingLink || !authUser || !profilesLoaded) return;
@@ -249,11 +260,10 @@ function AppContent() {
     setIncomingLink(null);
     const profile = findProfileForLink(profiles, link);
     if (profile && link.surveyId && activeSessionRef.current?.profileId === profile.id) {
-      setFocusSurveyId(link.surveyId);
-      setTab('surveys');
+      openLinkedSurvey(link.surveyId, link.view);
       return;
     }
-    pendingSurveyRef.current = link.surveyId ? { profileId: profile?.id ?? '*', sid: link.surveyId } : null;
+    pendingSurveyRef.current = link.surveyId ? { profileId: profile?.id ?? '*', sid: link.surveyId, view: link.view } : null;
     setTab('instances');
     if (profile) {
       setConnectRequest({ profileId: profile.id, nonce: Date.now() });
@@ -473,11 +483,12 @@ function AppContent() {
         dedupeKey: `connect:${session.profileId}`,
       });
       const pending = pendingSurveyRef.current;
-      if (pending && (pending.profileId === profile.id || pending.profileId === '*')) {
-        setFocusSurveyId(pending.sid);
-      }
       pendingSurveyRef.current = null;
-      setTab('surveys');
+      if (pending && (pending.profileId === profile.id || pending.profileId === '*')) {
+        openLinkedSurvey(pending.sid, pending.view);
+      } else {
+        setTab('surveys');
+      }
       return 'connected';
     } catch (err) {
       const isCors =
@@ -796,6 +807,8 @@ function AppContent() {
             surveys={surveys}
             preselectedSurveyId={preselectedSid}
             onGoToInstances={() => setTab('instances')}
+            activeProfile={activeProfile}
+            remindersOn={remindersOn}
           />
         )}
 

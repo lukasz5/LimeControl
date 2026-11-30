@@ -13,7 +13,11 @@ The survey themes and the survey templates carry their own version numbers, note
   survey expires and when it starts collecting responses, computed on the device from the survey dates
   (`@capacitor/local-notifications`, at most 20 per instance). Tapping a reminder opens the survey. No push
   service and no server are involved.
-- Privacy policy 1.4 (PL, EN, DE): deadline reminders in the mobile app.
+- Follow-up reminders: with reminders on, loading a survey's participant list schedules a notification
+  3 days after the last invitation or reminder to people who have not responded ("3 invited people have
+  not responded. Send a reminder."). It carries only the count and opens the participant list through a
+  new `view=participants` app link parameter. The participants view shows when it is due.
+- Privacy policy 1.4 (PL, EN, DE): deadline reminders in the mobile app. Version 1.5: follow-up reminders.
 
 **Survey themes 1.2.0**
 - Eight themes with their own typefaces: Editorial (Literata), Civic (Brygada 1918 and Noto Sans), Product

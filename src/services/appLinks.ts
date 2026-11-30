@@ -4,7 +4,8 @@ import type { InstanceProfile } from '../types/limesurvey';
  * Linki do aplikacji mobilnej: `limecontrol://open?server=…&user=…&name=…&plugin=…&sid=…`.
  *
  *  - Bez `sid` link wypełnia formularz nowej instancji (albo wskazuje istniejący profil).
- *  - Z `sid` aplikacja po połączeniu otwiera wskazaną ankietę.
+ *  - Z `sid` aplikacja po połączeniu otwiera wskazaną ankietę, a z `sid` i `view=participants` —
+ *    jej listę uczestników (przypomnienie o wysyłce).
  *
  * Link nigdy nie zawiera hasła — parametr `password` (i podobne) jest ignorowany, a adres serwera
  * z wpisanym loginem lub hasłem (`https://user:pass@…`) jest odrzucany. Ten sam link trafia do kodu QR,
@@ -21,7 +22,13 @@ export interface AppLink {
   name?: string;
   authPlugin?: string;
   surveyId?: number;
+  /** Ekran do otwarcia przy ankiecie (`view=participants`); domyślnie lista ankiet. */
+  view?: AppLinkView;
 }
+
+/** Ekrany, które link może wskazać — tylko z tej listy. */
+export type AppLinkView = 'participants';
+const VIEWS: readonly AppLinkView[] = ['participants'];
 
 const MAX = { server: 500, username: 120, name: 120, authPlugin: 80 };
 
@@ -78,18 +85,27 @@ export function parseAppLink(raw: string): AppLink | null {
   if (username) link.username = username;
   if (name) link.name = name;
   if (authPlugin && /^[A-Za-z0-9_]+$/.test(authPlugin)) link.authPlugin = authPlugin;
-  if (sid && sid > 0) link.surveyId = sid;
+  if (sid && sid > 0) {
+    link.surveyId = sid;
+    const view = (params.get('view') || '').toLowerCase() as AppLinkView;
+    if (VIEWS.includes(view)) link.view = view;
+  }
   return link;
 }
 
 /** Buduje link aplikacji do profilu (bez hasła), opcjonalnie do konkretnej ankiety. */
-export function buildAppLink(profile: Pick<InstanceProfile, 'rpcEndpoint' | 'username' | 'name' | 'authPlugin'>, surveyId?: number): string {
+export function buildAppLink(
+  profile: Pick<InstanceProfile, 'rpcEndpoint' | 'username' | 'name' | 'authPlugin'>,
+  surveyId?: number,
+  view?: AppLinkView
+): string {
   const params = new URLSearchParams();
   params.set('server', profile.rpcEndpoint);
   if (profile.username) params.set('user', profile.username);
   if (profile.name) params.set('name', profile.name);
   if (profile.authPlugin && profile.authPlugin !== 'Authdb') params.set('plugin', profile.authPlugin);
   if (surveyId) params.set('sid', String(surveyId));
+  if (surveyId && view) params.set('view', view);
   return `${APP_LINK_SCHEME}://open?${params.toString()}`;
 }
 

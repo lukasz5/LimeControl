@@ -97,3 +97,11 @@ test('profil: flaga hasła w pęku kluczy jest zachowywana tylko jako true', () 
   assert.equal('biometricPassword' in normalizeProfile(profile({ biometricPassword: false })), false);
   assert.equal('password' in normalizeProfile(profile({ password: 'tajne' })), false);
 });
+
+test('link do listy uczestników: tylko znane widoki i tylko przy ankiecie', () => {
+  const base = { rpcEndpoint: 'https://ls.example.com/index.php/admin/remotecontrol', username: 'a', name: 'X', authPlugin: 'Authdb' };
+  assert.equal(parseAppLink(buildAppLink(base, 42, 'participants'))?.view, 'participants');
+  assert.equal(parseAppLink(buildAppLink(base, undefined, 'participants'))?.view, undefined);
+  assert.equal(parseAppLink('limecontrol://open?server=https%3A%2F%2Fls.example.com&sid=42&view=admin')?.view, undefined);
+  assert.equal(parseAppLink('limecontrol://open?server=https%3A%2F%2Fls.example.com&view=participants')?.view, undefined);
+});

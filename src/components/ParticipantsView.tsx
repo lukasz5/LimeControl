@@ -23,20 +23,30 @@ import {
   summarizeMailResult,
   tokenAttributeNumbers,
 } from '../services/limeSurveyRpc';
+import { syncFollowUpReminder, type FollowUpPlan } from '../services/surveyReminders';
 import type {
   ActiveSession,
+  InstanceProfile,
   LimeSurveyItem,
   ParticipantItem,
   SurveySummary,
 } from '../types/limesurvey';
 import { EmailTemplateEditor } from './EmailTemplateEditor';
-import { t } from '../i18n';
+import { locale, t } from '../i18n';
+
+function formatWhen(date: Date): string {
+  return new Intl.DateTimeFormat(locale(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(date);
+}
 
 interface ParticipantsViewProps {
   activeSession: ActiveSession | null;
   surveys: LimeSurveyItem[];
   preselectedSurveyId: number | null;
   onGoToInstances: () => void;
+  /** Profil aktywnej instancji — do przypomnień o wysyłce (aplikacja mobilna). */
+  activeProfile?: InstanceProfile | null;
+  /** Czy przypomnienia (powiadomienia lokalne) są włączone. */
+  remindersOn?: boolean;
 }
 
 export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
@@ -44,6 +54,8 @@ export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
   surveys,
   preselectedSurveyId,
   onGoToInstances,
+  activeProfile,
+  remindersOn = false,
 }) => {
   const [selectedSid, setSelectedSid] = useState<string>(
     preselectedSurveyId ? String(preselectedSurveyId) : ''
@@ -65,6 +77,8 @@ export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
   const [templateFields, setTemplateFields] = useState<Array<{ number: number; label: string }>>([]);
   const [createTemplateFields, setCreateTemplateFields] = useState(true);
   const [subTab, setSubTab] = useState<'list' | 'email-template'>('list');
+  /** Zaplanowane przypomnienie o wysyłce dla wybranej ankiety (tylko gdy przypomnienia są włączone). */
+  const [followUp, setFollowUp] = useState<FollowUpPlan | null>(null);
 
   useEffect(() => {
     if (preselectedSurveyId) {
@@ -80,6 +94,16 @@ export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
    * wrócić później niż dla bieżącej — taka spóźniona odpowiedź nie może nadpisać widoku.
    */
   const loadSeq = useRef(0);
+
+  /** Planuje od nowa przypomnienie o wysyłce na podstawie świeżo wczytanej listy uczestników. */
+  function planFollowUpFor(sidNum: number, list: ParticipantItem[], seq: number) {
+    setFollowUp(null);
+    const survey = surveys.find((s) => Number(s.sid) === sidNum);
+    if (!remindersOn || !activeProfile || !survey || activeSession?.profileId !== activeProfile.id) return;
+    void syncFollowUpReminder(activeProfile, survey, list).then((plan) => {
+      if (seq === loadSeq.current) setFollowUp(plan);
+    });
+  }
 
   async function loadParticipantsData(sidNum: number) {
     if (!activeSession) return;
@@ -111,6 +135,7 @@ export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
       if (seq !== loadSeq.current) return;
       setParticipants(list);
       setSummary(sum);
+      planFollowUpFor(sidNum, list, seq);
     } catch (err) {
       if (seq !== loadSeq.current) return;
       const msg = err instanceof Error ? err.message : String(err);
@@ -121,6 +146,7 @@ export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
         setParticipants([]);
       } else if (isEmptyParticipantList(msg)) {
         setParticipants([]);
+        planFollowUpFor(sidNum, [], seq);
       } else {
         setError(msg);
       }
@@ -136,6 +162,7 @@ export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
     } else {
       loadSeq.current += 1; // unieważnia wczytywanie, które jeszcze trwa
       setParticipants([]);
+      setFollowUp(null);
       setSummary(null);
       setLoading(false);
     }
@@ -595,6 +622,14 @@ export const ParticipantsView: React.FC<ParticipantsViewProps> = ({
                   <span>{t('Przypomnij')}</span>
                 </button>
               </div>
+              {followUp?.reminder && (
+                <p className="flex items-start gap-1.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400" role="status">
+                  <BellRing className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <span>
+                    {t('Bez odpowiedzi: {0}. Powiadomienie o wysyłce przypomnień: {1}.', followUp.pending, formatWhen(followUp.reminder.at))}
+                  </span>
+                </p>
+              )}
               <button
                 type="button"
                 disabled={!selectedSid}

@@ -63,7 +63,9 @@ WHAT TO LOOK AT
   visible on the "Surveys" tab even before signing in again.
 - "Deadline reminders" button on the "Surveys" tab (optional): asks for notification permission and
   schedules local notifications a day before a survey expires and when it starts. In the demo
-  instance, set an expiry date on a survey and refresh the list to schedule one.
+  instance, set an expiry date on a survey and refresh the list to schedule one. With reminders on,
+  the "Participants" tab also schedules a follow-up notification 3 days after invitations to people
+  who have not responded; it shows only their number.
 
 NATIVE FUNCTIONALITY
 
