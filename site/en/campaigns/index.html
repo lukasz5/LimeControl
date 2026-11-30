@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>LimeControl Campaigns – surveys, activities and community campaign costs</title>
-  <meta name="description" content="Download LimeControl Campaigns 0.3.0 for LimeSurvey. Follow a municipal e-waste example to reuse a campaign plan and compare results and costs across two editions." />
+  <meta name="description" content="Download LimeControl Campaigns 0.4.0 for LimeSurvey. Explore three years of e-waste collection results, service use and costs in a sample PDF and CSV." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/en/campaigns/" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/en/campaigns/" />
   <meta property="og:title" content="LimeControl Campaigns – surveys, activities and community campaign costs" />
-  <meta property="og:description" content="Download LimeControl Campaigns 0.3.0 for LimeSurvey. Follow a municipal e-waste example to reuse a campaign plan and compare results and costs across two editions." />
+  <meta property="og:description" content="Download LimeControl Campaigns 0.4.0 for LimeSurvey. Explore three years of e-waste collection results, service use and costs in a sample PDF and CSV." />
   <meta property="og:image" content="https://limecontrol.eu/assets/og/en.png?v=10" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -62,7 +62,7 @@
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/campaigns.css?v=5" />
+  </script><link rel="stylesheet" href="/assets/campaigns.css?v=6" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -103,52 +103,44 @@
       <div class="campaigns-introduction">
         <p class="campaigns-kicker">LimeControl Campaigns · For municipalities and NGOs</p>
         <h1>Plan a community campaign and see what changed</h1>
-        <p class="campaigns-lead">The plugin adds a calendar, tasks and a budget to LimeSurvey. Start your campaign before you have a survey. When you run the campaign again, reuse the plan and compare survey results, visits to your service and costs across editions.</p>
+        <p class="campaigns-lead">The plugin adds a calendar, tasks and a budget to LimeSurvey. Start planning before you have a survey. When you run the campaign again, reuse the plan and compare survey results, service use and costs year by year.</p>
         <div class="campaigns-actions">
-          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.3.0/LimeControlCampaigns-0.3.0.zip" class="btn btn-primary">Download the plugin 0.3.0 (ZIP)</a>
-          <a href="#editions" class="campaigns-inline">See how to repeat a campaign</a>
+          <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.4.0/LimeControlCampaigns-0.4.0.zip" class="btn btn-primary">Download the plugin 0.4.0 (ZIP)</a>
+          <a href="#editions" class="campaigns-inline">Compare three annual collections</a>
         </div>
       </div>
       <figure class="campaigns-paper">
-        <a href="/en/campaigns/e-waste/report-0.3.0.pdf" hreflang="en" type="application/pdf">
-          <div class="campaigns-sheet"><img src="/en/campaigns/e-waste/report-0.3.0.webp" alt="Comparison of the 2026 and 2027 collections. The share of respondents who knew the address and hours rose from 55% to 60%." width="595" height="842" fetchpriority="high"></div>
-          <div class="campaigns-paper-caption"><strong>E-waste collections in 2026 and 2027</strong><span>Open PDF</span></div>
+        <a href="/en/campaigns/e-waste/edition-comparison-0.4.0.pdf" hreflang="en" type="application/pdf">
+          <div class="campaigns-sheet"><img src="/en/campaigns/e-waste/edition-comparison-0.4.0.webp" alt="Example comparison of three annual e-waste collections from 2026 to 2028." width="595" height="842" fetchpriority="high"></div>
+          <div class="campaigns-paper-caption"><strong>E-waste collections, 2026–2028</strong><span>Open PDF</span></div>
         </a>
       </figure>
     </div></header>
     <section id="editions" class="campaigns-section campaigns-editions" aria-labelledby="editions-title">
     <div class="container">
-      <h2 id="editions-title">How do you run the e-waste collection again next year?</h2>
-      <p>A municipality uses its 2026 campaign to plan the 2027 edition. The example uses fictional data.</p>
+      <h2 id="editions-title">Three years of municipal e-waste collection</h2>
+      <p>Did residents know where to take used equipment? How often did they use the collection point, and what did the municipality spend? This example compares the 2026, 2027 and 2028 campaigns using fictional data.</p>
+      <div class="campaigns-actions">
+        <a class="campaigns-inline" href="/en/campaigns/e-waste/edition-comparison-0.4.0.pdf" download hreflang="en" type="application/pdf">Download the three-edition comparison (PDF)</a>
+        <a class="campaigns-inline" href="/en/campaigns/e-waste/edition-comparison-0.4.0.csv" download hreflang="en" type="text/csv">Download the comparison data (CSV)</a>
+      </div>
       <div class="campaigns-editions-grid">
-        <div><ol class="campaigns-editions-steps">
-          <li><h3>Copy the plan</h3><p>Open the 2026 campaign and choose “Repeat or compare campaign”. Name the new edition “E-waste collection 2027”. It inherits the objective, events, tasks, assignees, planned costs and indicator definition.</p></li>
-          <li><h3>Shift the schedule</h3><p>The first date in the plan was 1 October 2026. Enter 1 October 2027 and choose “Create the next edition”. The ex post evaluation moves from 1 December 2026 to 1 December 2027.</p></li>
-          <li><h3>Add the 2027 records</h3><p>Every activity starts as planned. Link the 2027 survey on the ex post card, then import the weekly CSV log in the report. Enter actual costs, baselines, findings and decisions as the new campaign proceeds.</p></li>
-        </ol>
-          <p class="campaigns-editions-download"><a class="campaigns-inline" href="/en/campaigns/e-waste/log-2027.csv" download hreflang="en">Download the 2027 collection log (CSV)</a><small>The log records 15 drop-offs over 5 days open. The result of 60 out of 100 comes from the separate 2027 ex post survey.</small></p>
-        </div>
         <div class="campaigns-editions-comparison">
-          <h3 id="editions-comparison-title">Comparing the two editions after the campaign (ex post)</h3>
-          <p>In the 2027 edition, choose “Repeat or compare campaign” again. Each row compares the same stage in both editions.</p>
-          <table class="table campaigns-results campaigns-editions-table" aria-labelledby="editions-comparison-title">
-            <thead><tr><th scope="col">Measure</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">Change</th></tr></thead>
-            <tbody><tr><th scope="row">Respondents who knew the address and opening hours</th>
-              <td data-label="2026">55%<small>55 / 100</small></td>
-              <td data-label="2027">60%<small>60 / 100</small></td>
-              <td data-label="Change">+5 pp</td></tr><tr><th scope="row">Drop-offs per day open</th>
-              <td data-label="2026">2.60<small>39 / 15</small></td>
-              <td data-label="2027">3.00<small>15 / 5</small></td>
-              <td data-label="Change">+0.40</td></tr><tr><th scope="row">Planned cost (EUR)</th>
-              <td data-label="2026">120</td>
-              <td data-label="2027">120</td>
-              <td data-label="Change">0</td></tr><tr><th scope="row">Actual cost (EUR)</th>
-              <td data-label="2026">109</td>
-              <td data-label="2027">Pending</td>
-              <td data-label="Change">—</td></tr></tbody>
+          <h3 id="editions-comparison-title">Ex post results and costs</h3>
+          <p id="editions-table-help">Each survey result is based on 100 responses. The figure below each 2027 and 2028 value shows the change from the previous year.</p>
+          <table class="table campaigns-results campaigns-editions-table" aria-labelledby="editions-comparison-title" aria-describedby="editions-table-help">
+            <thead><tr><th scope="col">Measure</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">2028</th></tr></thead>
+            <tbody><tr><th scope="row">Respondents who knew the address and opening hours</th><td data-label="2026">55%</td><td data-label="2027">60%<small>+5 pp</small></td><td data-label="2028">58%<small>−2 pp</small></td></tr><tr><th scope="row">Drop-offs per day open</th><td data-label="2026">2.60</td><td data-label="2027">3.00<small>+0.40</small></td><td data-label="2028">2.80<small>−0.20</small></td></tr><tr><th scope="row">Planned cost (EUR)</th><td data-label="2026">120</td><td data-label="2027">120<small>0 EUR</small></td><td data-label="2028">126<small>+6 EUR</small></td></tr><tr><th scope="row">Actual cost (EUR)</th><td data-label="2026">109</td><td data-label="2027">100<small>−9 EUR</small></td><td data-label="2028">Pending</td></tr></tbody>
           </table>
-          <p>A larger share of respondents knew the collection point, and drop-offs per day open rose. The team can compare spending once the 2027 costs are recorded.</p>
-          <a class="campaigns-inline" href="/en/campaigns/e-waste/report-0.3.0.pdf" hreflang="en" type="application/pdf">Download the 2026 and 2027 comparison (PDF)</a>
+          <p class="campaigns-note">The full PDF and CSV also include the ex ante and mid-term stages and the costs of the whole campaign.</p>
+        </div>
+        <div class="campaigns-editions-guide">
+          <h3>How to compare your own campaigns</h3>
+          <ol class="campaigns-editions-steps">
+            <li><h4>Repeat the campaign</h4><p>Choose “Repeat or compare campaign” in the planner. Name the next edition and enter a new start date, such as 1 October 2027. Events, tasks, assignees, planned costs and the indicator definition carry over. Repeat the process for 2028.</p></li>
+            <li><h4>Add records for each year</h4><p>Link that year’s survey, import the weekly collection log and enter actual costs as they become available. The 2027 log records 15 drop-offs over 5 days open.</p><a class="campaigns-inline" href="/en/campaigns/e-waste/log-2027.csv" download hreflang="en" type="text/csv">Download the 2027 log for import (CSV)</a></li>
+            <li><h4>Select years and download the comparison</h4><p>Open “Year-on-year edition comparison”, select all three editions and choose “Show comparison”. Download the PDF to share or the CSV for analysis. Selecting only 2026 and 2028 shows both results and explains that 2027 is missing from the year-on-year comparison.</p></li>
+          </ol>
         </div>
       </div>
     </div>
@@ -157,7 +149,7 @@
       <h2 id="workflow-title">How does the plugin help with day-to-day work?</h2>
       <p>A charity offering free advice can check whether more respondents know its opening hours after a publicity campaign and how many consultations it delivers per day open.</p>
       <ul class="campaigns-steps"><li><h3>See who is responsible and what is due</h3><p>Create a campaign, schedule events and assign tasks and deadlines. Record the planned cost of each activity and add the actual amount when it is known.</p></li><li><h3>Track changes in service use</h3><p>Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.</p></li><li><h3>Review costs and decide what to repeat</h3><p>Compare each result with the baseline. Review activities, spending and costs still to be confirmed. Record your decision, print the report or export the aggregate figures to CSV.</p></li></ul>
-      <p>Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19 and 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.3.0">Release on GitHub</a></p>
+      <p>Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19 and 7.11.0. <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/tag/v0.4.0">Release on GitHub</a></p>
     </div></section>
     <section id="report" class="campaigns-section" aria-labelledby="case-title"><div class="container campaigns-example">
       <div class="campaigns-outcomes">
@@ -185,7 +177,7 @@
       <p>Upload the ZIP through the LimeSurvey plugin manager and activate LimeControl Campaigns. Open the planner from the administration menu and enter your campaign goal. You can add an event, a deadline and a planned cost straight away.</p>
       <p>To try out the measurements first, unzip the practice kit. Its guide explains how to import the surveys and use the sample CSV log.</p>
       <div class="campaigns-actions">
-        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.3.0/LimeControlCampaigns-0.3.0.zip" class="btn btn-primary">Download the plugin 0.3.0 (ZIP)</a>
+        <a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.4.0/LimeControlCampaigns-0.4.0.zip" class="btn btn-primary">Download the plugin 0.4.0 (ZIP)</a>
         <a href="/en/campaigns/e-waste/e-waste-practice-kit.zip" download class="campaigns-inline">Download the practice kit</a>
       </div>
     </div></section>

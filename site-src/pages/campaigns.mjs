@@ -1,20 +1,20 @@
 import { ROUTES, esc, layout, outputPath } from '../chrome.mjs';
 import { renderCampaignEditions } from './campaign-editions.mjs';
 
-export const campaignsVersion = '0.3.0';
+export const campaignsVersion = '0.4.0';
 const repository = 'https://github.com/lukasz5/limecontrol-campaigns';
 export const campaignsInstaller = `${repository}/releases/download/v${campaignsVersion}/LimeControlCampaigns-${campaignsVersion}.zip`;
 const release = `${repository}/releases/tag/v${campaignsVersion}`;
 
 const copy = {
   pl: {
-    folder: 'elektroodpady', report: 'raport', register2027: 'rejestr-2027.csv', archive: 'elektroodpady-cwiczenie.zip',
+    folder: 'elektroodpady', report: 'raport', sample: 'porownanie-edycji', register2027: 'rejestr-2027.csv', archive: 'elektroodpady-cwiczenie.zip',
     title: 'LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej',
-    description: 'Pobierz LimeControl Campaigns 0.3.0 do LimeSurvey. Na przykładzie zbiórki elektroodpadów zobacz, jak powtórzyć plan kampanii i porównać wyniki oraz koszty dwóch edycji.',
+    description: 'Pobierz LimeControl Campaigns 0.4.0 do LimeSurvey. Zobacz w PDF i CSV, jak zmieniały się wyniki ankiet, liczba przyjęć i koszty trzech zbiórek elektroodpadów.',
     audience: 'Dla gmin i organizacji pozarządowych',
     heading: 'Zaplanuj kampanię społeczną i sprawdź, co się zmieniło',
-    lead: 'Wtyczka dodaje do LimeSurvey kalendarz, zadania i budżet. Kampanię zaczniesz bez ankiety. Gdy powtórzysz akcję, możesz wykorzystać jej plan ponownie i porównać wyniki ankiet, liczbę wizyt oraz koszty obu edycji.',
-    download: 'Pobierz wtyczkę', seeEditions: 'Zobacz, jak powtórzyć kampanię', release: 'Opis wydania na GitHubie',
+    lead: 'Wtyczka dodaje do LimeSurvey kalendarz, zadania i budżet. Kampanię możesz rozpocząć bez ankiety. W kolejnych latach wykorzystasz ten sam plan i porównasz, jak zmieniły się wyniki, korzystanie z usługi i koszty.',
+    download: 'Pobierz wtyczkę', seeEditions: 'Porównaj trzy edycje zbiórki', release: 'Opis wydania na GitHubie',
     workflow: 'Co ułatwia wtyczka w codziennej pracy?',
     useCase: 'Fundacja prowadząca bezpłatne porady może sprawdzić, czy po akcji informacyjnej więcej badanych zna godziny dyżurów i ile konsultacji przypada na dzień otwarcia.',
     scope: 'Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19 i 7.11.0.',
@@ -23,8 +23,8 @@ const copy = {
       ['Sprawdź, jak zmienia się korzystanie z usługi', 'Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.'],
       ['Rozlicz koszty i zdecyduj, co powtórzyć', 'Porównaj kolejne wyniki z pomiarem początkowym. Sprawdź działania, wydatki i nierozliczone pozycje. Zapisz wniosek, wydrukuj raport lub pobierz zbiorcze wyniki w CSV.'],
     ],
-    editionPreview: 'Zbiórka elektroodpadów 2026 i 2027', preview: 'Raport z trzech etapów kampanii 2026', openPdf: 'Otwórz PDF',
-    alt: 'Porównanie zbiórek z 2026 i 2027 roku. Adres i godziny punktu znało odpowiednio 55% i 60% badanych.',
+    editionPreview: 'Zbiórka elektroodpadów 2026–2028', preview: 'Raport z trzech etapów kampanii 2026', openPdf: 'Otwórz PDF',
+    alt: 'Przykład porównania trzech edycji zbiórki elektroodpadów w latach 2026–2028.',
     example: 'Przykład na danych fikcyjnych', caseTitle: 'Trzy etapy zbiórki w 2026 roku',
     caseIntro: 'Gmina chce sprawdzić, czy mieszkańcy potrafią podać adres i godziny otwarcia punktu oraz czy częściej oddają tam zużyty sprzęt.',
     metric: 'Wskaźnik', stages: ['Przed kampanią', 'W trakcie', 'Po kampanii'],
@@ -38,13 +38,13 @@ const copy = {
     first: 'W menedżerze wtyczek LimeSurvey wgraj ZIP i aktywuj LimeControl Campaigns. Następnie otwórz planer z menu administracyjnego i wpisz cel kampanii. Możesz od razu dodać wydarzenie, termin i planowany koszt.', practice: 'Chcesz najpierw wypróbować pomiar? Rozpakuj pakiet ćwiczeniowy. Dołączona instrukcja pokazuje, jak zaimportować ankiety i użyć przykładowego rejestru CSV.', kitDownload: 'Pobierz pakiet ćwiczeniowy',
   },
   en: {
-    folder: 'e-waste', report: 'report', register2027: 'log-2027.csv', archive: 'e-waste-practice-kit.zip',
+    folder: 'e-waste', report: 'report', sample: 'edition-comparison', register2027: 'log-2027.csv', archive: 'e-waste-practice-kit.zip',
     title: 'LimeControl Campaigns – surveys, activities and community campaign costs',
-    description: 'Download LimeControl Campaigns 0.3.0 for LimeSurvey. Follow a municipal e-waste example to reuse a campaign plan and compare results and costs across two editions.',
+    description: 'Download LimeControl Campaigns 0.4.0 for LimeSurvey. Explore three years of e-waste collection results, service use and costs in a sample PDF and CSV.',
     audience: 'For municipalities and NGOs',
     heading: 'Plan a community campaign and see what changed',
-    lead: 'The plugin adds a calendar, tasks and a budget to LimeSurvey. Start your campaign before you have a survey. When you run the campaign again, reuse the plan and compare survey results, visits to your service and costs across editions.',
-    download: 'Download the plugin', seeEditions: 'See how to repeat a campaign', release: 'Release on GitHub',
+    lead: 'The plugin adds a calendar, tasks and a budget to LimeSurvey. Start planning before you have a survey. When you run the campaign again, reuse the plan and compare survey results, service use and costs year by year.',
+    download: 'Download the plugin', seeEditions: 'Compare three annual collections', release: 'Release on GitHub',
     workflow: 'How does the plugin help with day-to-day work?',
     useCase: 'A charity offering free advice can check whether more respondents know its opening hours after a publicity campaign and how many consultations it delivers per day open.',
     scope: 'Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19 and 7.11.0.',
@@ -53,8 +53,8 @@ const copy = {
       ['Track changes in service use', 'Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.'],
       ['Review costs and decide what to repeat', 'Compare each result with the baseline. Review activities, spending and costs still to be confirmed. Record your decision, print the report or export the aggregate figures to CSV.'],
     ],
-    editionPreview: 'E-waste collections in 2026 and 2027', preview: 'Three-stage report for the 2026 campaign', openPdf: 'Open PDF',
-    alt: 'Comparison of the 2026 and 2027 collections. The share of respondents who knew the address and hours rose from 55% to 60%.',
+    editionPreview: 'E-waste collections, 2026–2028', preview: 'Three-stage report for the 2026 campaign', openPdf: 'Open PDF',
+    alt: 'Example comparison of three annual e-waste collections from 2026 to 2028.',
     example: 'Example with fictional data', caseTitle: 'The three stages of the 2026 collection',
     caseIntro: 'The municipality wants to know whether residents can identify the collection point’s address and opening hours and whether they drop off equipment more often.',
     metric: 'Measure', stages: ['Before', 'During', 'After'],
@@ -68,13 +68,13 @@ const copy = {
     first: 'Upload the ZIP through the LimeSurvey plugin manager and activate LimeControl Campaigns. Open the planner from the administration menu and enter your campaign goal. You can add an event, a deadline and a planned cost straight away.', practice: 'To try out the measurements first, unzip the practice kit. Its guide explains how to import the surveys and use the sample CSV log.', kitDownload: 'Download the practice kit',
   },
   de: {
-    folder: 'elektroaltgeraete', report: 'bericht', register2027: 'register-2027.csv', archive: 'uebungspaket-elektroaltgeraete.zip',
+    folder: 'elektroaltgeraete', report: 'bericht', sample: 'jahresvergleich', register2027: 'register-2027.csv', archive: 'uebungspaket-elektroaltgeraete.zip',
     title: 'LimeControl Campaigns – Befragungen, Maßnahmen und Kampagnenkosten',
-    description: 'Laden Sie LimeControl Campaigns 0.3.0 für LimeSurvey herunter. Eine kommunale Altgerätesammlung zeigt, wie Sie einen Plan übernehmen und die Ergebnisse zweier Kampagnenrunden vergleichen.',
+    description: 'LimeControl Campaigns 0.4.0 für LimeSurvey herunterladen. Drei Altgerätesammlungen zeigen im PDF- und CSV-Beispiel, wie sich Ergebnisse, Nutzung und Kosten über die Jahre verändern.',
     audience: 'Für Kommunen und NGOs',
     heading: 'Eine Kampagne planen und sehen, was sich verändert',
-    lead: 'Das Plugin ergänzt LimeSurvey um Kalender, Aufgaben und Budget. Sie können schon vor der ersten Befragung mit der Planung beginnen. Wenn Sie die Kampagne wiederholen, können Sie den Plan übernehmen und Befragungsergebnisse, Besuche und Kosten beider Runden vergleichen.',
-    download: 'Plugin herunterladen', seeEditions: 'Zwei Kampagnenrunden im Vergleich', release: 'Version auf GitHub',
+    lead: 'Das Plugin ergänzt LimeSurvey um Kalender, Aufgaben und Budget. Sie können schon vor der ersten Befragung mit der Planung beginnen. Bei der nächsten Runde übernehmen Sie den Plan und vergleichen Befragungsergebnisse, Nutzung und Kosten von Jahr zu Jahr.',
+    download: 'Plugin herunterladen', seeEditions: 'Drei Sammelaktionen im Vergleich', release: 'Version auf GitHub',
     workflow: 'Wie hilft das Plugin im Arbeitsalltag?',
     useCase: 'Ein Verein mit kostenloser Beratung kann prüfen, ob nach einer Informationskampagne mehr Befragte die Sprechzeiten kennen und wie viele Beratungen pro Öffnungstag stattfinden.',
     scope: 'Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19 und 7.11.0 getestet.',
@@ -83,8 +83,8 @@ const copy = {
       ['Sehen, wie sich die Nutzung verändert', 'Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.'],
       ['Kosten prüfen und die nächste Aktion planen', 'Vergleichen Sie die Messwerte mit dem Ausgangswert. Prüfen Sie Maßnahmen, Ausgaben und offene Abrechnungen. Halten Sie Ihre Entscheidung fest, drucken Sie den Bericht oder exportieren Sie die Kennzahlen als CSV.'],
     ],
-    editionPreview: 'Altgerätesammlung 2026 und 2027', preview: 'Bericht zu den drei Phasen der Kampagne 2026', openPdf: 'PDF öffnen',
-    alt: 'Vergleich der Sammlungen 2026 und 2027. Der Anteil der Befragten, die Adresse und Öffnungszeiten kannten, stieg von 55 auf 60 Prozent.',
+    editionPreview: 'Altgerätesammlungen 2026–2028', preview: 'Bericht zu den drei Phasen der Kampagne 2026', openPdf: 'PDF öffnen',
+    alt: 'Beispiel für den Vergleich der drei jährlichen Altgerätesammlungen von 2026 bis 2028.',
     example: 'Beispiel mit fiktiven Daten', caseTitle: 'Die drei Phasen der Altgerätesammlung 2026',
     caseIntro: 'Die Kommune möchte wissen, ob die Befragten Adresse und Öffnungszeiten der Sammelstelle kennen und ob dort häufiger Altgeräte abgegeben werden.',
     metric: 'Kennzahl', stages: ['Vorher', 'Im Verlauf', 'Nachher'],
@@ -103,7 +103,7 @@ export function renderCampaigns(lang) {
   const t = copy[lang];
   const examples = ROUTES.campaigns[lang] + t.folder + '/';
   const sample2026 = `${examples}${t.report}-0.2.0.pdf`;
-  const editionSample = `${examples}${t.report}-0.3.0`;
+  const editionSample = `${examples}${t.sample}-${campaignsVersion}`;
   const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const percent = new Intl.NumberFormat(lang, { style: 'percent' });
   const rows = [
@@ -131,7 +131,7 @@ export function renderCampaigns(lang) {
         </a>
       </figure>
     </div></header>
-    ${renderCampaignEditions(lang, editionSample + '.pdf', examples + t.register2027)}
+    ${renderCampaignEditions(lang, editionSample, examples + t.register2027)}
     <section id="plugin" class="campaigns-section campaigns-workflow" aria-labelledby="workflow-title"><div class="container">
       <h2 id="workflow-title">${esc(t.workflow)}</h2>
       <p>${esc(t.useCase)}</p>
@@ -172,6 +172,6 @@ export function renderCampaigns(lang) {
   return {
     path: outputPath('campaigns', lang),
     html: layout({ lang, page: 'campaigns', title: t.title, description: t.description, body,
-      extraHead: '<link rel="stylesheet" href="/assets/campaigns.css?v=5" />' }),
+      extraHead: '<link rel="stylesheet" href="/assets/campaigns.css?v=6" />' }),
   };
 }

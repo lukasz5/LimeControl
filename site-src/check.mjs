@@ -106,15 +106,19 @@ for (const lang of LANGS) {
   }
   const editions = main.match(/<section id="editions"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
   const single = main.match(/<section id="report"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
-  if (!main.includes('href="#editions"') || !editions.includes(`-${campaignsVersion}.pdf"`) || !editions.includes('2027.csv"')) {
-    report(file, 'brak przykładu dwóch edycji Campaigns, raportu PDF lub rejestru CSV');
+  const examplePdf = [...editions.matchAll(/href="([^"]+\.pdf)"/g)]
+    .map(match => match[1]).find(url => url.endsWith(`-${campaignsVersion}.pdf`));
+  if (!main.includes('href="#editions"') || !['2026', '2027', '2028'].every(year => editions.includes(year))
+      || !examplePdf || !editions.includes(`href="${examplePdf.slice(0, -4)}.csv"`)) {
+    report(file, 'brak porównania trzech edycji Campaigns lub jednego z jego eksportów PDF i CSV');
   }
+  if (!editions.includes('2027.csv"')) report(file, 'brak przykładowego rejestru wejściowego Campaigns');
   if (!single.includes('-0.2.0.pdf"')) report(file, 'brak raportu trzech etapów kampanii 2026');
   const assets = [...main.matchAll(/<(?:a|img)\b[^>]*\s(?:href|src)="([^"]+\.(pdf|webp|zip|csv))"[^>]*>/g)];
   if (!assets.some(([, url]) => url === campaignsInstaller)) report(file, 'brak aktualnego instalatora Campaigns');
   const materials = assets.filter(([, url]) => url !== campaignsInstaller);
   if (!materials.some(([, url]) => url.endsWith(`-${campaignsVersion}.webp`)) || !materials.some(([, , ext]) => ext === 'zip')) {
-    report(file, 'brak podglądu dwóch edycji lub pakietu ćwiczeniowego Campaigns');
+    report(file, 'brak podglądu porównania edycji lub pakietu ćwiczeniowego Campaigns');
   }
   for (const [tag, url, ext] of materials) {
     if (!url.startsWith(ROUTES.campaigns[lang]) || (ext === 'pdf' && !tag.includes(`hreflang="${lang}"`))) {

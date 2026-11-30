@@ -569,9 +569,9 @@ const S = {
 };
 
 const campaignsTile = {
-  pl: ['Wtyczka dla gmin i NGO', 'Zaplanuj działania i budżet, a w kolejnej edycji wykorzystaj ten sam plan. Porównaj wyniki ankiet, wykorzystanie usług i koszty obu edycji.', 'Pobierz wtyczkę i zobacz przykładowy raport'],
-  en: ['Plugin for municipalities and NGOs', 'Plan activities and costs, then reuse the plan for your next campaign. Compare survey results, service use and spending across editions.', 'Download the plugin and view the sample report'],
-  de: ['Plugin für Kommunen und NGOs', 'Planen Sie Maßnahmen und Kosten und übernehmen Sie den Plan für die nächste Runde. Vergleichen Sie Befragungsergebnisse, Nutzung und Ausgaben beider Runden.', 'Plugin herunterladen und Beispielbericht ansehen'],
+  pl: ['Wtyczka dla gmin i NGO', 'Prowadź kalendarz, zadania i budżet kampanii. Porównaj wyniki ankiet, korzystanie z usługi i koszty w kolejnych latach. Pobierz zestawienie w PDF lub CSV.', 'Pobierz wtyczkę i zobacz porównanie trzech edycji'],
+  en: ['Plugin for municipalities and NGOs', 'Manage the campaign calendar, tasks and budget. Compare survey results, service use and costs year by year and download the figures as PDF or CSV.', 'Get the plugin and compare three annual editions'],
+  de: ['Plugin für Kommunen und NGOs', 'Planen Sie Termine, Aufgaben und Kosten. Vergleichen Sie Befragungsergebnisse, Nutzung und Ausgaben über mehrere Jahre und laden Sie den Vergleich als PDF oder CSV herunter.', 'Plugin herunterladen und drei Kampagnenrunden vergleichen'],
 };
 
 export function renderPluginsPage(lang) {
