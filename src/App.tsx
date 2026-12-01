@@ -55,6 +55,16 @@ import { findProfileForLink, type AppLink } from './services/appLinks';
 import { forgetPassword, isInvalidCredentialsError, readPassword, storePassword } from './services/secureCredentials';
 import { clearSurveySnapshot, loadSurveySnapshot, saveSurveySnapshot, type SurveySnapshot } from './services/surveyCache';
 import { clearReminders, remindersEnabled, setRemindersEnabled, syncReminders } from './services/surveyReminders';
+import {
+  backgroundCheckStatus,
+  backgroundCheckSupported,
+  disableBackgroundCheck,
+  enableBackgroundCheck,
+  ensureNotificationPermission,
+  syncBackgroundCheck,
+  type BackgroundCheckStatus,
+} from './services/backgroundCheck';
+import { BackgroundCheckDialog } from './components/BackgroundCheckDialog';
 import { useAppLinks } from './hooks/useAppLinks';
 import { t, useLang } from './i18n';
 
@@ -129,6 +139,11 @@ function AppContent() {
   const [surveySnapshot, setSurveySnapshot] = useState<SurveySnapshot | null>(null);
   /** Aplikacja mobilna: przypomnienia o terminach ankiet (powiadomienia lokalne). */
   const [remindersOn, setRemindersOn] = useState(false);
+  /** Sprawdzanie nowych odpowiedzi w tle — stan dla profilu aktywnego połączenia. */
+  const [background, setBackground] = useState<{ profileId: string; status: BackgroundCheckStatus } | null>(null);
+  const [backgroundDialog, setBackgroundDialog] = useState<{ needsPassword: boolean } | null>(null);
+  const [backgroundBusy, setBackgroundBusy] = useState(false);
+  const [backgroundError, setBackgroundError] = useState<string | null>(null);
   // Aplikacja mobilna: gdy klawiatura ekranowa jest otwarta, dolna nawigacja zasłaniałaby formularz.
   const typing = useTextEntryActive(isNativeApp());
   useAndroidBackButton(tab === 'surveys', () => setTab('surveys'));
@@ -379,7 +394,10 @@ function AppContent() {
       });
       // Świeżo dodany profil może jeszcze nie być w stanie `profiles` — wtedy podaje go wywołujący.
       const profile = knownProfile ?? profiles.find((p) => p.id === session.profileId);
-      if (profile) void syncReminders(profile, list);
+      if (profile) {
+        void syncReminders(profile, list);
+        void syncBackgroundCheck(profile, list).then((status) => setBackground({ profileId: profile.id, status }));
+      }
     } finally {
       setLoadingSurveys(false);
     }
@@ -566,12 +584,79 @@ function AppContent() {
     });
   }
 
+  /** Przycisk „Nowe odpowiedzi w tle”: wyłącza albo otwiera okno zgody. */
+  async function handleToggleBackground() {
+    const profile = activeSession ? profiles.find((p) => p.id === activeSession.profileId) : undefined;
+    if (!profile) return;
+    const current = background?.profileId === profile.id ? background.status : await backgroundCheckStatus(profile.id);
+    if (current.enabled && !current.paused) {
+      await disableBackgroundCheck(profile.id);
+      setBackground({ profileId: profile.id, status: { enabled: false } });
+      notify({ type: 'info', title: t('Nowe odpowiedzi w tle'), message: t('Sprawdzanie w tle jest wyłączone, a jego hasło usunięte z urządzenia.') });
+      return;
+    }
+    setBackgroundError(null);
+    setBackgroundDialog({
+      needsPassword: !profile.biometricPassword && !runtimePasswordsRef.current[profile.id] && !profile.password,
+    });
+  }
+
+  async function handleConfirmBackground(typedPassword: string) {
+    const profile = activeSession ? profiles.find((p) => p.id === activeSession.profileId) : undefined;
+    if (!profile) return;
+    setBackgroundBusy(true);
+    setBackgroundError(null);
+    try {
+      if (!(await ensureNotificationPermission())) {
+        setBackgroundError(t('Brak zgody na powiadomienia. Włącz je dla LimeControl w ustawieniach systemu.'));
+        return;
+      }
+      let password = typedPassword || runtimePasswordsRef.current[profile.id] || profile.password || '';
+      if (!password && profile.biometricPassword) {
+        const stored = await readPassword(profile.id, profile.name);
+        if (stored.status !== 'ok') {
+          setBackgroundDialog({ needsPassword: true });
+          setBackgroundError(t('Nie udało się odczytać zapisanego hasła — wpisz je.'));
+          return;
+        }
+        password = stored.password;
+      }
+      if (!password) {
+        setBackgroundDialog({ needsPassword: true });
+        return;
+      }
+      // Sprawdzenie hasła przed zapisem: złe hasło wstrzymałoby zadanie w tle przy pierwszej próbie.
+      try {
+        const key = await getSessionKey(profile.rpcEndpoint, profile.username, password, profile.authPlugin || 'Authdb', profile.connectionMode);
+        void releaseSessionKey(profile.rpcEndpoint, key, profile.connectionMode).catch(() => null);
+      } catch (err) {
+        setBackgroundError(err instanceof Error ? err.message : String(err));
+        return;
+      }
+      const status = await enableBackgroundCheck(profile, surveys, password);
+      setBackground({ profileId: profile.id, status });
+      setBackgroundDialog(null);
+      notify({
+        type: 'success',
+        title: t('Nowe odpowiedzi w tle'),
+        message: t('Sprawdzanie w tle włączone. Obserwowane ankiety: {0}.', status.surveys ?? 0),
+      });
+    } catch (err) {
+      console.warn('BackgroundCheck', err);
+      setBackgroundError(t('Nie udało się włączyć sprawdzania w tle ({0}).', err instanceof Error ? err.message : String(err)));
+    } finally {
+      setBackgroundBusy(false);
+    }
+  }
+
   async function handleDeleteProfile(profileId: string) {
     if (!authUser) return;
     delete runtimePasswordsRef.current[profileId];
     await forgetPassword(profileId);
     await clearSurveySnapshot(profileId);
     await clearReminders(profileId);
+    await disableBackgroundCheck(profileId);
+    if (background?.profileId === profileId) setBackground(null);
     if (surveySnapshot?.profileId === profileId) setSurveySnapshot(null);
     await backend.deleteInstance(authUser.uid, profileId);
     if (activeSession?.profileId === profileId) {
@@ -749,6 +834,16 @@ function AppContent() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 pt-5 pb-bottom-nav">
+        {backgroundDialog && activeSession && (
+          <BackgroundCheckDialog
+            profileName={activeSession.profileName}
+            needsPassword={backgroundDialog.needsPassword}
+            busy={backgroundBusy}
+            error={backgroundError}
+            onConfirm={(password) => void handleConfirmBackground(password)}
+            onCancel={() => setBackgroundDialog(null)}
+          />
+        )}
         {tab === 'surveys' && (
           <SurveysView
             activeSession={activeSession}
@@ -759,6 +854,10 @@ function AppContent() {
             }}
             remindersOn={remindersOn}
             onToggleReminders={isNativeApp() ? () => void handleToggleReminders() : undefined}
+            backgroundStatus={background && background.profileId === activeSession?.profileId ? background.status : null}
+            onToggleBackground={
+              backgroundCheckSupported(activeProfile) && activeSession ? () => void handleToggleBackground() : undefined
+            }
             onScheduleSurvey={(sid) => {
               setPreselectedSid(sid);
               setTab('schedule');

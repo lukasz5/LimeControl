@@ -66,13 +66,20 @@ WHAT TO LOOK AT
   instance, set an expiry date on a survey and refresh the list to schedule one. With reminders on,
   the "Participants" tab also schedules a follow-up notification 3 days after invitations to people
   who have not responded; it shows only their number.
+- "New responses in the background" button on the "Surveys" tab (optional, off by default): after a
+  consent sheet, a few times a day iOS runs a short background app refresh task that reads the
+  number of completed responses of active surveys from the user's server and shows a local
+  notification such as "+12 responses in NPS Q4". This is the only use of the "fetch" background
+  mode. For this task only, the password is kept in the Keychain without Face ID (this device
+  only); turning the feature off deletes it.
 
 NATIVE FUNCTIONALITY
 
 The app is not a wrapper around a website: there is no LimeControl web service behind it. It
 connects directly from the device to the user's server through the native networking layer,
 stores server profiles in native storage, keeps the password (optionally) in the Keychain behind
-Face ID / Touch ID, scans QR codes with the camera, schedules local deadline notifications, opens
+Face ID / Touch ID, scans QR codes with the camera, schedules local deadline notifications, checks
+for new responses with background app refresh (optional), opens
 limecontrol:// links, shares links and exports files through the system share sheet, follows the
 system light or dark appearance, uses a split layout on iPad and respects the screen's safe areas.
 

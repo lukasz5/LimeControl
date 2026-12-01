@@ -58,7 +58,8 @@ podpisu Google Play), test na fizycznych urządzeniach i wydanie w sklepach.
    ankiety oraz o wysyłce przypomnień do osób bez odpowiedzi (CHANGELOG, „Unreleased”).*
 2. **Odświeżanie w tle** (BackgroundFetch / WorkManager): kilka razy dziennie sprawdzenie liczby odpowiedzi
    i powiadomienie, np. „+12 odpowiedzi w NPS Q4”. System ogranicza zadania w tle, więc powiadomienia
-   przychodzą z opóźnieniem i nie są gwarantowane — aplikacja musi to mówić.
+   przychodzą z opóźnieniem i nie są gwarantowane — aplikacja musi to mówić. *Stan (1 grudnia 2026 r.):
+   gotowe — włączane osobno dla profilu, z hasłem w pęku kluczy bez biometrii (CHANGELOG, „Unreleased”).*
 3. **Widżety na ekranie głównym** (iOS WidgetKit, Android Glance): liczba odpowiedzi i stan realizacji
    wybranych ankiet. Pierwszy natywny kod pisany ręcznie.
 4. **Harmonogram na urządzeniu:** proste zadania (aktywacja, zamknięcie) wykonywane przy odświeżaniu w tle,

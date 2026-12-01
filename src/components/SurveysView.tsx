@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   BarChart3,
   CalendarClock,
   ChevronRight,
@@ -50,6 +51,7 @@ import { saveFile } from '../services/nativeBridge';
 import type { SurveySnapshot } from '../services/surveyCache';
 import { PULL_THRESHOLD, usePullToRefresh } from '../hooks/usePullToRefresh';
 import { locale, t } from '../i18n';
+import { describeBackgroundStatus, type BackgroundCheckStatus } from '../services/backgroundCheck';
 
 interface SurveysViewProps {
   activeSession: ActiveSession | null;
@@ -70,6 +72,9 @@ interface SurveysViewProps {
   /** Aplikacja mobilna: przypomnienia o terminach ankiet (bez tej funkcji przycisk jest ukryty). */
   remindersOn?: boolean;
   onToggleReminders?: () => void;
+  /** Aplikacja mobilna: sprawdzanie nowych odpowiedzi w tle (bez tej funkcji przycisk jest ukryty). */
+  backgroundStatus?: BackgroundCheckStatus | null;
+  onToggleBackground?: () => void;
 }
 
 type StatusFilter = 'all' | 'active' | 'inactive';
@@ -89,8 +94,12 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
   onConnectSnapshotProfile,
   remindersOn = false,
   onToggleReminders,
+  backgroundStatus = null,
+  onToggleBackground,
 }) => {
   const { notify } = useNotifications();
+  const backgroundOn = Boolean(backgroundStatus?.enabled && !backgroundStatus.paused);
+  const backgroundNote = describeBackgroundStatus(backgroundStatus);
   const { pull, refreshing } = usePullToRefresh(Boolean(activeSession), onRefreshSurveys);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<StatusFilter>('all');
@@ -981,6 +990,21 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
             </button>
           )}
 
+          {onToggleBackground && (
+            <button
+              type="button"
+              aria-pressed={backgroundOn}
+              onClick={onToggleBackground}
+              title={t('Kilka razy dziennie sprawdzenie liczby odpowiedzi aktywnych ankiet i powiadomienie o nowych. Termin wybiera system.')}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold transition-colors ${backgroundOn
+                  ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+            >
+              <Activity className="h-4 w-4" aria-hidden="true" />
+              <span>{t('Nowe odpowiedzi w tle')}</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => {
@@ -993,6 +1017,15 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
           </button>
         </div>
       </div>
+
+      {onToggleBackground && backgroundNote && (
+        <p
+          role={backgroundStatus?.paused ? 'alert' : undefined}
+          className={`-mt-1 text-xs ${backgroundStatus?.paused ? 'font-medium text-amber-700 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'}`}
+        >
+          {backgroundNote}
+        </p>
+      )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
