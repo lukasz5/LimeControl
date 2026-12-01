@@ -17,7 +17,7 @@ releasing — step by step, including suggested answers to both stores' forms.
 |---|---|---|
 | Account | Google account (hosted service) or access key (self-hosted) | none — no registration, no sign-in |
 | Server profiles | in the cloud or in the browser | on the device only (native app storage), without passwords |
-| Server password | only in the tab's memory (optional) | optionally in the system keychain, unlocked with biometrics |
+| Server password | only in the tab's memory (optional) | optionally in the system keychain, unlocked with biometrics; a separate copy without biometrics only for background checks the user turned on |
 | Adding a server | form; profile QR code for the app | form or QR code scan, `limecontrol://` link |
 | Offline survey list | — | last downloaded list (titles, status, dates) |
 | Connection to the survey server | direct (needs CORS) or through the relay | direct through the native networking layer — no CORS, no relay |
@@ -63,6 +63,34 @@ releasing — step by step, including suggested answers to both stores' forms.
   100 people) and rescheduled after every load and every send. It never sends anything by itself.
 - **Android:** no `SCHEDULE_EXACT_ALARM` (removed in `AndroidManifest.xml`), so the system may deliver a
   notification a few minutes late. Status bar icon: `res/drawable/ic_stat_limecontrol.xml`.
+
+## New responses in the background
+
+- **Turning it on:** the "New responses in the background" button on the survey list, per profile (mobile
+  app only, direct connection). The consent sheet says what happens to the password; the app checks the
+  password against the server before saving it and records the current response counts right away, so
+  the first notification only covers responses that arrive later.
+- **Password:** the background task runs without the user, so it cannot ask for Face ID or a
+  fingerprint. On iOS the password goes into the keychain (service `eu.limecontrol.app/background`,
+  `AfterFirstUnlockThisDeviceOnly` access — no iCloud copy and no other device); on Android it is
+  encrypted with an AES key from the Android Keystore. Turning the feature off or deleting the profile
+  removes the entry. If the server rejects the password, checks pause (so the account is not locked
+  out) until the user turns them on again; the survey list then shows a warning.
+- **What and when** (`src/services/backgroundCheck.ts`, natively `App/BackgroundCheck.swift` plus
+  `BackgroundCheckStore.java` and `BackgroundCheckWorker.java`): `get_session_key`, `get_summary(…,
+  "completed_responses")` for up to 20 active, unexpired surveys and `release_session_key`. An increase
+  produces one notification per profile ("+15 responses in 2 surveys: …") that replaces the previous one.
+  Tapping it opens the survey (or the profile when several surveys changed). The survey list is updated
+  every time the app downloads it.
+- **The system picks the time:** iOS `BGTaskScheduler` (`BGAppRefreshTask` `eu.limecontrol.app.responses`,
+  every 3 hours at the earliest), Android WorkManager (every 3 hours, with a network, the first check
+  after 3 hours). Notifications can be late or never arrive, e.g. in power saving mode or when the app is
+  rarely opened — the consent sheet says so.
+- **Testing (debug builds only):** the iOS simulator never runs background tasks. With the app in the
+  foreground:
+  `xcrun lldb -p <PID> --batch -o 'expr -l objc -- (void)[(Class)NSClassFromString(@"LCBackgroundCheckDebug") performSelector:@selector(runNow)]' -o 'process detach'`.
+  WorkManager will not force periodic work before it is due, so on Android:
+  `adb shell am broadcast -n eu.limecontrol.app/.BackgroundCheckDebugReceiver` (runs the same Worker).
 
 The mobile bundle is built with `VITE_PLATFORM=native` — without Firebase, without a service worker
 and without fonts loaded from the internet.
@@ -297,9 +325,9 @@ the definitions in each form before confirming them.
 
 | Form | Answer | Why |
 |---|---|---|
-| App Store: App Privacy | **Data Not Collected** | The publisher receives no data: no accounts, analytics or ads. The app connects only to the server the user enters. The keychain password, the camera image and the last survey list never leave the device, so they are not “collected” as the form defines it. |
+| App Store: App Privacy | **Data Not Collected** | The publisher receives no data: no accounts, analytics or ads. The app connects only to the server the user enters. The keychain password (including the copy for background checks), the camera image, the last survey list and the response counts never leave the device, so they are not “collected” as the form defines it. |
 | Google Play: Data safety | Collects and shares no data | As above. Sign-in details go only to the user's own server, at the user's request; the publisher has no access to them. |
-| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.5 covers the camera, biometrics, the saved list and reminders (deadlines and follow-ups). |
+| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.6 covers the camera, biometrics, the saved list, reminders (deadlines and follow-ups) and background checks for new responses. |
 | Encryption (App Store) | No proprietary cryptography | `ITSAppUsesNonExemptEncryption = false` in `Info.plist`; the app only uses the system's HTTPS. |
 | Age rating | Lowest (every answer “no”) | No sensitive content, chat, user-generated content, gambling or web browser. |
 | Target audience (Google Play) | 18 and over | A professional tool; not directed at children. |
@@ -307,8 +335,8 @@ the definitions in each form before confirming them.
 | In-app purchases | No | The app is free; it sells and unlocks nothing. |
 | App access / demo account | Sign-in required — provide the demo instance details | Text: [`store/review-notes.md`](store/review-notes.md). |
 | Category | Business (secondary: Productivity) | — |
-| Permissions (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (plus `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK` added by libraries) | The camera only scans a QR code on request (`android.hardware.camera` is not required); biometrics only unlock a saved password; notifications only for deadline reminders the user turned on (`RECEIVE_BOOT_COMPLETED` restores them after a reboot). No access to location, contacts or files. |
-| Permissions (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription` | Texts in Polish, English and German in `App/<language>.lproj/InfoPlist.strings`. |
+| Permissions (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (plus `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK` added by libraries) | The camera only scans a QR code on request (`android.hardware.camera` is not required); biometrics only unlock a saved password; notifications only for reminders and background checks the user turned on (`RECEIVE_BOOT_COMPLETED` restores them after a reboot; WorkManager also uses `WAKE_LOCK` and `ACCESS_NETWORK_STATE`, and the `FOREGROUND_SERVICE` it adds is removed in `AndroidManifest.xml`). No access to location, contacts or files. |
+| Permissions (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription`; the `fetch` background mode with `BGTaskSchedulerPermittedIdentifiers` | The background mode is only for new-response checks, which the user turns on per profile. Texts in Polish, English and German in `App/<language>.lproj/InfoPlist.strings`. |
 
 ## Store rules reflected in the app
 
@@ -320,7 +348,9 @@ the definitions in each form before confirming them.
 - **Privacy.** A privacy policy link in the footer, the iOS privacy manifest
   (`PrivacyInfo.xcprivacy`), no cloud backup of app data on Android.
 - **Security.** The server password is stored only on explicit request, in the system keychain and
-  behind biometrics; the Android release build blocks unencrypted connections.
+  behind biometrics — except for background checks, which need separate consent, store the password
+  without biometrics (on this device only) and pause when it is rejected. The Android release build
+  blocks unencrypted connections.
 - **Listings.** The App Store description does not mention other platforms.
 
 ## Verification status
@@ -335,7 +365,16 @@ in the iPad simulator (iOS) and in an Android 16 tablet emulator; both show the 
 and form side by side) and the "Scan QR code" button. The profile QR code and the German interface
 were checked in the browser.
 
+Background checks (1 December 2026), against a test RPC server: in the iPhone simulator and in an
+Android 16 emulator — consent with a wrong password rejected before saving, the baseline taken when
+turning it on, the "+N responses" notification from the native check (on Android from the Worker with
+the app closed), opening the survey from the notification, pausing after a rejected password, and
+turning it off with the password removed.
+
 Not verified yet:
+
+- **System-scheduled background checks** on a physical phone (the iOS simulator never runs
+  `BGAppRefreshTask`, and WorkManager timing depends on the vendor's power saving).
 
 - **Version 1.2 on physical devices:** scanning a QR code with the camera and keeping the password
   in the keychain with Face ID, Touch ID or a fingerprint. The simulator and the emulator have no

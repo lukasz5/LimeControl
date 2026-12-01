@@ -17,7 +17,7 @@ i wydanie — krok po kroku, razem z odpowiedziami do formularzy obu sklepów.
 |---|---|---|
 | Konto | konto Google (usługa) lub klucz dostępu (własna instalacja) | brak — bez rejestracji i logowania |
 | Profile serwerów | w chmurze lub w przeglądarce | tylko na urządzeniu (natywna pamięć aplikacji), bez haseł |
-| Hasło do serwera | tylko w pamięci karty (opcjonalnie) | opcjonalnie w pęku kluczy systemu, odblokowywane biometrią |
+| Hasło do serwera | tylko w pamięci karty (opcjonalnie) | opcjonalnie w pęku kluczy systemu, odblokowywane biometrią; osobna kopia bez biometrii tylko dla włączonego sprawdzania w tle |
 | Dodanie serwera | formularz; kod QR profilu dla aplikacji | formularz albo skan kodu QR, link `limecontrol://` |
 | Lista ankiet bez sieci | — | ostatnio pobrana lista (tytuły, stan, daty) |
 | Połączenie z serwerem ankiet | bezpośrednie (wymaga CORS) albo przez przekaźnik | bezpośrednie przez natywną warstwę sieciową — bez CORS i bez przekaźnika |
@@ -62,6 +62,34 @@ i wydanie — krok po kroku, razem z odpowiedziami do formularzy obu sklepów.
   planowane od nowa po każdym wczytaniu i każdej wysyłce. Samo niczego nie wysyła.
 - **Android:** bez `SCHEDULE_EXACT_ALARM` (usunięte w `AndroidManifest.xml`), więc system może opóźnić
   powiadomienie o kilka minut. Ikona w pasku stanu: `res/drawable/ic_stat_limecontrol.xml`.
+
+## Nowe odpowiedzi w tle
+
+- **Włączanie:** przycisk „Nowe odpowiedzi w tle” na liście ankiet, osobno dla każdego profilu (tylko
+  aplikacja mobilna, połączenie bezpośrednie). Okno zgody mówi, co się stanie z hasłem; aplikacja sprawdza
+  hasło na serwerze, zanim je zapisze, i od razu zapamiętuje bieżące liczby odpowiedzi, więc pierwsze
+  powiadomienie dotyczy tylko odpowiedzi, które przyjdą później.
+- **Hasło:** zadanie w tle działa bez użytkownika, więc nie może prosić o Face ID ani odcisk palca. Na
+  iOS hasło trafia do pęku kluczy (usługa `eu.limecontrol.app/background`, dostęp
+  `AfterFirstUnlockThisDeviceOnly` — bez kopii w iCloud i na innym urządzeniu), na Androidzie jest
+  szyfrowane kluczem AES z Android Keystore. Wyłączenie funkcji albo usunięcie profilu kasuje wpis.
+  Gdy serwer odrzuci hasło, sprawdzanie się wstrzymuje (żeby nie zablokować konta) i czeka na ponowne
+  włączenie; lista ankiet pokazuje wtedy ostrzeżenie.
+- **Co i kiedy** (`src/services/backgroundCheck.ts`, natywnie `App/BackgroundCheck.swift` oraz
+  `BackgroundCheckStore.java` i `BackgroundCheckWorker.java`): `get_session_key`, `get_summary(…,
+  "completed_responses")` dla najwyżej 20 aktywnych, niewygasłych ankiet i `release_session_key`. Wzrost
+  daje jedno powiadomienie na profil („+15 odpowiedzi w 2 ankietach: …”), które zastępuje poprzednie.
+  Dotknięcie otwiera ankietę (albo profil, gdy ankiet jest kilka). Lista ankiet aktualizuje się przy
+  każdym jej pobraniu w aplikacji.
+- **Termin wybiera system:** iOS `BGTaskScheduler` (`BGAppRefreshTask` `eu.limecontrol.app.responses`,
+  najwcześniej co 3 godziny), Android WorkManager (co 3 godziny, z siecią, pierwsze sprawdzenie po
+  3 godzinach). Powiadomienia mogą się spóźniać albo nie przyjść, np. w trybie oszczędzania energii albo
+  gdy użytkownik rzadko otwiera aplikację — okno zgody to mówi.
+- **Testowanie (tylko build debug):** symulator iOS nie uruchamia zadań w tle. Przy aplikacji na
+  pierwszym planie:
+  `xcrun lldb -p <PID> --batch -o 'expr -l objc -- (void)[(Class)NSClassFromString(@"LCBackgroundCheckDebug") performSelector:@selector(runNow)]' -o 'process detach'`.
+  WorkManager nie wymusza pracy okresowej przed terminem, więc na Androidzie:
+  `adb shell am broadcast -n eu.limecontrol.app/.BackgroundCheckDebugReceiver` (uruchamia ten sam Worker).
 
 Paczkę dla aplikacji mobilnej buduje `VITE_PLATFORM=native` — bez Firebase, bez service workera
 i bez czcionek pobieranych z internetu.
@@ -295,9 +323,9 @@ definicje w formularzu, zanim je potwierdzisz.
 
 | Formularz | Odpowiedź | Uzasadnienie |
 |---|---|---|
-| App Store: App Privacy | **Data Not Collected** | Wydawca nie otrzymuje żadnych danych: brak kont, analityki i reklam. Aplikacja łączy się wyłącznie z serwerem podanym przez użytkownika. Hasło w pęku kluczy, obraz z aparatu i ostatnia lista ankiet nie opuszczają urządzenia, więc nie są „zbierane” w rozumieniu formularza. |
+| App Store: App Privacy | **Data Not Collected** | Wydawca nie otrzymuje żadnych danych: brak kont, analityki i reklam. Aplikacja łączy się wyłącznie z serwerem podanym przez użytkownika. Hasło w pęku kluczy (także kopia dla sprawdzania w tle), obraz z aparatu, ostatnia lista ankiet i liczby odpowiedzi nie opuszczają urządzenia, więc nie są „zbierane” w rozumieniu formularza. |
 | Google Play: Data safety | Nie zbiera i nie udostępnia danych | Jak wyżej. Dane logowania trafiają tylko do serwera użytkownika, na jego żądanie; wydawca nie ma do nich dostępu. |
-| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.5 opisuje aparat, biometrię, zapamiętaną listę i przypomnienia (o terminach i o wysyłce). |
+| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.6 opisuje aparat, biometrię, zapamiętaną listę, przypomnienia (o terminach i o wysyłce) i sprawdzanie nowych odpowiedzi w tle. |
 | Szyfrowanie (App Store) | Brak własnej kryptografii | `ITSAppUsesNonExemptEncryption = false` w `Info.plist`; aplikacja używa wyłącznie HTTPS systemu. |
 | Klasyfikacja wiekowa | Najniższa (wszystkie odpowiedzi „nie”) | Brak treści wrażliwych, czatu, treści użytkowników, hazardu i przeglądarki. |
 | Grupa docelowa (Google Play) | 18 lat i więcej | Narzędzie zawodowe; nie jest kierowane do dzieci. |
@@ -305,8 +333,8 @@ definicje w formularzu, zanim je potwierdzisz.
 | Zakupy w aplikacji | Nie | Aplikacja jest bezpłatna; nie sprzedaje i nie odblokowuje niczego. |
 | Dostęp do aplikacji / konto demo | Wymaga logowania — podaj dane instancji demonstracyjnej | Tekst: [`store/review-notes.md`](store/review-notes.md). |
 | Kategoria | Biznes (dodatkowa: Produktywność) | — |
-| Uprawnienia (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (oraz dołączane przez biblioteki `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` i `WAKE_LOCK`) | Aparat tylko do skanowania kodu QR na żądanie (`android.hardware.camera` nie jest wymagany), biometria tylko do odblokowania zapisanego hasła, powiadomienia tylko dla włączonych przypomnień o terminach (`RECEIVE_BOOT_COMPLETED` przywraca je po restarcie telefonu). Brak dostępu do lokalizacji, kontaktów i plików. |
-| Uprawnienia (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription` | Teksty po polsku, angielsku i niemiecku w `App/<język>.lproj/InfoPlist.strings`. |
+| Uprawnienia (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (oraz dołączane przez biblioteki `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` i `WAKE_LOCK`) | Aparat tylko do skanowania kodu QR na żądanie (`android.hardware.camera` nie jest wymagany), biometria tylko do odblokowania zapisanego hasła, powiadomienia tylko dla włączonych przypomnień i sprawdzania w tle (`RECEIVE_BOOT_COMPLETED` przywraca je po restarcie telefonu; WorkManager używa też `WAKE_LOCK` i `ACCESS_NETWORK_STATE`, a dołączane przez niego `FOREGROUND_SERVICE` jest usunięte w `AndroidManifest.xml`). Brak dostępu do lokalizacji, kontaktów i plików. |
+| Uprawnienia (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription`; tryb tła `fetch` z `BGTaskSchedulerPermittedIdentifiers` | Tryb tła tylko dla sprawdzania nowych odpowiedzi, które użytkownik włącza osobno dla profilu. Teksty po polsku, angielsku i niemiecku w `App/<język>.lproj/InfoPlist.strings`. |
 
 ## Zasady sklepów uwzględnione w aplikacji
 
@@ -318,7 +346,9 @@ definicje w formularzu, zanim je potwierdzisz.
 - **Prywatność.** Link do polityki prywatności w stopce, manifest prywatności iOS
   (`PrivacyInfo.xcprivacy`), brak kopii zapasowej danych aplikacji w chmurze na Androidzie.
 - **Bezpieczeństwo.** Hasło do serwera jest zapisywane tylko na wyraźne życzenie, w pęku kluczy
-  systemu i za biometrią; wydanie na Androida blokuje nieszyfrowane połączenia.
+  systemu i za biometrią — wyjątkiem jest sprawdzanie w tle, które wymaga osobnej zgody, zapisuje hasło
+  bez biometrii (tylko na tym urządzeniu) i wstrzymuje się po jego odrzuceniu. Wydanie na Androida
+  blokuje nieszyfrowane połączenia.
 - **Opisy.** Opis w App Store nie wspomina o innych platformach.
 
 ## Stan weryfikacji
@@ -334,7 +364,15 @@ formularzem w symulatorze iPada (iOS) i w emulatorze tabletu z Androidem 16; na 
 tabletowy (lista i formularz obok siebie) i przycisk „Skanuj kod QR”. W przeglądarce sprawdzono kod QR
 profilu i interfejs po niemiecku.
 
+Sprawdzanie w tle (1 grudnia 2026 r.), z testowym serwerem RPC: w symulatorze iPhone'a i w emulatorze
+Androida 16 — zgoda z hasłem odrzuconym przed zapisem, punkt odniesienia przy włączeniu, powiadomienie
+„+N odpowiedzi” z natywnego sprawdzenia (na Androidzie z Workera przy zamkniętej aplikacji), otwarcie
+ankiety z powiadomienia, wstrzymanie po odrzuceniu hasła i wyłączenie z usunięciem hasła.
+
 Jeszcze niesprawdzone:
+
+- **Sprawdzanie w tle uruchamiane przez system** na fizycznym telefonie (symulator iOS nie uruchamia
+  `BGAppRefreshTask`, a terminy WorkManagera zależą od trybu oszczędzania energii producenta).
 
 - **Wersja 1.2 na fizycznych urządzeniach:** skanowanie kodu QR aparatem i zapis hasła w pęku kluczy
   z Face ID, Touch ID lub odciskiem palca. Symulator i emulator nie mają skonfigurowanej biometrii,

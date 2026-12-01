@@ -56,7 +56,8 @@ key fingerprint), testing on physical devices and the store release.
    follow-up reminder to remind people who have not responded (CHANGELOG, "Unreleased").*
 2. **Background refresh** (BackgroundFetch / WorkManager): a few times a day, check response counts and
    notify, e.g. "+12 responses in NPS Q4". The OS limits background work, so notifications are delayed and
-   not guaranteed — the app must say so.
+   not guaranteed — the app must say so. *Status (1 December 2026): done — turned on per profile, with the
+   password in the keychain without biometrics (CHANGELOG, "Unreleased").*
 3. **Home-screen widgets** (iOS WidgetKit, Android Glance): response counts and fieldwork status for chosen
    surveys. The first hand-written native code.
 4. **On-device scheduling:** simple jobs (activate, close) run during background refresh, with the caveat

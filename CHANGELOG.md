@@ -17,7 +17,16 @@ The survey themes and the survey templates carry their own version numbers, note
   3 days after the last invitation or reminder to people who have not responded ("3 invited people have
   not responded. Send a reminder."). It carries only the count and opens the participant list through a
   new `view=participants` app link parameter. The participants view shows when it is due.
+- New responses in the background: an opt-in switch per server profile. A few times a day the system runs
+  a short native task (iOS `BGTaskScheduler`, Android WorkManager) that signs in, reads the completed
+  response counts of up to 20 active surveys (`get_summary`) and shows one notification per profile, e.g.
+  "+12 responses in NPS Q4"; tapping it opens the survey. The password for this task is kept in the
+  keychain without biometrics (iOS Keychain `AfterFirstUnlockThisDeviceOnly`, Android Keystore), only
+  after the user agrees in a consent sheet that explains this and that the timing is not guaranteed.
+  Checks pause after a rejected password so the account is not locked out; turning the feature off
+  deletes the password.
 - Privacy policy 1.4 (PL, EN, DE): deadline reminders in the mobile app. Version 1.5: follow-up reminders.
+  Version 1.6: background checks for new responses.
 
 **Survey themes 1.2.0**
 - Eight themes with their own typefaces: Editorial (Literata), Civic (Brygada 1918 and Noto Sans), Product

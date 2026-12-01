@@ -7,7 +7,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // Zadanie w tle trzeba zarejestrować przed końcem uruchamiania aplikacji.
+        BackgroundCheck.shared.register()
         return true
     }
 
