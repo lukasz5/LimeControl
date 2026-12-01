@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>LimeControl-Doku — Einrichtung, Funktionen, Self-Hosting</title>
-  <meta name="description" content="LimeControl-Anleitung: RemoteControl-2-API in LimeSurvey, Verbindungsmodi, Vorlagen, Zeitplaner, Teilnehmer, CATI/CAPI und Self-Hosting." />
+  <title>LimeSurvey-API (RemoteControl 2) einrichten — LimeControl-Doku</title>
+  <meta name="description" content="RemoteControl-2-API (JSON-RPC) in LimeSurvey aktivieren und testen, ihre Methoden, LimeSurvey in Docker und die Anleitung zur LimeControl-App." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/de/docs.html" />
@@ -124,11 +124,11 @@
       <p>Betrieb</p>
       <ul>
         <li><a href="#self-hosting">LimeControl auf dem eigenen Server</a></li>
-        <li><a href="#own-limesurvey">Eigene LimeSurvey-Instanz</a></li>
+        <li><a href="#own-limesurvey">LimeSurvey in Docker</a></li>
       </ul>
       <p>Referenz</p>
       <ul>
-        <li><a href="#api-methods">API-Methoden</a></li>
+        <li><a href="#api-methods">RemoteControl-2-API-Methoden</a></li>
         <li><a href="#security">Sicherheit</a></li>
         <li><a href="#troubleshooting">Fehlerbehebung</a></li>
         <li><a href="#open-source">Open Source</a></li>
@@ -175,7 +175,7 @@
       </section>
 
       <section id="limesurvey-setup">
-        <h2>API in LimeSurvey aktivieren</h2>
+        <h2>RemoteControl-2-API in LimeSurvey aktivieren</h2>
         <ol>
           <li>Melden Sie sich als Superadministrator im LimeSurvey-Admin-Panel an.</li>
           <li>Öffnen Sie <strong>Konfiguration → Globale Einstellungen → Schnittstellen</strong> (engl. <em>Configuration → Global settings → Interfaces</em>).</li>
@@ -189,6 +189,23 @@ https://ihre-instanz.de/index.php/admin/remotecontrol
 <span class="c"># sprechende URLs deaktiviert</span>
 https://ihre-instanz.de/index.php?r=admin/remotecontrol</pre>
         <p>In der App genügt die Basisadresse — der Pfad <code>/index.php/admin/remotecontrol</code> wird automatisch ergänzt.</p>
+        <h3>API mit curl testen</h3>
+        <p>Die RemoteControl-2-API ist JSON-RPC: Jeder Aufruf ist eine <code>POST</code>-Anfrage mit den Feldern <code>method</code>, <code>params</code> und <code>id</code>. Zuerst holen Sie einen Sitzungsschlüssel, übergeben ihn als ersten Parameter aller weiteren Methoden und geben die Sitzung am Ende frei:</p>
+<pre><span class="c"># 1. Sitzungsschlüssel (Benutzername und Passwort des LimeSurvey-Kontos)</span>
+curl -s https://ihre-instanz.de/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"get_session_key","params":["benutzer","passwort"],"id":1}'
+
+<span class="c"># 2. Umfragen auflisten — SCHLUESSEL durch den Wert "result" aus Schritt 1 ersetzen</span>
+curl -s https://ihre-instanz.de/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"list_surveys","params":["SCHLUESSEL"],"id":2}'
+
+<span class="c"># 3. Sitzung schließen</span>
+curl -s https://ihre-instanz.de/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"release_session_key","params":["SCHLUESSEL"],"id":3}'</pre>
+        <p>Liefert Schritt 1 HTML statt JSON, ist die JSON-RPC-Schnittstelle ausgeschaltet oder die Adresse falsch. Alle Methoden, die die App nutzt, finden Sie unter <a href="#api-methods">Methoden der RemoteControl-2-API</a>.</p>
       </section>
 
       <section id="permissions">
@@ -494,8 +511,8 @@ docker compose -f compose.yaml -f compose.with-stack.yaml up -d --build</pre>
       </section>
 
       <section id="own-limesurvey">
-        <h2>Eigene LimeSurvey-Instanz</h2>
-        <p>Haben Sie noch keinen LimeSurvey-Server, nutzen Sie den fertigen, gehärteten Docker-Stack: <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.37, MariaDB 11.4, Traefik mit Let's Encrypt, tägliches Backup).</p>
+        <h2>LimeSurvey-Server in Docker — eigene Instanz</h2>
+        <p>Haben Sie noch keinen LimeSurvey-Server, nutzen Sie den fertigen, gehärteten Docker-Stack: <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.37, MariaDB 11.4, Traefik mit Let's Encrypt, tägliches Backup). Jeder Dienst läuft in einem eigenen Docker-Compose-Container, und das HTTPS-Zertifikat erneuert sich selbst — Sie brauchen nur einen Linux-Server mit Docker und eine Domain, die auf ihn zeigt.</p>
 <pre>git clone https://github.com/lukasz5/limesurvey-stack.git
 cd limesurvey-stack
 sudo ./install.sh</pre>
@@ -504,7 +521,7 @@ sudo ./install.sh</pre>
       </section>
 
       <section id="api-methods">
-        <h2>Unterstützte API-Methoden</h2>
+        <h2>Methoden der RemoteControl-2-API in LimeControl</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Bereich</th><th>Methoden</th><th>Wofür</th></tr></thead>
