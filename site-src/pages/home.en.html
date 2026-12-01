@@ -1,7 +1,7 @@
 <!--meta
 {
-  "title": "LimeControl — app, themes and survey templates for LimeSurvey",
-  "description": "Free, open-source tools for LimeSurvey: an iOS, Android and web app, {{THEME_COUNT}} WCAG 2.2 themes, {{TEMPLATE_COUNT}} survey templates, CATI/CAPI plugins and Docker.",
+  "title": "LimeControl — mobile app for LimeSurvey, themes and templates",
+  "description": "Free, open-source tools for LimeSurvey: an iOS, Android and web app, {{THEME_COUNT}} WCAG 2.2 themes, {{TEMPLATE_COUNT}} survey templates, CATI/CAPI plugins and a LimeSurvey server in Docker.",
   "ogTitle": "LimeControl — LimeSurvey in your pocket",
   "ogDescription": "An app, themes, survey templates and deployments for LimeSurvey 3.x–7.x. Free and open source.",
   "jsonLd": {
@@ -333,14 +333,14 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Hosting and deployment</span>
-          <h2>Host it all yourself or leave it to us</h2>
+          <h2>Your own LimeSurvey server in Docker — or leave it to us</h2>
           <p>You can run your own survey server and LimeControl yourself from open Docker kits. Or let us deploy and maintain a survey server for you — ready for work from day one.</p>
         </div>
 
         <div class="grid grid-3">
           <article class="card host-card">
             <span class="tag">Open source · survey server</span>
-            <h3>A ready-made Docker stack on GitHub</h3>
+            <h3>LimeSurvey server: a ready-made Docker stack on GitHub</h3>
             <p>A kit for bringing up your own survey server (LimeSurvey 7) on Ubuntu with a single <code>install.sh</code> script.</p>
             <ul>
               <li>HTTPS with Let's Encrypt (Traefik), TLS 1.2+, HSTS</li>
@@ -436,6 +436,10 @@
           <details>
             <summary>I don't have a LimeSurvey server. Can you help me set one up?</summary>
             <p>Yes. You can use our <a href="{{STACK_URL}}" target="_blank" rel="noopener">open Docker stack</a> or let us handle <a href="#hosting">the deployment and maintenance of a survey environment</a> based on LimeSurvey software — with HTTPS, backups and an API ready for LimeControl.</p>
+          </details>
+          <details>
+            <summary>Is there a LimeControl demo?</summary>
+            <p>There is no shared demo account, because the app manages your own surveys — the best way to try it is on your own data. Open <a href="{{APP_URL}}">LimeControl in the browser</a> (free, nothing to install), add your LimeSurvey instance and you are ready. No server to test on? Bring up a test LimeSurvey server from the <a href="{{STACK_URL}}" target="_blank" rel="noopener">open Docker stack</a> with a single <code>install.sh</code> script and connect the app to it. The screenshots on this page come from our demo instance.</p>
           </details>
           <details>
             <summary>Do I need to install a plugin in LimeSurvey?</summary>

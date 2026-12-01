@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>LimeControl — aplikacja, motywy i szablony ankiet dla LimeSurvey</title>
-  <meta name="description" content="Darmowe narzędzia open source dla LimeSurvey: aplikacja na iOS, Androida i web, 16 motywów WCAG 2.2, 12 szablonów ankiet, wtyczki CATI/CAPI i Docker." />
+  <title>LimeControl — aplikacja mobilna dla LimeSurvey, motywy i szablony</title>
+  <meta name="description" content="Darmowe narzędzia open source dla LimeSurvey: aplikacja na iOS, Androida i web, 16 motywów WCAG 2.2, 12 szablonów ankiet, wtyczki CATI/CAPI i serwer LimeSurvey w Dockerze." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/" />
@@ -471,14 +471,14 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Hosting i wdrożenia</span>
-          <h2>Postaw wszystko u siebie albo zleć to nam</h2>
+          <h2>Własny serwer LimeSurvey w Dockerze — albo zleć to nam</h2>
           <p>Własny serwer ankiet i LimeControl uruchomisz samodzielnie z otwartych zestawów Docker. Możesz też zlecić nam wdrożenie i utrzymanie serwera ankietowego — gotowego do pracy od pierwszego dnia.</p>
         </div>
 
         <div class="grid grid-3">
           <article class="card host-card">
             <span class="tag">Open source · serwer ankiet</span>
-            <h3>Gotowy stack Docker na GitHubie</h3>
+            <h3>Serwer LimeSurvey: gotowy stack Docker na GitHubie</h3>
             <p>Zestaw do samodzielnego uruchomienia serwera ankiet (LimeSurvey 7) na Ubuntu jednym skryptem <code>install.sh</code>.</p>
             <ul>
               <li>HTTPS z Let's Encrypt (Traefik), TLS 1.2+, HSTS</li>
@@ -574,6 +574,10 @@
           <details>
             <summary>Nie mam własnego LimeSurvey. Pomożecie go uruchomić?</summary>
             <p>Tak. Możesz skorzystać z naszego <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener">otwartego stacka Docker</a> albo zlecić nam <a href="#hosting">wdrożenie i utrzymanie środowiska ankietowego</a> opartego na oprogramowaniu LimeSurvey — z HTTPS, kopiami zapasowymi i API gotowym pod LimeControl.</p>
+          </details>
+          <details>
+            <summary>Czy jest wersja demo LimeControl?</summary>
+            <p>Nie ma wspólnego konta demo, bo aplikacja zarządza Twoimi własnymi ankietami — najlepiej wypróbować ją od razu na swoich danych. Otwórz <a href="https://app.limecontrol.eu">LimeControl w przeglądarce</a> (za darmo, bez instalacji), dodaj swoją instancję LimeSurvey i gotowe. Nie masz serwera do testów? Uruchom testowy serwer LimeSurvey z <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener">otwartego stacka Docker</a> jednym skryptem <code>install.sh</code> i podłącz do niego aplikację. Zrzuty ekranu na tej stronie pochodzą z naszej instancji demonstracyjnej.</p>
           </details>
           <details>
             <summary>Czy muszę instalować wtyczkę w LimeSurvey?</summary>
