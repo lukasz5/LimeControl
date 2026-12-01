@@ -1,7 +1,7 @@
 <!--meta
 {
-  "title": "LimeControl — App, Designs und Umfragevorlagen für LimeSurvey",
-  "description": "Kostenlose Open-Source-Tools für LimeSurvey: App für iOS, Android und Web, {{THEME_COUNT}} WCAG-2.2-Designs, {{TEMPLATE_COUNT}} Umfragevorlagen, CATI/CAPI-Plugins, Docker.",
+  "title": "LimeControl — mobile App für LimeSurvey, Designs und Vorlagen",
+  "description": "Kostenlose Open-Source-Tools für LimeSurvey: App für iOS, Android und Web, {{THEME_COUNT}} WCAG-2.2-Designs, {{TEMPLATE_COUNT}} Umfragevorlagen, CATI/CAPI-Plugins und LimeSurvey-Server mit Docker.",
   "ogTitle": "LimeControl — LimeSurvey in der Hosentasche",
   "ogDescription": "App, Designs, Umfragevorlagen und Deployments für LimeSurvey 3.x–7.x. Kostenlos und Open Source.",
   "jsonLd": {
@@ -333,14 +333,14 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Hosting und Betrieb</span>
-          <h2>Alles selbst hosten oder uns überlassen</h2>
+          <h2>Eigener LimeSurvey-Server mit Docker — oder uns überlassen</h2>
           <p>Ihren eigenen Umfrageserver und LimeControl können Sie selbst mit offenen Docker-Kits betreiben. Oder wir richten einen Umfrageserver für Sie ein und betreuen ihn — einsatzbereit ab dem ersten Tag.</p>
         </div>
 
         <div class="grid grid-3">
           <article class="card host-card">
             <span class="tag">Open Source · Umfrageserver</span>
-            <h3>Ein fertiger Docker-Stack auf GitHub</h3>
+            <h3>LimeSurvey-Server: ein fertiger Docker-Stack auf GitHub</h3>
             <p>Ein Kit, mit dem Sie Ihren eigenen Umfrageserver (LimeSurvey 7) unter Ubuntu mit einem einzigen <code>install.sh</code>-Skript aufsetzen.</p>
             <ul>
               <li>HTTPS mit Let's Encrypt (Traefik), TLS 1.2+, HSTS</li>
@@ -440,6 +440,10 @@
           <details>
             <summary>Ich habe keinen LimeSurvey-Server. Können Sie beim Einrichten helfen?</summary>
             <p>Ja. Sie können unseren <a href="{{STACK_URL}}" target="_blank" rel="noopener">offenen Docker-Stack</a> nutzen oder uns <a href="#hosting">Einrichtung und Betreuung einer Umfrageumgebung</a> auf Basis der Software LimeSurvey überlassen — mit HTTPS, Backups und einer für LimeControl vorbereiteten API.</p>
+          </details>
+          <details>
+            <summary>Gibt es eine Demo von LimeControl?</summary>
+            <p>Ein gemeinsames Demo-Konto gibt es nicht, denn die App verwaltet Ihre eigenen Umfragen — am besten testen Sie sie direkt mit Ihren Daten. Öffnen Sie <a href="{{APP_URL}}">LimeControl im Browser</a> (kostenlos, ohne Installation), fügen Sie Ihre LimeSurvey-Instanz hinzu, und schon geht es los. Kein Server zum Testen? Setzen Sie mit dem <a href="{{STACK_URL}}" target="_blank" rel="noopener">offenen Docker-Stack</a> und einem einzigen <code>install.sh</code>-Skript einen Test-Server mit LimeSurvey auf und verbinden Sie die App damit. Die Screenshots auf dieser Seite stammen aus unserer Demo-Instanz.</p>
           </details>
           <details>
             <summary>Muss ich ein Plugin in LimeSurvey installieren?</summary>
