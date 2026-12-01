@@ -55,6 +55,12 @@ releasing — step by step, including suggested answers to both stores' forms.
   deleting the profile or turning the feature off cancels the scheduled notifications.
 - **Tapping** a notification opens the survey through the same `limecontrol://open?…&sid=…` link as the
   QR code.
+- **Follow-up reminder:** when a survey's participant list loads, the app counts invited people who have
+  not responded (and still can), and schedules a notification 3 days after the last invitation or
+  reminder sent to them — unless the survey expires first. The notification gives only the number of
+  people, no names or addresses, and opens the participant list
+  (`limecontrol://open?…&sid=…&view=participants`). It is counted from the loaded page of the list (up to
+  100 people) and rescheduled after every load and every send. It never sends anything by itself.
 - **Android:** no `SCHEDULE_EXACT_ALARM` (removed in `AndroidManifest.xml`), so the system may deliver a
   notification a few minutes late. Status bar icon: `res/drawable/ic_stat_limecontrol.xml`.
 
@@ -293,7 +299,7 @@ the definitions in each form before confirming them.
 |---|---|---|
 | App Store: App Privacy | **Data Not Collected** | The publisher receives no data: no accounts, analytics or ads. The app connects only to the server the user enters. The keychain password, the camera image and the last survey list never leave the device, so they are not “collected” as the form defines it. |
 | Google Play: Data safety | Collects and shares no data | As above. Sign-in details go only to the user's own server, at the user's request; the publisher has no access to them. |
-| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.4 covers the camera, biometrics, the saved list and reminders. |
+| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.5 covers the camera, biometrics, the saved list and reminders (deadlines and follow-ups). |
 | Encryption (App Store) | No proprietary cryptography | `ITSAppUsesNonExemptEncryption = false` in `Info.plist`; the app only uses the system's HTTPS. |
 | Age rating | Lowest (every answer “no”) | No sensitive content, chat, user-generated content, gambling or web browser. |
 | Target audience (Google Play) | 18 and over | A professional tool; not directed at children. |

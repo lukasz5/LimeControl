@@ -2,14 +2,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   EXPIRY_LEAD_MS,
+  FOLLOWUP_DELAY_MS,
   MAX_REMINDERS_PER_PROFILE,
   linkFromNotificationExtra,
   parseLimeSurveyDate,
+  planFollowUp,
   planReminders,
   reminderId,
 } from '../src/services/surveyReminders.ts';
 import { parseAppLink } from '../src/services/appLinks.ts';
-import type { InstanceProfile, LimeSurveyItem } from '../src/types/limesurvey.ts';
+import type { InstanceProfile, LimeSurveyItem, ParticipantItem } from '../src/types/limesurvey.ts';
 
 const profile = (overrides: Partial<InstanceProfile> = {}): InstanceProfile => ({
   id: 'inst_1',
@@ -95,4 +97,49 @@ test('przypomnienia: stałe, dodatnie identyfikatory i rozpoznawanie własnych p
   assert.equal(linkFromNotificationExtra({ source: 'limecontrol-survey-reminder', link: item.link }), item.link);
   assert.equal(linkFromNotificationExtra({ link: item.link }), null);
   assert.equal(linkFromNotificationExtra(undefined), null);
+});
+
+const person = (overrides: Partial<ParticipantItem>): ParticipantItem => ({
+  tid: 1,
+  token: 'abc',
+  sent: 'N',
+  remindersent: 'N',
+  completed: 'N',
+  usesleft: 1,
+  ...overrides,
+});
+
+test('przypomnienie o wysyłce: 3 dni po ostatnim kontakcie z osobami bez odpowiedzi', () => {
+  const plan = planFollowUp(
+    profile(),
+    survey({ expires: '2026-12-20 12:00:00' }),
+    [
+      person({ tid: 1, sent: '2026-11-27 09:00' }),
+      person({ tid: 2, sent: '2026-11-26 09:00', remindersent: '2026-11-28 15:30' }),
+      person({ tid: 3, sent: '2026-11-28 20:00', completed: '2026-11-29 08:00' }), // odpowiedział
+      person({ tid: 4 }), // niezaproszony
+      person({ tid: 5, sent: '2026-11-29 08:00', usesleft: 0 }), // wykorzystał link
+    ],
+    NOW
+  );
+  assert.equal(plan.pending, 2);
+  assert.equal(plan.reminder?.kind, 'followup');
+  assert.equal(plan.reminder?.at.toISOString(), new Date(Date.UTC(2026, 10, 28, 15, 30) + FOLLOWUP_DELAY_MS).toISOString());
+  assert.match(plan.reminder?.body ?? '', /NPS Q4.*2/);
+  const link = parseAppLink(plan.reminder?.link ?? '');
+  assert.equal(link?.surveyId, 111111);
+  assert.equal(link?.view, 'participants');
+  assert.equal(linkFromNotificationExtra({ source: 'limecontrol-survey-reminder', link: plan.reminder?.link }), plan.reminder?.link);
+});
+
+test('przypomnienie o wysyłce: nic, gdy termin minął, ankieta wygasa wcześniej albo wszyscy odpowiedzieli', () => {
+  const invited = [person({ sent: '2026-11-28 09:00' })];
+  assert.equal(planFollowUp(profile(), survey({}), [person({ sent: '2026-11-20 09:00' })], NOW).reminder, null);
+  assert.equal(planFollowUp(profile(), survey({ expires: '2026-11-30 12:00:00' }), invited, NOW).reminder, null);
+  assert.equal(planFollowUp(profile(), survey({ active: 'N' }), invited, NOW).reminder, null);
+  assert.deepEqual(planFollowUp(profile(), survey({}), [person({ sent: '2026-11-28 09:00', completed: 'Y' })], NOW), {
+    pending: 0,
+    reminder: null,
+  });
+  assert.notEqual(planFollowUp(profile(), survey({}), invited, NOW).reminder, null);
 });

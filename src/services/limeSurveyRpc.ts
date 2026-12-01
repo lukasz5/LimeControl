@@ -630,7 +630,7 @@ export async function listParticipants(
       start,
       limit,
       unusedOnly,
-      ['email', 'firstname', 'lastname', 'sent', 'completed', 'usesleft', 'validfrom', 'validuntil'],
+      ['email', 'firstname', 'lastname', 'sent', 'remindersent', 'completed', 'usesleft', 'validfrom', 'validuntil'],
     ],
     mode
   );

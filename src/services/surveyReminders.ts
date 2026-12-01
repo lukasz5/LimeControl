@@ -2,18 +2,24 @@ import { storageGet, storageSet } from '../backend/storage';
 import { isNativeApp } from '../platform';
 import { locale, t } from '../i18n';
 import { buildAppLink } from './appLinks';
-import type { InstanceProfile, LimeSurveyItem } from '../types/limesurvey';
+import type { InstanceProfile, LimeSurveyItem, ParticipantItem } from '../types/limesurvey';
 
 /**
  * Przypomnienia o terminach ankiet — tylko w aplikacji mobilnej, bez serwera.
  * Liczone na urządzeniu z dat ankiet (startdate, expires) przy każdym odświeżeniu listy
  * i planowane jako powiadomienia lokalne systemu. Nic nie jest wysyłane poza urządzenie.
  * Dotknięcie powiadomienia otwiera ankietę przez link `limecontrol://open?…&sid=…`.
+ *
+ * Przypomnienie o wysyłce („N osób nie odpowiedziało”) jest liczone z listy uczestników przy jej
+ * wczytaniu: {@link FOLLOWUP_DELAY_MS} po ostatnim zaproszeniu lub przypomnieniu osób bez odpowiedzi.
+ * Otwiera listę uczestników ankiety (`view=participants`). Samo nie wysyła żadnych wiadomości.
  */
 
 export const KEY_REMINDERS = 'limecontrol_survey_reminders_v1';
 /** Przypomnienie o wygaśnięciu: dobę wcześniej. */
 export const EXPIRY_LEAD_MS = 24 * 60 * 60 * 1000;
+/** Przypomnienie o wysyłce: 3 dni po ostatnim kontakcie z osobami, które nie odpowiedziały. */
+export const FOLLOWUP_DELAY_MS = 3 * 24 * 60 * 60 * 1000;
 /** Przypomnienia bliższe niż ten zapas są pomijane (użytkownik i tak właśnie patrzy na listę). */
 const MIN_AHEAD_MS = 5 * 60 * 1000;
 /** iOS trzyma najwyżej 64 zaplanowane powiadomienia aplikacji — zostawiamy zapas na kilka profili. */
@@ -21,7 +27,9 @@ export const MAX_REMINDERS_PER_PROFILE = 20;
 /** Oznaczenie powiadomień tej funkcji (w `extra`), żeby nie ruszać innych. */
 const SOURCE = 'limecontrol-survey-reminder';
 
-export type ReminderKind = 'expires' | 'starts';
+export type ReminderKind = 'expires' | 'starts' | 'followup';
+/** Przypomnienia liczone z dat ankiet (planowane od nowa przy każdym odświeżeniu listy ankiet). */
+const DEADLINE_KINDS: readonly ReminderKind[] = ['expires', 'starts'];
 
 export interface PlannedReminder {
   id: number;
@@ -105,6 +113,67 @@ export function planReminders(profile: InstanceProfile, surveys: LimeSurveyItem[
   return planned.sort((a, b) => a.at.getTime() - b.at.getTime()).slice(0, MAX_REMINDERS_PER_PROFILE);
 }
 
+/** Uczestnik zaproszony, który jeszcze nie odpowiedział i może odpowiedzieć. */
+function awaitsResponse(participant: ParticipantItem): boolean {
+  const sent = String(participant.sent ?? '').trim();
+  const completed = String(participant.completed ?? '').trim();
+  if (!sent || sent === 'N') return false;
+  if (completed && completed !== 'N') return false;
+  const usesLeft = participant.usesleft;
+  return usesLeft === undefined || usesLeft === '' || Number(usesLeft) > 0;
+}
+
+export interface FollowUpPlan {
+  /** Liczba osób bez odpowiedzi (z wczytanej części listy). */
+  pending: number;
+  /** Zaplanowane przypomnienie albo null — brak osób, termin minął, ankieta nieaktywna lub wygasa wcześniej. */
+  reminder: PlannedReminder | null;
+}
+
+/**
+ * Przypomnienie o wysyłce dla jednej ankiety: {@link FOLLOWUP_DELAY_MS} po najpóźniejszym kontakcie
+ * (zaproszeniu albo przypomnieniu) z osobami, które nie odpowiedziały.
+ */
+export function planFollowUp(
+  profile: InstanceProfile,
+  survey: LimeSurveyItem,
+  participants: ParticipantItem[],
+  now: Date = new Date()
+): FollowUpPlan {
+  const utc = profile.limeVersion === 'v7';
+  const sid = Number(survey.sid);
+  const waiting = participants.filter(awaitsResponse);
+  if (!waiting.length || !Number.isFinite(sid) || survey.active !== 'Y') return { pending: waiting.length, reminder: null };
+
+  let lastContact = 0;
+  for (const participant of waiting) {
+    const reminded = String(participant.remindersent ?? '').trim();
+    const contact =
+      (reminded && reminded !== 'N' ? parseLimeSurveyDate(reminded, utc) : null) ?? parseLimeSurveyDate(participant.sent, utc);
+    if (contact) lastContact = Math.max(lastContact, contact.getTime());
+  }
+  if (!lastContact) return { pending: waiting.length, reminder: null };
+
+  const at = new Date(lastContact + FOLLOWUP_DELAY_MS);
+  const expires = parseLimeSurveyDate(survey.expires, utc);
+  if (at.getTime() < now.getTime() + MIN_AHEAD_MS || (expires && at.getTime() >= expires.getTime())) {
+    return { pending: waiting.length, reminder: null };
+  }
+  const name = String(survey.surveyls_title || '').trim() || `#${sid}`;
+  return {
+    pending: waiting.length,
+    reminder: {
+      id: reminderId(profile.id, sid, 'followup'),
+      at,
+      kind: 'followup',
+      sid,
+      title: profile.name,
+      body: t('Ankieta „{0}”: bez odpowiedzi {1} z zaproszonych osób. Wyślij przypomnienie.', name, waiting.length),
+      link: buildAppLink(profile, sid, 'participants'),
+    },
+  };
+}
+
 /* ---------- warstwa natywna ---------- */
 
 export type ReminderPermission = 'granted' | 'denied' | 'unsupported';
@@ -149,14 +218,34 @@ export async function setRemindersEnabled(enabled: boolean): Promise<ReminderPer
   }
 }
 
-async function pendingIds(notifications: NotificationsPlugin, profileId?: string): Promise<number[]> {
+/** Zaplanowane przypomnienia LimeControl — wszystkie, jednej instancji albo tylko wybranych rodzajów. */
+async function pendingIds(
+  notifications: NotificationsPlugin,
+  profileId?: string,
+  kinds?: readonly ReminderKind[],
+  sid?: number
+): Promise<number[]> {
   const { notifications: pending } = await notifications.getPending();
   return pending
     .filter((item) => {
-      const extra = (item.extra ?? {}) as { source?: string; profileId?: string };
-      return extra.source === SOURCE && (!profileId || extra.profileId === profileId);
+      const extra = (item.extra ?? {}) as { source?: string; profileId?: string; kind?: ReminderKind; sid?: number };
+      if (extra.source !== SOURCE || (profileId && extra.profileId !== profileId)) return false;
+      if (sid !== undefined && Number(extra.sid) !== sid) return false;
+      // Wersja 1.3.0 nie zapisywała rodzaju — takie powiadomienia to zawsze przypomnienia o terminach.
+      return !kinds || kinds.includes(extra.kind ?? 'expires');
     })
     .map((item) => item.id);
+}
+
+function toNotification(profile: InstanceProfile, item: PlannedReminder) {
+  return {
+    id: item.id,
+    title: item.title,
+    body: item.body,
+    schedule: { at: item.at, allowWhileIdle: true },
+    smallIcon: 'ic_stat_limecontrol',
+    extra: { source: SOURCE, profileId: profile.id, sid: item.sid, kind: item.kind, link: item.link },
+  };
 }
 
 /** Usuwa zaplanowane przypomnienia — jednej instancji albo wszystkie. */
@@ -181,21 +270,35 @@ export async function syncReminders(profile: InstanceProfile, surveys: LimeSurve
   try {
     const planned = planReminders(profile, surveys);
     await withPlugin(async (notifications) => {
-      const stale = await pendingIds(notifications, profile.id);
+      const stale = await pendingIds(notifications, profile.id, DEADLINE_KINDS);
       if (stale.length) await notifications.cancel({ notifications: stale.map((id) => ({ id })) });
       if (!planned.length) return;
-      await notifications.schedule({
-        notifications: planned.map((item) => ({
-          id: item.id,
-          title: item.title,
-          body: item.body,
-          schedule: { at: item.at, allowWhileIdle: true },
-          smallIcon: 'ic_stat_limecontrol',
-          extra: { source: SOURCE, profileId: profile.id, sid: item.sid, link: item.link },
-        })),
-      });
+      await notifications.schedule({ notifications: planned.map((item) => toNotification(profile, item)) });
     });
     return planned.length;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Planuje od nowa przypomnienie o wysyłce jednej ankiety (po wczytaniu listy uczestników albo wysyłce).
+ * Zwraca plan albo null, gdy przypomnienia są wyłączone lub wtyczka nie działa.
+ */
+export async function syncFollowUpReminder(
+  profile: InstanceProfile,
+  survey: LimeSurveyItem,
+  participants: ParticipantItem[]
+): Promise<FollowUpPlan | null> {
+  if (!(await remindersEnabled())) return null;
+  try {
+    const plan = planFollowUp(profile, survey, participants);
+    await withPlugin(async (notifications) => {
+      const stale = await pendingIds(notifications, profile.id, ['followup'], Number(survey.sid));
+      if (stale.length) await notifications.cancel({ notifications: stale.map((id) => ({ id })) });
+      if (plan.reminder) await notifications.schedule({ notifications: [toNotification(profile, plan.reminder)] });
+    });
+    return plan;
   } catch {
     return null;
   }
