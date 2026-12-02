@@ -4,4 +4,13 @@
     <string name="title_activity_main">LimeControl</string>
     <string name="package_name">eu.limecontrol.app</string>
     <string name="custom_url_scheme">eu.limecontrol.app</string>
+    <!-- Widżet na ekranie głównym (angielski: język domyślny; pl i de w values-pl, values-de) -->
+    <string name="widget_title">Surveys</string>
+    <string name="widget_description">Response counts of surveys pinned in the app with “On the widget”.</string>
+    <string name="widget_empty">Pin surveys in the LimeControl app with the “On the widget” button.</string>
+    <string name="widget_incomplete">incomplete</string>
+    <string name="widget_until">until {0}</string>
+    <string name="widget_ended">ended</string>
+    <string name="widget_inactive">inactive</string>
+    <string name="widget_updated">As of {0}</string>
 </resources>

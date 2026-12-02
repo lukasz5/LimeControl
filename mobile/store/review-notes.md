@@ -72,6 +72,9 @@ WHAT TO LOOK AT
   notification such as "+12 responses in NPS Q4". This is the only use of the "fetch" background
   mode. For this task only, the password is kept in the Keychain without Face ID (this device
   only); turning the feature off deletes it.
+- "On the widget" button in survey details: pins the survey to the LimeControl home screen widget
+  (long-press the home screen → Edit → Add Widget → LimeControl). The widget shows response counts
+  saved by the app; it makes no network requests.
 
 NATIVE FUNCTIONALITY
 
@@ -79,7 +82,7 @@ The app is not a wrapper around a website: there is no LimeControl web service b
 connects directly from the device to the user's server through the native networking layer,
 stores server profiles in native storage, keeps the password (optionally) in the Keychain behind
 Face ID / Touch ID, scans QR codes with the camera, schedules local deadline notifications, checks
-for new responses with background app refresh (optional), opens
+for new responses with background app refresh (optional), offers a home screen widget, opens
 limecontrol:// links, shares links and exports files through the system share sheet, follows the
 system light or dark appearance, uses a split layout on iPad and respects the screen's safe areas.
 

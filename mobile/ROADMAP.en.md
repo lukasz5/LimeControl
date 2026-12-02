@@ -59,7 +59,9 @@ key fingerprint), testing on physical devices and the store release.
    not guaranteed — the app must say so. *Status (1 December 2026): done — turned on per profile, with the
    password in the keychain without biometrics (CHANGELOG, "Unreleased").*
 3. **Home-screen widgets** (iOS WidgetKit, Android Glance): response counts and fieldwork status for chosen
-   surveys. The first hand-written native code.
+   surveys. The first hand-written native code. *Status (1 December 2026): done — up to 4
+   surveys pinned in the app; on Android a classic AppWidget instead of Glance, to avoid adding Kotlin and
+   Compose (CHANGELOG, "Unreleased").*
 4. **On-device scheduling:** simple jobs (activate, close) run during background refresh, with the caveat
    that they are not minute-accurate. Exact scheduling still needs a self-hosted server.
 5. **Optional push notifications** through a self-hosted LimeControl server and a LimeSurvey plugin ("new

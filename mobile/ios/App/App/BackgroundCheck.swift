@@ -22,6 +22,7 @@ import UserNotifications
 class MainViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(BackgroundCheckPlugin())
+        bridge?.registerPluginInstance(HomeWidgetPlugin())
     }
 }
 
@@ -236,6 +237,8 @@ final class BackgroundCheck {
             state.profiles[profileId] = current
             return current
         }
+        // Przypięte do widżetu ankiety tego profilu dostają nowe liczby ukończonych odpowiedzi.
+        HomeWidgetStore.shared.updateCompleted(profileId: profileId, counts: counts)
         if notify, let updated, !gains.isEmpty {
             await post(profile: updated, gains: gains, texts: load().texts)
         }

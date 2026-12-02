@@ -25,6 +25,7 @@ import { LOCAL_USER } from './backend/profileStore';
 import {
   getSessionKey,
   getSiteSettings,
+  getSummary,
   isEmptyParticipantList,
   isMissingParticipantTable,
   LimeSurveyRpcError,
@@ -42,6 +43,7 @@ import type {
   LimeSurveyVersion,
   RpcTraceEntry,
   ScheduleJob,
+  SurveySummary,
 } from './types/limesurvey';
 import { BrandLogo } from './components/BrandLogo';
 import { AppFooter } from './components/AppFooter';
@@ -65,6 +67,18 @@ import {
   type BackgroundCheckStatus,
 } from './services/backgroundCheck';
 import { BackgroundCheckDialog } from './components/BackgroundCheckDialog';
+import {
+  homeWidgetSupported,
+  MAX_WIDGET_SURVEYS,
+  refreshWidgetTexts,
+  removeWidgetProfile,
+  syncWidgetList,
+  toggleWidgetSurvey,
+  updateWidgetSummaries,
+  widgetItems,
+  widgetKey,
+  type WidgetItem,
+} from './services/homeWidget';
 import { useAppLinks } from './hooks/useAppLinks';
 import { t, useLang } from './i18n';
 
@@ -94,9 +108,13 @@ const systemDarkQuery = (): MediaQueryList | null =>
     ? window.matchMedia('(prefers-color-scheme: dark)')
     : null;
 
+function keysOf(items: WidgetItem[]): string[] {
+  return items.map((item) => widgetKey(item.profileId, item.sid));
+}
+
 function AppContent() {
   // Subskrypcja języka: zmiana PL/EN przerenderowuje całe drzewo widoków.
-  useLang();
+  const lang = useLang();
   const { notify } = useNotifications();
   // Aplikacja mobilna przyjmuje motyw systemu, dopóki użytkownik nie wybierze własnego;
   // w przeglądarce domyślny jest motyw jasny.
@@ -144,6 +162,8 @@ function AppContent() {
   const [backgroundDialog, setBackgroundDialog] = useState<{ needsPassword: boolean } | null>(null);
   const [backgroundBusy, setBackgroundBusy] = useState(false);
   const [backgroundError, setBackgroundError] = useState<string | null>(null);
+  /** Ankiety przypięte do widżetu na ekranie głównym (klucze `profil:sid`). */
+  const [widgetKeys, setWidgetKeys] = useState<string[]>([]);
   // Aplikacja mobilna: gdy klawiatura ekranowa jest otwarta, dolna nawigacja zasłaniałaby formularz.
   const typing = useTextEntryActive(isNativeApp());
   useAndroidBackButton(tab === 'surveys', () => setTab('surveys'));
@@ -253,7 +273,18 @@ function AppContent() {
   useEffect(() => {
     void loadSurveySnapshot().then(setSurveySnapshot);
     void remindersEnabled().then(setRemindersOn);
+    void widgetItems().then((items) => setWidgetKeys(keysOf(items)));
   }, []);
+
+  // Widżet ma teksty w języku aplikacji — po zmianie języka zapisujemy je od nowa.
+  const firstLangRef = useRef(true);
+  useEffect(() => {
+    if (firstLangRef.current) {
+      firstLangRef.current = false;
+      return;
+    }
+    void refreshWidgetTexts();
+  }, [lang]);
 
   useAppLinks((link) => setIncomingLink(link));
 
@@ -397,10 +428,52 @@ function AppContent() {
       if (profile) {
         void syncReminders(profile, list);
         void syncBackgroundCheck(profile, list).then((status) => setBackground({ profileId: profile.id, status }));
+        void refreshWidget(session, profile, list);
       }
     } finally {
       setLoadingSurveys(false);
     }
+  }
+
+  /** Po pobraniu listy: przypięte ankiety profilu dostają aktualne tytuły i liczby odpowiedzi. */
+  async function refreshWidget(session: ActiveSession, profile: InstanceProfile, list: LimeSurveyItem[]) {
+    if (!homeWidgetSupported()) return;
+    const pinned = await syncWidgetList(profile, list);
+    setWidgetKeys(keysOf(await widgetItems()));
+    if (pinned.length === 0) return;
+    const summaries = new Map<number, SurveySummary | null>();
+    await Promise.all(
+      pinned.map(async (item) => {
+        try {
+          summaries.set(item.sid, await getSummary(session.rpcEndpoint, session.sessionKey, item.sid, 'all', session.connectionMode));
+        } catch {
+          // ankieta bez podsumowania — widżet zostawi poprzednie liczby
+        }
+      })
+    );
+    await updateWidgetSummaries(profile.id, summaries);
+  }
+
+  async function handleToggleWidget(survey: LimeSurveyItem, summary: SurveySummary | null) {
+    const profile = activeSession ? profiles.find((p) => p.id === activeSession.profileId) : undefined;
+    if (!profile) return;
+    const result = await toggleWidgetSurvey(profile, survey, summary);
+    setWidgetKeys(keysOf(result.items));
+    if ('error' in result) {
+      notify({
+        type: 'error',
+        title: t('Widżet'),
+        message: t('Na widżecie mieści się najwyżej {0} ankiet. Odepnij jedną z nich, aby dodać kolejną.', MAX_WIDGET_SURVEYS),
+      });
+      return;
+    }
+    notify({
+      type: result.pinned ? 'success' : 'info',
+      title: t('Widżet'),
+      message: result.pinned
+        ? t('Ankieta „{0}” jest na widżecie. Dodaj widżet LimeControl na ekranie głównym, jeśli jeszcze go nie ma.', survey.surveyls_title)
+        : t('Ankieta „{0}” zniknęła z widżetu.', survey.surveyls_title),
+    });
   }
 
   async function handleConnectProfile(
@@ -656,6 +729,8 @@ function AppContent() {
     await clearSurveySnapshot(profileId);
     await clearReminders(profileId);
     await disableBackgroundCheck(profileId);
+    await removeWidgetProfile(profileId);
+    setWidgetKeys((keys) => keys.filter((key) => !key.startsWith(`${profileId}:`)));
     if (background?.profileId === profileId) setBackground(null);
     if (surveySnapshot?.profileId === profileId) setSurveySnapshot(null);
     await backend.deleteInstance(authUser.uid, profileId);
@@ -858,6 +933,8 @@ function AppContent() {
             onToggleBackground={
               backgroundCheckSupported(activeProfile) && activeSession ? () => void handleToggleBackground() : undefined
             }
+            widgetKeys={homeWidgetSupported() ? widgetKeys : undefined}
+            onToggleWidget={homeWidgetSupported() ? (survey, summary) => void handleToggleWidget(survey, summary) : undefined}
             onScheduleSurvey={(sid) => {
               setPreselectedSid(sid);
               setTab('schedule');

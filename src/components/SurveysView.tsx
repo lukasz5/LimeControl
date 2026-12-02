@@ -8,6 +8,7 @@ import {
   CopyPlus,
   Download,
   GitCompareArrows,
+  LayoutGrid,
   LibraryBig,
   Lock,
   MoreVertical,
@@ -52,6 +53,7 @@ import type { SurveySnapshot } from '../services/surveyCache';
 import { PULL_THRESHOLD, usePullToRefresh } from '../hooks/usePullToRefresh';
 import { locale, t } from '../i18n';
 import { describeBackgroundStatus, type BackgroundCheckStatus } from '../services/backgroundCheck';
+import { updateWidgetSummary, widgetKey } from '../services/homeWidget';
 
 interface SurveysViewProps {
   activeSession: ActiveSession | null;
@@ -75,6 +77,9 @@ interface SurveysViewProps {
   /** Aplikacja mobilna: sprawdzanie nowych odpowiedzi w tle (bez tej funkcji przycisk jest ukryty). */
   backgroundStatus?: BackgroundCheckStatus | null;
   onToggleBackground?: () => void;
+  /** Klucze ankiet przypiętych do widżetu (`profil:sid`); brak — widżet niedostępny. */
+  widgetKeys?: string[];
+  onToggleWidget?: (survey: LimeSurveyItem, summary: SurveySummary | null) => void;
 }
 
 type StatusFilter = 'all' | 'active' | 'inactive';
@@ -96,6 +101,8 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
   onToggleReminders,
   backgroundStatus = null,
   onToggleBackground,
+  widgetKeys,
+  onToggleWidget,
 }) => {
   const { notify } = useNotifications();
   const backgroundOn = Boolean(backgroundStatus?.enabled && !backgroundStatus.paused);
@@ -262,6 +269,7 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
       if (cancelled) return;
       setSummary(sum);
       setProperties(props);
+      if (sum) void updateWidgetSummary(activeSession.profileId, selectedSurvey.sid, sum);
       setSummaryLoading(false);
     });
 
@@ -592,6 +600,23 @@ export const SurveysView: React.FC<SurveysViewProps> = ({
           <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
             {selectedSurvey.surveyls_title}
           </h3>
+          {onToggleWidget && widgetKeys && activeSession && (() => {
+            const pinned = widgetKeys.includes(widgetKey(activeSession.profileId, selectedSurvey.sid));
+            return (
+              <button
+                type="button"
+                aria-pressed={pinned}
+                onClick={() => onToggleWidget(selectedSurvey, summary)}
+                title={t('Liczba odpowiedzi tej ankiety w widżecie LimeControl na ekranie głównym.')}
+                className={`mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${pinned
+                    ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t('Na widżecie')}</span>
+              </button>
+            );
+          })()}
         </div>
         <button
           type="button"

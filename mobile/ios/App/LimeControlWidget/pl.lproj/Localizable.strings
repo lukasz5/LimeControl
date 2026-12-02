@@ -1,0 +1,11 @@
+/* Widżet LimeControl (polski). Teksty widżetu po pierwszym uruchomieniu aplikacji pochodzą z aplikacji. */
+"widget.name" = "Ankiety";
+"widget.description" = "Liczba odpowiedzi ankiet przypiętych w aplikacji przyciskiem „Na widżecie”.";
+"widget.title" = "Ankiety";
+"widget.empty" = "Przypnij ankiety w aplikacji LimeControl przyciskiem „Na widżecie”.";
+"widget.completed" = "ukończone";
+"widget.incomplete" = "niepełne";
+"widget.until" = "do {0}";
+"widget.ended" = "zakończona";
+"widget.inactive" = "nieaktywna";
+"widget.updated" = "Stan z {0}";

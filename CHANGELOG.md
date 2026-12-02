@@ -25,8 +25,14 @@ The survey themes and the survey templates carry their own version numbers, note
   after the user agrees in a consent sheet that explains this and that the timing is not guaranteed.
   Checks pause after a rejected password so the account is not locked out; turning the feature off
   deletes the password.
+- Home screen widget (iOS WidgetKit, Android AppWidget): up to 4 surveys pinned with "On the widget" in
+  survey details, showing complete and incomplete responses, the survey state and when the numbers were
+  last updated; tapping a row opens the survey. The widget never connects to the server or sees a
+  password: the app writes the counts when it refreshes the survey list or opens a survey, and so do
+  background checks if they are on. On iOS the app and the widget share an app group
+  (`group.eu.limecontrol.app`).
 - Privacy policy 1.4 (PL, EN, DE): deadline reminders in the mobile app. Version 1.5: follow-up reminders.
-  Version 1.6: background checks for new responses.
+  Version 1.6: background checks for new responses and the home screen widget.
 
 **Survey themes 1.2.0**
 - Eight themes with their own typefaces: Editorial (Literata), Civic (Brygada 1918 and Noto Sans), Product

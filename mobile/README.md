@@ -91,6 +91,28 @@ i wydanie — krok po kroku, razem z odpowiedziami do formularzy obu sklepów.
   WorkManager nie wymusza pracy okresowej przed terminem, więc na Androidzie:
   `adb shell am broadcast -n eu.limecontrol.app/.BackgroundCheckDebugReceiver` (uruchamia ten sam Worker).
 
+## Widżet na ekranie głównym
+
+- **Przypinanie:** przycisk „Na widżecie” w szczegółach ankiety (tylko aplikacja mobilna), najwyżej
+  4 ankiety z dowolnych profili. Widżet LimeControl dodaje się jak każdy inny: przytrzymanie ekranu
+  głównego → widżety → LimeControl. iOS: rozmiar mały (pierwsza ankieta) i średni (do 4); Android:
+  4 × 2 ze zmianą rozmiaru.
+- **Co pokazuje:** tytuł, liczbę odpowiedzi ukończonych i niepełnych, stan („do 31 gru”, „zakończona”,
+  „nieaktywna”) i czas ostatniej aktualizacji. Dotknięcie wiersza otwiera ankietę przez link
+  `limecontrol://open?…&sid=…`.
+- **Skąd dane** (`src/services/homeWidget.ts`): widżet nie łączy się z serwerem i nie zna hasła.
+  Liczby zapisuje aplikacja — przy pobraniu listy ankiet (`get_summary` dla przypiętych ankiet) i przy
+  otwarciu szczegółów ankiety — oraz, jeśli jest włączone, sprawdzanie nowych odpowiedzi w tle (liczba
+  ukończonych odpowiedzi). Teksty widżetu są w języku aplikacji; przed pierwszym uruchomieniem
+  aplikacji — w języku systemu.
+- **iOS:** rozszerzenie `LimeControlWidget` (WidgetKit, SwiftUI, `mobile/ios/App/LimeControlWidget/`,
+  identyfikator `eu.limecontrol.app.widget`). Aplikacja i widżet dzielą UserDefaults grupy
+  `group.eu.limecontrol.app` (`App/HomeWidget.swift`, uprawnienia w `App.entitlements` i
+  `LimeControlWidget.entitlements`). Wersja widżetu musi być równa wersji aplikacji —
+  `scripts/sync-version.mjs` ustawia obie.
+- **Android:** `LimeControlWidgetProvider` (klasyczny AppWidget z RemoteViews, bez Kotlina i Compose —
+  zamiast Glance z planu), dane w `HomeWidgetStore` (SharedPreferences aplikacji).
+
 Paczkę dla aplikacji mobilnej buduje `VITE_PLATFORM=native` — bez Firebase, bez service workera
 i bez czcionek pobieranych z internetu.
 
@@ -100,6 +122,7 @@ i bez czcionek pobieranych z internetu.
 capacitor.config.ts        konfiguracja Capacitora (w katalogu głównym repozytorium)
 mobile/
   ios/                     projekt Xcode (App/App.xcodeproj, zależności przez Swift Package Manager)
+  ios/App/LimeControlWidget/ rozszerzenie z widżetem na ekranie głównym (WidgetKit)
   android/                 projekt Gradle
   assets/                  źródła ikon, ekranu startowego i grafiki Google Play (SVG → PNG)
   scripts/sync-version.mjs wersja z package.json → projekty natywne
@@ -226,7 +249,10 @@ wybranych urządzeń (np. `--only ios-phone,ios-tablet`).
 
 **iOS.** Projekt używa podpisu automatycznego. Zespół (Team) wybierasz w Xcode (cel App → Signing
 & Capabilities) albo podajesz w zmiennej `APPLE_TEAM_ID` dla fastlane. Identyfikatora zespołu nie
-trzeba zapisywać w repozytorium.
+trzeba zapisywać w repozytorium. Wybierz ten sam zespół w celu `LimeControlWidget`. Podpis automatyczny
+(w fastlane z `-allowProvisioningUpdates`) rejestruje identyfikator `eu.limecontrol.app.widget` i grupę
+aplikacji `group.eu.limecontrol.app`; gdyby się nie udało, dodaj grupę w Apple Developer →
+Identifiers → App Groups i przypisz ją obu identyfikatorom.
 
 **Android.** Wygeneruj klucz wysyłania (upload key) i zachowaj jego kopię zapasową — bez niego nie
 wyślesz aktualizacji:
@@ -323,9 +349,9 @@ definicje w formularzu, zanim je potwierdzisz.
 
 | Formularz | Odpowiedź | Uzasadnienie |
 |---|---|---|
-| App Store: App Privacy | **Data Not Collected** | Wydawca nie otrzymuje żadnych danych: brak kont, analityki i reklam. Aplikacja łączy się wyłącznie z serwerem podanym przez użytkownika. Hasło w pęku kluczy (także kopia dla sprawdzania w tle), obraz z aparatu, ostatnia lista ankiet i liczby odpowiedzi nie opuszczają urządzenia, więc nie są „zbierane” w rozumieniu formularza. |
+| App Store: App Privacy | **Data Not Collected** | Wydawca nie otrzymuje żadnych danych: brak kont, analityki i reklam. Aplikacja łączy się wyłącznie z serwerem podanym przez użytkownika. Hasło w pęku kluczy (także kopia dla sprawdzania w tle), obraz z aparatu, ostatnia lista ankiet, liczby odpowiedzi i dane widżetu nie opuszczają urządzenia, więc nie są „zbierane” w rozumieniu formularza. |
 | Google Play: Data safety | Nie zbiera i nie udostępnia danych | Jak wyżej. Dane logowania trafiają tylko do serwera użytkownika, na jego żądanie; wydawca nie ma do nich dostępu. |
-| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.6 opisuje aparat, biometrię, zapamiętaną listę, przypomnienia (o terminach i o wysyłce) i sprawdzanie nowych odpowiedzi w tle. |
+| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.6 opisuje aparat, biometrię, zapamiętaną listę, przypomnienia (o terminach i o wysyłce) sprawdzanie nowych odpowiedzi w tle i widżet na ekranie głównym. |
 | Szyfrowanie (App Store) | Brak własnej kryptografii | `ITSAppUsesNonExemptEncryption = false` w `Info.plist`; aplikacja używa wyłącznie HTTPS systemu. |
 | Klasyfikacja wiekowa | Najniższa (wszystkie odpowiedzi „nie”) | Brak treści wrażliwych, czatu, treści użytkowników, hazardu i przeglądarki. |
 | Grupa docelowa (Google Play) | 18 lat i więcej | Narzędzie zawodowe; nie jest kierowane do dzieci. |
@@ -334,7 +360,7 @@ definicje w formularzu, zanim je potwierdzisz.
 | Dostęp do aplikacji / konto demo | Wymaga logowania — podaj dane instancji demonstracyjnej | Tekst: [`store/review-notes.md`](store/review-notes.md). |
 | Kategoria | Biznes (dodatkowa: Produktywność) | — |
 | Uprawnienia (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (oraz dołączane przez biblioteki `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` i `WAKE_LOCK`) | Aparat tylko do skanowania kodu QR na żądanie (`android.hardware.camera` nie jest wymagany), biometria tylko do odblokowania zapisanego hasła, powiadomienia tylko dla włączonych przypomnień i sprawdzania w tle (`RECEIVE_BOOT_COMPLETED` przywraca je po restarcie telefonu; WorkManager używa też `WAKE_LOCK` i `ACCESS_NETWORK_STATE`, a dołączane przez niego `FOREGROUND_SERVICE` jest usunięte w `AndroidManifest.xml`). Brak dostępu do lokalizacji, kontaktów i plików. |
-| Uprawnienia (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription`; tryb tła `fetch` z `BGTaskSchedulerPermittedIdentifiers` | Tryb tła tylko dla sprawdzania nowych odpowiedzi, które użytkownik włącza osobno dla profilu. Teksty po polsku, angielsku i niemiecku w `App/<język>.lproj/InfoPlist.strings`. |
+| Uprawnienia (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription`; tryb tła `fetch` z `BGTaskSchedulerPermittedIdentifiers` | Tryb tła tylko dla sprawdzania nowych odpowiedzi, które użytkownik włącza osobno dla profilu. Grupa aplikacji `group.eu.limecontrol.app` tylko do wymiany danych z własnym widżetem. Teksty po polsku, angielsku i niemiecku w `App/<język>.lproj/InfoPlist.strings`. |
 
 ## Zasady sklepów uwzględnione w aplikacji
 
@@ -344,7 +370,7 @@ definicje w formularzu, zanim je potwierdzisz.
 - **Płatności.** Link „Postaw mi kawę” jest w aplikacji mobilnej ukryty, a karta StrefaAnkiet
   prowadzi do dokumentacji, nie do oferty — sklepy nie dopuszczają zewnętrznych płatności.
 - **Prywatność.** Link do polityki prywatności w stopce, manifest prywatności iOS
-  (`PrivacyInfo.xcprivacy`), brak kopii zapasowej danych aplikacji w chmurze na Androidzie.
+  (`PrivacyInfo.xcprivacy` w aplikacji i w rozszerzeniu widżetu), brak kopii zapasowej danych aplikacji w chmurze na Androidzie.
 - **Bezpieczeństwo.** Hasło do serwera jest zapisywane tylko na wyraźne życzenie, w pęku kluczy
   systemu i za biometrią — wyjątkiem jest sprawdzanie w tle, które wymaga osobnej zgody, zapisuje hasło
   bez biometrii (tylko na tym urządzeniu) i wstrzymuje się po jego odrzuceniu. Wydanie na Androida
@@ -369,7 +395,15 @@ Androida 16 — zgoda z hasłem odrzuconym przed zapisem, punkt odniesienia przy
 „+N odpowiedzi” z natywnego sprawdzenia (na Androidzie z Workera przy zamkniętej aplikacji), otwarcie
 ankiety z powiadomienia, wstrzymanie po odrzuceniu hasła i wyłączenie z usunięciem hasła.
 
+Widżet na ekranie głównym (1 grudnia 2026 r.), z testowym serwerem RPC: w symulatorze iPhone'a
+(rozmiar mały i średni) i w emulatorze Androida 16 — przypinanie dwóch ankiet, dane w widżecie, nowe
+liczby po odświeżeniu listy w aplikacji, na Androidzie także z Workera sprawdzania w tle przy
+zatrzymanej aplikacji, otwarcie właściwej ankiety po dotknięciu wiersza.
+
 Jeszcze niesprawdzone:
+
+- **Widżet z podpisem wydania** (grupa aplikacji na fizycznym iPhonie) i wygląd widżetu w trybie
+  ciemnym oraz przyciemnionym/przezroczystym (iOS 18+).
 
 - **Sprawdzanie w tle uruchamiane przez system** na fizycznym telefonie (symulator iOS nie uruchamia
   `BGAppRefreshTask`, a terminy WorkManagera zależą od trybu oszczędzania energii producenta).

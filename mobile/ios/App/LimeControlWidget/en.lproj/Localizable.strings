@@ -1,0 +1,11 @@
+/* LimeControl widget (English). After the app's first launch the widget uses the texts from the app. */
+"widget.name" = "Surveys";
+"widget.description" = "Response counts of surveys pinned in the app with “On the widget”.";
+"widget.title" = "Surveys";
+"widget.empty" = "Pin surveys in the LimeControl app with the “On the widget” button.";
+"widget.completed" = "complete";
+"widget.incomplete" = "incomplete";
+"widget.until" = "until {0}";
+"widget.ended" = "ended";
+"widget.inactive" = "inactive";
+"widget.updated" = "As of {0}";
