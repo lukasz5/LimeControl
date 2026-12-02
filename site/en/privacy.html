@@ -116,7 +116,7 @@
       <section id="summary">
         <span class="eyebrow">Privacy</span>
         <h1>LimeControl privacy policy</h1>
-        <p class="updated">Version 1.7 · effective from 2 December 2026</p>
+        <p class="updated">Version 1.8 · effective from 2 December 2026</p>
         <p class="lead-docs">LimeControl is a tool for managing <em>your</em> LimeSurvey server. Survey data and respondents’ answers stay on that server — we neither collect nor store them.</p>
         <ul>
           <li>We show no ads and do not sell data. We collect visit statistics for the limecontrol.eu website (Google Analytics) only with your consent; the apps contain no tracking tools.</li>
@@ -205,6 +205,7 @@
           <li><strong>Last survey list.</strong> So that the list is visible offline, the app keeps the titles, IDs, status and dates of surveys from the last connection on the device — no responses and no participant data.</li>
           <li><strong>Deadline reminders.</strong> If you turn them on, the app schedules local system notifications (a day before a survey expires and when it starts) from the dates in the last survey list, and, after a participant list loads, a follow-up reminder 3 days after inviting people who have not responded. That notification gives only the number of those people, never their names or email addresses. The notifications are created on the device — we use no push service and send no data to anyone. This needs permission to show notifications, which you can withdraw in the system settings; turning reminders off removes the scheduled notifications.</li>
           <li><strong>New responses in the background.</strong> This feature is off by default; you turn it on separately for each profile after reading a consent sheet. A few times a day the system then runs a short task that signs in to your LimeSurvey server, reads the number of completed responses of active surveys and shows a local notification such as “+12 responses in NPS Q4”. The task runs without you, so it cannot ask for biometrics: for this feature the password is stored in the system keychain without biometric confirmation, available on this device only (no backup and no sync). The last response counts and the titles of the watched surveys are also kept on the device. The data goes only to your server — never to us. If the server rejects the password, checks pause. Turning the feature off or deleting the profile removes this password and the saved counts. The system picks when the check runs, so notifications may arrive late.</li>
+          <li><strong>Home screen widget.</strong> If you pin surveys to the LimeControl widget, the app stores their titles, response counts, state and end date in storage shared with the widget on this device (an app group on iOS). The widget only displays them — it makes no network requests and has no access to passwords. Keep in mind that anyone looking at the home screen of the unlocked phone can see the widget. Unpinning the survey, or deleting the profile or the app, removes this data.</li>
         </ul>
       </section>
 

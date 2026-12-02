@@ -61,7 +61,9 @@ podpisu Google Play), test na fizycznych urządzeniach i wydanie w sklepach.
    przychodzą z opóźnieniem i nie są gwarantowane — aplikacja musi to mówić. *Stan (1 grudnia 2026 r.):
    gotowe — włączane osobno dla profilu, z hasłem w pęku kluczy bez biometrii (CHANGELOG, „Unreleased”).*
 3. **Widżety na ekranie głównym** (iOS WidgetKit, Android Glance): liczba odpowiedzi i stan realizacji
-   wybranych ankiet. Pierwszy natywny kod pisany ręcznie.
+   wybranych ankiet. Pierwszy natywny kod pisany ręcznie. *Stan (1 grudnia 2026 r.): gotowe — do 4 ankiet
+   przypiętych w aplikacji; na Androidzie klasyczny AppWidget zamiast Glance, żeby nie dokładać Kotlina
+   i Compose (CHANGELOG, „Unreleased”).*
 4. **Harmonogram na urządzeniu:** proste zadania (aktywacja, zamknięcie) wykonywane przy odświeżaniu w tle,
    z zastrzeżeniem, że nie są dokładne co do minuty. Dokładny harmonogram nadal wymaga własnego serwera.
 5. **Opcjonalne powiadomienia push** przez własny serwer LimeControl i wtyczkę w LimeSurvey („nowa

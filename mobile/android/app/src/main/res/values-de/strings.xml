@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">Umfragen</string>
+    <string name="widget_description">Antwortzahlen der Umfragen, die in der App mit „Im Widget“ angeheftet sind.</string>
+    <string name="widget_empty">Heften Sie Umfragen in der LimeControl-App mit „Im Widget“ an.</string>
+    <string name="widget_incomplete">unvollständig</string>
+    <string name="widget_until">bis {0}</string>
+    <string name="widget_ended">beendet</string>
+    <string name="widget_inactive">inaktiv</string>
+    <string name="widget_updated">Stand {0}</string>
+</resources>

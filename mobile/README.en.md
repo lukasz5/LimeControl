@@ -92,6 +92,27 @@ releasing — step by step, including suggested answers to both stores' forms.
   WorkManager will not force periodic work before it is due, so on Android:
   `adb shell am broadcast -n eu.limecontrol.app/.BackgroundCheckDebugReceiver` (runs the same Worker).
 
+## Home screen widget
+
+- **Pinning:** the "On the widget" button in survey details (mobile app only), up to 4 surveys from
+  any profiles. The LimeControl widget is added like any other: long-press the home screen → widgets →
+  LimeControl. iOS: small (first survey) and medium (up to 4); Android: 4 × 2, resizable.
+- **What it shows:** the title, complete and incomplete response counts, the state ("until 31 Dec",
+  "ended", "inactive") and the time of the last update. Tapping a row opens the survey through the
+  `limecontrol://open?…&sid=…` link.
+- **Where the data comes from** (`src/services/homeWidget.ts`): the widget never connects to the server
+  and does not know the password. The app writes the counts — when the survey list downloads
+  (`get_summary` for pinned surveys) and when survey details open — and so do background checks for
+  new responses, if turned on (complete responses). The widget texts follow the app language; before
+  the app's first launch, the system language.
+- **iOS:** the `LimeControlWidget` extension (WidgetKit, SwiftUI, `mobile/ios/App/LimeControlWidget/`,
+  identifier `eu.limecontrol.app.widget`). The app and the widget share the UserDefaults of the
+  `group.eu.limecontrol.app` app group (`App/HomeWidget.swift`, entitlements in `App.entitlements` and
+  `LimeControlWidget.entitlements`). The widget version must equal the app version —
+  `scripts/sync-version.mjs` sets both.
+- **Android:** `LimeControlWidgetProvider` (a classic AppWidget with RemoteViews, without Kotlin or
+  Compose — instead of the Glance in the plan), data in `HomeWidgetStore` (the app's SharedPreferences).
+
 The mobile bundle is built with `VITE_PLATFORM=native` — without Firebase, without a service worker
 and without fonts loaded from the internet.
 
@@ -123,6 +144,7 @@ server changes the answers in the store privacy forms (see
 capacitor.config.ts        Capacitor configuration (in the repository root)
 mobile/
   ios/                     Xcode project (App/App.xcodeproj, dependencies via Swift Package Manager)
+  ios/App/LimeControlWidget/ home screen widget extension (WidgetKit)
   android/                 Gradle project
   assets/                  sources of icons, splash screen and the Google Play graphic (SVG → PNG)
   scripts/sync-version.mjs version from package.json → native projects
@@ -250,7 +272,10 @@ and in English need two instances, or one that is seeded and captured in turn:
 
 **iOS.** The project uses automatic signing. Pick the Team in Xcode (target App → Signing &
 Capabilities) or pass it to fastlane in `APPLE_TEAM_ID`. The team identifier does not have to be
-stored in the repository.
+stored in the repository. Pick the same team for the `LimeControlWidget` target. Automatic signing (in
+fastlane with `-allowProvisioningUpdates`) registers the `eu.limecontrol.app.widget` identifier and the
+`group.eu.limecontrol.app` app group; if that fails, add the group under Apple Developer →
+Identifiers → App Groups and assign it to both identifiers.
 
 **Android.** Generate an upload key and keep a backup of it — without it you cannot ship updates:
 
@@ -349,7 +374,7 @@ the definitions in each form before confirming them.
 |---|---|---|
 | App Store: App Privacy | **Data Collected** (only after connecting to the limecontrol.eu server): *Identifiers → User ID* (the random device key) and *Other Data* (scheduled jobs: LimeSurvey server address, user name, encrypted password, survey ID); purpose *App Functionality*, no tracking. Whether the data is “Linked to You” is the publisher's call — “yes” is the safer answer, as jobs are tied to the device key. | No accounts, analytics or ads. Without the hosted server the app connects only to the server the user enters. The form covers optional features, so jobs on the publisher's server must be declared. Change the answer before releasing a version with the limecontrol.eu button. The keychain password (including the copy for background checks), the camera image, the last survey list and the response counts never leave the device, so they are not “collected” as the form defines it. |
 | Google Play: Data safety | Collects (optional), shares nothing: *Personal info → User IDs* and *Other user-generated content*; purpose *App functionality*; encrypted in transit; data deleted by disconnecting the server in the app | As above. Without the hosted server, sign-in details go only to the user's own server, at the user's request. |
-| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.6 covers the camera, biometrics, the saved list, reminders (deadlines and follow-ups) and background checks for new responses. Version 1.7 — connecting to the limecontrol.eu server and the device key. |
+| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.6 covers the camera, biometrics, the saved list, reminders (deadlines and follow-ups) and background checks for new responses. Version 1.7 — connecting to the limecontrol.eu server and the device key. Version 1.8 — the home screen widget. |
 | Encryption (App Store) | No proprietary cryptography | `ITSAppUsesNonExemptEncryption = false` in `Info.plist`; the app only uses the system's HTTPS. |
 | Age rating | Lowest (every answer “no”) | No sensitive content, chat, user-generated content, gambling or web browser. |
 | Target audience (Google Play) | 18 and over | A professional tool; not directed at children. |
@@ -358,7 +383,7 @@ the definitions in each form before confirming them.
 | App access / demo account | Sign-in required — provide the demo instance details | Text: [`store/review-notes.md`](store/review-notes.md). |
 | Category | Business (secondary: Productivity) | — |
 | Permissions (Android) | `INTERNET`, `CAMERA`, `USE_BIOMETRIC`, `POST_NOTIFICATIONS` (plus `USE_FINGERPRINT`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK` added by libraries) | The camera only scans a QR code on request (`android.hardware.camera` is not required); biometrics only unlock a saved password; notifications only for reminders and background checks the user turned on (`RECEIVE_BOOT_COMPLETED` restores them after a reboot; WorkManager also uses `WAKE_LOCK` and `ACCESS_NETWORK_STATE`, and the `FOREGROUND_SERVICE` it adds is removed in `AndroidManifest.xml`). No access to location, contacts or files. |
-| Permissions (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription`; the `fetch` background mode with `BGTaskSchedulerPermittedIdentifiers` | The background mode is only for new-response checks, which the user turns on per profile. Texts in Polish, English and German in `App/<language>.lproj/InfoPlist.strings`. |
+| Permissions (iOS) | `NSCameraUsageDescription`, `NSFaceIDUsageDescription`; the `fetch` background mode with `BGTaskSchedulerPermittedIdentifiers` | The background mode is only for new-response checks, which the user turns on per profile. The `group.eu.limecontrol.app` app group only exchanges data with the app's own widget. Texts in Polish, English and German in `App/<language>.lproj/InfoPlist.strings`. |
 
 ## Store rules reflected in the app
 
@@ -368,7 +393,7 @@ the definitions in each form before confirming them.
 - **Payments.** The “Buy me a coffee” link is hidden in the mobile app and the StrefaAnkiet card
   leads to the documentation, not to an offer — the stores do not allow external payments.
 - **Privacy.** A privacy policy link in the footer, the iOS privacy manifest
-  (`PrivacyInfo.xcprivacy`), no cloud backup of app data on Android.
+  (`PrivacyInfo.xcprivacy` in the app and in the widget extension), no cloud backup of app data on Android.
 - **Security.** The server password is stored only on explicit request, in the system keychain and
   behind biometrics — except for background checks, which need separate consent, store the password
   without biometrics (on this device only) and pause when it is rejected. The Android release build
@@ -393,7 +418,15 @@ turning it on, the "+N responses" notification from the native check (on Android
 the app closed), opening the survey from the notification, pausing after a rejected password, and
 turning it off with the password removed.
 
+Home screen widget (1 December 2026), against a test RPC server: in the iPhone simulator (small and
+medium) and in an Android 16 emulator — pinning two surveys, the data in the widget, new counts after
+refreshing the list in the app, on Android also from the background check Worker with the app stopped,
+and opening the right survey when a row is tapped.
+
 Not verified yet:
+
+- **The widget with release signing** (the app group on a physical iPhone) and how the widget looks
+  in dark and tinted/clear modes (iOS 18+).
 
 - **System-scheduled background checks** on a physical phone (the iOS simulator never runs
   `BGAppRefreshTask`, and WorkManager timing depends on the vendor's power saving).

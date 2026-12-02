@@ -18,6 +18,8 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<!-- Home screen widget: pinned surveys shared with the widget extension in the app group. -->
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 		<!-- @capacitor/filesystem: exported response files written to the app's cache before sharing. -->

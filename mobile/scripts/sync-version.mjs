@@ -26,6 +26,6 @@ function patch(file, pattern, replacement, expected) {
   return after !== before;
 }
 
-const ios = patch('mobile/ios/App/App.xcodeproj/project.pbxproj', /MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${version};`, 2);
+const ios = patch('mobile/ios/App/App.xcodeproj/project.pbxproj', /MARKETING_VERSION = [^;]+;/g, `MARKETING_VERSION = ${version};`, 4); // aplikacja i widżet (Debug, Release)
 const android = patch('mobile/android/app/build.gradle', /versionName "[^"]+"/g, `versionName "${version}"`, 1);
 console.log(`✓ wersja aplikacji mobilnej: ${version}${ios || android ? ' (zaktualizowano projekty natywne)' : ''}`);

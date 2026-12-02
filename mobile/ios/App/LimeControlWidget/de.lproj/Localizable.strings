@@ -1,0 +1,11 @@
+/* LimeControl-Widget (Deutsch). Nach dem ersten Start der App stammen die Texte aus der App. */
+"widget.name" = "Umfragen";
+"widget.description" = "Antwortzahlen der Umfragen, die in der App mit „Im Widget“ angeheftet sind.";
+"widget.title" = "Umfragen";
+"widget.empty" = "Heften Sie Umfragen in der LimeControl-App mit „Im Widget“ an.";
+"widget.completed" = "abgeschlossen";
+"widget.incomplete" = "unvollständig";
+"widget.until" = "bis {0}";
+"widget.ended" = "beendet";
+"widget.inactive" = "inaktiv";
+"widget.updated" = "Stand {0}";

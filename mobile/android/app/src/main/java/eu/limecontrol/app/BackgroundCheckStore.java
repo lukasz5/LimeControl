@@ -265,6 +265,8 @@ final class BackgroundCheckStore {
             current.remove("lastError");
             updated[0] = current;
         });
+        // Przypięte do widżetu ankiety tego profilu dostają nowe liczby ukończonych odpowiedzi.
+        HomeWidgetStore.updateCompleted(context, profileId, counts);
         if (notify && updated[0] != null && !gained.isEmpty()) post(updated[0], gained, deltas);
         return updated[0];
     }

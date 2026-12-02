@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">Ankiety</string>
+    <string name="widget_description">Liczba odpowiedzi ankiet przypiętych w aplikacji przyciskiem „Na widżecie”.</string>
+    <string name="widget_empty">Przypnij ankiety w aplikacji LimeControl przyciskiem „Na widżecie”.</string>
+    <string name="widget_incomplete">niepełne</string>
+    <string name="widget_until">do {0}</string>
+    <string name="widget_ended">zakończona</string>
+    <string name="widget_inactive">nieaktywna</string>
+    <string name="widget_updated">Stan z {0}</string>
+</resources>
