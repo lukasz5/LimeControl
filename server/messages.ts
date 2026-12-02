@@ -117,6 +117,14 @@ const MESSAGES: Record<string, Record<Lang, Template>> = {
   // --- API ---
   auth_required_local: { pl: () => 'Wymagany klucz dostępu do tej instancji LimeControl.', en: () => 'An access key for this LimeControl installation is required.' },
   auth_required_firebase: { pl: () => 'Wymagane uwierzytelnienie kontem Google.', en: () => 'Google account authentication is required.' },
+  device_keys_disabled: {
+    pl: () => 'Ten serwer nie przyjmuje połączeń aplikacji mobilnej bez konta.',
+    en: () => 'This server does not accept connections from the mobile app without an account.',
+  },
+  device_limit: {
+    pl: () => 'Serwer chwilowo nie przyjmuje nowych urządzeń. Spróbuj ponownie później.',
+    en: () => 'The server is not accepting new devices at the moment. Please try again later.',
+  },
   too_many_attempts: { pl: () => 'Zbyt wiele prób. Spróbuj ponownie za chwilę.', en: () => 'Too many attempts. Please try again in a moment.' },
   access_key_invalid: { pl: () => 'Nieprawidłowy klucz dostępu.', en: () => 'Invalid access key.' },
   job_not_found: { pl: () => 'Nie znaleziono zadania harmonogramu.', en: () => 'Scheduled job not found.' },

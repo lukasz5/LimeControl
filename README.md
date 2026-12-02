@@ -169,6 +169,7 @@ Budowanie, podpis i publikację aplikacji mobilnej w App Store i Google Play opi
 | `LIMECONTROL_ACCESS_KEY` | serwer, tryb `local` | klucz logowania (min. 16 znaków); pusty = generowany do `data/access-key` |
 | `LIMECONTROL_SECRET` | serwer | materiał klucza szyfrującego hasła zadań harmonogramu; pusty = plik `data/secret.key` |
 | `RELAY_ALLOW_PRIVATE` | serwer | `1` pozwala przekaźnikowi i harmonogramowi łączyć się z adresami prywatnymi |
+| `DEVICE_KEYS` | serwer, tryb `firebase` | `1` pozwala aplikacji mobilnej połączyć się z usługą jednym przyciskiem, bez konta (anonimowe klucze urządzeń, `server/devices.ts`) |
 | `PORT`, `DATA_DIR` | serwer | port nasłuchu (domyślnie 3000) i katalog danych (`data`) |
 | `VITE_AUTH_MODE` | budowanie | `local` buduje aplikację bez konfiguracji Firebase |
 | `VITE_SUPPORT_URL`, `VITE_APP_STORE_URL`, `VITE_PLAY_STORE_URL` | budowanie | link wsparcia i linki do sklepów z aplikacją |

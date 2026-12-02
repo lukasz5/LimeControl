@@ -23,7 +23,7 @@ WYMAGANIA
 • Konto na tym serwerze z uprawnieniami do ankiet.
 
 OPCJONALNIE
-• Połącz aplikację z własnym serwerem LimeControl, aby planować aktywacje, zaproszenia i przypomnienia — zadania wykonują się nawet wtedy, gdy telefon jest wyłączony.
+• Planuj aktywacje, zaproszenia i przypomnienia — zadania wykonują się nawet wtedy, gdy telefon jest wyłączony. Wystarczy jeden przycisk, by połączyć aplikację z serwerem limecontrol.eu (bez konta), albo połącz własny serwer LimeControl.
 
 LimeControl jest otwartym oprogramowaniem. Kod źródłowy, dokumentacja, motywy i szablony ankiet: https://limecontrol.eu
 

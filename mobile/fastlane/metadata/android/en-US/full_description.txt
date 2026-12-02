@@ -23,7 +23,7 @@ REQUIREMENTS
 • An account on that server with survey permissions.
 
 OPTIONAL
-• Connect the app to your own LimeControl server to schedule activations, invitations and reminders — jobs run even when your phone is off.
+• Schedule activations, invitations and reminders — jobs run even when your phone is off. Connect to the limecontrol.eu server with one button (no account), or to your own LimeControl server.
 
 LimeControl is open-source software. Source code, documentation, survey themes and templates: https://limecontrol.eu/en/
 

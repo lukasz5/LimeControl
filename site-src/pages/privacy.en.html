@@ -30,7 +30,7 @@
       <section id="summary">
         <span class="eyebrow">Privacy</span>
         <h1>LimeControl privacy policy</h1>
-        <p class="updated">Version 1.6 · effective from 1 December 2026</p>
+        <p class="updated">Version 1.8 · effective from 2 December 2026</p>
         <p class="lead-docs">LimeControl is a tool for managing <em>your</em> LimeSurvey server. Survey data and respondents’ answers stay on that server — we neither collect nor store them.</p>
         <ul>
           <li>We show no ads and do not sell data. We collect visit statistics for the limecontrol.eu website (Google Analytics) only with your consent; the apps contain no tracking tools.</li>
@@ -96,6 +96,7 @@
               <tr><td>Account identifier, email address, name and profile picture from the Google account</td><td>Signing in and tying profiles to your account</td><td>Firebase Authentication</td></tr>
               <tr><td>Instance profiles: name, LimeSurvey server address, user name, login plugin, connection mode, version — <strong>no passwords</strong></td><td>Syncing profiles between your devices</td><td>Cloud Firestore</td></tr>
               <tr><td>Scheduled jobs: server address, user name, survey ID, time and an encrypted password</td><td>Running the scheduled operation while you are away</td><td>The app server; the password is removed once the job has run or been cancelled</td></tr>
+              <tr><td>Mobile app device key (random, no personal data — the server stores only its hash), when it was created and last used</td><td>Connecting the mobile app to the server without an account and assigning scheduled jobs to it</td><td>The app server; deleted when you disconnect the server in the app, or after 180 days without use if the device has no jobs</td></tr>
               <tr><td>Requests in “Server relay” mode and of the StrefaAnkiet connector</td><td>Forwarding the request to the server you specified</td><td>They pass through the app server and are not stored</td></tr>
               <tr><td>Technical logs: IP address, time, errors</td><td>Security, request limits and diagnostics</td><td>The app server</td></tr>
             </tbody>
@@ -112,6 +113,7 @@
           <li><strong>Data on the device.</strong> Server profiles (name, address, user name, settings) and preferences are saved only in the app’s storage on your device. They disappear when you uninstall it.</li>
           <li><strong>Passwords.</strong> The LimeSurvey password is stored only if you choose so — in the system keychain (iOS Keychain, Android Keystore), from which the app can read it only after biometric confirmation (Face ID, Touch ID, fingerprint). The password never leaves the device, is not included in backups and is never passed to us. Remove it with “Forget password” or together with the profile. Without this option you can only keep the password until you close the app. Background checks for new responses, described below, are the exception.</li>
           <li><strong>Connections.</strong> The app connects directly to the LimeSurvey server you specify. If you connect it to your own LimeControl server, the access key for it is kept on the device.</li>
+          <li><strong>The limecontrol.eu server.</strong> Instead of your own server, you can connect the app with one button to the app.limecontrol.eu server, which we run. You do not create an account: the server issues a random device key, which the app stores. From then on, our server receives the scheduled jobs you create, with the LimeSurvey sign-in details needed to run them (the password is encrypted), and relay requests if you use the relay — see the table in the <a href="#service">app.limecontrol.eu service</a> section. Server profiles and all other data stay on the device. Disconnecting the server in the app deletes the device key and its jobs from the server.</li>
           <li><strong>No tracking.</strong> The app contains no ads, analytics tools or tracking libraries and sends us no usage data.</li>
           <li><strong>Permissions.</strong> The camera is used only when you tap “Scan QR code”, and only to read a code with a server address — the image is neither saved nor sent. Biometrics are used solely to unlock a saved password; the app has no access to biometric data, as the system handles the confirmation. The app does not ask for access to location, contacts or the microphone. You save or share exported files through the system share sheet.</li>
           <li><strong>Last survey list.</strong> So that the list is visible offline, the app keeps the titles, IDs, status and dates of surveys from the last connection on the device — no responses and no participant data.</li>

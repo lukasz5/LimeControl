@@ -31,6 +31,11 @@ function storeKey(key: string | null, remember: boolean): void {
   }
 }
 
+/** Zapamiętuje klucz (np. klucz urządzenia wydany przez usługę) przed ponownym uruchomieniem aplikacji. */
+export function rememberAccessKey(key: string): void {
+  storeKey(key, true);
+}
+
 async function verifyKey(key: string): Promise<{ ok: boolean; status: number; message?: string }> {
   const res = await fetch(apiUrl('/api/session'), {
     method: 'POST',

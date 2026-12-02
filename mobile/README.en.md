@@ -21,7 +21,7 @@ releasing — step by step, including suggested answers to both stores' forms.
 | Adding a server | form; profile QR code for the app | form or QR code scan, `limecontrol://` link |
 | Offline survey list | — | last downloaded list (titles, status, dates) |
 | Connection to the survey server | direct (needs CORS) or through the relay | direct through the native networking layer — no CORS, no relay |
-| Scheduler | LimeControl server | after connecting your own LimeControl server (optional) |
+| Scheduler | LimeControl server | after connecting to the limecontrol.eu server (one button, no account) or your own LimeControl server (optional) |
 | Export and sharing | file download | system share sheet |
 | Light / dark theme | switch in the header | follows the system until you pick one |
 
@@ -115,6 +115,28 @@ releasing — step by step, including suggested answers to both stores' forms.
 
 The mobile bundle is built with `VITE_PLATFORM=native` — without Firebase, without a service worker
 and without fonts loaded from the internet.
+
+## LimeControl server (optional)
+
+The app works without a server. A LimeControl server adds the scheduler (jobs that run while the phone
+is off) and the relay. **Instances → Server** and the **Schedule** tab offer two ways:
+
+- **Connect to the limecontrol.eu server** — one button, no account, nothing to install. The app asks
+  `https://app.limecontrol.eu` for an anonymous device key (`POST /api/devices`), stores it and is signed
+  in straight away. The server keeps only the key's SHA-256 hash and when it was created and last used
+  (`server/devices.ts`); scheduled jobs belong to the device (`ownerUid = device:<id>`). **Disconnect
+  server** calls `DELETE /api/devices/current`, which deletes the key and the device's jobs. A key unused
+  for 180 days and without jobs expires on its own. When the key stops working, the sign-in screen shows
+  a **Reconnect** button instead of the key field.
+- **Your own LimeControl server** — the address of a self-hosted installation (`local` mode), then its
+  access key.
+
+Entering the address of a server that issues device keys in the own-server field works the same as the
+button. The hosted server issues keys only with `AUTH_MODE=firebase` and `DEVICE_KEYS=1` (set in
+`deploy/compose.yaml`); otherwise the app says the limecontrol.eu server does not accept connections yet.
+Registration is limited to 5 keys per IP address per hour and 50,000 devices. Connecting to the hosted
+server changes the answers in the store privacy forms (see
+[Suggested answers to the store forms](#suggested-answers-to-the-store-forms)).
 
 ## Directory layout
 
@@ -350,9 +372,9 @@ the definitions in each form before confirming them.
 
 | Form | Answer | Why |
 |---|---|---|
-| App Store: App Privacy | **Data Not Collected** | The publisher receives no data: no accounts, analytics or ads. The app connects only to the server the user enters. The keychain password (including the copy for background checks), the camera image, the last survey list, the response counts and the widget data never leave the device, so they are not “collected” as the form defines it. |
-| Google Play: Data safety | Collects and shares no data | As above. Sign-in details go only to the user's own server, at the user's request; the publisher has no access to them. |
-| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.6 covers the camera, biometrics, the saved list, reminders (deadlines and follow-ups) background checks for new responses and the home screen widget. |
+| App Store: App Privacy | **Data Collected** (only after connecting to the limecontrol.eu server): *Identifiers → User ID* (the random device key) and *Other Data* (scheduled jobs: LimeSurvey server address, user name, encrypted password, survey ID); purpose *App Functionality*, no tracking. Whether the data is “Linked to You” is the publisher's call — “yes” is the safer answer, as jobs are tied to the device key. | No accounts, analytics or ads. Without the hosted server the app connects only to the server the user enters. The form covers optional features, so jobs on the publisher's server must be declared. Change the answer before releasing a version with the limecontrol.eu button. The keychain password (including the copy for background checks), the camera image, the last survey list and the response counts never leave the device, so they are not “collected” as the form defines it. |
+| Google Play: Data safety | Collects (optional), shares nothing: *Personal info → User IDs* and *Other user-generated content*; purpose *App functionality*; encrypted in transit; data deleted by disconnecting the server in the app | As above. Without the hosted server, sign-in details go only to the user's own server, at the user's request. |
+| Privacy policy | `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/de/datenschutz.html` | The link is also in the app footer. Version 1.6 covers the camera, biometrics, the saved list, reminders (deadlines and follow-ups) and background checks for new responses. Version 1.7 — connecting to the limecontrol.eu server and the device key. Version 1.8 — the home screen widget. |
 | Encryption (App Store) | No proprietary cryptography | `ITSAppUsesNonExemptEncryption = false` in `Info.plist`; the app only uses the system's HTTPS. |
 | Age rating | Lowest (every answer “no”) | No sensitive content, chat, user-generated content, gambling or web browser. |
 | Target audience (Google Play) | 18 and over | A professional tool; not directed at children. |

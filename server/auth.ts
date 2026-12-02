@@ -2,13 +2,14 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { Request } from 'express';
 import type { ServerConfig } from './config.ts';
+import { type DeviceKeys, isDeviceToken } from './devices.ts';
 
 /** Identyfikator jedynego użytkownika w trybie lokalnym. */
 export const LOCAL_UID = 'local';
 
 const verifiedTokenCache = new Map<string, { uid: string; expiresAt: number }>();
 
-function bearer(req: Request): string {
+export function bearer(req: Request): string {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) return '';
   return header.slice('Bearer '.length).trim();
@@ -46,12 +47,14 @@ async function verifyFirebaseToken(idToken: string, apiKey: string): Promise<str
 }
 
 /** Zwraca identyfikator użytkownika albo null, gdy zapytanie nie jest uwierzytelnione. */
-export async function authenticate(req: Request, config: ServerConfig): Promise<string | null> {
+export async function authenticate(req: Request, config: ServerConfig, devices?: DeviceKeys | null): Promise<string | null> {
   const token = bearer(req);
   if (!token) return null;
   if (config.authMode === 'local') {
     return config.accessKey && safeEqual(token, config.accessKey) ? LOCAL_UID : null;
   }
+  // Usługa publiczna: klucz urządzenia aplikacji mobilnej (bez konta) albo token Firebase.
+  if (isDeviceToken(token)) return config.deviceKeys && devices ? devices.verify(token) : null;
   if (!config.firebaseApiKey) return null;
   return verifyFirebaseToken(token, config.firebaseApiKey);
 }

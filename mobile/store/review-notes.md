@@ -54,8 +54,10 @@ WHAT TO LOOK AT
   imported into the server.
 - "Participants" tab: choose the NPS survey to see the participant list, add a participant and
   send invitations or reminders.
-- "Schedule" tab: scheduling runs on an optional self-hosted LimeControl server, so the tab only
-  explains how to connect one. It is not needed to use the app.
+- "Schedule" tab: scheduling runs on an optional LimeControl server. "Connect to the limecontrol.eu
+  server" connects to the server run by the publisher with one tap, without an account (the server
+  issues an anonymous device key); "Disconnect server" in Instances → Server deletes that key and its
+  jobs. A self-hosted server can be entered instead. Neither is needed to use the rest of the app.
 - "Instances" tab, "Scan QR code" button: scans a QR code shown by the LimeControl browser
   version (profile card, QR icon) and fills in the server address and user name. This is the only
   use of the camera. Scanning is optional — the form can be filled in by hand.
