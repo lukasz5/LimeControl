@@ -15,7 +15,9 @@ Object.defineProperty(globalThis, 'localStorage', {
 });
 
 const { apiUrl, getApiBase, setApiBase } = await import('../src/backend/apiBase.ts');
-const { getServerUrl, normalizeServerUrl, probeServer, setServerUrl } = await import('../src/backend/serverConnection.ts');
+const { HOSTED_SERVER_URL, connectServer, getServerUrl, isHostedServer, normalizeServerUrl, probeServer, setServerUrl } = await import(
+  '../src/backend/serverConnection.ts'
+);
 const {
   KEY_INSTANCES, LOCAL_USER, deleteInstance, normalizeProfile, parseProfiles, resetProfileStoreForTests,
   saveInstance, subscribeInstances, updateInstance,
@@ -82,11 +84,11 @@ test('probeServer: rozpoznaje serwer LimeControl i odrzuca inne odpowiedzi', asy
   };
   try {
     respond(200, { authMode: 'local', version: '1.1.0' });
-    assert.deepEqual(await probeServer('https://control.example.com'), { authMode: 'local', version: '1.1.0' });
+    assert.deepEqual(await probeServer('https://control.example.com'), { authMode: 'local', deviceKeys: false, version: '1.1.0' });
     assert.deepEqual(requested, ['https://control.example.com/api/config']);
 
     respond(200, { authMode: 'firebase' });
-    assert.deepEqual(await probeServer('https://app.example.com'), { authMode: 'firebase', version: '' });
+    assert.deepEqual(await probeServer('https://app.example.com'), { authMode: 'firebase', deviceKeys: false, version: '' });
 
     respond(200, { hello: 'world' });
     await assert.rejects(probeServer('https://inny.example.com'), /not-limecontrol/);
@@ -168,4 +170,47 @@ test('zapis, zmiana i usunięcie profilu powiadamiają subskrybentów i trafiaj�
   await deleteInstance('local', 'b');
   assert.deepEqual(seen.at(-1), ['b:relay:v7'], 'po wypisaniu się nie ma kolejnych powiadomień');
   assert.deepEqual(parseProfiles(memory.get(KEY_INSTANCES)!), []);
+});
+
+test('connectServer: usługa wydaje klucz urządzenia, własna instalacja prosi o klucz dostępu', async () => {
+  const realFetch = globalThis.fetch;
+  const requested: string[] = [];
+  const serve = (routes: Record<string, [number, unknown]>) => {
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const key = `${init?.method || 'GET'} ${String(input)}`;
+      requested.push(key);
+      const [status, body] = routes[key] ?? [404, {}];
+      return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+    }) as typeof fetch;
+  };
+  const token = `lcd_${'a'.repeat(43)}`;
+  try {
+    assert.equal(HOSTED_SERVER_URL, 'https://app.limecontrol.eu');
+    assert.equal(isHostedServer('app.limecontrol.eu'), true);
+    assert.equal(isHostedServer('https://control.example.com'), false);
+
+    serve({
+      [`GET ${HOSTED_SERVER_URL}/api/config`]: [200, { authMode: 'firebase', deviceKeys: true }],
+      [`POST ${HOSTED_SERVER_URL}/api/devices`]: [201, { token }],
+    });
+    assert.deepEqual(await connectServer(HOSTED_SERVER_URL, 'pl'), { kind: 'device', token });
+
+    // Usługa bez kluczy urządzeń (konto Google) — aplikacja mobilna nie może się zalogować.
+    requested.length = 0;
+    serve({ [`GET ${HOSTED_SERVER_URL}/api/config`]: [200, { authMode: 'firebase' }] });
+    await assert.rejects(connectServer(HOSTED_SERVER_URL, 'pl'), /needs-account/);
+    assert.deepEqual(requested, [`GET ${HOSTED_SERVER_URL}/api/config`]);
+
+    serve({ ['GET https://control.example.com/api/config']: [200, { authMode: 'local' }] });
+    assert.deepEqual(await connectServer('https://control.example.com', 'pl'), { kind: 'access-key' });
+
+    // Limit rejestracji: komunikat serwera trafia do użytkownika.
+    serve({
+      [`GET ${HOSTED_SERVER_URL}/api/config`]: [200, { authMode: 'firebase', deviceKeys: true }],
+      [`POST ${HOSTED_SERVER_URL}/api/devices`]: [429, { error: 'Zbyt wiele prób.' }],
+    });
+    await assert.rejects(connectServer(HOSTED_SERVER_URL, 'pl'), /Zbyt wiele prób/);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });

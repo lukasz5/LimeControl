@@ -7,7 +7,8 @@ import { getBackend, type AuthMode } from '../backend';
 import { BRAND } from '../config/brand';
 import { getApiBase } from '../backend/apiBase';
 import { isNativeApp } from '../platform';
-import { disconnectServer } from './ServerConnection';
+import { HostedConnect, disconnectServer } from './ServerConnection';
+import { isHostedServer } from '../backend/serverConnection';
 import { t } from '../i18n';
 
 interface AuthGateProps {
@@ -23,6 +24,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({ loading, authError, mode }) 
   const [accessKey, setAccessKey] = useState('');
   const [remember, setRemember] = useState(false);
   const native = isNativeApp();
+  // Aplikacja połączona z serwerem limecontrol.eu, ale jej klucz urządzenia wygasł lub został usunięty.
+  const hosted = native && mode === 'local' && isHostedServer(getApiBase());
 
   async function handleGoogleLogin() {
     setSigningIn(true);
@@ -73,7 +76,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({ loading, authError, mode }) 
             {BRAND.tagline}
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            {mode === 'local' && native
+            {hosted
+              ? t('Klucz tego urządzenia na serwerze limecontrol.eu wygasł albo został usunięty. Połącz się ponownie jednym przyciskiem.')
+              : mode === 'local' && native
               ? t('Podaj klucz dostępu do swojego serwera LimeControl, aby korzystać z harmonogramu i przekaźnika.')
               : mode === 'local'
               ? t('Podaj klucz dostępu do tej instalacji LimeControl, aby zarządzać swoimi instancjami LimeSurvey 3–7.')
@@ -115,7 +120,22 @@ export const AuthGate: React.FC<AuthGateProps> = ({ loading, authError, mode }) 
           </div>
         )}
 
-        {mode === 'local' ? (
+        {hosted ? (
+          <div className="space-y-3">
+            <HostedConnect label={t('Połącz ponownie')} />
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => {
+                  void disconnectServer();
+                }}
+                className="min-h-[44px] px-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400 underline"
+              >
+                {t('Używaj bez serwera')}
+              </button>
+            </div>
+          </div>
+        ) : mode === 'local' ? (
           <form onSubmit={handleKeyLogin} className="space-y-3">
             <div>
               <label htmlFor="access-key" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">

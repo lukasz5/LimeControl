@@ -17,6 +17,8 @@ export interface ServerConfig {
   accessKeyGenerated: boolean;
   /** Czy przekaźnik może łączyć się z adresami prywatnymi (instalacja we własnej sieci). */
   relayAllowPrivate: boolean;
+  /** Anonimowe klucze urządzeń dla aplikacji mobilnej (DEVICE_KEYS=1, patrz server/devices.ts). */
+  deviceKeys: boolean;
   version: string;
 }
 
@@ -84,6 +86,8 @@ export function loadConfig(rootDir: string, env: NodeJS.ProcessEnv = process.env
     // w usłudze publicznej (firebase) adresy prywatne są zablokowane, chyba że jawnie włączone.
     // Pusta wartość (np. RELAY_ALLOW_PRIVATE="" w pliku .env) oznacza „domyślnie”.
     relayAllowPrivate: env.RELAY_ALLOW_PRIVATE ? truthy(env.RELAY_ALLOW_PRIVATE) : authMode === 'local',
+    // Tylko usługa publiczna potrzebuje kluczy urządzeń; własna instalacja ma klucz dostępu.
+    deviceKeys: authMode === 'firebase' && truthy(env.DEVICE_KEYS),
     version: env.APP_VERSION || version,
   };
 }
