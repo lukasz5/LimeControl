@@ -21,7 +21,7 @@ i wydanie — krok po kroku, razem z odpowiedziami do formularzy obu sklepów.
 | Dodanie serwera | formularz; kod QR profilu dla aplikacji | formularz albo skan kodu QR, link `limecontrol://` |
 | Lista ankiet bez sieci | — | ostatnio pobrana lista (tytuły, stan, daty) |
 | Połączenie z serwerem ankiet | bezpośrednie (wymaga CORS) albo przez przekaźnik | bezpośrednie przez natywną warstwę sieciową — bez CORS i bez przekaźnika |
-| Harmonogram | serwer LimeControl | po połączeniu z własnym serwerem LimeControl (opcjonalnie) |
+| Harmonogram | serwer LimeControl | po połączeniu z serwerem limecontrol.eu (jeden przycisk, bez konta) albo z własnym serwerem LimeControl (opcjonalnie) |
 | Eksport i udostępnianie | pobieranie pliku | systemowe okno udostępniania |
 | Motyw jasny / ciemny | przełącznik w nagłówku | motyw systemu, dopóki nie wybierzesz własnego |
 
@@ -93,6 +93,27 @@ i wydanie — krok po kroku, razem z odpowiedziami do formularzy obu sklepów.
 
 Paczkę dla aplikacji mobilnej buduje `VITE_PLATFORM=native` — bez Firebase, bez service workera
 i bez czcionek pobieranych z internetu.
+
+## Serwer LimeControl (opcjonalnie)
+
+Aplikacja działa bez serwera. Serwer LimeControl dodaje harmonogram (zadania wykonywane, gdy telefon
+jest wyłączony) i przekaźnik. W **Instancje → Serwer** oraz w zakładce **Harmonogram** są dwie drogi:
+
+- **Połącz z serwerem limecontrol.eu** — jeden przycisk, bez konta i bez instalacji. Aplikacja prosi
+  serwer `https://app.limecontrol.eu` o anonimowy klucz urządzenia (`POST /api/devices`), zapisuje go
+  i od razu jest zalogowana. Serwer przechowuje tylko skrót SHA-256 klucza oraz daty utworzenia
+  i ostatniego użycia (`server/devices.ts`); zadania harmonogramu należą do urządzenia
+  (`ownerUid = device:<id>`). **Odłącz serwer** wywołuje `DELETE /api/devices/current`, który usuwa
+  klucz i zadania tego urządzenia. Klucz nieużywany przez 180 dni i bez zadań wygasa sam. Gdy klucz
+  przestanie działać, ekran logowania pokazuje przycisk **Połącz ponownie** zamiast pola klucza.
+- **Własny serwer LimeControl** — adres własnej instalacji (tryb `local`), potem klucz dostępu.
+
+Wpisanie adresu serwera wydającego klucze urządzeń w polu własnego serwera działa tak samo jak przycisk.
+Serwer usługi wydaje klucze tylko z `AUTH_MODE=firebase` i `DEVICE_KEYS=1` (ustawione
+w `deploy/compose.yaml`); bez tego aplikacja pokazuje, że serwer limecontrol.eu nie przyjmuje jeszcze
+połączeń. Rejestracja jest ograniczona do 5 kluczy na adres IP na godzinę i 50 000 urządzeń.
+Połączenie z usługą zmienia odpowiedzi w formularzach prywatności sklepów (patrz
+[Odpowiedzi do formularzy sklepów](#odpowiedzi-do-formularzy-sklepów)).
 
 ## Układ katalogów
 
@@ -323,9 +344,9 @@ definicje w formularzu, zanim je potwierdzisz.
 
 | Formularz | Odpowiedź | Uzasadnienie |
 |---|---|---|
-| App Store: App Privacy | **Data Not Collected** | Wydawca nie otrzymuje żadnych danych: brak kont, analityki i reklam. Aplikacja łączy się wyłącznie z serwerem podanym przez użytkownika. Hasło w pęku kluczy (także kopia dla sprawdzania w tle), obraz z aparatu, ostatnia lista ankiet i liczby odpowiedzi nie opuszczają urządzenia, więc nie są „zbierane” w rozumieniu formularza. |
-| Google Play: Data safety | Nie zbiera i nie udostępnia danych | Jak wyżej. Dane logowania trafiają tylko do serwera użytkownika, na jego żądanie; wydawca nie ma do nich dostępu. |
-| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.6 opisuje aparat, biometrię, zapamiętaną listę, przypomnienia (o terminach i o wysyłce) i sprawdzanie nowych odpowiedzi w tle. |
+| App Store: App Privacy | **Data Collected** (tylko po połączeniu z serwerem limecontrol.eu): *Identifiers → User ID* (losowy klucz urządzenia) i *Other Data* (zadania harmonogramu: adres serwera LimeSurvey, nazwa użytkownika, zaszyfrowane hasło, numer ankiety); cel *App Functionality*, bez śledzenia. Czy dane są „Linked to You”, rozstrzyga wydawca — bezpieczniej zaznaczyć „tak”, bo zadania są przypisane do klucza urządzenia. | Brak kont, analityki i reklam. Bez połączenia z usługą aplikacja łączy się wyłącznie z serwerem podanym przez użytkownika. Formularz obejmuje funkcje opcjonalne, dlatego zadania na serwerze wydawcy trzeba zgłosić. Zmień odpowiedź przed wydaniem wersji z przyciskiem limecontrol.eu. Hasło w pęku kluczy (także kopia dla sprawdzania w tle), obraz z aparatu, ostatnia lista ankiet i liczby odpowiedzi nie opuszczają urządzenia, więc nie są „zbierane” w rozumieniu formularza. |
+| Google Play: Data safety | Zbiera (opcjonalnie), nie udostępnia: *Personal info → User IDs* i *Other user-generated content*; cel *App functionality*; szyfrowanie w transmisji; usunięcie danych przez odłączenie serwera w aplikacji | Jak wyżej. Bez połączenia z usługą dane logowania trafiają tylko do serwera użytkownika, na jego żądanie. |
+| Polityka prywatności | `https://limecontrol.eu/prywatnosc.html` · `https://limecontrol.eu/en/privacy.html` · `https://limecontrol.eu/de/datenschutz.html` | Link jest też w stopce aplikacji. Wersja 1.6 opisuje aparat, biometrię, zapamiętaną listę, przypomnienia (o terminach i o wysyłce) i sprawdzanie nowych odpowiedzi w tle. Wersja 1.7 — połączenie z serwerem limecontrol.eu i klucz urządzenia. |
 | Szyfrowanie (App Store) | Brak własnej kryptografii | `ITSAppUsesNonExemptEncryption = false` w `Info.plist`; aplikacja używa wyłącznie HTTPS systemu. |
 | Klasyfikacja wiekowa | Najniższa (wszystkie odpowiedzi „nie”) | Brak treści wrażliwych, czatu, treści użytkowników, hazardu i przeglądarki. |
 | Grupa docelowa (Google Play) | 18 lat i więcej | Narzędzie zawodowe; nie jest kierowane do dzieci. |

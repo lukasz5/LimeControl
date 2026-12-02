@@ -171,6 +171,7 @@ Building, signing and publishing the mobile app on the App Store and Google Play
 | `LIMECONTROL_ACCESS_KEY` | server, `local` mode | the sign-in key (min. 16 characters); empty = generated into `data/access-key` |
 | `LIMECONTROL_SECRET` | server | key material for encrypting scheduled-job passwords; empty = the `data/secret.key` file |
 | `RELAY_ALLOW_PRIVATE` | server | `1` lets the relay and the scheduler connect to private addresses |
+| `DEVICE_KEYS` | server, `firebase` mode | `1` lets the mobile app connect to the hosted service with one button, without an account (anonymous device keys, `server/devices.ts`) |
 | `PORT`, `DATA_DIR` | server | listening port (default 3000) and data directory (`data`) |
 | `VITE_AUTH_MODE` | build | `local` builds the app without any Firebase configuration |
 | `VITE_SUPPORT_URL`, `VITE_APP_STORE_URL`, `VITE_PLAY_STORE_URL` | build | the support link and the app store links |

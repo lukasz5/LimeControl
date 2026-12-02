@@ -9,6 +9,7 @@ services:
     init: true
     environment:
       CAMPAIGNS_PILOT_ENABLED: "archive"
+      DEVICE_KEYS: "1"
     read_only: true
     tmpfs:
       - /tmp

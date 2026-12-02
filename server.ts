@@ -2,7 +2,8 @@ import express from 'express';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOCAL_UID, authenticate, safeEqual } from './server/auth.ts';
+import { LOCAL_UID, authenticate, bearer, safeEqual } from './server/auth.ts';
+import { DeviceKeys } from './server/devices.ts';
 import { loadConfig } from './server/config.ts';
 import { errorText, msg, requestLang } from './server/messages.ts';
 import { OutboundRequestError, guardedRequest } from './server/netguard.ts';
@@ -29,12 +30,16 @@ const scheduler = new Scheduler({
   allowPrivate: config.relayAllowPrivate,
 });
 
+const devices = config.deviceKeys ? new DeviceKeys(config.dataDir) : null;
+
 const AUTH_REQUIRED_KEY = config.authMode === 'local' ? 'auth_required_local' : 'auth_required_firebase';
 
 /** Limity na użytkownika: przekaźnik RPC, łącznik StrefaAnkiet i próby logowania kluczem. */
 const relayLimiter = new RateLimiter(600, 60_000);
 const strefaLimiter = new RateLimiter(240, 60_000);
 const loginLimiter = new RateLimiter(20, 60_000);
+/** Nowe klucze urządzeń: kilka na adres IP na godzinę (zwykle jeden na instalację aplikacji). */
+const deviceLimiter = new RateLimiter(5, 60 * 60_000);
 
 function clientIp(req: express.Request): string {
   return req.ip || req.socket.remoteAddress || 'unknown';
@@ -42,7 +47,7 @@ function clientIp(req: express.Request): string {
 
 /** Zwraca uid albo wysyła 401 i zwraca null. */
 async function requireUser(req: express.Request, res: express.Response): Promise<string | null> {
-  const uid = await authenticate(req, config);
+  const uid = await authenticate(req, config, devices);
   if (!uid) {
     res.status(401).json({ error: msg(AUTH_REQUIRED_KEY, requestLang(req)) });
     return null;
@@ -100,7 +105,7 @@ async function startServer(): Promise<void> {
   // Publiczna konfiguracja potrzebna aplikacji przed zalogowaniem (bez sekretów).
   app.get('/api/config', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
-    res.json({ authMode: config.authMode, relayAllowPrivate: config.relayAllowPrivate, version: config.version });
+    res.json({ authMode: config.authMode, relayAllowPrivate: config.relayAllowPrivate, deviceKeys: config.deviceKeys, version: config.version });
   });
 
   // Tryb lokalny: sprawdzenie klucza dostępu przy logowaniu.
@@ -112,7 +117,9 @@ async function startServer(): Promise<void> {
       return;
     }
     if (config.authMode !== 'local') {
-      const uid = await authenticate(req, config);
+      // Aplikacja mobilna sprawdza klucz urządzenia tak samo jak klucz dostępu (pole accessKey).
+      const bodyKey = typeof req.body?.accessKey === 'string' ? req.body.accessKey.trim() : '';
+      const uid = bodyKey && devices ? devices.verify(bodyKey) : await authenticate(req, config, devices);
       res.status(uid ? 200 : 401).json(uid ? { ok: true, uid } : { error: msg(AUTH_REQUIRED_KEY, requestLang(req)) });
       return;
     }
@@ -123,6 +130,51 @@ async function startServer(): Promise<void> {
     }
     res.json({ ok: true, uid: LOCAL_UID });
   });
+
+  // ----- Klucze urządzeń (aplikacja mobilna bez konta, usługa publiczna) -----
+  app.post('/api/devices', (req, res) => {
+    if (!devices) {
+      res.status(404).json({ error: msg('device_keys_disabled', requestLang(req)) });
+      return;
+    }
+    const ip = clientIp(req);
+    if (!deviceLimiter.take(ip)) {
+      res.setHeader('Retry-After', String(deviceLimiter.retryAfterSeconds(ip)));
+      res.status(429).json({ error: msg('too_many_attempts', requestLang(req)) });
+      return;
+    }
+    const created = devices.register();
+    if (!created) {
+      res.status(503).json({ error: msg('device_limit', requestLang(req)) });
+      return;
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(201).json({ token: created.token });
+  });
+
+  // Odłączenie aplikacji: usuwa klucz urządzenia i jego zadania (wraz z zaszyfrowanymi hasłami).
+  app.delete('/api/devices/current', (req, res) => {
+    const uid = devices ? devices.revoke(bearer(req)) : null;
+    if (!uid) {
+      res.status(401).json({ error: msg(AUTH_REQUIRED_KEY, requestLang(req)) });
+      return;
+    }
+    const jobs = scheduler.readJobs();
+    const kept = jobs.filter((j) => j.ownerUid !== uid || scheduler.isRunning(j.id));
+    if (kept.length !== jobs.length) scheduler.writeJobs(kept);
+    res.json({ ok: true });
+  });
+
+  if (devices) {
+    setInterval(() => {
+      try {
+        const owners = new Set(scheduler.readJobs().map((j) => j.ownerUid));
+        devices.purge((uid) => owners.has(uid));
+      } catch {
+        console.error('Could not expire unused device keys.');
+      }
+    }, 6 * 60 * 60_000).unref();
+  }
 
   // ----- Harmonogram -----
   app.get('/api/schedules', async (req, res) => {

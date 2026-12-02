@@ -25,8 +25,13 @@ The survey themes and the survey templates carry their own version numbers, note
   after the user agrees in a consent sheet that explains this and that the timing is not guaranteed.
   Checks pause after a rejected password so the account is not locked out; turning the feature off
   deletes the password.
+- One-button connection to the limecontrol.eu server: **Instances → Server** and the **Schedule** tab
+  now offer "Connect to the limecontrol.eu server" next to the own-server form. No account is needed —
+  the app gets an anonymous device key from the server and is signed in right away. Disconnecting deletes
+  the key and the device's scheduled jobs from the server; if the key stops working, the sign-in screen
+  offers "Reconnect".
 - Privacy policy 1.4 (PL, EN, DE): deadline reminders in the mobile app. Version 1.5: follow-up reminders.
-  Version 1.6: background checks for new responses.
+  Version 1.6: background checks for new responses. Version 1.7: the limecontrol.eu server connection and device key.
 
 **Survey themes 1.2.0**
 - Eight themes with their own typefaces: Editorial (Literata), Civic (Brygada 1918 and Noto Sans), Product
@@ -45,6 +50,13 @@ The survey themes and the survey templates carry their own version numbers, note
 - A brand colour that replaces the theme accent and is corrected automatically to WCAG 2.2 AA contrast.
 - Defaults for all surveys, with per-survey override or opt-out; multilingual texts (`[pl] … [en] …`).
 - Admin texts in Polish, English and German.
+
+**Server**
+- Anonymous device keys for the mobile app (`DEVICE_KEYS=1`, `firebase` mode only): `POST /api/devices`
+  issues a random `lcd_…` key (5 per IP address per hour, at most 50,000 devices), the server stores only
+  its SHA-256 hash, and `DELETE /api/devices/current` removes it together with the device's jobs. Keys
+  unused for 180 days and without jobs expire. `/api/config` reports `deviceKeys`. Enabled for
+  app.limecontrol.eu in `deploy/compose.yaml`.
 
 ### Fixed
 

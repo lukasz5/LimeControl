@@ -23,7 +23,7 @@ VORAUSSETZUNGEN
 • Ein Konto auf diesem Server mit Berechtigungen für Umfragen.
 
 OPTIONAL
-• Verbinden Sie die App mit Ihrem eigenen LimeControl-Server, um Aktivierungen, Einladungen und Erinnerungen zu planen — Aufträge laufen auch bei ausgeschaltetem Telefon.
+• Planen Sie Aktivierungen, Einladungen und Erinnerungen — Aufträge laufen auch bei ausgeschaltetem Telefon. Verbinden Sie die App mit einem Tipp mit dem Server limecontrol.eu (ohne Konto) oder mit Ihrem eigenen LimeControl-Server.
 
 LimeControl ist Open-Source-Software. Quellcode, Dokumentation, Umfragedesigns und Vorlagen: https://limecontrol.eu/de/
 
