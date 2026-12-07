@@ -135,6 +135,58 @@ export const TEMPLATES_DE = {
     title: 'CAPI-Interview — Feldstudie',
     summary: 'Ein Gerüst für Feldinterviews am Tablet: Interviewdaten (Interviewer, Sampling Point, Ort), Einwilligung, Screening, ein Frageblock mit Vorlagekarten und Ranking, Demografie und Beobachtungen nach dem Interview.',
   },
+  'ocena-doreczenia-przesylki': {
+    title: 'Feedback zur Paketzustellung',
+    summary: 'Eine Umfrage nach der Zustellung (Link per SMS oder E-Mail): Zustellort und -termin, Zustand des Pakets, Statusbenachrichtigungen, Kontakt mit Zusteller oder Hotline, Kundenaufwand (CES), NPS und Nachfragen bei Problemen. Ein verstecktes Feld übernimmt die Sendungsnummer aus dem Link.',
+  },
+  'reklamacja-przesylki': {
+    title: 'Paketreklamation mit Fotos',
+    summary: 'Ein Reklamationsformular für Paketdienste: Sendungsnummer, Art des Problems (Beschädigung, fehlender Inhalt, Verlust, Verspätung, falsche Zustellung), Schadensprotokoll, Fotos von Paket und Inhalt direkt aus der Handykamera, Belege, gewünschte Lösung, Kontaktdaten und Datenschutzhinweis (DSGVO).',
+  },
+  'satysfakcja-po-zakupie': {
+    title: 'Zufriedenheit nach dem Onlinekauf',
+    summary: 'Eine Umfrage nach der Lieferung: Gerät und Schritte des Einkaufs (Suche, Produktseiten, Warenkorb, Zahlung, Versand), Übereinstimmung mit der Produktbeschreibung, CSAT, NPS, Wiederkaufabsicht und Nachfragen passend zur Bewertung.',
+  },
+  'porzucony-koszyk': {
+    title: 'Abgebrochener Warenkorb — warum wurde nicht bestellt?',
+    summary: 'Eine kurze Umfrage für Besucher, die nicht bestellt haben: Gründe (Versandkosten und -dauer, Zahlungsarten, Kundenkonto, Fehler, Vertrauen, Rückgabe), Nachfragen zu den gewählten Gründen, Kauf bei der Konkurrenz und die Erlaubnis zur Antwort per E-Mail.',
+  },
+  'ocena-zwrotu': {
+    title: 'Feedback zur Retoure',
+    summary: 'Eine Umfrage nach einer Rücksendung an einen Onlineshop: Rückgabegrund, Versandweg, Bewertung der einzelnen Schritte, Kosten, Dauer bis zur Erstattung, Umtausch statt Erstattung, Kundenaufwand (CES), CSAT und erneute Kaufabsicht.',
+  },
+  'ocena-doradztwa-finansowego': {
+    title: 'Feedback zum Gespräch mit der Finanzberatung',
+    summary: 'Eine Umfrage nach einem Beratungsgespräch (Kredit, Geldanlage, Altersvorsorge, Versicherung): Bedarfsanalyse, Verständlichkeit von Kosten und Risiken, Auswahl an Varianten, kein Abschlussdruck, Vertrauen in die Empfehlung, Entscheidung, CSAT und NPS.',
+  },
+  'wniosek-leasing-pozyczka': {
+    title: 'Feedback zum Leasing- oder Kreditantrag',
+    summary: 'Eine Umfrage nach der Antragsentscheidung: Produkt (Leasing, Kredit, Ratenkauf), Kundentyp und Antragsweg, Bewertung der Schritte (Formular, Unterlagen, Identifizierung, Vertrag), Entscheidungsdauer, Kostentransparenz (Effektivzins, Gebühren), Abbruchgründe, Betreuung, Kundenaufwand (CES) und NPS.',
+  },
+  'satysfakcja-klienta-finansowego': {
+    title: 'Kundenzufriedenheit bei Finanzdienstleistungen',
+    summary: 'Eine jährliche Beziehungsumfrage für Finanzdienstleister: genutzte Produkte, Gesamtbewertung, Vertrauen und Gebührentransparenz, Kundenbetreuung, Kontaktkanäle, Beschwerdebearbeitung, NPS, Pläne für weitere Produkte und Abwanderungsrisiko.',
+  },
+  'otwarcie-konta-bankowego': {
+    title: 'Kontoeröffnung — Feedback zum Onboarding',
+    summary: 'Eine Umfrage für Neukunden einer Bank: Kontoart und Eröffnungsweg (App, Website, Filiale), Identifizierungsverfahren, Dauer und Bewertung der Schritte, Probleme, die ersten Wochen (App, Karte, Zahlungen), Gründe für die Bankwahl, Kundenaufwand (CES) und NPS.',
+  },
+  'bankowosc-mobilna': {
+    title: 'Feedback zur Mobile-Banking-App',
+    summary: 'Eine Umfrage unter Nutzern der Banking-App: Plattform und Nutzungshäufigkeit, meistgenutzte Funktionen, Bewertung von Login, Überweisungen, Freigaben, Benachrichtigungen und Sicherheit, technische Probleme mit Beschreibung, fehlende Funktionen, bevorzugter Hilfekanal, CSAT und NPS.',
+  },
+  'obsluga-oddzial-infolinia': {
+    title: 'Service in der Bankfiliale oder an der Hotline',
+    summary: 'Eine Umfrage nach dem Kontakt mit der Bank mit getrennten Pfaden für Filiale und Hotline: Anliegen, Wartezeit, Termin, Sprachmenü und Identifizierung, Weiterleitungen, Fachwissen und Diskretion, Lösung beim ersten Kontakt (FCR), CSAT, Kundenaufwand (CES) und bevorzugter Kanal.',
+  },
+  'zgloszenie-szkody': {
+    title: 'Schadenmeldung — Kfz oder Sachschaden, mit Fotos',
+    summary: 'Ein Schadenmeldeformular fürs Smartphone: Schadenart (Kfz oder Sachschaden), Datum und Ort des Ereignisses, Verursacher, Polizei und Zeugen als bedingte Fragen, Fotos direkt aus der Handykamera (JPG, PNG, HEIC, PDF) mit Titel und Beschreibung, Kontaktdaten, Erklärung und Datenschutzhinweis (DSGVO).',
+  },
+  'ocena-likwidacji-szkody': {
+    title: 'Feedback zur Schadenregulierung',
+    summary: 'Eine Umfrage nach abgeschlossener Schadenregulierung: Schadenart und Meldeweg, Art der Besichtigung, Bewertung der einzelnen Schritte, Bearbeitungsdauer, Verständlichkeit von Entscheidung und Berechnung, Auszahlungsdauer, Widerspruch, Kundenaufwand (CES), CSAT, NPS und Verlängerungsabsicht.',
+  },
 };
 
 export const CATEGORIES_DE = {
@@ -143,6 +195,11 @@ export const CATEGORIES_DE = {
   events: 'Veranstaltungen und Schulungen',
   education: 'Bildung',
   health: 'Gesundheit',
+  logistics: 'Paketdienste und Logistik',
+  ecommerce: 'E-Commerce',
+  finance: 'Finanzdienstleistungen',
+  banking: 'Banken',
+  insurance: 'Versicherungen',
   research: 'Forschung und UX',
   fieldwork: 'CATI und CAPI',
 };

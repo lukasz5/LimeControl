@@ -1,0 +1,192 @@
+{
+  "id": "otwarcie-konta-bankowego",
+  "order": 210,
+  "category": "banking",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 4,
+  "languages": ["pl", "en"],
+  "title": ["Otwarcie konta w banku — ocena onboardingu", "Opening a bank account — onboarding feedback"],
+  "summary": ["Ankieta dla nowych klientów banku: rodzaj konta i kanał otwarcia (aplikacja, strona, oddział), sposób potwierdzenia tożsamości, czas i ocena kolejnych kroków, problemy, pierwsze tygodnie (aplikacja, karta, płatności), powód wyboru banku, wysiłek klienta (CES) i NPS.", "A survey for new bank customers: account type and opening channel (app, website, branch), identity verification method, time taken and a rating of each step, problems, the first weeks (app, card, payments), why they chose the bank, customer effort (CES) and NPS."],
+  "description": ["Ankieta o tym, jak przebiegło otwarcie Twojego konta. Zajmie około 4 minut.", "A survey about how opening your account went. It takes about 4 minutes."],
+  "welcome": ["Witamy w gronie naszych klientów! Pomóż nam sprawić, by kolejne osoby otwierały konto jeszcze łatwiej. Nie pytamy o numery kont, kart ani hasła.", "Welcome aboard! Help us make account opening even easier for the next customers. We will not ask for account numbers, card details or passwords."],
+  "end": ["Dziękujemy za opinię i za to, że jesteś z nami.", "Thank you for your feedback and for banking with us."],
+  "groups": [
+    {
+      "title": ["Otwarcie konta", "Opening the account"],
+      "questions": [
+        {
+          "code": "ACCTYPE",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jakie konto otworzyłeś(-aś)?", "What kind of account did you open?"],
+          "options": [
+            { "code": "1", "text": ["Konto osobiste", "A personal current account"] },
+            { "code": "2", "text": ["Konto oszczędnościowe", "A savings account"] },
+            { "code": "3", "text": ["Konto firmowe", "A business account"] },
+            { "code": "4", "text": ["Konto dla dziecka lub nastolatka", "An account for a child or teenager"] }
+          ]
+        },
+        {
+          "code": "CHANNEL",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak otworzyłeś(-aś) konto?", "How did you open the account?"],
+          "options": [
+            { "code": "1", "text": ["W aplikacji mobilnej", "In the mobile app"] },
+            { "code": "2", "text": ["Na stronie internetowej", "On the website"] },
+            { "code": "3", "text": ["W oddziale", "At a branch"] },
+            { "code": "4", "text": ["Z doradcą przez telefon lub wideo", "With an adviser by phone or video"] }
+          ]
+        },
+        {
+          "code": "IDVERIFY",
+          "type": "radio",
+          "relevance": "CHANNEL.NAOK != 3",
+          "text": ["Jak potwierdziłeś(-aś) swoją tożsamość?", "How did you verify your identity?"],
+          "options": [
+            { "code": "1", "text": ["Zdjęcie dokumentu i selfie", "A photo of my ID and a selfie"] },
+            { "code": "2", "text": ["Przelew weryfikacyjny z innego banku", "A verification transfer from another bank"] },
+            { "code": "3", "text": ["Elektroniczna tożsamość (np. mObywatel, e-dowód, logowanie do innego banku)", "An electronic identity (e.g. a national eID or another bank's login)"] },
+            { "code": "4", "text": ["Wideorozmowa z konsultantem", "A video call with an agent"] },
+            { "code": "5", "text": ["Kurier z umową", "A courier delivered the contract"] },
+            { "code": "9", "text": ["Nie pamiętam", "I don't remember"] }
+          ]
+        },
+        {
+          "code": "DURATION",
+          "type": "radio",
+          "text": ["Ile czasu minęło od rozpoczęcia do chwili, gdy mogłeś(-aś) korzystać z konta?", "How long did it take from starting until you could use the account?"],
+          "options": [
+            { "code": "1", "text": ["Do 15 minut", "Up to 15 minutes"] },
+            { "code": "2", "text": ["15–60 minut", "15–60 minutes"] },
+            { "code": "3", "text": ["Kilka godzin, tego samego dnia", "A few hours, the same day"] },
+            { "code": "4", "text": ["1–3 dni", "1–3 days"] },
+            { "code": "5", "text": ["Dłużej niż 3 dni", "More than 3 days"] }
+          ]
+        },
+        {
+          "code": "STEPS",
+          "type": "array",
+          "text": ["Jak oceniasz poszczególne kroki?", "How do you rate each step?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Wybór konta i jasność warunków (opłaty, oprocentowanie)", "Choosing an account and clarity of terms (fees, interest)"] },
+            { "code": "Q02", "text": ["Formularz i dane do podania", "The form and the details required"] },
+            { "code": "Q03", "text": ["Potwierdzenie tożsamości", "Identity verification"] },
+            { "code": "Q04", "text": ["Zgody i dokumenty do zaakceptowania", "Consents and documents to accept"] },
+            { "code": "Q05", "text": ["Informacja, co dalej", "Information about next steps"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "PROBLEM",
+          "type": "yesno",
+          "text": ["Czy podczas otwierania konta coś poszło nie tak?", "Did anything go wrong while opening the account?"]
+        },
+        {
+          "code": "PROBLEMWHAT",
+          "type": "checkbox",
+          "other": true,
+          "relevance": "PROBLEM.NAOK == \"Y\"",
+          "text": ["Co się stało?", "What happened?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "ERROR", "text": ["Błąd aplikacji lub strony", "An app or website error"] },
+            { "code": "IDFAIL", "text": ["Potwierdzenie tożsamości się nie udało", "Identity verification failed"] },
+            { "code": "DOCS", "text": ["Niejasne dokumenty lub zgody", "Unclear documents or consents"] },
+            { "code": "WAIT", "text": ["Długie oczekiwanie na aktywację", "A long wait for activation"] },
+            { "code": "HELP", "text": ["Trudno było uzyskać pomoc", "It was hard to get help"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Pierwsze tygodnie", "The first weeks"],
+      "questions": [
+        {
+          "code": "FIRSTSTEPS",
+          "type": "array",
+          "text": ["Jak łatwo było…", "How easy was it to…"],
+          "subquestions": [
+            { "code": "Q01", "text": ["aktywować aplikację mobilną i się zalogować", "activate the mobile app and log in"] },
+            { "code": "Q02", "text": ["otrzymać i aktywować kartę", "receive and activate your card"] },
+            { "code": "Q03", "text": ["dodać kartę do portfela w telefonie", "add your card to your phone wallet"] },
+            { "code": "Q04", "text": ["wykonać pierwszy przelew lub płatność telefonem", "make your first transfer or phone payment"] },
+            { "code": "Q05", "text": ["ustawić limity i powiadomienia", "set limits and notifications"] }
+          ],
+          "options": "@ease5na"
+        },
+        {
+          "code": "MAINACC",
+          "type": "radio",
+          "text": ["Czy to konto będzie Twoim głównym kontem?", "Will this be your main account?"],
+          "options": [
+            { "code": "1", "text": ["Tak, już przeniosłem(-am) tu wpływy", "Yes, I have already moved my income here"] },
+            { "code": "2", "text": ["Tak, zamierzam przenieść wpływy", "Yes, I plan to move my income here"] },
+            { "code": "3", "text": ["Nie, będzie dodatkowe", "No, it will be an additional account"] },
+            { "code": "4", "text": ["Jeszcze nie wiem", "I don't know yet"] }
+          ]
+        },
+        {
+          "code": "WHYUS",
+          "type": "checkbox",
+          "other": true,
+          "text": ["Dlaczego wybrałeś(-aś) nasz bank?", "Why did you choose our bank?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "FEES", "text": ["Brak lub niskie opłaty", "No or low fees"] },
+            { "code": "PROMO", "text": ["Promocja lub premia na start", "A promotion or welcome bonus"] },
+            { "code": "APP", "text": ["Dobra aplikacja mobilna", "A good mobile app"] },
+            { "code": "REFERRAL", "text": ["Polecenie rodziny lub znajomych", "A recommendation from family or friends"] },
+            { "code": "BRANCH", "text": ["Bliskość oddziału lub bankomatu", "A nearby branch or ATM"] },
+            { "code": "EMPLOYER", "text": ["Oferta przez pracodawcę lub uczelnię", "An offer through my employer or university"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Ocena ogólna", "Overall rating"],
+      "questions": [
+        {
+          "code": "CES",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Ogólnie — jak łatwo było zostać naszym klientem?", "Overall, how easy was it to become our customer?"],
+          "options": "@ease5"
+        },
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz nasz bank znajomym?", "How likely are you to recommend our bank to a friend?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CES.NAOK <= 3 or NPS_SQ001.NAOK <= 6",
+          "text": ["Co powinniśmy uprościć?", "What should we make simpler?"],
+          "help": ["Prosimy nie podawać numerów kont, kart ani haseł.", "Please do not include account numbers, card details or passwords."]
+        },
+        {
+          "code": "PRAISE",
+          "type": "longtext",
+          "relevance": "CES.NAOK >= 4 and NPS_SQ001.NAOK >= 7",
+          "text": ["Co sprawdziło się najlepiej?", "What worked best?"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "ocena-zwrotu",
+  "order": 170,
+  "category": "ecommerce",
+  "modes": ["cawi"],
+  "theme": "marketing",
+  "minutes": 3,
+  "languages": ["pl", "en"],
+  "title": ["Ocena zwrotu towaru", "Product return feedback"],
+  "summary": ["Ankieta po zwrocie towaru do sklepu internetowego: powód zwrotu, sposób nadania, ocena etapów (zasady, zgłoszenie, nadanie, status), koszt, czas zwrotu pieniędzy, wymiana zamiast zwrotu, wysiłek klienta (CES), CSAT i chęć ponownego zakupu.", "A survey after a product return to an online store: the return reason, how it was sent back, a rating of each step (policy, request, drop-off, status), cost, refund time, exchange instead of a refund, customer effort (CES), CSAT and intent to buy again."],
+  "description": ["Krótka ankieta o Twoim ostatnim zwrocie. Zajmie około 3 minut.", "A short survey about your recent return. It takes about 3 minutes."],
+  "welcome": ["Chcemy, żeby zwroty były u nas proste. Powiedz nam, jak poszło tym razem.", "We want returns to be simple. Tell us how it went this time."],
+  "end": ["Dziękujemy za opinię — wykorzystamy ją, aby uprościć zwroty.", "Thank you for your feedback — we will use it to make returns simpler."],
+  "groups": [
+    {
+      "title": ["Zwrot", "The return"],
+      "questions": [
+        {
+          "code": "REASON",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Dlaczego zwróciłeś(-aś) produkt?", "Why did you return the product?"],
+          "options": [
+            { "code": "1", "text": ["Nie pasował rozmiar", "Wrong size"] },
+            { "code": "2", "text": ["Produkt niezgodny z opisem lub zdjęciami", "It did not match the description or photos"] },
+            { "code": "3", "text": ["Produkt uszkodzony lub wadliwy", "It was damaged or faulty"] },
+            { "code": "4", "text": ["Otrzymałem(-am) inny produkt, niż zamówiłem(-am)", "I received a different product from the one I ordered"] },
+            { "code": "5", "text": ["Zmieniłem(-am) zdanie", "I changed my mind"] },
+            { "code": "6", "text": ["Dostawa trwała zbyt długo", "Delivery took too long"] },
+            { "code": "7", "text": ["Znalazłem(-am) lepszą ofertę", "I found a better offer"] }
+          ]
+        },
+        {
+          "code": "SIZE",
+          "type": "radio",
+          "relevance": "REASON.NAOK == 1",
+          "text": ["Produkt był:", "The product was:"],
+          "options": [
+            { "code": "1", "text": ["Za mały", "Too small"] },
+            { "code": "2", "text": ["Za duży", "Too large"] },
+            { "code": "3", "text": ["W moim rozmiarze, ale o innym kroju", "My size, but a different fit"] }
+          ]
+        },
+        {
+          "code": "METHOD",
+          "type": "radio",
+          "other": true,
+          "text": ["Jak nadałeś(-aś) zwrot?", "How did you send the return?"],
+          "options": [
+            { "code": "1", "text": ["W automacie paczkowym", "At a parcel locker"] },
+            { "code": "2", "text": ["W punkcie nadania", "At a drop-off point"] },
+            { "code": "3", "text": ["Kurier odebrał paczkę ode mnie", "A courier collected it from me"] },
+            { "code": "4", "text": ["W sklepie stacjonarnym", "In a physical store"] }
+          ]
+        },
+        {
+          "code": "STEPS",
+          "type": "array",
+          "text": ["Jak oceniasz poszczególne etapy zwrotu?", "How do you rate each step of the return?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Informacje o zasadach zwrotu", "Information about the return policy"] },
+            { "code": "Q02", "text": ["Zgłoszenie zwrotu (formularz, konto, etykieta)", "Requesting the return (form, account, label)"] },
+            { "code": "Q03", "text": ["Nadanie paczki", "Sending the parcel"] },
+            { "code": "Q04", "text": ["Informacje o statusie zwrotu", "Return status updates"] },
+            { "code": "Q05", "text": ["Kontakt z obsługą klienta", "Contact with customer service"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "COST",
+          "type": "radio",
+          "text": ["Czy zwrot był dla Ciebie bezpłatny?", "Was the return free of charge for you?"],
+          "options": [
+            { "code": "1", "text": ["Tak", "Yes"] },
+            { "code": "2", "text": ["Nie, zapłaciłem(-am) za odesłanie", "No, I paid to send it back"] },
+            { "code": "3", "text": ["Nie wiem", "I don't know"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Zwrot pieniędzy", "Refund"],
+      "questions": [
+        {
+          "code": "REFUND",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Kiedy otrzymałeś(-aś) zwrot pieniędzy?", "When did you receive your refund?"],
+          "options": [
+            { "code": "1", "text": ["Do 3 dni od nadania zwrotu", "Within 3 days of sending the return"] },
+            { "code": "2", "text": ["4–7 dni od nadania", "4–7 days after sending it"] },
+            { "code": "3", "text": ["8–14 dni od nadania", "8–14 days after sending it"] },
+            { "code": "4", "text": ["Ponad 14 dni od nadania", "More than 14 days after sending it"] },
+            { "code": "5", "text": ["Jeszcze nie otrzymałem(-am)", "I have not received it yet"] }
+          ]
+        },
+        {
+          "code": "REFUNDINFO",
+          "type": "radio",
+          "text": ["Sklep jasno informował, kiedy i w jaki sposób otrzymam zwrot pieniędzy.", "The store clearly told me when and how I would get my money back."],
+          "help": ["Zaznacz, na ile zgadzasz się z tym stwierdzeniem.", "Indicate how much you agree with this statement."],
+          "options": "@agree5"
+        },
+        {
+          "code": "EXCHANGE",
+          "type": "radio",
+          "relevance": "REASON.NAOK <= 4",
+          "text": ["Czy zamiast zwrotu pieniędzy skorzystał(a)byś z wymiany?", "Instead of a refund, would you have taken an exchange?"],
+          "options": [
+            { "code": "1", "text": ["Tak, na inny rozmiar lub model", "Yes, for another size or model"] },
+            { "code": "2", "text": ["Tak, na bon o wyższej wartości", "Yes, for a voucher of higher value"] },
+            { "code": "3", "text": ["Nie, wolę zwrot pieniędzy", "No, I prefer a refund"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Podsumowanie", "Summary"],
+      "questions": [
+        {
+          "code": "CES",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Ogólnie — jak łatwo było zwrócić produkt?", "Overall, how easy was it to return the product?"],
+          "options": "@ease5"
+        },
+        {
+          "code": "CSAT",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak oceniasz obsługę zwrotu?", "How satisfied are you with how your return was handled?"],
+          "options": "@satisfaction5"
+        },
+        {
+          "code": "BUYAGAIN",
+          "type": "radio",
+          "text": ["Czy po tym doświadczeniu zrobisz u nas zakupy ponownie?", "After this experience, will you shop with us again?"],
+          "options": "@likelihood5"
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CES.NAOK <= 3 or CSAT.NAOK <= 3",
+          "text": ["Co utrudniło zwrot i co powinniśmy poprawić?", "What made the return harder and what should we improve?"]
+        },
+        {
+          "code": "COMMENT",
+          "type": "longtext",
+          "relevance": "CES.NAOK >= 4 and CSAT.NAOK >= 4",
+          "text": ["Czy chcesz coś dodać?", "Is there anything you would like to add?"]
+        }
+      ]
+    }
+  ]
+}

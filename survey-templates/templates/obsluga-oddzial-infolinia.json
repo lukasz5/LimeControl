@@ -1,0 +1,178 @@
+{
+  "id": "obsluga-oddzial-infolinia",
+  "order": 230,
+  "category": "banking",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 3,
+  "languages": ["pl", "en"],
+  "title": ["Obsługa w oddziale banku lub na infolinii", "Bank branch or helpline service feedback"],
+  "summary": ["Ankieta po kontakcie z bankiem z osobnymi ścieżkami dla oddziału i infolinii: temat sprawy, czas oczekiwania, wizyta umówiona, menu głosowe i weryfikacja, przełączenia, kompetencje i dyskrecja, rozwiązanie przy pierwszym kontakcie (FCR), CSAT, wysiłek klienta (CES) i preferowany kanał.", "A post-contact survey with separate paths for the branch and the helpline: topic, waiting time, appointments, the phone menu and verification, transfers, expertise and discretion, first-contact resolution (FCR), CSAT, customer effort (CES) and the preferred channel."],
+  "description": ["Ankieta o Twoim ostatnim kontakcie z bankiem. Zajmie około 3 minut.", "A survey about your recent contact with the bank. It takes about 3 minutes."],
+  "welcome": ["Twoja opinia pomoże nam lepiej obsługiwać klientów w oddziałach i na infolinii. Nie podawaj w ankiecie numerów kont, kart ani haseł.", "Your feedback will help us serve customers better at our branches and on the helpline. Please do not include account numbers, card details or passwords."],
+  "end": ["Dziękujemy za poświęcony czas.", "Thank you for your time."],
+  "groups": [
+    {
+      "title": ["Kontakt", "Your contact"],
+      "questions": [
+        {
+          "code": "CHANNEL",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Gdzie załatwiałeś(-aś) sprawę?", "Where did you deal with your matter?"],
+          "options": [
+            { "code": "1", "text": ["W oddziale", "At a branch"] },
+            { "code": "2", "text": ["Na infolinii", "On the helpline"] }
+          ]
+        },
+        {
+          "code": "TOPIC",
+          "type": "radio",
+          "other": true,
+          "text": ["Czego dotyczyła sprawa?", "What was it about?"],
+          "options": [
+            { "code": "1", "text": ["Konto i przelewy", "Account and transfers"] },
+            { "code": "2", "text": ["Karta (blokada, zastrzeżenie, PIN)", "Card (block, cancellation, PIN)"] },
+            { "code": "3", "text": ["Kredyt lub pożyczka", "Loan"] },
+            { "code": "4", "text": ["Lokaty, oszczędności, inwestycje", "Deposits, savings, investments"] },
+            { "code": "5", "text": ["Bankowość internetowa lub aplikacja", "Online banking or the app"] },
+            { "code": "6", "text": ["Reklamacja transakcji", "A transaction dispute"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["W oddziale", "At the branch"],
+      "relevance": "CHANNEL.NAOK == 1",
+      "questions": [
+        {
+          "code": "APPOINTMENT",
+          "type": "yesno",
+          "text": ["Czy wizyta była umówiona?", "Did you have an appointment?"]
+        },
+        {
+          "code": "BWAIT",
+          "type": "radio",
+          "text": ["Jak długo czekałeś(-aś) na obsługę?", "How long did you wait to be served?"],
+          "options": [
+            { "code": "1", "text": ["Bez czekania", "No wait"] },
+            { "code": "2", "text": ["Do 5 minut", "Up to 5 minutes"] },
+            { "code": "3", "text": ["5–15 minut", "5–15 minutes"] },
+            { "code": "4", "text": ["15–30 minut", "15–30 minutes"] },
+            { "code": "5", "text": ["Ponad 30 minut", "More than 30 minutes"] }
+          ]
+        },
+        {
+          "code": "BRANCH",
+          "type": "array",
+          "text": ["Jak oceniasz wizytę w oddziale?", "How do you rate your branch visit?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Uprzejmość pracownika", "Staff courtesy"] },
+            { "code": "Q02", "text": ["Wiedza i kompetencje", "Knowledge and expertise"] },
+            { "code": "Q03", "text": ["Dyskrecja i prywatność rozmowy", "Discretion and privacy"] },
+            { "code": "Q04", "text": ["Jasność wyjaśnień", "Clarity of explanations"] },
+            { "code": "Q05", "text": ["Godziny otwarcia", "Opening hours"] },
+            { "code": "Q06", "text": ["Dostępność oddziału (np. dla osób z niepełnosprawnościami)", "Accessibility of the branch (e.g. for people with disabilities)"] }
+          ],
+          "options": "@quality5na"
+        }
+      ]
+    },
+    {
+      "title": ["Na infolinii", "On the helpline"],
+      "relevance": "CHANNEL.NAOK == 2",
+      "questions": [
+        {
+          "code": "HWAIT",
+          "type": "radio",
+          "text": ["Jak długo czekałeś(-aś) na połączenie z konsultantem?", "How long did you wait to speak to an agent?"],
+          "options": [
+            { "code": "1", "text": ["Do 1 minuty", "Up to 1 minute"] },
+            { "code": "2", "text": ["1–3 minuty", "1–3 minutes"] },
+            { "code": "3", "text": ["3–10 minut", "3–10 minutes"] },
+            { "code": "4", "text": ["Ponad 10 minut", "More than 10 minutes"] },
+            { "code": "5", "text": ["Załatwiłem(-am) sprawę bez konsultanta", "I sorted it out without an agent"] }
+          ]
+        },
+        {
+          "code": "HOTLINE",
+          "type": "array",
+          "text": ["Jak oceniasz rozmowę?", "How do you rate the call?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Menu głosowe — łatwość wyboru właściwej opcji", "Phone menu — how easy it was to choose the right option"] },
+            { "code": "Q02", "text": ["Weryfikacja tożsamości", "Identity verification"] },
+            { "code": "Q03", "text": ["Uprzejmość konsultanta", "Agent's courtesy"] },
+            { "code": "Q04", "text": ["Kompetencje konsultanta", "Agent's expertise"] },
+            { "code": "Q05", "text": ["Jasność wyjaśnień", "Clarity of explanations"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "TRANSFERS",
+          "type": "radio",
+          "text": ["Ile razy przełączano Cię do innego konsultanta lub działu?", "How many times were you transferred to another agent or department?"],
+          "options": [
+            { "code": "1", "text": ["Ani razu", "Never"] },
+            { "code": "2", "text": ["Raz", "Once"] },
+            { "code": "3", "text": ["Dwa razy lub więcej", "Twice or more"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Wynik i ocena", "Outcome and rating"],
+      "questions": [
+        {
+          "code": "RESOLVED",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Czy Twoja sprawa została załatwiona?", "Was your matter resolved?"],
+          "options": [
+            { "code": "1", "text": ["Tak, przy pierwszym kontakcie", "Yes, on first contact"] },
+            { "code": "2", "text": ["Tak, ale po kilku kontaktach", "Yes, but it took several contacts"] },
+            { "code": "3", "text": ["Jeszcze nie — sprawa jest w toku", "Not yet — it is still in progress"] },
+            { "code": "4", "text": ["Nie", "No"] }
+          ]
+        },
+        {
+          "code": "CSAT",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak ogólnie oceniasz obsługę?", "Overall, how satisfied are you with the service?"],
+          "options": "@satisfaction5"
+        },
+        {
+          "code": "CES",
+          "type": "radio",
+          "text": ["Jak łatwo było załatwić sprawę?", "How easy was it to get your matter dealt with?"],
+          "options": "@ease5"
+        },
+        {
+          "code": "NEXTCHANNEL",
+          "type": "radio",
+          "text": ["Jak wolał(a)byś załatwić podobną sprawę następnym razem?", "How would you prefer to deal with a similar matter next time?"],
+          "options": [
+            { "code": "1", "text": ["Tak samo jak tym razem", "The same way as this time"] },
+            { "code": "2", "text": ["Samodzielnie w aplikacji lub bankowości internetowej", "On my own in the app or online banking"] },
+            { "code": "3", "text": ["Na czacie", "By chat"] },
+            { "code": "4", "text": ["W oddziale", "At a branch"] },
+            { "code": "5", "text": ["Przez telefon", "By phone"] }
+          ]
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK <= 3 or RESOLVED.NAOK >= 3",
+          "text": ["Co poszło nie tak i co powinniśmy poprawić?", "What went wrong and what should we improve?"],
+          "help": ["Prosimy nie podawać numerów kont, kart ani haseł.", "Please do not include account numbers, card details or passwords."]
+        },
+        {
+          "code": "PRAISE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK >= 4 and RESOLVED.NAOK <= 2",
+          "text": ["Co szczególnie Ci się spodobało?", "What did you particularly like?"]
+        }
+      ]
+    }
+  ]
+}

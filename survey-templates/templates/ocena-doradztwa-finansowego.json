@@ -1,0 +1,158 @@
+{
+  "id": "ocena-doradztwa-finansowego",
+  "order": 180,
+  "category": "finance",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 3,
+  "languages": ["pl", "en"],
+  "title": ["Ocena spotkania z doradcą finansowym", "Financial adviser meeting feedback"],
+  "summary": ["Ankieta po spotkaniu doradczym (kredyt, inwestycje, emerytura, ubezpieczenie): rozpoznanie potrzeb, jasność kosztów i ryzyka, wybór wariantów, brak presji, zaufanie do rekomendacji, decyzja klienta, CSAT i NPS.", "A survey after an advisory meeting (loans, investments, pensions, insurance): understanding of needs, clarity of costs and risks, choice of options, no pressure, trust in the recommendation, the client's decision, CSAT and NPS."],
+  "description": ["Ankieta o Twoim ostatnim spotkaniu z doradcą. Zajmie około 3 minut.", "A survey about your recent meeting with an adviser. It takes about 3 minutes."],
+  "welcome": ["Zależy nam, aby każda rekomendacja była zrozumiała i dopasowana do Twojej sytuacji. Twoja opinia pomoże nam to sprawdzać.", "We want every recommendation to be clear and suited to your situation. Your feedback helps us check that it is."],
+  "end": ["Dziękujemy za opinię. Jeśli prosiłeś(-aś) o kontakt, odezwiemy się w ciągu [liczba] dni roboczych.", "Thank you for your feedback. If you asked us to get in touch, we will contact you within [number] business days."],
+  "groups": [
+    {
+      "title": ["Spotkanie", "The meeting"],
+      "questions": [
+        {
+          "code": "FORMAT",
+          "type": "radio",
+          "text": ["Jak odbyło się spotkanie?", "How did the meeting take place?"],
+          "options": [
+            { "code": "1", "text": ["W placówce", "At our office or branch"] },
+            { "code": "2", "text": ["Wideorozmowa", "Video call"] },
+            { "code": "3", "text": ["Rozmowa telefoniczna", "Phone call"] },
+            { "code": "4", "text": ["U mnie — w domu lub w firmie", "At my home or business"] }
+          ]
+        },
+        {
+          "code": "TOPIC",
+          "type": "checkbox",
+          "other": true,
+          "text": ["Czego dotyczyła rozmowa?", "What was the meeting about?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "LOAN", "text": ["Kredyt lub pożyczka", "A loan"] },
+            { "code": "MORTGAGE", "text": ["Kredyt hipoteczny", "A mortgage"] },
+            { "code": "INVEST", "text": ["Inwestycje i oszczędzanie", "Investments and savings"] },
+            { "code": "PENSION", "text": ["Oszczędzanie na emeryturę", "Saving for retirement"] },
+            { "code": "INSURE", "text": ["Ubezpieczenie", "Insurance"] },
+            { "code": "LEASING", "text": ["Leasing lub finansowanie firmy", "Leasing or business financing"] }
+          ]
+        },
+        {
+          "code": "ADVICE",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile zgadzasz się z poniższymi stwierdzeniami?", "How much do you agree with the following statements?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Doradca dokładnie poznał moje potrzeby i sytuację finansową.", "The adviser took the time to understand my needs and financial situation."] },
+            { "code": "Q02", "text": ["Koszty i opłaty zostały mi zrozumiale wyjaśnione.", "Costs and fees were explained clearly."] },
+            { "code": "Q03", "text": ["Doradca jasno przedstawił ryzyko proponowanych rozwiązań.", "The risks of the proposed solutions were explained clearly."] },
+            { "code": "Q04", "text": ["Przedstawiono mi więcej niż jedną możliwość.", "I was offered more than one option."] },
+            { "code": "Q05", "text": ["Nie czułem(-am) presji, by od razu podjąć decyzję.", "I did not feel pressured to decide straight away."] },
+            { "code": "Q06", "text": ["Doradca odpowiedział na wszystkie moje pytania.", "The adviser answered all my questions."] },
+            { "code": "Q07", "text": ["Otrzymałem(-am) podsumowanie i dokumenty w zrozumiałej formie.", "I received a summary and documents that were easy to understand."] },
+            { "code": "Q08", "text": ["Ufam rekomendacji doradcy.", "I trust the adviser's recommendation."] }
+          ],
+          "options": "@agree5"
+        }
+      ]
+    },
+    {
+      "title": ["Po spotkaniu", "After the meeting"],
+      "questions": [
+        {
+          "code": "DECISION",
+          "type": "radio",
+          "text": ["Co postanowiłeś(-aś) po spotkaniu?", "What did you decide after the meeting?"],
+          "options": [
+            { "code": "1", "text": ["Skorzystałem(-am) z rekomendowanego rozwiązania", "I took up the recommended solution"] },
+            { "code": "2", "text": ["Wybrałem(-am) inne rozwiązanie z oferty", "I chose another option from the offer"] },
+            { "code": "3", "text": ["Potrzebuję więcej czasu", "I need more time"] },
+            { "code": "4", "text": ["Zrezygnowałem(-am)", "I decided not to go ahead"] }
+          ]
+        },
+        {
+          "code": "WHYNOT",
+          "type": "checkbox",
+          "other": true,
+          "relevance": "DECISION.NAOK == 4",
+          "text": ["Dlaczego zrezygnowałeś(-aś)?", "Why did you decide not to go ahead?"],
+          "subquestions": [
+            { "code": "COST", "text": ["Za wysokie koszty", "The costs were too high"] },
+            { "code": "TERMS", "text": ["Niekorzystne warunki", "The terms were unfavourable"] },
+            { "code": "UNCLEAR", "text": ["Oferta była dla mnie niezrozumiała", "I did not understand the offer"] },
+            { "code": "OTHERFIRM", "text": ["Wybrałem(-am) ofertę innej firmy", "I chose another company's offer"] },
+            { "code": "NONEED", "text": ["Zmieniła się moja sytuacja lub potrzeby", "My situation or needs changed"] }
+          ]
+        },
+        {
+          "code": "CSAT",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak ogólnie oceniasz spotkanie z doradcą?", "Overall, how satisfied are you with the meeting?"],
+          "options": "@satisfaction5"
+        },
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz naszego doradcę znajomym?", "How likely are you to recommend our adviser to a friend?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK <= 3 or NPS_SQ001.NAOK <= 6",
+          "text": ["Co powinniśmy zrobić lepiej?", "What should we do better?"]
+        },
+        {
+          "code": "PRAISE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK >= 4 and NPS_SQ001.NAOK >= 7",
+          "text": ["Co szczególnie doceniasz w tej rozmowie?", "What did you value most about the meeting?"]
+        }
+      ]
+    },
+    {
+      "title": ["Kontakt", "Contact"],
+      "questions": [
+        {
+          "code": "CALLBACK",
+          "type": "yesno",
+          "text": ["Czy chcesz, aby skontaktował się z Tobą opiekun klienta w sprawie tej opinii?", "Would you like a client manager to contact you about this feedback?"]
+        },
+        {
+          "code": "EMAIL",
+          "type": "text",
+          "mandatory": true,
+          "relevance": "CALLBACK.NAOK == \"Y\"",
+          "preg": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+          "text": ["Adres e-mail do kontaktu", "Contact email address"],
+          "help": ["Użyjemy go wyłącznie do odpowiedzi na Twoją opinię.", "We will use it only to follow up on your feedback."]
+        },
+        {
+          "code": "PHONE",
+          "type": "text",
+          "relevance": "CALLBACK.NAOK == \"Y\"",
+          "preg": "/^\\+?[0-9 ()-]{7,20}$/",
+          "text": ["Numer telefonu (opcjonalnie)", "Phone number (optional)"]
+        }
+      ]
+    }
+  ]
+}

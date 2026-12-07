@@ -1,0 +1,160 @@
+{
+  "id": "bankowosc-mobilna",
+  "order": 220,
+  "category": "banking",
+  "modes": ["cawi"],
+  "theme": "minimalist",
+  "minutes": 4,
+  "languages": ["pl", "en"],
+  "title": ["Ocena aplikacji bankowości mobilnej", "Mobile banking app feedback"],
+  "summary": ["Badanie użytkowników aplikacji banku: system i częstość korzystania, najczęstsze funkcje, ocena logowania, przelewów, autoryzacji, powiadomień i bezpieczeństwa, problemy techniczne z opisem, brakujące funkcje, preferowany kanał pomocy, CSAT i NPS.", "A survey of mobile banking app users: platform and frequency of use, most-used features, a rating of login, transfers, authorisation, notifications and security, technical problems with a description, missing features, the preferred support channel, CSAT and NPS."],
+  "description": ["Ankieta o naszej aplikacji mobilnej. Zajmie około 4 minut.", "A survey about our mobile app. It takes about 4 minutes."],
+  "welcome": ["Twoje odpowiedzi trafią bezpośrednio do zespołu, który rozwija aplikację. Nigdy nie poprosimy w ankiecie o PIN, hasło ani dane karty.", "Your answers go straight to the team that builds the app. We will never ask for your PIN, password or card details in a survey."],
+  "end": ["Dziękujemy! Najczęściej zgłaszane pomysły trafią do planu rozwoju aplikacji.", "Thank you! The most requested ideas will go into the app roadmap."],
+  "groups": [
+    {
+      "title": ["Korzystanie z aplikacji", "Using the app"],
+      "questions": [
+        {
+          "code": "PLATFORM",
+          "type": "radio",
+          "text": ["Na jakim urządzeniu najczęściej korzystasz z aplikacji?", "Which device do you use the app on most often?"],
+          "options": [
+            { "code": "1", "text": ["Telefon z Androidem", "Android phone"] },
+            { "code": "2", "text": ["iPhone", "iPhone"] },
+            { "code": "3", "text": ["Tablet", "Tablet"] }
+          ]
+        },
+        {
+          "code": "FREQ",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak często korzystasz z aplikacji?", "How often do you use the app?"],
+          "options": [
+            { "code": "1", "text": ["Codziennie", "Every day"] },
+            { "code": "2", "text": ["Kilka razy w tygodniu", "A few times a week"] },
+            { "code": "3", "text": ["Kilka razy w miesiącu", "A few times a month"] },
+            { "code": "4", "text": ["Rzadziej", "Less often"] }
+          ]
+        },
+        {
+          "code": "FEATURES",
+          "type": "checkbox",
+          "mandatory": true,
+          "other": true,
+          "text": ["Z jakich funkcji korzystasz najczęściej?", "Which features do you use most often?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "BALANCE", "text": ["Saldo i historia transakcji", "Balance and transaction history"] },
+            { "code": "TRANSFER", "text": ["Przelewy", "Transfers"] },
+            { "code": "MOBILEPAY", "text": ["BLIK i płatności telefonem", "Mobile payments (e.g. BLIK, contactless)"] },
+            { "code": "CARDS", "text": ["Zarządzanie kartami (blokada, limity, PIN)", "Card management (block, limits, PIN)"] },
+            { "code": "SAVINGS", "text": ["Lokaty i oszczędności", "Deposits and savings"] },
+            { "code": "LOANS", "text": ["Kredyty i raty", "Loans and instalments"] },
+            { "code": "FX", "text": ["Wymiana walut i przelewy zagraniczne", "Currency exchange and international transfers"] },
+            { "code": "DOCS", "text": ["Wyciągi i dokumenty", "Statements and documents"] }
+          ]
+        },
+        {
+          "code": "RATING",
+          "type": "array",
+          "text": ["Jak oceniasz w aplikacji…", "How do you rate the app's…"],
+          "subquestions": [
+            { "code": "Q01", "text": ["logowanie (PIN, odcisk palca, rozpoznawanie twarzy)", "login (PIN, fingerprint, face recognition)"] },
+            { "code": "Q02", "text": ["szybkość działania", "speed"] },
+            { "code": "Q03", "text": ["wykonywanie przelewów", "transfers"] },
+            { "code": "Q04", "text": ["potwierdzanie transakcji", "transaction confirmation"] },
+            { "code": "Q05", "text": ["czytelność historii transakcji", "clarity of the transaction history"] },
+            { "code": "Q06", "text": ["powiadomienia", "notifications"] },
+            { "code": "Q07", "text": ["poczucie bezpieczeństwa", "sense of security"] }
+          ],
+          "options": "@quality5na"
+        }
+      ]
+    },
+    {
+      "title": ["Problemy i pomysły", "Problems and ideas"],
+      "questions": [
+        {
+          "code": "ISSUES",
+          "type": "checkbox",
+          "mandatory": true,
+          "text": ["Czy w ostatnich 3 miesiącach zdarzyło Ci się, że…", "In the last 3 months, has any of the following happened?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "attributes": {
+            "exclude_all_others": "NONE"
+          },
+          "subquestions": [
+            { "code": "CRASH", "text": ["aplikacja się zawiesiła lub zamknęła", "The app froze or closed"] },
+            { "code": "LOGIN", "text": ["nie mogłem(-am) się zalogować", "I could not log in"] },
+            { "code": "AUTH", "text": ["potwierdzenie transakcji nie działało", "Transaction confirmation did not work"] },
+            { "code": "SLOW", "text": ["aplikacja działała bardzo wolno", "The app was very slow"] },
+            { "code": "UPDATE", "text": ["po aktualizacji coś przestało działać", "Something stopped working after an update"] },
+            { "code": "NONE", "text": ["nic z powyższych", "None of these"] }
+          ]
+        },
+        {
+          "code": "ISSUEDESC",
+          "type": "longtext",
+          "relevance": "ISSUES_CRASH.NAOK == \"Y\" or ISSUES_LOGIN.NAOK == \"Y\" or ISSUES_AUTH.NAOK == \"Y\" or ISSUES_SLOW.NAOK == \"Y\" or ISSUES_UPDATE.NAOK == \"Y\"",
+          "text": ["Opisz krótko problem", "Briefly describe the problem"],
+          "help": ["Co robiłeś(-aś) i jaki komunikat się pojawił? Prosimy nie podawać numerów kont, kart ani haseł.", "What were you doing and what message appeared? Please do not include account numbers, card details or passwords."]
+        },
+        {
+          "code": "MISSING",
+          "type": "longtext",
+          "text": ["Jakiej funkcji najbardziej brakuje Ci w aplikacji?", "Which feature do you miss most in the app?"]
+        },
+        {
+          "code": "SUPPORT",
+          "type": "radio",
+          "text": ["Jak najchętniej kontaktujesz się z bankiem, gdy masz problem?", "How do you prefer to contact the bank when you have a problem?"],
+          "options": [
+            { "code": "1", "text": ["Czat w aplikacji", "In-app chat"] },
+            { "code": "2", "text": ["Infolinia", "Helpline"] },
+            { "code": "3", "text": ["Wiadomość w bankowości internetowej", "A secure message in online banking"] },
+            { "code": "4", "text": ["Oddział", "Branch"] },
+            { "code": "5", "text": ["E-mail", "Email"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Ocena ogólna", "Overall rating"],
+      "questions": [
+        {
+          "code": "CSAT",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak ogólnie oceniasz naszą aplikację?", "Overall, how satisfied are you with our app?"],
+          "options": "@satisfaction5"
+        },
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz naszą aplikację znajomym?", "How likely are you to recommend our app to a friend?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK <= 3 or NPS_SQ001.NAOK <= 6",
+          "text": ["Co musiałoby się zmienić, żebyś ocenił(a) aplikację wyżej?", "What would need to change for you to rate the app higher?"]
+        }
+      ]
+    }
+  ]
+}

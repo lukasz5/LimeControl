@@ -1,0 +1,191 @@
+{
+  "id": "reklamacja-przesylki",
+  "order": 140,
+  "category": "logistics",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 5,
+  "languages": ["pl", "en"],
+  "title": ["Reklamacja przesyłki — formularz ze zdjęciami", "Parcel complaint form with photos"],
+  "summary": ["Formularz reklamacji dla firmy kurierskiej: numer przesyłki, rodzaj problemu (uszkodzenie, ubytek, zaginięcie, opóźnienie, złe doręczenie), protokół szkody, zdjęcia paczki i zawartości prosto z aparatu telefonu, dokumenty, oczekiwane rozwiązanie, dane kontaktowe i klauzula RODO.", "A complaint form for courier companies: the tracking number, the problem (damage, missing contents, lost parcel, delay, wrong delivery), the damage report, photos of the parcel and contents straight from the phone camera, documents, the expected resolution, contact details and a GDPR notice."],
+  "description": ["Zgłoś reklamację przesyłki. Formularz działa na telefonie — zdjęcia uszkodzeń dodasz prosto z aparatu. Zajmie około 5 minut.", "Submit a parcel complaint. The form works on your phone — you can add photos of the damage straight from the camera. It takes about 5 minutes."],
+  "welcome": ["Przygotuj numer przesyłki. Jeśli paczka jest uszkodzona, zachowaj opakowanie i zawartość do czasu rozpatrzenia reklamacji.", "Have your tracking number ready. If the parcel is damaged, keep the packaging and contents until the complaint has been resolved."],
+  "end": ["<p>Dziękujemy — reklamacja została przyjęta.</p><p>Potwierdzenie z numerem sprawy wyślemy na podany adres e-mail. Odpowiedź otrzymasz w ciągu [liczba] dni.</p>", "<p>Thank you — your complaint has been received.</p><p>We will email you a confirmation with the case number. You will receive our answer within [number] days.</p>"],
+  "settings": {
+    "datestamp": "Y"
+  },
+  "groups": [
+    {
+      "title": ["Przesyłka", "The parcel"],
+      "questions": [
+        {
+          "code": "PARCELNO",
+          "type": "text",
+          "mandatory": true,
+          "preg": "/^[A-Za-z0-9 -]{6,40}$/",
+          "text": ["Numer przesyłki", "Tracking number"],
+          "help": ["Znajdziesz go w SMS-ie lub e-mailu o przesyłce i na etykiecie paczki.", "You will find it in the text message or email about the parcel and on the parcel label."]
+        },
+        {
+          "code": "ROLE",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Składasz reklamację jako:", "You are submitting the complaint as:"],
+          "options": [
+            { "code": "1", "text": ["Odbiorca", "The recipient"] },
+            { "code": "2", "text": ["Nadawca", "The sender"] }
+          ]
+        },
+        {
+          "code": "PROBLEM",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Czego dotyczy reklamacja?", "What is the complaint about?"],
+          "options": [
+            { "code": "1", "text": ["Uszkodzenie przesyłki", "The parcel was damaged"] },
+            { "code": "2", "text": ["Brak części zawartości", "Part of the contents is missing"] },
+            { "code": "3", "text": ["Przesyłka zaginęła lub nie dotarła", "The parcel was lost or never arrived"] },
+            { "code": "4", "text": ["Opóźnienie doręczenia", "Late delivery"] },
+            { "code": "5", "text": ["Doręczenie pod zły adres lub do niewłaściwej osoby", "Delivered to the wrong address or person"] }
+          ]
+        },
+        {
+          "code": "DELIVDATE",
+          "type": "date",
+          "relevance": "PROBLEM.NAOK != 3",
+          "text": ["Data doręczenia lub próby doręczenia", "Date of delivery or attempted delivery"]
+        },
+        {
+          "code": "DAMAGE",
+          "type": "checkbox",
+          "relevance": "PROBLEM.NAOK == 1 or PROBLEM.NAOK == 2",
+          "text": ["Co zauważyłeś(-aś)?", "What did you notice?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "BOX", "text": ["Uszkodzone lub zgniecione opakowanie", "Damaged or crushed packaging"] },
+            { "code": "WET", "text": ["Zamoczone opakowanie", "Wet packaging"] },
+            { "code": "TAPE", "text": ["Naruszona taśma lub zabezpieczenie", "Broken tape or seal"] },
+            { "code": "CONTENT", "text": ["Uszkodzona zawartość", "Damaged contents"] },
+            { "code": "MISSING", "text": ["Brak części zawartości", "Missing items"] }
+          ]
+        },
+        {
+          "code": "PROTOCOL",
+          "type": "radio",
+          "relevance": "PROBLEM.NAOK == 1 or PROBLEM.NAOK == 2",
+          "text": ["Czy przy odbiorze spisano protokół szkody?", "Was a damage report completed on delivery?"],
+          "options": [
+            { "code": "1", "text": ["Tak, razem z kurierem", "Yes, together with the courier"] },
+            { "code": "2", "text": ["Nie — problem zauważyłem(-am) po odbiorze", "No — I noticed the problem after delivery"] },
+            { "code": "3", "text": ["Nie — odbiór z automatu paczkowego lub punktu", "No — I collected it from a parcel locker or pickup point"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Zdjęcia i opis", "Photos and description"],
+      "description": ["Na telefonie możesz zrobić zdjęcie aparatem albo wybrać je z galerii.", "On a phone you can take a photo with the camera or pick one from your gallery."],
+      "questions": [
+        {
+          "code": "PHOTOS",
+          "type": "upload",
+          "relevance": "PROBLEM.NAOK == 1 or PROBLEM.NAOK == 2",
+          "text": ["Zdjęcia przesyłki", "Photos of the parcel"],
+          "help": ["Najlepiej 3–6 zdjęć: całe opakowanie z etykietą, uszkodzenie z bliska i zawartość. Do 10 plików JPG, PNG, HEIC lub PDF, każdy do 10 MB. Przy zdjęciu możesz dodać tytuł i opis.", "Ideally 3–6 photos: the whole package with the label, the damage close up and the contents. Up to 10 JPG, PNG, HEIC or PDF files, each up to 10 MB. You can add a title and a description to each photo."],
+          "attributes": {
+            "allowed_filetypes": "jpg, jpeg, png, heic, heif, pdf",
+            "max_filesize": "10240",
+            "max_num_of_files": "10",
+            "min_num_of_files": "0",
+            "show_title": "1",
+            "show_comment": "1"
+          }
+        },
+        {
+          "code": "DESC",
+          "type": "longtext",
+          "mandatory": true,
+          "text": ["Opisz, co się stało", "Describe what happened"],
+          "help": ["Np. kiedy i jak zauważyłeś(-aś) problem, co jest uszkodzone lub czego brakuje.", "E.g. when and how you noticed the problem, what is damaged or what is missing."]
+        },
+        {
+          "code": "VALUE",
+          "type": "number",
+          "relevance": "PROBLEM.NAOK <= 3",
+          "attributes": {
+            "min_num_value_n": "0"
+          },
+          "text": ["Wartość zawartości lub szkody", "Value of the contents or the loss"],
+          "help": ["Kwota w walucie przesyłki (np. zł).", "Amount in the parcel's currency."]
+        },
+        {
+          "code": "DOCS",
+          "type": "upload",
+          "text": ["Dokumenty (opcjonalnie)", "Documents (optional)"],
+          "help": ["Np. faktura lub paragon, protokół szkody, potwierdzenie nadania. Do 5 plików PDF, JPG, PNG lub HEIC, każdy do 10 MB.", "E.g. an invoice or receipt, the damage report, proof of posting. Up to 5 PDF, JPG, PNG or HEIC files, each up to 10 MB."],
+          "attributes": {
+            "allowed_filetypes": "pdf, jpg, jpeg, png, heic, heif",
+            "max_filesize": "10240",
+            "max_num_of_files": "5",
+            "min_num_of_files": "0",
+            "show_title": "1",
+            "show_comment": "0"
+          }
+        },
+        {
+          "code": "EXPECT",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Jakiego rozwiązania oczekujesz?", "What resolution do you expect?"],
+          "options": [
+            { "code": "1", "text": ["Odszkodowania za uszkodzenie lub utratę zawartości", "Compensation for the damaged or lost contents"] },
+            { "code": "2", "text": ["Zwrotu opłaty za przesyłkę", "A refund of the shipping fee"] },
+            { "code": "3", "text": ["Odnalezienia i doręczenia przesyłki", "Finding and delivering the parcel"] },
+            { "code": "4", "text": ["Wyjaśnienia sprawy", "An explanation"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Kontakt i zgody", "Contact and consent"],
+      "questions": [
+        {
+          "code": "NAME",
+          "type": "text",
+          "mandatory": true,
+          "text": ["Imię i nazwisko lub nazwa firmy", "Your name or company name"]
+        },
+        {
+          "code": "EMAIL",
+          "type": "text",
+          "mandatory": true,
+          "preg": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+          "text": ["Adres e-mail", "Email address"],
+          "help": ["Wyślemy na niego potwierdzenie i odpowiedź na reklamację.", "We will send the confirmation and our answer to this address."]
+        },
+        {
+          "code": "PHONE",
+          "type": "text",
+          "preg": "/^\\+?[0-9 ()-]{7,20}$/",
+          "text": ["Numer telefonu (opcjonalnie)", "Phone number (optional)"]
+        },
+        {
+          "code": "GDPRINFO",
+          "type": "info",
+          "text": ["<p><strong>Informacja o przetwarzaniu danych osobowych</strong></p><p>Administratorem Twoich danych jest [nazwa firmy, adres]. Przetwarzamy je, aby rozpatrzyć reklamację i wypłacić ewentualne odszkodowanie (art. 6 ust. 1 lit. b i c RODO), przez okres wymagany przepisami [okres]. Masz prawo dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania, prawo sprzeciwu oraz skargi do Prezesa UODO. Kontakt w sprawie danych: [e-mail]. Pełna informacja: [link do polityki prywatności].</p>", "<p><strong>How we process your personal data</strong></p><p>The controller of your data is [company name, address]. We process it to handle your complaint and pay any compensation (Art. 6(1)(b) and (c) GDPR) for as long as the law requires [period]. You have the right to access, rectify or erase your data, to restrict its processing, to object and to lodge a complaint with the supervisory authority. Data enquiries: [email]. Full notice: [privacy policy link].</p>"]
+        },
+        {
+          "code": "GDPR",
+          "type": "checkbox",
+          "mandatory": true,
+          "text": ["Informacja o danych osobowych", "Personal data notice"],
+          "subquestions": [
+            { "code": "ACK", "text": ["Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.", "I have read the information on how my personal data is processed."] }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -25,7 +25,16 @@ export const QUESTION_TYPES = {
   multitext: 'Q', // kilka krótkich pól tekstowych
   info: 'X', // tekst bez odpowiedzi (np. skrypt dla ankietera)
   equation: '*', // równanie ExpressionScript (pole wyliczane)
+  upload: '|', // przesyłanie plików (np. zdjęcia z aparatu telefonu)
 };
+
+/**
+ * Atrybuty pytania „Przesyłanie plików” wymagane w definicji. Wartości domyślne LimeSurvey
+ * (png, gif, doc, odt; 10 MB; 1 plik) rzadko pasują do szablonu, więc każdy szablon podaje je jawnie.
+ */
+export const UPLOAD_ATTRIBUTES = ['allowed_filetypes', 'max_filesize', 'max_num_of_files'];
+
+const FILETYPE_RE = /^[a-z0-9]{1,10}$/;
 
 const TYPES_WITH_OPTIONS = new Set(['radio', 'dropdown', 'array', 'ranking']);
 const TYPES_WITH_SUBQUESTIONS = new Set(['checkbox', 'array', 'multitext']);
@@ -232,6 +241,16 @@ export function validateTemplate(def) {
         });
       } else if (q.subquestions) err(`${where}: typ „${q.type}” nie przyjmuje podpytań.`);
       if (q.other && !TYPES_WITH_OTHER.has(q.type)) err(`${where}: opcja „Inne” jest dostępna tylko dla radio, dropdown i checkbox.`);
+      if (q.type === 'upload') {
+        const a = q.attributes || {};
+        for (const name of UPLOAD_ATTRIBUTES) if (a[name] === undefined || a[name] === '') err(`${where}: pytanie „upload” wymaga atrybutu ${name}.`);
+        const types = String(a.allowed_filetypes ?? '').split(',').map((s) => s.trim());
+        if (a.allowed_filetypes !== undefined && types.some((s) => !FILETYPE_RE.test(s))) err(`${where}: allowed_filetypes to lista rozszerzeń małymi literami rozdzielona przecinkami, np. „jpg, png, pdf”.`);
+        const positive = (name) => a[name] === undefined || (Number.isInteger(Number(a[name])) && Number(a[name]) > 0);
+        if (!positive('max_filesize')) err(`${where}: max_filesize to dodatnia liczba całkowita (w KB).`);
+        if (!positive('max_num_of_files')) err(`${where}: max_num_of_files to dodatnia liczba całkowita.`);
+        if (a.min_num_of_files !== undefined && Number(a.min_num_of_files) > Number(a.max_num_of_files)) err(`${where}: min_num_of_files nie może być większe niż max_num_of_files.`);
+      }
       for (const [name, val] of Object.entries(q.attributesL10n || {})) l10n(val, `${where}.attributesL10n.${name}`);
     });
   });
