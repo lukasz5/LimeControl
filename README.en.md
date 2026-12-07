@@ -13,6 +13,7 @@ survey templates and ready-made deployments.
 | **App** | A PWA (React + Express) for the RemoteControl 2 API: surveys, scheduler, participants, statistics, export | `src/`, `server.ts`, `server/` |
 | **Survey themes** | 16 WCAG 2.2 AA themes for LimeSurvey 6 and 7, including CATI and CAPI interviewer themes, and the LimeControlBranding plugin (header and footer logos) | [`limesurvey-themes/`](./limesurvey-themes/) |
 | **Survey templates** | 12 questionnaires in English and Polish in `.lss` format, including CATI and CAPI interview skeletons | [`survey-templates/`](./survey-templates/) |
+| **CRM and e-commerce** | Team CRM, PDF quotes, customer feedback, product-quality reporting, connectors for WooCommerce, PrestaShop, Shopify, Shoper and OpenCart 4 | [Packages and installation](./limesurvey-plugins/suite/README.md) |
 | **Deployments** | LimeControl in your own Docker container (no Firebase) and the production service deployment | [`deploy/`](./deploy/) |
 | **Mobile app** | iOS and Android (Capacitor) — the same app with no account and no CORS restrictions | [`mobile/`](./mobile/) |
 
@@ -122,8 +123,8 @@ The server picks the mode: `AUTH_MODE=local|firebase`; without that variable it 
 The free tools get a survey ready for an interviewer: the CATI (keyboard shortcuts) and CAPI (large touch
 targets) themes, interview skeletons and the interview loop in the app. Interviewer assignments, a call queue,
 VoIP telephony and quotas across modes are provided by the [StrefaAnkiet](https://strefaankiet.pl) platform.
-The **free StrefaAnkiet plugins** connect it to LimeSurvey (described at
-[limecontrol.eu/en/plugins.html](https://limecontrol.eu/en/plugins.html)); the platform account and its
+The **free StrefaAnkiet plugins** 1.0.0, licensed GPL-2.0-or-later, connect it to LimeSurvey (description and
+downloads at [limecontrol.eu/en/plugins.html](https://limecontrol.eu/en/plugins.html#pobierz-strefaankiet)); the platform account and its
 services are paid. The plugins are developed outside this repository, and LimeControl connects to the platform
 only to read the fieldwork status.
 

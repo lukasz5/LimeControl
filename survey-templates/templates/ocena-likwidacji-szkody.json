@@ -1,0 +1,206 @@
+{
+  "id": "ocena-likwidacji-szkody",
+  "order": 250,
+  "category": "insurance",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 4,
+  "languages": ["pl", "en"],
+  "title": ["Ocena likwidacji szkody", "Claims handling feedback"],
+  "summary": ["Ankieta po zakończeniu likwidacji szkody: rodzaj szkody i kanał zgłoszenia, forma oględzin, ocena kolejnych etapów, czas likwidacji, zrozumiałość decyzji i wyliczenia, czas wypłaty, odwołanie, wysiłek klienta (CES), CSAT, NPS i zamiar przedłużenia polisy.", "A survey after a claim has been settled: claim type and reporting channel, inspection method, a rating of each stage, handling time, clarity of the decision and calculation, payment time, appeals, customer effort (CES), CSAT, NPS and intent to renew the policy."],
+  "description": ["Ankieta o tym, jak obsłużyliśmy Twoją szkodę. Zajmie około 4 minut.", "A survey about how we handled your claim. It takes about 4 minutes."],
+  "welcome": ["Szkoda to stresująca sytuacja. Powiedz nam szczerze, co pomogło, a co utrudniło Ci jej załatwienie.", "Making a claim is stressful. Tell us honestly what helped and what made it harder."],
+  "end": ["Dziękujemy za opinię. Jeśli Twoja sprawa wymaga wyjaśnienia, zadzwoń: [numer infolinii].", "Thank you for your feedback. If your case needs clarification, call [helpline number]."],
+  "groups": [
+    {
+      "title": ["Zgłoszenie", "Reporting the claim"],
+      "questions": [
+        {
+          "code": "CLAIMTYPE",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Czego dotyczyła szkoda?", "What was the claim about?"],
+          "options": [
+            { "code": "1", "text": ["Pojazd — z mojej polisy (np. AC)", "Vehicle — under my own policy (e.g. comprehensive cover)"] },
+            { "code": "2", "text": ["Pojazd — z polisy OC sprawcy", "Vehicle — under the at-fault driver's liability policy"] },
+            { "code": "3", "text": ["Dom lub mieszkanie", "Home"] },
+            { "code": "4", "text": ["Podróż", "Travel"] }
+          ]
+        },
+        {
+          "code": "REPORTCH",
+          "type": "radio",
+          "text": ["Jak zgłosiłeś(-aś) szkodę?", "How did you report the claim?"],
+          "options": [
+            { "code": "1", "text": ["Formularz online", "Online form"] },
+            { "code": "2", "text": ["Aplikacja mobilna", "Mobile app"] },
+            { "code": "3", "text": ["Infolinia", "Helpline"] },
+            { "code": "4", "text": ["U agenta lub w placówce", "Through an agent or at a branch"] },
+            { "code": "5", "text": ["Warsztat lub pośrednik zgłosił ją w moim imieniu", "A repair shop or broker reported it for me"] }
+          ]
+        },
+        {
+          "code": "REPORTEASE",
+          "type": "radio",
+          "text": ["Jak łatwo było zgłosić szkodę?", "How easy was it to report the claim?"],
+          "options": "@ease5"
+        }
+      ]
+    },
+    {
+      "title": ["Likwidacja", "Claims handling"],
+      "questions": [
+        {
+          "code": "INSPECTION",
+          "type": "radio",
+          "text": ["Jak przeprowadzono oględziny?", "How was the damage inspected?"],
+          "options": [
+            { "code": "1", "text": ["Na podstawie przesłanych zdjęć", "Based on the photos I sent"] },
+            { "code": "2", "text": ["Rzeczoznawca przyjechał na miejsce", "An assessor came to me"] },
+            { "code": "3", "text": ["W warsztacie lub punkcie oględzin", "At a repair shop or inspection centre"] },
+            { "code": "4", "text": ["Bez oględzin", "There was no inspection"] }
+          ]
+        },
+        {
+          "code": "STAGES",
+          "type": "array",
+          "text": ["Jak oceniasz poszczególne etapy?", "How do you rate each stage?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Czas do pierwszego kontaktu po zgłoszeniu", "Time until we first contacted you"] },
+            { "code": "Q02", "text": ["Termin oględzin", "Inspection date"] },
+            { "code": "Q03", "text": ["Informowanie o postępach", "Progress updates"] },
+            { "code": "Q04", "text": ["Uprzejmość i kompetencje likwidatora", "Claims handler's courtesy and expertise"] },
+            { "code": "Q05", "text": ["Lista wymaganych dokumentów", "The list of required documents"] },
+            { "code": "Q06", "text": ["Przesyłanie dokumentów i zdjęć", "Sending documents and photos"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "DURATION",
+          "type": "radio",
+          "text": ["Ile trwała likwidacja — od zgłoszenia do decyzji?", "How long did it take from reporting the claim to the decision?"],
+          "options": [
+            { "code": "1", "text": ["Do 7 dni", "Up to 7 days"] },
+            { "code": "2", "text": ["8–14 dni", "8–14 days"] },
+            { "code": "3", "text": ["15–30 dni", "15–30 days"] },
+            { "code": "4", "text": ["Ponad 30 dni", "More than 30 days"] },
+            { "code": "5", "text": ["Nie pamiętam", "I don't remember"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Decyzja i wypłata", "Decision and payment"],
+      "questions": [
+        {
+          "code": "DECISION",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jaka była decyzja?", "What was the decision?"],
+          "options": [
+            { "code": "1", "text": ["Wypłata w pełnej wnioskowanej kwocie", "Paid in full"] },
+            { "code": "2", "text": ["Wypłata częściowa", "Partly paid"] },
+            { "code": "3", "text": ["Naprawa bezgotówkowa w warsztacie", "Cashless repair at a repair shop"] },
+            { "code": "4", "text": ["Odmowa wypłaty", "Claim declined"] },
+            { "code": "5", "text": ["Sprawa jest w toku", "The claim is still in progress"] }
+          ]
+        },
+        {
+          "code": "CLARITY",
+          "type": "array",
+          "relevance": "DECISION.NAOK <= 4",
+          "text": ["Na ile zgadzasz się z poniższymi stwierdzeniami?", "How much do you agree with the following statements?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Decyzja została zrozumiale uzasadniona.", "The reasons for the decision were explained clearly."] },
+            { "code": "Q02", "relevance": "DECISION.NAOK <= 2", "text": ["Wiem, jak wyliczono kwotę odszkodowania.", "I understand how the amount was calculated."] },
+            { "code": "Q03", "relevance": "DECISION.NAOK <= 2", "text": ["Kwota odszkodowania jest adekwatna do szkody.", "The amount paid reflects the loss."] },
+            { "code": "Q04", "text": ["Wiem, jak mogę się odwołać od decyzji.", "I know how to appeal against the decision."] }
+          ],
+          "options": "@agree5"
+        },
+        {
+          "code": "PAYTIME",
+          "type": "radio",
+          "relevance": "DECISION.NAOK <= 2",
+          "text": ["Ile dni po decyzji otrzymałeś(-aś) pieniądze?", "How many days after the decision did you receive the money?"],
+          "options": [
+            { "code": "1", "text": ["Do 3 dni", "Up to 3 days"] },
+            { "code": "2", "text": ["4–7 dni", "4–7 days"] },
+            { "code": "3", "text": ["Ponad 7 dni", "More than 7 days"] },
+            { "code": "4", "text": ["Jeszcze nie otrzymałem(-am)", "I have not received it yet"] }
+          ]
+        },
+        {
+          "code": "APPEAL",
+          "type": "radio",
+          "relevance": "DECISION.NAOK == 2 or DECISION.NAOK == 4",
+          "text": ["Czy odwołujesz się od decyzji?", "Are you appealing against the decision?"],
+          "options": [
+            { "code": "1", "text": ["Tak, już się odwołałem(-am)", "Yes, I have already appealed"] },
+            { "code": "2", "text": ["Tak, zamierzam", "Yes, I intend to"] },
+            { "code": "3", "text": ["Nie", "No"] },
+            { "code": "4", "text": ["Jeszcze nie wiem", "I don't know yet"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Ocena ogólna", "Overall rating"],
+      "questions": [
+        {
+          "code": "CES",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Ogólnie — jak łatwo było przejść przez likwidację szkody?", "Overall, how easy was it to get your claim handled?"],
+          "options": "@ease5"
+        },
+        {
+          "code": "CSAT",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak oceniasz obsługę Twojej szkody?", "How satisfied are you with how your claim was handled?"],
+          "options": "@satisfaction5"
+        },
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz nas znajomym jako ubezpieczyciela?", "How likely are you to recommend us as an insurer to a friend?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "RENEW",
+          "type": "radio",
+          "relevance": "CLAIMTYPE.NAOK != 2",
+          "text": ["Czy przedłużysz u nas polisę?", "Will you renew your policy with us?"],
+          "options": "@likelihood5"
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK <= 3 or CES.NAOK <= 2 or NPS_SQ001.NAOK <= 6",
+          "text": ["Co powinniśmy poprawić w obsłudze szkód?", "What should we improve in our claims handling?"]
+        },
+        {
+          "code": "PRAISE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK >= 4 and CES.NAOK >= 3 and NPS_SQ001.NAOK >= 7",
+          "text": ["Co pomogło Ci najbardziej?", "What helped you most?"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": "1.0.1",
+  "released": "2026-12-07",
+  "license": "GPL-2.0-or-later",
+  "dir": "/strefaankiet",
+  "qualifiedOn": [
+    "6.15.12",
+    "7.10.0"
+  ],
+  "php": "8.1",
+  "assets": {
+    "workspace": {
+      "file": "StrefaWorkspace-1.0.1.zip",
+      "sha256": "069e90fcc98fd7c7710a4e449b61d7070cb75e1d5fb3714d15adbd75074bd44a"
+    },
+    "exchange": {
+      "file": "StrefaSurveyExchange-1.0.1.zip",
+      "sha256": "690e8003164faab818bbf70f930da507148b95182b4c20d70592eccbae692194"
+    },
+    "responses": {
+      "file": "StrefaResponseExport-1.0.1.zip",
+      "sha256": "b96a82308773958dfff12f9bf3e7c4e596422d24a6e920d0ad092cb39458e064"
+    },
+    "relay": {
+      "file": "StrefaInvitationRelay-1.0.1.zip",
+      "sha256": "24cf77739956fe7758c16b351c53a627d904c1230e472b79bc32ad83d619bee0"
+    },
+    "research": {
+      "file": "StrefaResearch-1.0.1.zip",
+      "sha256": "5e6981491ac6b41637c5e11db2485ca372a15fa30e0e807454c78481d658eedf"
+    },
+    "converters": {
+      "file": "StrefaConverters-1.0.1.zip",
+      "sha256": "95d589a2478dafe54d417823b3e367d04ace20d3f2359ad74d884443cf4028bd"
+    }
+  }
+}

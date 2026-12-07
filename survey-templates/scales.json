@@ -47,5 +47,20 @@
     { "code": "3", "text": ["Trudno powiedzieć", "Not sure"] },
     { "code": "4", "text": ["Raczej tak", "Probably yes"] },
     { "code": "5", "text": ["Zdecydowanie tak", "Definitely yes"] }
+  ],
+  "ease5": [
+    { "code": "1", "text": ["Bardzo trudno", "Very difficult"] },
+    { "code": "2", "text": ["Raczej trudno", "Difficult"] },
+    { "code": "3", "text": ["Ani łatwo, ani trudno", "Neither easy nor difficult"] },
+    { "code": "4", "text": ["Raczej łatwo", "Easy"] },
+    { "code": "5", "text": ["Bardzo łatwo", "Very easy"] }
+  ],
+  "ease5na": [
+    { "code": "1", "text": ["Bardzo trudno", "Very difficult"] },
+    { "code": "2", "text": ["Raczej trudno", "Difficult"] },
+    { "code": "3", "text": ["Ani łatwo, ani trudno", "Neither easy nor difficult"] },
+    { "code": "4", "text": ["Raczej łatwo", "Easy"] },
+    { "code": "5", "text": ["Bardzo łatwo", "Very easy"] },
+    { "code": "NA", "text": ["Nie dotyczy", "Not applicable"] }
   ]
 }

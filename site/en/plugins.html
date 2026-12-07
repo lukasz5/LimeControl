@@ -100,13 +100,13 @@
           <h1>Plugins for LimeSurvey. <span class="lime">Free and open source</span>.</h1>
           <p class="lead">Two groups to choose from. <strong>Open plugins</strong> run in your LimeSurvey with no account and no sign-up. <strong>StrefaAnkiet plugins</strong> connect the survey to the platform’s services: managed mailing through Amazon SES, VoIP telephony for CATI interviews, interviewers in the field and analysis of the results. The code of both groups is free — you pay only for the StrefaAnkiet account and the services you use.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="mailto:info@strefabadan.pl?subject=StrefaAnkiet%20plugins%20for%20LimeSurvey">Request the plugins</a>
+            <a class="btn btn-primary" href="#pobierz-strefaankiet">Download the plugins</a>
             <a class="btn btn-ghost" href="#LimeControlJsonQuestions">Dependent JSON questions</a>
             <a class="btn btn-ghost" href="https://strefaankiet.pl/#cena" rel="noopener">StrefaAnkiet pricing</a>
           </div>
           <ul class="hero-meta">
             <li>Plugins: free, open source</li>
-            <li>Tested on LimeSurvey 6.15 and 7.10</li>
+            <li>Tested on LimeSurvey 6.15.12 and 7.10.0</li>
             <li>PHP 8.1+</li>
             <li>Data stays in your LimeSurvey</li>
           </ul>
@@ -122,7 +122,24 @@
           <p>You install them in your LimeSurvey and use them without signing up and with no time limit. Each one installs separately — only the ones you need. Dependent JSON questions, the CRM and shop customer feedback are separate LimeControl plugins with their own download packages.</p>
         </div>
         <div class="pgrid">
-          <article class="card pcard is-open" id="StrefaSurveyExchange">
+          <article class="card pcard is-open pcard-with-download" id="LimeControlCati"><div class="pcard-description">
+            <span class="status is-free">LimeSurvey plugin</span>
+            <h3>CATI telephone interviewing</h3>
+            <code class="pname">LimeControlCati</code>
+            <p>Build a sample from survey participants. The interviewer claims a case, opens the phone and enters answers in the LimeSurvey questionnaire.</p>
+            <ul>
+              <li>Team queue, contact outcomes and scheduled callbacks</li>
+              <li>Your softphone, Twilio Voice in the browser, the DIDWW phone.systems app or DIDWW via Twilio BYOC</li>
+              <li>Resume a partially completed interview with its participant token</li>
+            </ul>
+            <p class="pcard-foot"><span>Runs in</span> Use LimeSurvey CE with your own phone service. Twilio and BYOC offer callbacks to the available case owner first, then to the study team. With phone.systems, the DIDWW ring group answers. With a softphone, your PBX routes the call. Carrier charges apply.</p></div>
+            <div class="pcard-downloads">
+    <h4>Pilot package 0.1.0</h4>
+    <a class="btn btn-primary" href="/cati/LimeControlCati-0.1.0.zip">Download plugin (ZIP)</a>
+    <ul><li><a href="/cati/en.md">Guide (EN)</a></li><li><a href="/cati/cati-library.lss">Survey (LSS, PL/EN/DE)</a></li><li><a href="/cati/participants.csv">Sample participants (CSV)</a></li><li><a href="/cati/provider.example.json">Configuration example</a></li><li><a href="/cati/SHA256SUMS">SHA-256 checksums</a></li></ul>
+  </div>
+          </article>
+          <article class="card pcard is-open pcard-with-download" id="StrefaSurveyExchange"><div class="pcard-description">
             <span class="status is-free">LimeSurvey plugin</span>
             <h3>Questionnaire exchange</h3>
             <code class="pname">StrefaSurveyExchange</code>
@@ -132,9 +149,20 @@
               <li>A list of elements that cannot be transferred — nothing is silently simplified</li>
               <li>Settings of other plugins are stripped from the export</li>
             </ul>
-            <p class="pcard-foot"><span>Runs in</span> LimeSurvey (tested on 6.15 and 7.10)</p>
+            <p class="pcard-foot"><span>Runs in</span> LimeSurvey (tested on 6.15.12 and 7.10.0)</p></div>
+            <div class="pcard-downloads">
+              <h4>Version 1.0.1</h4>
+              <p>Tested on LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · GPL-2.0-or-later licence</p>
+              <p>Upload the ZIP in LimeSurvey Plugin Manager (Configuration → Plugins → Upload & install) and activate it.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download>Download plugin (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/en.md">Guide</a></div>
+              <details><summary>SHA-256 checksum</summary>
+                <dl><dt>StrefaSurveyExchange-1.0.1.zip</dt><dd><code>690e8003164faab818bbf70f930da507148b95182b4c20d70592eccbae692194</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">SHA256SUMS file</a>
+              </details>
+            </div>
           </article>
-          <article class="card pcard is-open" id="StrefaResponseExport">
+          <article class="card pcard is-open pcard-with-download" id="StrefaResponseExport"><div class="pcard-description">
             <span class="status is-free">LimeSurvey plugin</span>
             <h3>Response export</h3>
             <code class="pname">StrefaResponseExport</code>
@@ -144,9 +172,20 @@
               <li>Requires read and export permissions for the specific survey</li>
               <li>Download of attachments from file-upload questions</li>
             </ul>
-            <p class="pcard-foot"><span>Runs in</span> LimeSurvey (tested on 6.15 and 7.10)</p>
+            <p class="pcard-foot"><span>Runs in</span> LimeSurvey (tested on 6.15.12 and 7.10.0)</p></div>
+            <div class="pcard-downloads">
+              <h4>Version 1.0.1</h4>
+              <p>Tested on LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · GPL-2.0-or-later licence</p>
+              <p>Upload the ZIP in LimeSurvey Plugin Manager (Configuration → Plugins → Upload & install) and activate it.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download>Download plugin (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/en.md">Guide</a></div>
+              <details><summary>SHA-256 checksum</summary>
+                <dl><dt>StrefaResponseExport-1.0.1.zip</dt><dd><code>b96a82308773958dfff12f9bf3e7c4e596422d24a6e920d0ad092cb39458e064</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">SHA256SUMS file</a>
+              </details>
+            </div>
           </article>
-          <article class="card pcard is-open" id="StrefaConverters">
+          <article class="card pcard is-open pcard-with-download" id="StrefaConverters"><div class="pcard-description">
             <span class="status is-free">Command-line tool</span>
             <h3>LSS, JSON and CSV converters</h3>
             <code class="pname">StrefaConverters</code>
@@ -156,7 +195,18 @@
               <li>Responses from JSON, CSV and the VV export</li>
               <li>Keeps codes with leading zeros (e.g. 001) as text</li>
             </ul>
-            <p class="pcard-foot"><span>Runs in</span> The command line, outside LimeSurvey</p>
+            <p class="pcard-foot"><span>Runs in</span> The command line, outside LimeSurvey</p></div>
+            <div class="pcard-downloads">
+              <h4>Version 1.0.1</h4>
+              <p>Tested on LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · GPL-2.0-or-later licence</p>
+              <p>Unzip and run <code>php bin/convert.php</code> (PHP 8.1+). It is not installed in LimeSurvey.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaConverters-1.0.1.zip" download>Download converters (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/en.md">Guide</a></div>
+              <details><summary>SHA-256 checksum</summary>
+                <dl><dt>StrefaConverters-1.0.1.zip</dt><dd><code>95d589a2478dafe54d417823b3e367d04ace20d3f2359ad74d884443cf4028bd</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">SHA256SUMS file</a>
+              </details>
+            </div>
           </article>
           <article class="card pcard is-open pcard-with-download" id="LimeControlJsonQuestions"><div class="pcard-description">
             <span class="status is-free">LimeSurvey plugin</span>
@@ -290,7 +340,7 @@
           <p>The plugins are free and open source, but they need a StrefaAnkiet account to work. Respondents still complete the same LimeSurvey survey — the platform adds mailing, interview fieldwork and analysis.</p>
         </div>
         <div class="pgrid">
-          <article class="card pcard is-strefa" id="StrefaWorkspace">
+          <article class="card pcard is-strefa pcard-with-download" id="StrefaWorkspace"><div class="pcard-description">
             <span class="status">LimeSurvey plugin</span>
             <h3>Study menu</h3>
             <code class="pname">StrefaWorkspace</code>
@@ -300,9 +350,20 @@
               <li>An explicit mapping of the survey ID (SID) to a study</li>
               <li>Links grant no permissions — the platform roles still apply</li>
             </ul>
-            <p class="pcard-foot"><span>Connects to</span> The team workspace in StrefaAnkiet</p>
+            <p class="pcard-foot"><span>Connects to</span> The team workspace in StrefaAnkiet</p></div>
+            <div class="pcard-downloads">
+              <h4>Version 1.0.1</h4>
+              <p>Tested on LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · GPL-2.0-or-later licence</p>
+              <p>Upload the ZIP in LimeSurvey Plugin Manager (Configuration → Plugins → Upload & install) and activate it. Requires a StrefaAnkiet account; you set the keys on the LimeSurvey server.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaWorkspace-1.0.1.zip" download>Download plugin (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/en.md">Guide</a></div>
+              <details><summary>SHA-256 checksum</summary>
+                <dl><dt>StrefaWorkspace-1.0.1.zip</dt><dd><code>069e90fcc98fd7c7710a4e449b61d7070cb75e1d5fb3714d15adbd75074bd44a</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">SHA256SUMS file</a>
+              </details>
+            </div>
           </article>
-          <article class="card pcard is-strefa" id="StrefaInvitationRelay">
+          <article class="card pcard is-strefa pcard-with-download" id="StrefaInvitationRelay"><div class="pcard-description">
             <span class="status">LimeSurvey plugin</span>
             <h3>Mailing through Amazon SES</h3>
             <code class="pname">StrefaInvitationRelay</code>
@@ -312,9 +373,20 @@
               <li>Delivery confirmations, bounces and complaints in the mailing history; protection against duplicate sending</li>
               <li>AWS keys stay on the platform side</li>
             </ul>
-            <p class="pcard-foot"><span>Connects to</span> Managed Amazon SES</p>
+            <p class="pcard-foot"><span>Connects to</span> Managed Amazon SES</p></div>
+            <div class="pcard-downloads">
+              <h4>Version 1.0.1</h4>
+              <p>Tested on LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · GPL-2.0-or-later licence</p>
+              <p>Upload the ZIP in LimeSurvey Plugin Manager (Configuration → Plugins → Upload & install) and activate it. Requires a StrefaAnkiet account; you set the keys on the LimeSurvey server.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaInvitationRelay-1.0.1.zip" download>Download plugin (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/en.md">Guide</a></div>
+              <details><summary>SHA-256 checksum</summary>
+                <dl><dt>StrefaInvitationRelay-1.0.1.zip</dt><dd><code>24cf77739956fe7758c16b351c53a627d904c1230e472b79bc32ad83d619bee0</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">SHA256SUMS file</a>
+              </details>
+            </div>
           </article>
-          <article class="card pcard is-strefa" id="StrefaResearch">
+          <article class="card pcard is-strefa pcard-with-download" id="StrefaResearch"><div class="pcard-description">
             <span class="status">LimeSurvey plugin</span>
             <h3>CATI and CAPI fieldwork, analysis</h3>
             <code class="pname">StrefaResearch</code>
@@ -324,11 +396,24 @@
               <li>CATI: sample, case queue, assignments, callbacks and sample quotas in one view</li>
               <li>Analysis: dataset versions, variable dictionary, analyses in R, reports</li>
             </ul>
-            <p class="pcard-foot"><span>Connects to</span> VoIP telephony (CATI), fieldwork (CAPI), analysis</p>
+            <p class="pcard-foot"><span>Connects to</span> VoIP telephony (CATI), fieldwork (CAPI), analysis</p></div>
+            <div class="pcard-downloads">
+              <h4>Version 1.0.1</h4>
+              <p>Tested on LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · GPL-2.0-or-later licence</p>
+              <p>Upload the ZIP in LimeSurvey Plugin Manager (Configuration → Plugins → Upload & install) and activate it. Requires a StrefaAnkiet account; you set the keys on the LimeSurvey server.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaResearch-1.0.1.zip" download>Download plugin (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/en.md">Guide</a></div>
+              <details><summary>SHA-256 checksum</summary>
+                <dl><dt>StrefaResearch-1.0.1.zip</dt><dd><code>5e6981491ac6b41637c5e11db2485ca372a15fa30e0e807454c78481d658eedf</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">SHA256SUMS file</a>
+              </details>
+            </div>
           </article>
         </div>
-        <div class="callout" style="margin-top:32px">
-          <p><strong>StrefaAnkiet suite.</strong> The suite is at release-candidate stage 0.9 (pilot), tested on LimeSurvey 6.15 and 7.10. A public repository with the installation packages is being prepared — until then <a href="mailto:info@strefabadan.pl?subject=StrefaAnkiet%20plugins%20for%20LimeSurvey">write to us</a> and we will send you the plugins free of charge together with the guide. The suite’s plugins do not add their own tables to the LimeSurvey database.</p>
+        <div class="callout" id="pobierz-strefaankiet" style="margin-top:32px">
+          <p><strong>StrefaAnkiet suite 1.0.1.</strong> A stable release of six plugins and tools under the GPL-2.0-or-later licence, tested on LimeSurvey CE 6.15.12 and 7.10.0 (PHP 8.1+). Download individual plugins from the cards above or pick from the list:</p>
+          <ul><li><a href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download>Questionnaire exchange — <code>StrefaSurveyExchange-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download>Response export — <code>StrefaResponseExport-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaConverters-1.0.1.zip" download>LSS, JSON and CSV converters — <code>StrefaConverters-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaWorkspace-1.0.1.zip" download>Study menu — <code>StrefaWorkspace-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaInvitationRelay-1.0.1.zip" download>Mailing through Amazon SES — <code>StrefaInvitationRelay-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaResearch-1.0.1.zip" download>CATI and CAPI fieldwork, analysis — <code>StrefaResearch-1.0.1.zip</code></a></li><li><a href="/strefaankiet/en.md">Installation and configuration guide</a></li><li><a href="/strefaankiet/SHA256SUMS">SHA256SUMS checksums</a></li></ul>
+          <p>The suite’s plugins do not add their own tables to the LimeSurvey database.</p>
         </div>
       </div>
     </section>
@@ -346,13 +431,13 @@
             <h3>Plugins and tools</h3>
             <p>You install them in your LimeSurvey and use them with no time limit.</p>
             <ul>
-              <li>Six StrefaAnkiet plugins and tools plus four LimeControl plugins for LimeSurvey — with source code</li>
+              <li>Six StrefaAnkiet plugins and tools plus five LimeControl plugins for LimeSurvey with source code</li>
               <li>Questionnaire exchange, response export and the converters work without an account</li>
               <li>The LimeControl app (iOS, Android, web), <a href="/en/themes.html">themes</a> and <a href="/en/templates.html">survey templates</a></li>
               <li>Docker deployment kits for LimeSurvey and LimeControl</li>
             </ul>
             <div class="actions">
-              <a class="btn btn-ghost" href="mailto:info@strefabadan.pl?subject=StrefaAnkiet%20plugins%20for%20LimeSurvey">Request the plugins</a>
+              <a class="btn btn-ghost" href="#pobierz-strefaankiet">Download the plugins</a>
             </div>
           </article>
           <article class="card host-card featured">
@@ -392,8 +477,8 @@
           <article class="card">
             <div class="abbr">CATI</div>
             <h3>Telephone interview</h3>
-            <p>An interviewer calls and records the answers. The platform adds a sample, a case queue, assignments, callbacks, an in-browser phone and call recordings.</p>
-            <p class="more">Free plugin + StrefaAnkiet telephony</p>
+            <p>Interviewers claim cases, make calls and enter answers. LimeControl CATI uses your organisation’s phone account. StrefaAnkiet offers managed telephony.</p>
+            <p class="more">Your own phone service or StrefaAnkiet telephony</p>
           </article>
           <article class="card">
             <div class="abbr">CAPI</div>
@@ -426,10 +511,10 @@
             <tbody>
               <tr><th scope="row">Managing surveys from a phone</th><td>The iOS, Android and web app: activation, scheduling, participants, export</td><td>—</td></tr>
               <tr><th scope="row">Survey look</th><td>Sixteen WCAG 2.2 AA themes (including CATI, CAPI and a dark one) and a plugin for header and footer logos</td><td>—</td></tr>
-              <tr><th scope="row">Ready-made questionnaires</th><td>Twelve EN/PL templates, including CATI and CAPI skeletons</td><td>A library of study and report templates</td></tr>
+              <tr><th scope="row">Ready-made questionnaires</th><td>25 EN/PL templates, including CATI and CAPI skeletons and industry templates</td><td>A library of study and report templates</td></tr>
               <tr><th scope="row">Connecting LimeSurvey to the platform</th><td>The plugins: installation, updates and source code</td><td>An organisation account with team roles</td></tr>
               <tr><th scope="row">Sending invitations</th><td>LimeSurvey mail, scheduled invitations and reminders in LimeControl</td><td>Managed Amazon SES: a sender on your own domain, delivery confirmations, bounces and complaints</td></tr>
-              <tr><th scope="row">Telephone interviews</th><td>The CATI theme with keyboard shortcuts, an interview skeleton with call outcome</td><td>Case queue, assignments, callbacks, in-browser VoIP phone, VoIP server, recordings</td></tr>
+              <tr><th scope="row">Telephone interviews</th><td>CATI theme, questionnaire and LimeControl CATI panel with a queue and callbacks using your own phone account</td><td>Case queue, assignments, callbacks, in-browser VoIP phone, VoIP server, recordings</td></tr>
               <tr><th scope="row">Field interviews</th><td>The CAPI theme and the interview loop on a tablet (online)</td><td>Interviewer assignments and targets, interview confirmation, an offline app</td></tr>
               <tr><th scope="row">Quotas and quality control</th><td>Native LimeSurvey quotas</td><td>Quotas shared across modes, interview quality control</td></tr>
               <tr><th scope="row">Analysing results</th><td>Summaries and charts, CSV / Excel / JSON export, converters</td><td>Versioned datasets, analyses in R, PDF and DOCX reports</td></tr>

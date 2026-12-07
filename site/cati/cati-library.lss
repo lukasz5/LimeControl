@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+ <LimeSurveyDocType>Survey</LimeSurveyDocType>
+ <DBVersion>623</DBVersion>
+ <languages>
+  <language>pl</language>
+  <language>en</language>
+  <language>de</language>
+ </languages>
+ <answers>
+  <fields>
+   <fieldname>aid</fieldname>
+   <fieldname>qid</fieldname>
+   <fieldname>code</fieldname>
+   <fieldname>sortorder</fieldname>
+   <fieldname>assessment_value</fieldname>
+   <fieldname>scale_id</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <aid><![CDATA[1]]></aid>
+    <qid><![CDATA[1]]></qid>
+    <code><![CDATA[MONTH]]></code>
+    <sortorder><![CDATA[0]]></sortorder>
+    <assessment_value><![CDATA[0]]></assessment_value>
+    <scale_id><![CDATA[0]]></scale_id>
+   </row>
+   <row>
+    <aid><![CDATA[2]]></aid>
+    <qid><![CDATA[1]]></qid>
+    <code><![CDATA[OLDER]]></code>
+    <sortorder><![CDATA[1]]></sortorder>
+    <assessment_value><![CDATA[0]]></assessment_value>
+    <scale_id><![CDATA[0]]></scale_id>
+   </row>
+   <row>
+    <aid><![CDATA[3]]></aid>
+    <qid><![CDATA[1]]></qid>
+    <code><![CDATA[NEVER]]></code>
+    <sortorder><![CDATA[2]]></sortorder>
+    <assessment_value><![CDATA[0]]></assessment_value>
+    <scale_id><![CDATA[0]]></scale_id>
+   </row>
+   <row>
+    <aid><![CDATA[4]]></aid>
+    <qid><![CDATA[2]]></qid>
+    <code><![CDATA[BOOKS]]></code>
+    <sortorder><![CDATA[0]]></sortorder>
+    <assessment_value><![CDATA[0]]></assessment_value>
+    <scale_id><![CDATA[0]]></scale_id>
+   </row>
+   <row>
+    <aid><![CDATA[5]]></aid>
+    <qid><![CDATA[2]]></qid>
+    <code><![CDATA[EVENT]]></code>
+    <sortorder><![CDATA[1]]></sortorder>
+    <assessment_value><![CDATA[0]]></assessment_value>
+    <scale_id><![CDATA[0]]></scale_id>
+   </row>
+   <row>
+    <aid><![CDATA[6]]></aid>
+    <qid><![CDATA[2]]></qid>
+    <code><![CDATA[NONE]]></code>
+    <sortorder><![CDATA[2]]></sortorder>
+    <assessment_value><![CDATA[0]]></assessment_value>
+    <scale_id><![CDATA[0]]></scale_id>
+   </row>
+  </rows>
+ </answers>
+ <answer_l10ns>
+  <fields>
+   <fieldname>aid</fieldname>
+   <fieldname>language</fieldname>
+   <fieldname>answer</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <aid><![CDATA[1]]></aid>
+    <language><![CDATA[pl]]></language>
+    <answer><![CDATA[W ostatnim miesiącu]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[1]]></aid>
+    <language><![CDATA[en]]></language>
+    <answer><![CDATA[In the last month]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[1]]></aid>
+    <language><![CDATA[de]]></language>
+    <answer><![CDATA[Im letzten Monat]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[2]]></aid>
+    <language><![CDATA[pl]]></language>
+    <answer><![CDATA[Dawniej]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[2]]></aid>
+    <language><![CDATA[en]]></language>
+    <answer><![CDATA[Longer ago]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[2]]></aid>
+    <language><![CDATA[de]]></language>
+    <answer><![CDATA[Vor längerer Zeit]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[3]]></aid>
+    <language><![CDATA[pl]]></language>
+    <answer><![CDATA[Nigdy]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[3]]></aid>
+    <language><![CDATA[en]]></language>
+    <answer><![CDATA[Never]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[3]]></aid>
+    <language><![CDATA[de]]></language>
+    <answer><![CDATA[Noch nie]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[4]]></aid>
+    <language><![CDATA[pl]]></language>
+    <answer><![CDATA[Wypożyczanie książek]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[4]]></aid>
+    <language><![CDATA[en]]></language>
+    <answer><![CDATA[Book lending]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[4]]></aid>
+    <language><![CDATA[de]]></language>
+    <answer><![CDATA[Buchausleihe]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[5]]></aid>
+    <language><![CDATA[pl]]></language>
+    <answer><![CDATA[Spotkania z autorami]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[5]]></aid>
+    <language><![CDATA[en]]></language>
+    <answer><![CDATA[Author talks]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[5]]></aid>
+    <language><![CDATA[de]]></language>
+    <answer><![CDATA[Autorenlesungen]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[6]]></aid>
+    <language><![CDATA[pl]]></language>
+    <answer><![CDATA[Żadna z tych usług]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[6]]></aid>
+    <language><![CDATA[en]]></language>
+    <answer><![CDATA[Neither service]]></answer>
+   </row>
+   <row>
+    <aid><![CDATA[6]]></aid>
+    <language><![CDATA[de]]></language>
+    <answer><![CDATA[Keines dieser Angebote]]></answer>
+   </row>
+  </rows>
+ </answer_l10ns>
+ <groups>
+  <fields>
+   <fieldname>gid</fieldname>
+   <fieldname>sid</fieldname>
+   <fieldname>group_order</fieldname>
+   <fieldname>randomization_group</fieldname>
+   <fieldname>grelevance</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <gid><![CDATA[1]]></gid>
+    <sid><![CDATA[639102]]></sid>
+    <group_order><![CDATA[0]]></group_order>
+    <randomization_group><![CDATA[]]></randomization_group>
+    <grelevance><![CDATA[1]]></grelevance>
+   </row>
+   <row>
+    <gid><![CDATA[2]]></gid>
+    <sid><![CDATA[639102]]></sid>
+    <group_order><![CDATA[1]]></group_order>
+    <randomization_group><![CDATA[]]></randomization_group>
+    <grelevance><![CDATA[1]]></grelevance>
+   </row>
+  </rows>
+ </groups>
+ <group_l10ns>
+  <fields>
+   <fieldname>gid</fieldname>
+   <fieldname>language</fieldname>
+   <fieldname>group_name</fieldname>
+   <fieldname>description</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <gid><![CDATA[1]]></gid>
+    <language><![CDATA[pl]]></language>
+    <group_name><![CDATA[Wizyta w bibliotece]]></group_name>
+    <description><![CDATA[]]></description>
+   </row>
+   <row>
+    <gid><![CDATA[1]]></gid>
+    <language><![CDATA[en]]></language>
+    <group_name><![CDATA[Visiting the library]]></group_name>
+    <description><![CDATA[]]></description>
+   </row>
+   <row>
+    <gid><![CDATA[1]]></gid>
+    <language><![CDATA[de]]></language>
+    <group_name><![CDATA[Bibliotheksbesuch]]></group_name>
+    <description><![CDATA[]]></description>
+   </row>
+   <row>
+    <gid><![CDATA[2]]></gid>
+    <language><![CDATA[pl]]></language>
+    <group_name><![CDATA[Potrzeby czytelników]]></group_name>
+    <description><![CDATA[]]></description>
+   </row>
+   <row>
+    <gid><![CDATA[2]]></gid>
+    <language><![CDATA[en]]></language>
+    <group_name><![CDATA[Reader preferences]]></group_name>
+    <description><![CDATA[]]></description>
+   </row>
+   <row>
+    <gid><![CDATA[2]]></gid>
+    <language><![CDATA[de]]></language>
+    <group_name><![CDATA[Angebote für Leserinnen und Leser]]></group_name>
+    <description><![CDATA[]]></description>
+   </row>
+  </rows>
+ </group_l10ns>
+ <questions>
+  <fields>
+   <fieldname>qid</fieldname>
+   <fieldname>parent_qid</fieldname>
+   <fieldname>sid</fieldname>
+   <fieldname>gid</fieldname>
+   <fieldname>type</fieldname>
+   <fieldname>title</fieldname>
+   <fieldname>preg</fieldname>
+   <fieldname>other</fieldname>
+   <fieldname>mandatory</fieldname>
+   <fieldname>encrypted</fieldname>
+   <fieldname>question_order</fieldname>
+   <fieldname>scale_id</fieldname>
+   <fieldname>same_default</fieldname>
+   <fieldname>relevance</fieldname>
+   <fieldname>question_theme_name</fieldname>
+   <fieldname>modulename</fieldname>
+   <fieldname>same_script</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <qid><![CDATA[1]]></qid>
+    <parent_qid><![CDATA[0]]></parent_qid>
+    <sid><![CDATA[639102]]></sid>
+    <gid><![CDATA[1]]></gid>
+    <type><![CDATA[L]]></type>
+    <title><![CDATA[VISIT]]></title>
+    <preg><![CDATA[]]></preg>
+    <other><![CDATA[N]]></other>
+    <mandatory><![CDATA[Y]]></mandatory>
+    <encrypted><![CDATA[N]]></encrypted>
+    <question_order><![CDATA[0]]></question_order>
+    <scale_id><![CDATA[0]]></scale_id>
+    <same_default><![CDATA[0]]></same_default>
+    <relevance><![CDATA[1]]></relevance>
+    <question_theme_name><![CDATA[]]></question_theme_name>
+    <modulename><![CDATA[]]></modulename>
+    <same_script><![CDATA[0]]></same_script>
+   </row>
+   <row>
+    <qid><![CDATA[2]]></qid>
+    <parent_qid><![CDATA[0]]></parent_qid>
+    <sid><![CDATA[639102]]></sid>
+    <gid><![CDATA[2]]></gid>
+    <type><![CDATA[L]]></type>
+    <title><![CDATA[SERVICE]]></title>
+    <preg><![CDATA[]]></preg>
+    <other><![CDATA[N]]></other>
+    <mandatory><![CDATA[Y]]></mandatory>
+    <encrypted><![CDATA[N]]></encrypted>
+    <question_order><![CDATA[0]]></question_order>
+    <scale_id><![CDATA[0]]></scale_id>
+    <same_default><![CDATA[0]]></same_default>
+    <relevance><![CDATA[1]]></relevance>
+    <question_theme_name><![CDATA[]]></question_theme_name>
+    <modulename><![CDATA[]]></modulename>
+    <same_script><![CDATA[0]]></same_script>
+   </row>
+  </rows>
+ </questions>
+ <question_l10ns>
+  <fields>
+   <fieldname>qid</fieldname>
+   <fieldname>language</fieldname>
+   <fieldname>question</fieldname>
+   <fieldname>help</fieldname>
+   <fieldname>script</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <qid><![CDATA[1]]></qid>
+    <language><![CDATA[pl]]></language>
+    <question><![CDATA[Kiedy ostatnio była Pani lub był Pan w bibliotece?]]></question>
+    <help><![CDATA[]]></help>
+    <script><![CDATA[]]></script>
+   </row>
+   <row>
+    <qid><![CDATA[1]]></qid>
+    <language><![CDATA[en]]></language>
+    <question><![CDATA[When did you last visit a library?]]></question>
+    <help><![CDATA[]]></help>
+    <script><![CDATA[]]></script>
+   </row>
+   <row>
+    <qid><![CDATA[1]]></qid>
+    <language><![CDATA[de]]></language>
+    <question><![CDATA[Wann haben Sie zuletzt eine Bibliothek besucht?]]></question>
+    <help><![CDATA[]]></help>
+    <script><![CDATA[]]></script>
+   </row>
+   <row>
+    <qid><![CDATA[2]]></qid>
+    <language><![CDATA[pl]]></language>
+    <question><![CDATA[Z której usługi najchętniej skorzystałaby Pani lub skorzystałby Pan w przyszłości?]]></question>
+    <help><![CDATA[]]></help>
+    <script><![CDATA[]]></script>
+   </row>
+   <row>
+    <qid><![CDATA[2]]></qid>
+    <language><![CDATA[en]]></language>
+    <question><![CDATA[Which service would you most like to use in the future?]]></question>
+    <help><![CDATA[]]></help>
+    <script><![CDATA[]]></script>
+   </row>
+   <row>
+    <qid><![CDATA[2]]></qid>
+    <language><![CDATA[de]]></language>
+    <question><![CDATA[Welches Angebot würden Sie künftig am ehesten nutzen?]]></question>
+    <help><![CDATA[]]></help>
+    <script><![CDATA[]]></script>
+   </row>
+  </rows>
+ </question_l10ns>
+ <surveys>
+  <fields>
+   <fieldname>sid</fieldname>
+   <fieldname>gsid</fieldname>
+   <fieldname>admin</fieldname>
+   <fieldname>adminemail</fieldname>
+   <fieldname>anonymized</fieldname>
+   <fieldname>format</fieldname>
+   <fieldname>savetimings</fieldname>
+   <fieldname>template</fieldname>
+   <fieldname>datestamp</fieldname>
+   <fieldname>usecookie</fieldname>
+   <fieldname>allowregister</fieldname>
+   <fieldname>allowsave</fieldname>
+   <fieldname>autoredirect</fieldname>
+   <fieldname>allowprev</fieldname>
+   <fieldname>printanswers</fieldname>
+   <fieldname>ipaddr</fieldname>
+   <fieldname>ipanonymize</fieldname>
+   <fieldname>refurl</fieldname>
+   <fieldname>showsurveypolicynotice</fieldname>
+   <fieldname>publicstatistics</fieldname>
+   <fieldname>publicgraphs</fieldname>
+   <fieldname>listpublic</fieldname>
+   <fieldname>htmlemail</fieldname>
+   <fieldname>sendconfirmation</fieldname>
+   <fieldname>tokenanswerspersistence</fieldname>
+   <fieldname>assessments</fieldname>
+   <fieldname>usecaptcha</fieldname>
+   <fieldname>usetokens</fieldname>
+   <fieldname>tokenlength</fieldname>
+   <fieldname>showxquestions</fieldname>
+   <fieldname>showgroupinfo</fieldname>
+   <fieldname>shownoanswer</fieldname>
+   <fieldname>showqnumcode</fieldname>
+   <fieldname>showwelcome</fieldname>
+   <fieldname>showprogress</fieldname>
+   <fieldname>questionindex</fieldname>
+   <fieldname>navigationdelay</fieldname>
+   <fieldname>alloweditaftercompletion</fieldname>
+   <fieldname>language</fieldname>
+   <fieldname>additional_languages</fieldname>
+   <fieldname>attributedescriptions</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <sid><![CDATA[639102]]></sid>
+    <gsid><![CDATA[1]]></gsid>
+    <admin><![CDATA[]]></admin>
+    <adminemail><![CDATA[]]></adminemail>
+    <anonymized><![CDATA[N]]></anonymized>
+    <format><![CDATA[G]]></format>
+    <savetimings><![CDATA[N]]></savetimings>
+    <template><![CDATA[fruity_twentythree]]></template>
+    <datestamp><![CDATA[Y]]></datestamp>
+    <usecookie><![CDATA[N]]></usecookie>
+    <allowregister><![CDATA[N]]></allowregister>
+    <allowsave><![CDATA[N]]></allowsave>
+    <autoredirect><![CDATA[N]]></autoredirect>
+    <allowprev><![CDATA[Y]]></allowprev>
+    <printanswers><![CDATA[N]]></printanswers>
+    <ipaddr><![CDATA[N]]></ipaddr>
+    <ipanonymize><![CDATA[N]]></ipanonymize>
+    <refurl><![CDATA[N]]></refurl>
+    <showsurveypolicynotice><![CDATA[0]]></showsurveypolicynotice>
+    <publicstatistics><![CDATA[N]]></publicstatistics>
+    <publicgraphs><![CDATA[N]]></publicgraphs>
+    <listpublic><![CDATA[N]]></listpublic>
+    <htmlemail><![CDATA[Y]]></htmlemail>
+    <sendconfirmation><![CDATA[N]]></sendconfirmation>
+    <tokenanswerspersistence><![CDATA[Y]]></tokenanswerspersistence>
+    <assessments><![CDATA[N]]></assessments>
+    <usecaptcha><![CDATA[N]]></usecaptcha>
+    <usetokens><![CDATA[Y]]></usetokens>
+    <tokenlength><![CDATA[15]]></tokenlength>
+    <showxquestions><![CDATA[N]]></showxquestions>
+    <showgroupinfo><![CDATA[B]]></showgroupinfo>
+    <shownoanswer><![CDATA[N]]></shownoanswer>
+    <showqnumcode><![CDATA[X]]></showqnumcode>
+    <showwelcome><![CDATA[N]]></showwelcome>
+    <showprogress><![CDATA[Y]]></showprogress>
+    <questionindex><![CDATA[0]]></questionindex>
+    <navigationdelay><![CDATA[0]]></navigationdelay>
+    <alloweditaftercompletion><![CDATA[N]]></alloweditaftercompletion>
+    <language><![CDATA[pl]]></language>
+    <additional_languages><![CDATA[en de]]></additional_languages>
+    <attributedescriptions><![CDATA[{"attribute_1":{"description":"Telefon","mandatory":"N","show_register":"N","cpdbmap":""}}]]></attributedescriptions>
+   </row>
+  </rows>
+ </surveys>
+ <surveys_languagesettings>
+  <fields>
+   <fieldname>surveyls_survey_id</fieldname>
+   <fieldname>surveyls_language</fieldname>
+   <fieldname>surveyls_title</fieldname>
+   <fieldname>surveyls_description</fieldname>
+   <fieldname>surveyls_welcometext</fieldname>
+   <fieldname>surveyls_endtext</fieldname>
+   <fieldname>surveyls_url</fieldname>
+   <fieldname>surveyls_urldescription</fieldname>
+   <fieldname>surveyls_email_invite_subj</fieldname>
+   <fieldname>surveyls_email_invite</fieldname>
+   <fieldname>surveyls_email_remind_subj</fieldname>
+   <fieldname>surveyls_email_remind</fieldname>
+   <fieldname>surveyls_email_register_subj</fieldname>
+   <fieldname>surveyls_email_register</fieldname>
+   <fieldname>surveyls_email_confirm_subj</fieldname>
+   <fieldname>surveyls_email_confirm</fieldname>
+   <fieldname>surveyls_dateformat</fieldname>
+   <fieldname>surveyls_attributecaptions</fieldname>
+   <fieldname>surveyls_numberformat</fieldname>
+  </fields>
+  <rows>
+   <row>
+    <surveyls_survey_id><![CDATA[639102]]></surveyls_survey_id>
+    <surveyls_language><![CDATA[pl]]></surveyls_language>
+    <surveyls_title><![CDATA[Krótka rozmowa o bibliotece]]></surveyls_title>
+    <surveyls_description><![CDATA[Ćwiczenie CATI z dwiema stronami pytań.]]></surveyls_description>
+    <surveyls_welcometext><![CDATA[Dziękujemy za udział w krótkiej rozmowie o bibliotece.]]></surveyls_welcometext>
+    <surveyls_endtext><![CDATA[Dziękuję za rozmowę.]]></surveyls_endtext>
+    <surveyls_url><![CDATA[]]></surveyls_url>
+    <surveyls_urldescription><![CDATA[]]></surveyls_urldescription>
+    <surveyls_email_invite_subj><![CDATA[Zaproszenie do ankiety: {SURVEYNAME}]]></surveyls_email_invite_subj>
+    <surveyls_email_invite><![CDATA[Dzień dobry {FIRSTNAME},<br /><br />zapraszamy do wypełnienia ankiety „{SURVEYNAME}”.<br /><br />{SURVEYDESCRIPTION}<br /><br />Aby wziąć udział, kliknij w link:<br />{SURVEYURL}<br /><br />Z poważaniem<br />{ADMINNAME} ({ADMINEMAIL})<br /><br />----------------------------------------------<br />Jeśli nie chcesz brać udziału w tej ankiecie i otrzymywać kolejnych zaproszeń, kliknij:<br />{OPTOUTURL}]]></surveyls_email_invite>
+    <surveyls_email_remind_subj><![CDATA[Przypomnienie o ankiecie: {SURVEYNAME}]]></surveyls_email_remind_subj>
+    <surveyls_email_remind><![CDATA[Dzień dobry {FIRSTNAME},<br /><br />niedawno zaprosiliśmy Cię do ankiety „{SURVEYNAME}”. Nie mamy jeszcze Twoich odpowiedzi — ankieta jest nadal dostępna:<br />{SURVEYURL}<br /><br />Z poważaniem<br />{ADMINNAME} ({ADMINEMAIL})<br /><br />----------------------------------------------<br />Jeśli nie chcesz otrzymywać kolejnych przypomnień, kliknij:<br />{OPTOUTURL}]]></surveyls_email_remind>
+    <surveyls_email_register_subj><![CDATA[Potwierdzenie rejestracji w ankiecie: {SURVEYNAME}]]></surveyls_email_register_subj>
+    <surveyls_email_register><![CDATA[Dzień dobry {FIRSTNAME},<br /><br />dziękujemy za rejestrację w ankiecie „{SURVEYNAME}”. Aby ją wypełnić, kliknij w link:<br />{SURVEYURL}<br /><br />Z poważaniem<br />{ADMINNAME} ({ADMINEMAIL})]]></surveyls_email_register>
+    <surveyls_email_confirm_subj><![CDATA[Potwierdzenie udziału w ankiecie: {SURVEYNAME}]]></surveyls_email_confirm_subj>
+    <surveyls_email_confirm><![CDATA[Dzień dobry {FIRSTNAME},<br /><br />dziękujemy za wypełnienie ankiety „{SURVEYNAME}”. Twoje odpowiedzi zostały zapisane.<br /><br />Z poważaniem<br />{ADMINNAME}]]></surveyls_email_confirm>
+    <surveyls_dateformat><![CDATA[1]]></surveyls_dateformat>
+    <surveyls_attributecaptions><![CDATA[{"attribute_1":"Telefon"}]]></surveyls_attributecaptions>
+    <surveyls_numberformat><![CDATA[1]]></surveyls_numberformat>
+   </row>
+   <row>
+    <surveyls_survey_id><![CDATA[639102]]></surveyls_survey_id>
+    <surveyls_language><![CDATA[en]]></surveyls_language>
+    <surveyls_title><![CDATA[A short interview about the library]]></surveyls_title>
+    <surveyls_description><![CDATA[CATI exercise with two pages of questions.]]></surveyls_description>
+    <surveyls_welcometext><![CDATA[Thank you for taking part in this short interview about the library.]]></surveyls_welcometext>
+    <surveyls_endtext><![CDATA[Thank you for your time.]]></surveyls_endtext>
+    <surveyls_url><![CDATA[]]></surveyls_url>
+    <surveyls_urldescription><![CDATA[]]></surveyls_urldescription>
+    <surveyls_email_invite_subj><![CDATA[Invitation to participate in a survey: {SURVEYNAME}]]></surveyls_email_invite_subj>
+    <surveyls_email_invite><![CDATA[Dear {FIRSTNAME},<br /><br />you have been invited to take part in the survey "{SURVEYNAME}".<br /><br />{SURVEYDESCRIPTION}<br /><br />To participate, please click the link below:<br />{SURVEYURL}<br /><br />Sincerely,<br />{ADMINNAME} ({ADMINEMAIL})<br /><br />----------------------------------------------<br />If you do not want to participate in this survey and do not want to receive any more invitations, please click the following link:<br />{OPTOUTURL}]]></surveyls_email_invite>
+    <surveyls_email_remind_subj><![CDATA[Reminder to participate in a survey: {SURVEYNAME}]]></surveyls_email_remind_subj>
+    <surveyls_email_remind><![CDATA[Dear {FIRSTNAME},<br /><br />recently we invited you to take part in the survey "{SURVEYNAME}". We have not received your answers yet — the survey is still available:<br />{SURVEYURL}<br /><br />Sincerely,<br />{ADMINNAME} ({ADMINEMAIL})<br /><br />----------------------------------------------<br />If you do not want to receive any more reminders, please click the following link:<br />{OPTOUTURL}]]></surveyls_email_remind>
+    <surveyls_email_register_subj><![CDATA[Survey registration confirmation: {SURVEYNAME}]]></surveyls_email_register_subj>
+    <surveyls_email_register><![CDATA[Dear {FIRSTNAME},<br /><br />thank you for registering for the survey "{SURVEYNAME}". To take part, please click the link below:<br />{SURVEYURL}<br /><br />Sincerely,<br />{ADMINNAME} ({ADMINEMAIL})]]></surveyls_email_register>
+    <surveyls_email_confirm_subj><![CDATA[Confirmation of your participation in our survey: {SURVEYNAME}]]></surveyls_email_confirm_subj>
+    <surveyls_email_confirm><![CDATA[Dear {FIRSTNAME},<br /><br />thank you for completing the survey "{SURVEYNAME}". Your answers have been saved.<br /><br />Sincerely,<br />{ADMINNAME}]]></surveyls_email_confirm>
+    <surveyls_dateformat><![CDATA[9]]></surveyls_dateformat>
+    <surveyls_attributecaptions><![CDATA[{"attribute_1":"Phone"}]]></surveyls_attributecaptions>
+    <surveyls_numberformat><![CDATA[0]]></surveyls_numberformat>
+   </row>
+   <row>
+    <surveyls_survey_id><![CDATA[639102]]></surveyls_survey_id>
+    <surveyls_language><![CDATA[de]]></surveyls_language>
+    <surveyls_title><![CDATA[Kurzinterview zur Bibliothek]]></surveyls_title>
+    <surveyls_description><![CDATA[CATI-Übung mit zwei Fragenseiten.]]></surveyls_description>
+    <surveyls_welcometext><![CDATA[Danke, dass Sie an diesem kurzen Interview zur Bibliothek teilnehmen.]]></surveyls_welcometext>
+    <surveyls_endtext><![CDATA[Vielen Dank für das Gespräch.]]></surveyls_endtext>
+    <surveyls_url><![CDATA[]]></surveyls_url>
+    <surveyls_urldescription><![CDATA[]]></surveyls_urldescription>
+    <surveyls_email_invite_subj><![CDATA[Einladung zur Umfrage {SURVEYNAME}]]></surveyls_email_invite_subj>
+    <surveyls_email_invite><![CDATA[Sie können hier an der Umfrage teilnehmen: {SURVEYURL}]]></surveyls_email_invite>
+    <surveyls_email_remind_subj><![CDATA[Erinnerung an die Umfrage {SURVEYNAME}]]></surveyls_email_remind_subj>
+    <surveyls_email_remind><![CDATA[Die Umfrage ist hier verfügbar: {SURVEYURL}]]></surveyls_email_remind>
+    <surveyls_email_register_subj><![CDATA[Registrierung für {SURVEYNAME}]]></surveyls_email_register_subj>
+    <surveyls_email_register><![CDATA[Der Zugang zur Umfrage wurde eingerichtet: {SURVEYURL}]]></surveyls_email_register>
+    <surveyls_email_confirm_subj><![CDATA[Teilnahme an {SURVEYNAME}]]></surveyls_email_confirm_subj>
+    <surveyls_email_confirm><![CDATA[Vielen Dank für Ihre Teilnahme.]]></surveyls_email_confirm>
+    <surveyls_dateformat><![CDATA[6]]></surveyls_dateformat>
+    <surveyls_attributecaptions><![CDATA[{"attribute_1":"Telefon"}]]></surveyls_attributecaptions>
+    <surveyls_numberformat><![CDATA[0]]></surveyls_numberformat>
+   </row>
+  </rows>
+ </surveys_languagesettings>
+</document>

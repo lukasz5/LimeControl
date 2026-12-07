@@ -25,7 +25,7 @@ export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=eu.
  * Czy aplikacja jest już opublikowana w danym sklepie. Do tego czasu jego przycisk pokazuje
  * „wkrótce” i nie prowadzi pod adres, który jeszcze nie działa.
  */
-export const STORES_LIVE = { appStore: false, googlePlay: true };
+export const STORES_LIVE = { appStore: true, googlePlay: true };
 /**
  * Google Analytics 4 (identyfikator strumienia danych, np. 'G-ABC123XYZ'). Puste = brak statystyk i brak
  * baneru cookie. GA ładuje się dopiero po zgodzie odwiedzającego (baner w stopce, obsługa w assets/site.js).

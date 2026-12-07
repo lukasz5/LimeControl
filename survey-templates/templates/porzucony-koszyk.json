@@ -1,0 +1,139 @@
+{
+  "id": "porzucony-koszyk",
+  "order": 160,
+  "category": "ecommerce",
+  "modes": ["cawi"],
+  "theme": "marketing",
+  "minutes": 2,
+  "languages": ["pl", "en"],
+  "title": ["Porzucony koszyk — dlaczego zakup się nie udał?", "Abandoned basket — why didn't you complete your order?"],
+  "summary": ["Krótka ankieta dla osób, które nie dokończyły zamówienia: powody rezygnacji (koszt i czas dostawy, płatności, konto, błędy, zaufanie, zwroty), pytania pogłębiające dla wybranych powodów, zakup u konkurencji i zgoda na odpowiedź e-mailem.", "A short survey for visitors who did not complete their order: reasons (delivery cost and time, payment, account, errors, trust, returns), follow-up questions for the chosen reasons, buying elsewhere and permission to reply by email."],
+  "description": ["Dwie minuty, które pomogą nam ułatwić zakupy.", "Two minutes that will help us make shopping easier."],
+  "welcome": ["Zauważyliśmy, że w Twoim koszyku zostały produkty. Powiedz nam, co sprawiło, że zamówienie nie zostało złożone — każda odpowiedź się liczy.", "We noticed you left some items in your basket. Tell us what stopped you from ordering — every answer counts."],
+  "end": ["Dziękujemy! Twoje odpowiedzi pomogą nam usunąć przeszkody w zakupach.", "Thank you! Your answers will help us remove obstacles to shopping."],
+  "groups": [
+    {
+      "title": ["Powody", "Reasons"],
+      "questions": [
+        {
+          "code": "REASONS",
+          "type": "checkbox",
+          "mandatory": true,
+          "other": true,
+          "text": ["Co sprawiło, że nie dokończyłeś(-aś) zamówienia?", "What stopped you from completing your order?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "SHIPPING", "text": ["Zbyt wysoki koszt dostawy", "Delivery cost was too high"] },
+            { "code": "PRICE", "text": ["Łączna cena była wyższa, niż się spodziewałem(-am)", "The total price was higher than I expected"] },
+            { "code": "DELIVTIME", "text": ["Zbyt długi czas dostawy", "Delivery would take too long"] },
+            { "code": "PAYMENT", "text": ["Brak odpowiedniej metody płatności", "My preferred payment method was not available"] },
+            { "code": "ACCOUNT", "text": ["Konieczność założenia konta", "I had to create an account"] },
+            { "code": "TECH", "text": ["Błąd na stronie lub podczas płatności", "An error on the website or during payment"] },
+            { "code": "TRUST", "text": ["Nie byłem(-am) pewien(-na), czy sklep jest wiarygodny", "I was not sure the store was trustworthy"] },
+            { "code": "RETURNS", "text": ["Niejasne zasady zwrotów", "Unclear return policy"] },
+            { "code": "BROWSING", "text": ["Tylko porównywałem(-am) produkty lub ceny", "I was only browsing or comparing prices"] },
+            { "code": "LATER", "text": ["Planuję dokończyć zakup później", "I plan to complete the purchase later"] }
+          ]
+        },
+        {
+          "code": "PAYWANTED",
+          "type": "radio",
+          "other": true,
+          "relevance": "REASONS_PAYMENT.NAOK == \"Y\"",
+          "text": ["Z jakiej metody płatności chciałeś(-aś) skorzystać?", "Which payment method did you want to use?"],
+          "options": [
+            { "code": "1", "text": ["BLIK", "BLIK"] },
+            { "code": "2", "text": ["Szybki przelew online", "Online bank transfer"] },
+            { "code": "3", "text": ["Karta płatnicza", "Payment card"] },
+            { "code": "4", "text": ["Portfel w telefonie (Apple Pay, Google Pay)", "Mobile wallet (Apple Pay, Google Pay)"] },
+            { "code": "5", "text": ["Płatność odroczona lub raty", "Pay later or instalments"] },
+            { "code": "6", "text": ["Za pobraniem", "Cash on delivery"] }
+          ]
+        },
+        {
+          "code": "SHIPMAX",
+          "type": "number",
+          "relevance": "REASONS_SHIPPING.NAOK == \"Y\"",
+          "attributes": {
+            "min_num_value_n": "0"
+          },
+          "text": ["Jaki koszt dostawy byłby dla Ciebie do przyjęcia?", "What delivery cost would be acceptable to you?"],
+          "help": ["Kwota w walucie sklepu.", "Amount in the store's currency."]
+        },
+        {
+          "code": "DELIVWANT",
+          "type": "radio",
+          "relevance": "REASONS_DELIVTIME.NAOK == \"Y\"",
+          "text": ["Jaki czas dostawy byłby dla Ciebie odpowiedni?", "What delivery time would suit you?"],
+          "options": [
+            { "code": "1", "text": ["Tego samego dnia", "Same day"] },
+            { "code": "2", "text": ["Następnego dnia roboczego", "Next business day"] },
+            { "code": "3", "text": ["Do 2 dni roboczych", "Within 2 business days"] },
+            { "code": "4", "text": ["Do 5 dni roboczych", "Within 5 business days"] }
+          ]
+        },
+        {
+          "code": "TECHDESC",
+          "type": "longtext",
+          "relevance": "REASONS_TECH.NAOK == \"Y\"",
+          "text": ["Co się stało?", "What happened?"],
+          "help": ["Na jakim etapie wystąpił błąd i jaki komunikat się pojawił? Nie podawaj danych karty ani haseł.", "At which step did the error occur and what message appeared? Do not include card details or passwords."]
+        },
+        {
+          "code": "TRUSTWHAT",
+          "type": "checkbox",
+          "relevance": "REASONS_TRUST.NAOK == \"Y\"",
+          "text": ["Co zwiększyłoby Twoje zaufanie do sklepu?", "What would make you trust the store more?"],
+          "subquestions": [
+            { "code": "REVIEWS", "text": ["Opinie innych klientów", "Reviews from other customers"] },
+            { "code": "COMPANY", "text": ["Pełne dane firmy i kontakt", "Full company details and contact information"] },
+            { "code": "PAYMENTS", "text": ["Znane, bezpieczne metody płatności", "Well-known, secure payment methods"] },
+            { "code": "RETURNS", "text": ["Jasne zasady zwrotów i reklamacji", "Clear return and complaint rules"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Na koniec", "Finally"],
+      "questions": [
+        {
+          "code": "ELSEWHERE",
+          "type": "radio",
+          "text": ["Czy kupiłeś(-aś) ten produkt gdzie indziej?", "Did you buy the product somewhere else?"],
+          "options": [
+            { "code": "1", "text": ["Tak, w innym sklepie internetowym", "Yes, in another online store"] },
+            { "code": "2", "text": ["Tak, w sklepie stacjonarnym", "Yes, in a physical store"] },
+            { "code": "3", "text": ["Nie, nadal się zastanawiam", "No, I am still deciding"] },
+            { "code": "4", "text": ["Nie, zrezygnowałem(-am) z zakupu", "No, I decided not to buy it"] }
+          ]
+        },
+        {
+          "code": "COMEBACK",
+          "type": "radio",
+          "relevance": "ELSEWHERE.NAOK == 3",
+          "text": ["Czy wrócisz, aby dokończyć zakup u nas?", "Will you come back to complete the purchase with us?"],
+          "options": "@likelihood5"
+        },
+        {
+          "code": "COMMENT",
+          "type": "longtext",
+          "text": ["Co jeszcze moglibyśmy zrobić, żeby zakupy u nas były łatwiejsze?", "What else could we do to make shopping with us easier?"]
+        },
+        {
+          "code": "CONTACT",
+          "type": "yesno",
+          "text": ["Czy możemy odpowiedzieć Ci e-mailem na Twoją opinię?", "May we reply to your feedback by email?"]
+        },
+        {
+          "code": "EMAIL",
+          "type": "text",
+          "mandatory": true,
+          "relevance": "CONTACT.NAOK == \"Y\"",
+          "preg": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+          "text": ["Adres e-mail do kontaktu", "Contact email address"],
+          "help": ["Użyjemy go wyłącznie do odpowiedzi na Twoją opinię.", "We will use it only to reply to your feedback."]
+        }
+      ]
+    }
+  ]
+}
