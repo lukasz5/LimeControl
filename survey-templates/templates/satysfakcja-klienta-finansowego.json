@@ -1,0 +1,177 @@
+{
+  "id": "satysfakcja-klienta-finansowego",
+  "order": 200,
+  "category": "finance",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 5,
+  "languages": ["pl", "en"],
+  "title": ["Satysfakcja klientów usług finansowych", "Financial services customer satisfaction"],
+  "summary": ["Coroczne badanie relacji z klientem firmy finansowej: korzystane usługi, ocena ogólna, zaufanie i przejrzystość opłat, opiekun klienta, kanały kontaktu, obsługa reklamacji, NPS, plany rozszerzenia współpracy i ryzyko odejścia.", "An annual relationship survey for financial services firms: products used, overall rating, trust and fee transparency, the account manager, contact channels, complaint handling, NPS, plans to expand the relationship and the risk of leaving."],
+  "description": ["Coroczne badanie opinii naszych klientów. Zajmie około 5 minut.", "Our annual customer survey. It takes about 5 minutes."],
+  "welcome": ["Dziękujemy, że jesteś z nami. Twoje odpowiedzi pomogą nam zdecydować, co poprawić w pierwszej kolejności.", "Thank you for being our customer. Your answers will help us decide what to improve first."],
+  "end": ["Dziękujemy za udział w badaniu. Podsumowanie wyników i planowane zmiany opublikujemy na [adres strony].", "Thank you for taking part. We will publish a summary of the results and planned changes at [website address]."],
+  "groups": [
+    {
+      "title": ["Współpraca", "Our relationship"],
+      "questions": [
+        {
+          "code": "TENURE",
+          "type": "radio",
+          "text": ["Jak długo jesteś naszym klientem?", "How long have you been our customer?"],
+          "options": [
+            { "code": "1", "text": ["Krócej niż rok", "Less than a year"] },
+            { "code": "2", "text": ["1–3 lata", "1–3 years"] },
+            { "code": "3", "text": ["3–5 lat", "3–5 years"] },
+            { "code": "4", "text": ["Ponad 5 lat", "More than 5 years"] }
+          ]
+        },
+        {
+          "code": "PRODUCTS",
+          "type": "checkbox",
+          "mandatory": true,
+          "other": true,
+          "text": ["Z jakich naszych usług korzystasz?", "Which of our services do you use?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "LOAN", "text": ["Pożyczka lub kredyt", "A loan"] },
+            { "code": "LEASING", "text": ["Leasing", "Leasing"] },
+            { "code": "INVEST", "text": ["Inwestycje lub fundusze", "Investments or funds"] },
+            { "code": "PENSION", "text": ["Produkty emerytalne", "Pension products"] },
+            { "code": "INSURE", "text": ["Ubezpieczenia", "Insurance"] },
+            { "code": "ADVICE", "text": ["Doradztwo finansowe", "Financial advice"] },
+            { "code": "FACTORING", "text": ["Faktoring lub płatności dla firm", "Factoring or business payments"] }
+          ]
+        },
+        {
+          "code": "OVERALL",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak ogólnie oceniasz współpracę z nami?", "Overall, how satisfied are you with us?"],
+          "options": "@satisfaction5"
+        },
+        {
+          "code": "TRUST",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile zgadzasz się z poniższymi stwierdzeniami?", "How much do you agree with the following statements?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Ufam, że działacie w moim interesie.", "I trust you to act in my best interest."] },
+            { "code": "Q02", "text": ["Opłaty i koszty są przejrzyste.", "Fees and costs are transparent."] },
+            { "code": "Q03", "text": ["Dokumenty i informacje są napisane zrozumiałym językiem.", "Documents and information are written in plain language."] },
+            { "code": "Q04", "text": ["Oferta jest dopasowana do moich potrzeb.", "Your products suit my needs."] },
+            { "code": "Q05", "text": ["Czuję, że moje dane i pieniądze są bezpieczne.", "I feel my data and money are safe."] },
+            { "code": "Q06", "text": ["Łatwo jest się z wami skontaktować.", "It is easy to get in touch with you."] }
+          ],
+          "options": "@agree5"
+        }
+      ]
+    },
+    {
+      "title": ["Obsługa", "Service"],
+      "questions": [
+        {
+          "code": "HASMANAGER",
+          "type": "yesno",
+          "text": ["Czy masz stałego opiekuna lub doradcę?", "Do you have a dedicated account manager or adviser?"]
+        },
+        {
+          "code": "MANAGER",
+          "type": "array",
+          "relevance": "HASMANAGER.NAOK == \"Y\"",
+          "text": ["Jak oceniasz swojego opiekuna?", "How do you rate your account manager?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Dostępność", "Availability"] },
+            { "code": "Q02", "text": ["Wiedza i kompetencje", "Knowledge and expertise"] },
+            { "code": "Q03", "text": ["Inicjatywa — sam(a) proponuje rozwiązania", "Being proactive — suggesting solutions"] },
+            { "code": "Q04", "text": ["Dotrzymywanie ustaleń", "Keeping commitments"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "CHANNELS",
+          "type": "array",
+          "text": ["Jak oceniasz kanały kontaktu z nami?", "How do you rate our contact channels?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Serwis internetowy lub panel klienta", "Website or client portal"] },
+            { "code": "Q02", "text": ["Aplikacja mobilna", "Mobile app"] },
+            { "code": "Q03", "text": ["Infolinia", "Helpline"] },
+            { "code": "Q04", "text": ["E-mail", "Email"] },
+            { "code": "Q05", "text": ["Placówka lub spotkanie z doradcą", "Branch or meeting with an adviser"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "COMPLAINT",
+          "type": "radio",
+          "text": ["Czy w ostatnich 12 miesiącach składałeś(-aś) u nas reklamację lub skargę?", "Have you made a complaint to us in the last 12 months?"],
+          "options": [
+            { "code": "1", "text": ["Nie", "No"] },
+            { "code": "2", "text": ["Tak — rozpatrzona na moją korzyść", "Yes — resolved in my favour"] },
+            { "code": "3", "text": ["Tak — rozpatrzona odmownie", "Yes — rejected"] },
+            { "code": "4", "text": ["Tak — nadal w toku", "Yes — still in progress"] }
+          ]
+        },
+        {
+          "code": "COMPLRATE",
+          "type": "array",
+          "relevance": "COMPLAINT.NAOK == 2 or COMPLAINT.NAOK == 3",
+          "text": ["Jak oceniasz rozpatrzenie reklamacji?", "How do you rate the way your complaint was handled?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Łatwo było złożyć reklamację.", "It was easy to make the complaint."] },
+            { "code": "Q02", "text": ["Odpowiedź otrzymałem(-am) w obiecanym terminie.", "I got an answer within the promised time."] },
+            { "code": "Q03", "text": ["Uzasadnienie decyzji było zrozumiałe.", "The reasons for the decision were clear."] }
+          ],
+          "options": "@agree5"
+        }
+      ]
+    },
+    {
+      "title": ["Plany", "Looking ahead"],
+      "questions": [
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz nas znajomym lub współpracownikom?", "How likely are you to recommend us to a friend or colleague?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "EXPAND",
+          "type": "radio",
+          "text": ["Czy w ciągu najbliższego roku planujesz skorzystać z kolejnej naszej usługi?", "Do you plan to use another of our services in the next year?"],
+          "options": "@likelihood5"
+        },
+        {
+          "code": "LEAVE",
+          "type": "radio",
+          "text": ["Czy rozważasz przeniesienie swoich spraw finansowych do innej firmy w ciągu roku?", "Are you considering moving your finances to another company within a year?"],
+          "options": "@likelihood5"
+        },
+        {
+          "code": "LEAVEWHY",
+          "type": "longtext",
+          "relevance": "LEAVE.NAOK >= 4",
+          "text": ["Co skłania Cię do zmiany?", "What is making you consider a change?"]
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "text": ["Co powinniśmy zmienić w pierwszej kolejności?", "What is the first thing we should change?"]
+        }
+      ]
+    }
+  ]
+}

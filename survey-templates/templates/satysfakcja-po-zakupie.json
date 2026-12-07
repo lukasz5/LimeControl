@@ -1,0 +1,157 @@
+{
+  "id": "satysfakcja-po-zakupie",
+  "order": 150,
+  "category": "ecommerce",
+  "modes": ["cawi"],
+  "theme": "marketing",
+  "minutes": 4,
+  "languages": ["pl", "en"],
+  "title": ["Satysfakcja po zakupie w sklepie internetowym", "Online store post-purchase satisfaction"],
+  "summary": ["Ankieta wysyłana po dostarczeniu zamówienia: urządzenie i etapy zakupu (wyszukiwanie, opisy, koszyk, płatność, dostawa), zgodność produktu z opisem, CSAT, NPS, chęć ponownego zakupu i pytania pogłębiające dopasowane do ocen.", "A survey sent after the order is delivered: device and shopping steps (search, product pages, basket, payment, delivery), whether the product matched its description, CSAT, NPS, repurchase intent and follow-up questions matched to the ratings."],
+  "description": ["Krótka ankieta o Twoim ostatnim zamówieniu. Zajmie około 4 minut.", "A short survey about your recent order. It takes about 4 minutes."],
+  "welcome": ["Dziękujemy za zakupy! Powiedz nam, co działało dobrze, a co możemy poprawić.", "Thank you for shopping with us! Tell us what worked well and what we can improve."],
+  "end": ["Dziękujemy za opinię — pomoże nam ulepszyć sklep.", "Thank you for your feedback — it will help us improve our store."],
+  "groups": [
+    {
+      "title": ["Zakupy", "Shopping"],
+      "questions": [
+        {
+          "code": "FIRSTTIME",
+          "type": "radio",
+          "text": ["Czy to były Twoje pierwsze zakupy w naszym sklepie?", "Was this your first purchase from our store?"],
+          "options": [
+            { "code": "1", "text": ["Tak, pierwsze", "Yes, the first one"] },
+            { "code": "2", "text": ["Nie, kupowałem(-am) już wcześniej", "No, I have shopped here before"] }
+          ]
+        },
+        {
+          "code": "DEVICE",
+          "type": "radio",
+          "text": ["Na jakim urządzeniu złożyłeś(-aś) zamówienie?", "Which device did you use to place the order?"],
+          "options": [
+            { "code": "1", "text": ["Smartfon — przeglądarka", "Smartphone — browser"] },
+            { "code": "2", "text": ["Aplikacja mobilna sklepu", "The store's mobile app"] },
+            { "code": "3", "text": ["Komputer", "Computer"] },
+            { "code": "4", "text": ["Tablet", "Tablet"] }
+          ]
+        },
+        {
+          "code": "STAGES",
+          "type": "array",
+          "text": ["Jak oceniasz poszczególne etapy zakupu?", "How do you rate each step of your purchase?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Wyszukiwanie i wybór produktu", "Finding and choosing a product"] },
+            { "code": "Q02", "text": ["Opisy i zdjęcia produktów", "Product descriptions and photos"] },
+            { "code": "Q03", "text": ["Koszyk i składanie zamówienia", "Basket and checkout"] },
+            { "code": "Q04", "text": ["Dostępne metody płatności", "Available payment methods"] },
+            { "code": "Q05", "text": ["Opcje i koszt dostawy", "Delivery options and cost"] },
+            { "code": "Q06", "text": ["Informacje o statusie zamówienia", "Order status updates"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "CES",
+          "type": "radio",
+          "text": ["Jak łatwo było złożyć zamówienie?", "How easy was it to place your order?"],
+          "options": "@ease5"
+        }
+      ]
+    },
+    {
+      "title": ["Dostawa i produkt", "Delivery and product"],
+      "questions": [
+        {
+          "code": "DELIVERY",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Czy zamówienie dotarło w obiecanym terminie?", "Did your order arrive on the promised date?"],
+          "options": [
+            { "code": "1", "text": ["Tak", "Yes"] },
+            { "code": "2", "text": ["Z niewielkim opóźnieniem", "Slightly late"] },
+            { "code": "3", "text": ["Ze sporym opóźnieniem", "Very late"] },
+            { "code": "4", "text": ["Zamówienie jeszcze nie dotarło", "The order has not arrived yet"] }
+          ]
+        },
+        {
+          "code": "MATCH",
+          "type": "radio",
+          "mandatory": true,
+          "relevance": "DELIVERY.NAOK != 4",
+          "text": ["Czy produkt jest zgodny z opisem i zdjęciami?", "Does the product match its description and photos?"],
+          "options": [
+            { "code": "1", "text": ["Tak, w pełni", "Yes, completely"] },
+            { "code": "2", "text": ["W większości", "Mostly"] },
+            { "code": "3", "text": ["Nie", "No"] }
+          ]
+        },
+        {
+          "code": "MISMATCH",
+          "type": "longtext",
+          "relevance": "MATCH.NAOK >= 2",
+          "text": ["Czym produkt różnił się od opisu?", "How was the product different from its description?"]
+        },
+        {
+          "code": "PRODUCT",
+          "type": "array",
+          "relevance": "DELIVERY.NAOK != 4",
+          "text": ["Jak oceniasz zamówiony produkt?", "How do you rate the product you ordered?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Jakość", "Quality"] },
+            { "code": "Q02", "text": ["Zabezpieczenie w paczce", "How well it was packed"] },
+            { "code": "Q03", "text": ["Stosunek jakości do ceny", "Value for money"] }
+          ],
+          "options": "@quality5na"
+        }
+      ]
+    },
+    {
+      "title": ["Ocena ogólna", "Overall rating"],
+      "questions": [
+        {
+          "code": "CSAT",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak ogólnie oceniasz zakupy w naszym sklepie?", "Overall, how satisfied are you with shopping at our store?"],
+          "options": "@satisfaction5"
+        },
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz nasz sklep znajomym?", "How likely are you to recommend our store to a friend?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "REPURCHASE",
+          "type": "radio",
+          "text": ["Czy zrobisz u nas zakupy ponownie?", "Will you shop with us again?"],
+          "options": "@likelihood5"
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK <= 3 or NPS_SQ001.NAOK <= 6",
+          "text": ["Co powinniśmy poprawić?", "What should we improve?"]
+        },
+        {
+          "code": "PRAISE",
+          "type": "longtext",
+          "relevance": "CSAT.NAOK >= 4 and NPS_SQ001.NAOK >= 7",
+          "text": ["Co najbardziej Ci się podobało?", "What did you like most?"]
+        }
+      ]
+    }
+  ]
+}

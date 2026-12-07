@@ -12,17 +12,19 @@ const NUMBER_WORDS = {
   de: { 10: 'Zehn', 11: 'Elf', 12: 'Zwölf', 13: 'Dreizehn', 14: 'Vierzehn', 15: 'Fünfzehn' },
 };
 const MODE_LABEL = { cawi: 'CAWI', cati: 'CATI', capi: 'CAPI' };
+/** Po polsku liczebniki 2–4, 22–24, 32–34… łączą się z mianownikiem („23 szablony”), pozostałe z dopełniaczem. */
+const plFew = (n) => n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20);
 
 const S = {
   pl: {
     title: 'Darmowe szablony i przykładowe ankiety dla LimeSurvey — LimeControl',
-    description: (n) => `${n} darmowych szablonów i przykładowych ankiet PL/EN dla LimeSurvey 6 i 7: NPS, CSAT, zaangażowanie, ewaluacja szkoleń, SUS, CATI i CAPI. Pobierz plik .lss i zaimportuj.`,
-    ogDescription: (n) => `${n} darmowych szablonów ankiet dla LimeSurvey 6 i 7 w dwóch językach: NPS, CSAT, zaangażowanie pracowników, ewaluacja szkoleń, satysfakcja pacjenta, SUS, test koncepcji oraz wywiady CATI i CAPI. Pobierz plik .lss i zaimportuj.`,
+    description: (n) => `${n} ${plFew(n) ? 'darmowe szablony' : 'darmowych szablonów'} i przykładowych ankiet PL/EN dla LimeSurvey 6 i 7: NPS, CSAT, HR, e-commerce, kurierzy, banki, finanse, zgłoszenie szkody, CATI i CAPI.`,
+    ogDescription: (n) => `${n} ${plFew(n) ? 'darmowe szablony' : 'darmowych szablonów'} ankiet dla LimeSurvey 6 i 7 w dwóch językach: NPS, CSAT, zaangażowanie pracowników, ewaluacja szkoleń, satysfakcja pacjenta, SUS, test koncepcji, wywiady CATI i CAPI oraz szablony dla firm kurierskich, sklepów internetowych, banków, usług finansowych i ubezpieczycieli. Pobierz plik .lss i zaimportuj.`,
     ogTitle: 'Szablony ankiet dla LimeSurvey — gotowe do importu, PL + EN',
     listName: 'Szablony ankiet dla LimeSurvey od LimeControl',
     eyebrow: 'Szablony ankiet dla LimeSurvey',
     h1: 'Gotowe ankiety w dwóch językach — <span class="lime">import jednym plikiem</span>.',
-    lead: (n, how) => `${n} darmowych kwestionariuszy po polsku i&nbsp;angielsku: od NPS i&nbsp;satysfakcji klienta, przez badania pracownicze i&nbsp;ewaluacje, po szkielety wywiadów telefonicznych (CATI) i&nbsp;terenowych (CAPI). Każdy ma logikę warunkową, gotowe treści zaproszeń i&nbsp;dobrany motyw. <a href="#${how}">Jak zaimportować</a>.`,
+    lead: (n, how, total) => `${n} ${plFew(total) ? 'darmowe kwestionariusze' : 'darmowych kwestionariuszy'} po polsku i&nbsp;angielsku: od NPS i&nbsp;satysfakcji klienta, przez badania pracownicze i&nbsp;ewaluacje, po szkielety wywiadów telefonicznych (CATI) i&nbsp;terenowych (CAPI). Do tego szablony dla firm kurierskich, e-commerce, banków, usług finansowych i&nbsp;ubezpieczycieli — z&nbsp;formularzem zgłoszenia szkody, do którego zdjęcia dodasz prosto z&nbsp;aparatu telefonu. Każdy ma logikę warunkową, gotowe treści zaproszeń i&nbsp;dobrany motyw. <a href="#${how}">Jak zaimportować</a>.`,
     downloadAll: (size) => `Pobierz wszystkie (ZIP, ${size})`,
     importInApp: 'Importuj w aplikacji',
     meta: (versions) => ['Polski + angielski', `LimeSurvey ${versions}`, 'Logika warunkowa', 'Treści e-maili w komplecie', 'Licencja CC0 — bez ograniczeń'],
@@ -48,9 +50,10 @@ const S = {
       '<strong>Logika warunkowa</strong> — pytania pogłębiające zależą od oceny (np. inne pytanie dla krytyków i&nbsp;promotorów NPS).',
       '<strong>Pola wyliczane</strong> — segment NPS i&nbsp;wynik SUS (0–100) zapisują się w&nbsp;odpowiedziach, gotowe do eksportu.',
       '<strong>Kody przyjazne analizie</strong> — krótkie kody pytań, skale z&nbsp;wartościami liczbowymi 1–5 i&nbsp;0–10.',
+      '<strong>Zdjęcia z&nbsp;telefonu</strong> — formularze zgłoszenia szkody i&nbsp;reklamacji przesyłki mają pytanie „Przesyłanie plików”: zdjęcie prosto z&nbsp;aparatu albo z&nbsp;galerii (JPG, PNG, HEIC, PDF, do 10&nbsp;MB), z&nbsp;tytułem i&nbsp;opisem.',
       '<strong>Treści e-maili</strong> — zaproszenie, przypomnienie, potwierdzenie i&nbsp;rejestracja w&nbsp;obu językach.',
       '<strong>Dobrany motyw</strong> — jeśli masz zainstalowany wskazany motyw LimeControl, ankieta użyje go od razu; jeśli nie, LimeSurvey wybierze motyw domyślny.',
-      '<strong>Prywatność domyślnie</strong> — odpowiedzi anonimowe, bez adresów IP i&nbsp;znaczników czasu (poza szablonami CATI/CAPI, gdzie czas jest potrzebny do kontroli jakości).',
+      '<strong>Prywatność domyślnie</strong> — odpowiedzi anonimowe, bez adresów IP i&nbsp;znaczników czasu. Wyjątki: szablony CATI/CAPI zapisują czas do kontroli jakości, a&nbsp;formularze zgłoszenia szkody i&nbsp;reklamacji — datę zgłoszenia i&nbsp;dane kontaktowe, z&nbsp;klauzulą RODO do uzupełnienia.',
     ],
     howEyebrow: 'Import',
     howH: 'Trzy sposoby na import',
@@ -74,6 +77,7 @@ const S = {
       ['Z&nbsp;jakimi wersjami LimeSurvey działają?', 'Sprawdziliśmy je na LimeSurvey 6.15.12 i&nbsp;7.10.0. Pliki mają format struktury ankiety używany od LimeSurvey&nbsp;4, więc powinny zaimportować się także w&nbsp;wersjach 4 i&nbsp;5 — tych jednak nie testowaliśmy.'],
       ['Potrzebuję tylko jednego języka. Jak usunąć drugi?', 'Po imporcie otwórz <em>Ustawienia ankiety → Ogólne</em> i&nbsp;usuń język z&nbsp;listy „Dodatkowe języki”. Aby zmienić język bazowy, skopiuj ankietę i&nbsp;wybierz nowy język bazowy w&nbsp;ustawieniach kopii.'],
       ['Ankieta po imporcie nie ma motywu LimeControl', `Szablon wskazuje sugerowany motyw (np. <code>lc_medical</code>). Jeśli nie jest zainstalowany, LimeSurvey użyje motywu domyślnego. <a href="${ROUTES.themes.pl}">Pobierz motywy</a>, zainstaluj i&nbsp;wybierz motyw w&nbsp;ustawieniach ankiety albo w&nbsp;LimeControl.`],
+      ['Jak działa dodawanie zdjęć w&nbsp;formularzu szkody?', 'Pytanie „Przesyłanie plików” przyjmuje do 10 zdjęć lub dokumentów (JPG, PNG, HEIC, PDF, do 10&nbsp;MB każdy), a&nbsp;do każdego pliku można dodać tytuł i&nbsp;opis. Na telefonie przycisk przesyłania pozwala zrobić zdjęcie aparatem albo wybrać je z&nbsp;galerii. Pliki zapisują się na serwerze LimeSurvey razem z&nbsp;odpowiedzią, w&nbsp;aktywnej ankiecie. Limity zmienisz w&nbsp;atrybutach pytania — sprawdź też, czy ustawienia PHP serwera (<code>upload_max_filesize</code>, <code>post_max_size</code>) pozwalają na pliki tej wielkości.'],
       ['Jak zaproponować nowy szablon albo poprawkę?', `Definicje szablonów to pliki JSON w&nbsp;katalogu <code>survey-templates/templates</code> w&nbsp;<a href="${GITHUB_URL}" target="_blank" rel="noopener">repozytorium LimeControl</a>. Zgłoś propozycję lub wyślij pull request — skrypt budujący sam sprawdzi poprawność pliku.`],
     ],
     ctaH: 'Zaimportuj szablon z telefonu',
@@ -84,13 +88,13 @@ const S = {
   },
   en: {
     title: 'Free survey templates and examples for LimeSurvey — LimeControl',
-    description: (n) => `${n} free PL/EN survey templates and example surveys for LimeSurvey 6 and 7: NPS, CSAT, engagement, training evaluation, SUS, CATI and CAPI. Download the .lss and import it.`,
-    ogDescription: (n) => `${n} free survey templates for LimeSurvey 6 and 7 in two languages: NPS, CSAT, employee engagement, training evaluation, patient satisfaction, SUS, concept test, plus CATI and CAPI interviews. Download the .lss file and import it.`,
+    description: (n) => `${n} free EN/PL survey templates and example surveys for LimeSurvey 6 and 7: NPS, CSAT, HR, e-commerce, courier, banking, finance, insurance claims, CATI and CAPI.`,
+    ogDescription: (n) => `${n} free survey templates for LimeSurvey 6 and 7 in two languages: NPS, CSAT, employee engagement, training evaluation, patient satisfaction, SUS, concept test, CATI and CAPI interviews, plus templates for courier companies, online stores, banks, financial services and insurers. Download the .lss file and import it.`,
     ogTitle: 'Survey templates for LimeSurvey — ready to import, EN + PL',
     listName: 'Survey templates for LimeSurvey by LimeControl',
     eyebrow: 'Survey templates for LimeSurvey',
     h1: 'Ready-made surveys in two languages — <span class="lime">one file to import</span>.',
-    lead: (n, how) => `${n} free questionnaires in English and Polish: from NPS and customer satisfaction, through employee surveys and evaluations, to telephone (CATI) and field (CAPI) interview skeletons. Each one comes with conditional logic, ready-made invitation emails and a matching theme. <a href="#${how}">How to import</a>.`,
+    lead: (n, how) => `${n} free questionnaires in English and Polish: from NPS and customer satisfaction, through employee surveys and evaluations, to telephone (CATI) and field (CAPI) interview skeletons. There are also templates for courier companies, e-commerce, banks, financial services and insurers — including a claim form that takes photos straight from the phone camera. Each one comes with conditional logic, ready-made invitation emails and a matching theme. <a href="#${how}">How to import</a>.`,
     downloadAll: (size) => `Download all (ZIP, ${size})`,
     importInApp: 'Import in the app',
     meta: (versions) => ['English + Polish', `LimeSurvey ${versions}`, 'Conditional logic', 'Email texts included', 'CC0 licence — no restrictions'],
@@ -116,9 +120,10 @@ const S = {
       '<strong>Conditional logic</strong> — follow-up questions depend on the rating (e.g. a different question for NPS detractors and promoters).',
       '<strong>Computed fields</strong> — the NPS segment and the SUS score (0–100) are stored with the responses, ready for export.',
       '<strong>Analysis-friendly codes</strong> — short question codes and scales with numeric values 1–5 and 0–10.',
+      '<strong>Photos from a phone</strong> — the insurance claim and parcel complaint forms use a file upload question: a photo straight from the camera or the gallery (JPG, PNG, HEIC, PDF, up to 10&nbsp;MB), with a title and a description.',
       '<strong>Email texts</strong> — invitation, reminder, confirmation and registration in both languages.',
       '<strong>A matching theme</strong> — if the suggested LimeControl theme is installed, the survey uses it straight away; if not, LimeSurvey picks the default theme.',
-      '<strong>Private by default</strong> — anonymous responses, no IP addresses or timestamps (except the CATI/CAPI templates, where timing is needed for quality control).',
+      '<strong>Private by default</strong> — anonymous responses, no IP addresses or timestamps. Exceptions: the CATI/CAPI templates record timing for quality control, and the claim and complaint forms record the submission date and ask for contact details, with a GDPR notice for you to complete.',
     ],
     howEyebrow: 'Import',
     howH: 'Three ways to import',
@@ -142,6 +147,7 @@ const S = {
       ['Which LimeSurvey versions do they work with?', 'We tested them on LimeSurvey 6.15.12 and 7.10.0. The files use the survey structure format introduced in LimeSurvey&nbsp;4, so they should also import in versions 4 and 5 — but we have not tested those.'],
       ['I only need one language. How do I remove the other?', 'After importing, open <em>Survey settings → General</em> and remove the language from “Additional languages”. To change the base language, copy the survey and choose a new base language in the copy’s settings.'],
       ['The imported survey does not use a LimeControl theme', `The template names a suggested theme (e.g. <code>lc_medical</code>). If it is not installed, LimeSurvey uses the default theme. <a href="${ROUTES.themes.en}">Download the themes</a>, install them and select the theme in the survey settings or in LimeControl.`],
+      ['How does adding photos to the claim form work?', 'The file upload question accepts up to 10 photos or documents (JPG, PNG, HEIC, PDF, up to 10&nbsp;MB each), and respondents can add a title and a description to each file. On a phone the upload button lets them take a photo with the camera or pick one from the gallery. Files are stored on the LimeSurvey server with the response, in an active survey. You can change the limits in the question attributes — also check that the server’s PHP settings (<code>upload_max_filesize</code>, <code>post_max_size</code>) allow files of that size.'],
       ['How do I suggest a new template or a fix?', `The template definitions are JSON files in the <code>survey-templates/templates</code> directory of the <a href="${GITHUB_URL}" target="_blank" rel="noopener">LimeControl repository</a>. Open an issue or send a pull request — the build script validates the file for you.`],
     ],
     ctaH: 'Import a template from your phone',
@@ -152,13 +158,13 @@ const S = {
   },
   de: {
     title: 'Kostenlose Umfragevorlagen und Beispiele für LimeSurvey — LimeControl',
-    description: (n) => `${n} kostenlose Umfragevorlagen und Beispielumfragen (EN/PL) für LimeSurvey 6 und 7: NPS, CSAT, Engagement, Schulungsevaluation, SUS, CATI, CAPI. .lss laden und importieren.`,
-    ogDescription: (n) => `${n} kostenlose Umfragevorlagen für LimeSurvey 6 und 7 in zwei Sprachen (Englisch und Polnisch): NPS, CSAT, Mitarbeiterengagement, Schulungsevaluation, Patientenzufriedenheit, SUS, Konzepttest sowie CATI- und CAPI-Interviews. .lss-Datei herunterladen und importieren.`,
+    description: (n) => `${n} kostenlose Umfragevorlagen und Beispielumfragen (EN/PL) für LimeSurvey 6 und 7: NPS, CSAT, HR, E-Commerce, Paketdienste, Banken, Finanzen, Schadenmeldung, CATI, CAPI.`,
+    ogDescription: (n) => `${n} kostenlose Umfragevorlagen für LimeSurvey 6 und 7 in zwei Sprachen (Englisch und Polnisch): NPS, CSAT, Mitarbeiterengagement, Schulungsevaluation, Patientenzufriedenheit, SUS, Konzepttest, CATI- und CAPI-Interviews sowie Vorlagen für Paketdienste, Onlineshops, Banken, Finanzdienstleister und Versicherer. .lss-Datei herunterladen und importieren.`,
     ogTitle: 'Umfragevorlagen für LimeSurvey — importfertig, EN + PL',
     listName: 'Umfragevorlagen für LimeSurvey von LimeControl',
     eyebrow: 'Umfragevorlagen für LimeSurvey',
     h1: 'Fertige Umfragen in zwei Sprachen — <span class="lime">mit einer Datei importiert</span>.',
-    lead: (n, how) => `${n} kostenlose Fragebögen auf Englisch und Polnisch: von NPS und Kundenzufriedenheit über Mitarbeiterbefragungen und Evaluationen bis zu Gerüsten für Telefon- (CATI) und Feldinterviews (CAPI). Jeder bringt Bedingungslogik, fertige Einladungstexte und ein passendes Design mit. Eine deutsche Fassung ergänzen Sie in LimeSurvey als weitere Sprache. <a href="#${how}">So importieren Sie</a>.`,
+    lead: (n, how) => `${n} kostenlose Fragebögen auf Englisch und Polnisch: von NPS und Kundenzufriedenheit über Mitarbeiterbefragungen und Evaluationen bis zu Gerüsten für Telefon- (CATI) und Feldinterviews (CAPI). Dazu kommen Vorlagen für Paketdienste, E-Commerce, Banken, Finanzdienstleister und Versicherer — mit einer Schadenmeldung, in die Fotos direkt aus der Handykamera gelangen. Jeder bringt Bedingungslogik, fertige Einladungstexte und ein passendes Design mit. Eine deutsche Fassung ergänzen Sie in LimeSurvey als weitere Sprache. <a href="#${how}">So importieren Sie</a>.`,
     downloadAll: (size) => `Alle herunterladen (ZIP, ${size})`,
     importInApp: 'In der App importieren',
     meta: (versions) => ['Englisch + Polnisch', `LimeSurvey ${versions}`, 'Bedingungslogik', 'E-Mail-Texte inklusive', 'CC0-Lizenz — ohne Einschränkungen'],
@@ -184,9 +190,10 @@ const S = {
       '<strong>Bedingungslogik</strong> — Nachfragen hängen von der Bewertung ab (z.&nbsp;B. eine andere Frage für NPS-Kritiker und -Promotoren).',
       '<strong>Berechnete Felder</strong> — das NPS-Segment und der SUS-Wert (0–100) werden mit den Antworten gespeichert, bereit für den Export.',
       '<strong>Analysefreundliche Codes</strong> — kurze Fragecodes und Skalen mit numerischen Werten 1–5 und 0–10.',
+      '<strong>Fotos vom Smartphone</strong> — die Schadenmeldung und die Paketreklamation nutzen eine Datei-Upload-Frage: ein Foto direkt aus der Kamera oder der Galerie (JPG, PNG, HEIC, PDF, bis 10&nbsp;MB), mit Titel und Beschreibung.',
       '<strong>E-Mail-Texte</strong> — Einladung, Erinnerung, Bestätigung und Registrierung in beiden Sprachen.',
       '<strong>Ein passendes Design</strong> — ist das vorgeschlagene LimeControl-Design installiert, nutzt die Umfrage es sofort; andernfalls wählt LimeSurvey das Standarddesign.',
-      '<strong>Datensparsam voreingestellt</strong> — anonyme Antworten, ohne IP-Adressen und Zeitstempel (außer bei den CATI/CAPI-Vorlagen, wo die Zeit für die Qualitätskontrolle nötig ist).',
+      '<strong>Datensparsam voreingestellt</strong> — anonyme Antworten, ohne IP-Adressen und Zeitstempel. Ausnahmen: Die CATI/CAPI-Vorlagen speichern Zeiten für die Qualitätskontrolle, Schadenmeldung und Reklamation speichern das Meldedatum und fragen Kontaktdaten ab — mit einem DSGVO-Hinweis, den Sie ergänzen.',
     ],
     howEyebrow: 'Import',
     howH: 'Drei Wege zum Import',
@@ -211,6 +218,7 @@ const S = {
       ['Gibt es die Vorlagen auf Deutsch?', 'Noch nicht — die Vorlagen enthalten Englisch und Polnisch. Fügen Sie nach dem Import unter <em>Umfrageeinstellungen → Allgemein</em> Deutsch als zusätzliche Sprache hinzu und übersetzen Sie die Texte in LimeSurvey; Logik, Codes und Skalen bleiben dabei erhalten.'],
       ['Ich brauche nur eine Sprache. Wie entferne ich die andere?', 'Öffnen Sie nach dem Import <em>Umfrageeinstellungen → Allgemein</em> und entfernen Sie die Sprache aus „Zusätzliche Sprachen“. Um die Basissprache zu ändern, kopieren Sie die Umfrage und wählen in den Einstellungen der Kopie eine neue Basissprache.'],
       ['Die importierte Umfrage nutzt kein LimeControl-Design', `Die Vorlage nennt ein vorgeschlagenes Design (z.&nbsp;B. <code>lc_medical</code>). Ist es nicht installiert, verwendet LimeSurvey das Standarddesign. <a href="${ROUTES.themes.de}">Designs herunterladen</a>, installieren und das Design in den Umfrageeinstellungen oder in LimeControl wählen.`],
+      ['Wie funktioniert das Hinzufügen von Fotos in der Schadenmeldung?', 'Die Datei-Upload-Frage nimmt bis zu 10 Fotos oder Dokumente an (JPG, PNG, HEIC, PDF, je bis 10&nbsp;MB), und zu jeder Datei lassen sich Titel und Beschreibung ergänzen. Auf dem Smartphone öffnet die Upload-Schaltfläche die Kamera oder die Galerie. Die Dateien werden mit der Antwort auf dem LimeSurvey-Server gespeichert, in einer aktiven Umfrage. Die Grenzen ändern Sie in den Frageattributen — prüfen Sie außerdem, ob die PHP-Einstellungen des Servers (<code>upload_max_filesize</code>, <code>post_max_size</code>) Dateien dieser Größe erlauben.'],
       ['Wie schlage ich eine neue Vorlage oder eine Korrektur vor?', `Die Vorlagendefinitionen sind JSON-Dateien im Verzeichnis <code>survey-templates/templates</code> des <a href="${GITHUB_URL}" target="_blank" rel="noopener">LimeControl-Repositorys</a>. Eröffnen Sie ein Issue oder senden Sie einen Pull Request — das Build-Skript prüft die Datei selbst.`],
     ],
     ctaH: 'Importieren Sie eine Vorlage vom Smartphone',
@@ -269,7 +277,7 @@ export function renderTemplatesPage({ catalog, zipBytes, lang }) {
         <div>
           <span class="eyebrow">${s.eyebrow}</span>
           <h1>${s.h1}</h1>
-          <p class="lead">${s.lead(count, s.ids.how)}</p>
+          <p class="lead">${s.lead(count, s.ids.how, catalog.templates.length)}</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="/ankiety/pobierz/limecontrol-szablony-ankiet.zip" download>
               ${s.downloadAll(kb(zipBytes))}

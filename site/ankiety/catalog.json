@@ -41,6 +41,41 @@
       }
     },
     {
+      "id": "logistics",
+      "label": {
+        "pl": "Kurierzy i logistyka",
+        "en": "Courier & logistics"
+      }
+    },
+    {
+      "id": "ecommerce",
+      "label": {
+        "pl": "E-commerce",
+        "en": "E-commerce"
+      }
+    },
+    {
+      "id": "finance",
+      "label": {
+        "pl": "Usługi finansowe",
+        "en": "Financial services"
+      }
+    },
+    {
+      "id": "banking",
+      "label": {
+        "pl": "Bankowość",
+        "en": "Banking"
+      }
+    },
+    {
+      "id": "insurance",
+      "label": {
+        "pl": "Ubezpieczenia",
+        "en": "Insurance"
+      }
+    },
+    {
       "id": "research",
       "label": {
         "pl": "Badania i UX",
@@ -458,6 +493,370 @@
         "en": "A tablet field interview skeleton: interview details (interviewer, sampling point, place), consent, screening, a question block with show cards and ranking, demographics and post-interview observations."
       },
       "preview": true
+    },
+    {
+      "id": "ocena-doreczenia-przesylki",
+      "file": "ocena-doreczenia-przesylki.lss",
+      "bytes": 69281,
+      "sha256": "3553fabdadf1d7575baa0bf3bf843ed6ee2f7904166494efc5f4d572e657a7c6",
+      "category": "logistics",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 3,
+      "groups": 3,
+      "questions": 12,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Ocena doręczenia przesyłki",
+        "en": "Parcel delivery feedback"
+      },
+      "summary": {
+        "pl": "Ankieta po doręczeniu (link w SMS-ie lub e-mailu): miejsce i termin doręczenia, stan paczki, powiadomienia o statusie, kontakt z kurierem lub infolinią, wysiłek klienta (CES), NPS i pytania pogłębiające przy problemach. Ukryte pole na numer przesyłki uzupełnisz z linku.",
+        "en": "A post-delivery survey (link in a text message or email): delivery point and timing, parcel condition, status notifications, contact with the courier or helpline, customer effort (CES), NPS and follow-up questions when something went wrong. A hidden field takes the tracking number from the link."
+      },
+      "preview": false
+    },
+    {
+      "id": "reklamacja-przesylki",
+      "file": "reklamacja-przesylki.lss",
+      "bytes": 52891,
+      "sha256": "8d06dff0cc560b285920ba7b392de68c5e235b6bea0e0887b3114d22798156da",
+      "category": "logistics",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 5,
+      "groups": 3,
+      "questions": 15,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Reklamacja przesyłki — formularz ze zdjęciami",
+        "en": "Parcel complaint form with photos"
+      },
+      "summary": {
+        "pl": "Formularz reklamacji dla firmy kurierskiej: numer przesyłki, rodzaj problemu (uszkodzenie, ubytek, zaginięcie, opóźnienie, złe doręczenie), protokół szkody, zdjęcia paczki i zawartości prosto z aparatu telefonu, dokumenty, oczekiwane rozwiązanie, dane kontaktowe i klauzula RODO.",
+        "en": "A complaint form for courier companies: the tracking number, the problem (damage, missing contents, lost parcel, delay, wrong delivery), the damage report, photos of the parcel and contents straight from the phone camera, documents, the expected resolution, contact details and a GDPR notice."
+      },
+      "preview": false
+    },
+    {
+      "id": "satysfakcja-po-zakupie",
+      "file": "satysfakcja-po-zakupie.lss",
+      "bytes": 69096,
+      "sha256": "25342d7de7c0b47b88479ec585f3196de73a67bfa2e75e6547f37fbb018eaa48",
+      "category": "ecommerce",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_marketing",
+      "minutes": 4,
+      "groups": 3,
+      "questions": 13,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Satysfakcja po zakupie w sklepie internetowym",
+        "en": "Online store post-purchase satisfaction"
+      },
+      "summary": {
+        "pl": "Ankieta wysyłana po dostarczeniu zamówienia: urządzenie i etapy zakupu (wyszukiwanie, opisy, koszyk, płatność, dostawa), zgodność produktu z opisem, CSAT, NPS, chęć ponownego zakupu i pytania pogłębiające dopasowane do ocen.",
+        "en": "A survey sent after the order is delivered: device and shopping steps (search, product pages, basket, payment, delivery), whether the product matched its description, CSAT, NPS, repurchase intent and follow-up questions matched to the ratings."
+      },
+      "preview": false
+    },
+    {
+      "id": "porzucony-koszyk",
+      "file": "porzucony-koszyk.lss",
+      "bytes": 54200,
+      "sha256": "f1754ac697e2c81f9820dff18fdd55c549e65143ceb4a8b942bbf79bc7218e82",
+      "category": "ecommerce",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_marketing",
+      "minutes": 2,
+      "groups": 2,
+      "questions": 11,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Porzucony koszyk — dlaczego zakup się nie udał?",
+        "en": "Abandoned basket — why didn't you complete your order?"
+      },
+      "summary": {
+        "pl": "Krótka ankieta dla osób, które nie dokończyły zamówienia: powody rezygnacji (koszt i czas dostawy, płatności, konto, błędy, zaufanie, zwroty), pytania pogłębiające dla wybranych powodów, zakup u konkurencji i zgoda na odpowiedź e-mailem.",
+        "en": "A short survey for visitors who did not complete their order: reasons (delivery cost and time, payment, account, errors, trust, returns), follow-up questions for the chosen reasons, buying elsewhere and permission to reply by email."
+      },
+      "preview": false
+    },
+    {
+      "id": "ocena-zwrotu",
+      "file": "ocena-zwrotu.lss",
+      "bytes": 62651,
+      "sha256": "c84b8cbd7ca7203a39d6ef1c10da74ee94cf34f2a939ca08ea59bbb8657827de",
+      "category": "ecommerce",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_marketing",
+      "minutes": 3,
+      "groups": 3,
+      "questions": 13,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Ocena zwrotu towaru",
+        "en": "Product return feedback"
+      },
+      "summary": {
+        "pl": "Ankieta po zwrocie towaru do sklepu internetowego: powód zwrotu, sposób nadania, ocena etapów (zasady, zgłoszenie, nadanie, status), koszt, czas zwrotu pieniędzy, wymiana zamiast zwrotu, wysiłek klienta (CES), CSAT i chęć ponownego zakupu.",
+        "en": "A survey after a product return to an online store: the return reason, how it was sent back, a rating of each step (policy, request, drop-off, status), cost, refund time, exchange instead of a refund, customer effort (CES), CSAT and intent to buy again."
+      },
+      "preview": false
+    },
+    {
+      "id": "ocena-doradztwa-finansowego",
+      "file": "ocena-doradztwa-finansowego.lss",
+      "bytes": 68826,
+      "sha256": "4aaf237a3da94dc52147bf66dc6117825c03a4e14e9119cebf06b849cba8e129",
+      "category": "finance",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 3,
+      "groups": 3,
+      "questions": 12,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Ocena spotkania z doradcą finansowym",
+        "en": "Financial adviser meeting feedback"
+      },
+      "summary": {
+        "pl": "Ankieta po spotkaniu doradczym (kredyt, inwestycje, emerytura, ubezpieczenie): rozpoznanie potrzeb, jasność kosztów i ryzyka, wybór wariantów, brak presji, zaufanie do rekomendacji, decyzja klienta, CSAT i NPS.",
+        "en": "A survey after an advisory meeting (loans, investments, pensions, insurance): understanding of needs, clarity of costs and risks, choice of options, no pressure, trust in the recommendation, the client's decision, CSAT and NPS."
+      },
+      "preview": false
+    },
+    {
+      "id": "wniosek-leasing-pozyczka",
+      "file": "wniosek-leasing-pozyczka.lss",
+      "bytes": 85952,
+      "sha256": "c6c21626d833d5fef59a2dc2e6d8e2f794a4cf7cbadb60045d6769405e95e55d",
+      "category": "finance",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 4,
+      "groups": 3,
+      "questions": 14,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Ocena wniosku o leasing lub pożyczkę",
+        "en": "Leasing or loan application feedback"
+      },
+      "summary": {
+        "pl": "Ankieta po rozpatrzeniu wniosku: produkt (leasing, pożyczka, raty), klient i kanał złożenia wniosku, ocena etapów (formularz, dokumenty, weryfikacja, umowa), czas decyzji, przejrzystość kosztów (RRSO, opłaty), powody rezygnacji, obsługa doradcy, wysiłek klienta (CES) i NPS.",
+        "en": "A survey after an application decision: the product (leasing, loan, instalments), customer type and channel, a rating of each step (form, documents, verification, contract), decision time, cost transparency (APR, fees), reasons for dropping out, the adviser's service, customer effort (CES) and NPS."
+      },
+      "preview": false
+    },
+    {
+      "id": "satysfakcja-klienta-finansowego",
+      "file": "satysfakcja-klienta-finansowego.lss",
+      "bytes": 91371,
+      "sha256": "1f50320ca79084021da59de6e79625f794f8a441b5c411f338322c92577b96e7",
+      "category": "finance",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 5,
+      "groups": 3,
+      "questions": 14,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Satysfakcja klientów usług finansowych",
+        "en": "Financial services customer satisfaction"
+      },
+      "summary": {
+        "pl": "Coroczne badanie relacji z klientem firmy finansowej: korzystane usługi, ocena ogólna, zaufanie i przejrzystość opłat, opiekun klienta, kanały kontaktu, obsługa reklamacji, NPS, plany rozszerzenia współpracy i ryzyko odejścia.",
+        "en": "An annual relationship survey for financial services firms: products used, overall rating, trust and fee transparency, the account manager, contact channels, complaint handling, NPS, plans to expand the relationship and the risk of leaving."
+      },
+      "preview": false
+    },
+    {
+      "id": "otwarcie-konta-bankowego",
+      "file": "otwarcie-konta-bankowego.lss",
+      "bytes": 84773,
+      "sha256": "c7256677b610972ddc8ee3251a31b5b55d033f830a9fd8c79e51c7c12a5fe81e",
+      "category": "banking",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 4,
+      "groups": 3,
+      "questions": 14,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Otwarcie konta w banku — ocena onboardingu",
+        "en": "Opening a bank account — onboarding feedback"
+      },
+      "summary": {
+        "pl": "Ankieta dla nowych klientów banku: rodzaj konta i kanał otwarcia (aplikacja, strona, oddział), sposób potwierdzenia tożsamości, czas i ocena kolejnych kroków, problemy, pierwsze tygodnie (aplikacja, karta, płatności), powód wyboru banku, wysiłek klienta (CES) i NPS.",
+        "en": "A survey for new bank customers: account type and opening channel (app, website, branch), identity verification method, time taken and a rating of each step, problems, the first weeks (app, card, payments), why they chose the bank, customer effort (CES) and NPS."
+      },
+      "preview": false
+    },
+    {
+      "id": "bankowosc-mobilna",
+      "file": "bankowosc-mobilna.lss",
+      "bytes": 72361,
+      "sha256": "2239e2f9e5f5cd659470f44329706db8681cb42cdc6f676d6da45a2cb05ed765",
+      "category": "banking",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_minimalist",
+      "minutes": 4,
+      "groups": 3,
+      "questions": 11,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Ocena aplikacji bankowości mobilnej",
+        "en": "Mobile banking app feedback"
+      },
+      "summary": {
+        "pl": "Badanie użytkowników aplikacji banku: system i częstość korzystania, najczęstsze funkcje, ocena logowania, przelewów, autoryzacji, powiadomień i bezpieczeństwa, problemy techniczne z opisem, brakujące funkcje, preferowany kanał pomocy, CSAT i NPS.",
+        "en": "A survey of mobile banking app users: platform and frequency of use, most-used features, a rating of login, transfers, authorisation, notifications and security, technical problems with a description, missing features, the preferred support channel, CSAT and NPS."
+      },
+      "preview": false
+    },
+    {
+      "id": "obsluga-oddzial-infolinia",
+      "file": "obsluga-oddzial-infolinia.lss",
+      "bytes": 71447,
+      "sha256": "71f3b631607bd8870c047ede0d7c22138a31ca9f39cb7fc8474d2740e6b99e9f",
+      "category": "banking",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 3,
+      "groups": 4,
+      "questions": 14,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Obsługa w oddziale banku lub na infolinii",
+        "en": "Bank branch or helpline service feedback"
+      },
+      "summary": {
+        "pl": "Ankieta po kontakcie z bankiem z osobnymi ścieżkami dla oddziału i infolinii: temat sprawy, czas oczekiwania, wizyta umówiona, menu głosowe i weryfikacja, przełączenia, kompetencje i dyskrecja, rozwiązanie przy pierwszym kontakcie (FCR), CSAT, wysiłek klienta (CES) i preferowany kanał.",
+        "en": "A post-contact survey with separate paths for the branch and the helpline: topic, waiting time, appointments, the phone menu and verification, transfers, expertise and discretion, first-contact resolution (FCR), CSAT, customer effort (CES) and the preferred channel."
+      },
+      "preview": false
+    },
+    {
+      "id": "zgloszenie-szkody",
+      "file": "zgloszenie-szkody.lss",
+      "bytes": 115504,
+      "sha256": "fc1d3ccc1db6cb3cc0da57455957a71987595877961ec1eafa2b705ae9f56470",
+      "category": "insurance",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 8,
+      "groups": 7,
+      "questions": 36,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Zgłoszenie szkody — komunikacyjnej lub majątkowej, ze zdjęciami",
+        "en": "Insurance claim form — motor or property, with photos"
+      },
+      "summary": {
+        "pl": "Formularz zgłoszenia szkody na telefon: rodzaj szkody (komunikacyjna lub majątkowa), data i miejsce zdarzenia, sprawca, policja i świadkowie w pytaniach warunkowych, zdjęcia prosto z aparatu telefonu (JPG, PNG, HEIC, PDF) z tytułem i opisem, dane kontaktowe, oświadczenie i klauzula RODO.",
+        "en": "A mobile-friendly claim form: claim type (motor or property), date and place of the incident, the party at fault, police and witnesses as conditional questions, photos straight from the phone camera (JPG, PNG, HEIC, PDF) with a title and description, contact details, a declaration and a GDPR notice."
+      },
+      "preview": false
+    },
+    {
+      "id": "ocena-likwidacji-szkody",
+      "file": "ocena-likwidacji-szkody.lss",
+      "bytes": 86499,
+      "sha256": "a25f901837bf2dea49caca03d560b5ed59a00b30f48716204be4e6ca45ace90b",
+      "category": "insurance",
+      "modes": [
+        "cawi"
+      ],
+      "theme": "lc_professional",
+      "minutes": 4,
+      "groups": 4,
+      "questions": 16,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "tokenAttributes": 0,
+      "title": {
+        "pl": "Ocena likwidacji szkody",
+        "en": "Claims handling feedback"
+      },
+      "summary": {
+        "pl": "Ankieta po zakończeniu likwidacji szkody: rodzaj szkody i kanał zgłoszenia, forma oględzin, ocena kolejnych etapów, czas likwidacji, zrozumiałość decyzji i wyliczenia, czas wypłaty, odwołanie, wysiłek klienta (CES), CSAT, NPS i zamiar przedłużenia polisy.",
+        "en": "A survey after a claim has been settled: claim type and reporting channel, inspection method, a rating of each stage, handling time, clarity of the decision and calculation, payment time, appeals, customer effort (CES), CSAT, NPS and intent to renew the policy."
+      },
+      "preview": false
     }
   ]
 }

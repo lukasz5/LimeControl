@@ -2,14 +2,25 @@
 // oraz płatne usługi platformy (konto, zarządzany Amazon SES, telefonia VoIP).
 //   site/wtyczki.html (PL), site/en/plugins.html (EN) i site/de/plugins.html (DE)
 import {
-  APP_URL, CONTACT_EMAIL, PLUGINS_URL, ROUTES, STREFAANKIET_PRICING_URL, STREFAANKIET_URL,
+  APP_URL, CONTACT_EMAIL, ROUTES, STREFAANKIET_PRICING_URL, STREFAANKIET_URL,
   esc, homeUrl, layout, outputPath,
 } from '../chrome.mjs';
 import { downloadPanel, jsonQuestionsRelease } from './json-questions.mjs';
 import { suitePanel, surveySuiteRelease } from './survey-suite.mjs';
+import { cati, catiDownloads } from './cati.mjs';
+import { assertStrefaSuiteFiles, strefaAssetUrl, strefaGuideUrl, strefaPanel, strefaSuiteRelease, strefaSumsUrl } from './strefa-suite.mjs';
 
 /** Stan pakietu wtyczek opisany na stronie — zaktualizuj przy nowym wydaniu StrefaAnkiet dla LimeSurvey. */
-const SUITE = { version: '0.9', testedOn: '6.15 i 7.10', testedOnEn: '6.15 and 7.10', testedOnDe: '6.15 und 7.10', php: '8.1' };
+assertStrefaSuiteFiles();
+const SUITE = {
+  version: strefaSuiteRelease.version,
+  testedOn: strefaSuiteRelease.qualifiedOn.join(' i '),
+  testedOnEn: strefaSuiteRelease.qualifiedOn.join(' and '),
+  testedOnDe: strefaSuiteRelease.qualifiedOn.join(' und '),
+  php: strefaSuiteRelease.php,
+};
+/** Kotwica zbiorczego panelu pobierania pakietu StrefaAnkiet (ta sama we wszystkich językach). */
+const SUITE_DOWNLOAD_ID = 'pobierz-strefaankiet';
 
 /**
  * Dwie grupy na stronie:
@@ -19,6 +30,7 @@ const SUITE = { version: '0.9', testedOn: '6.15 i 7.10', testedOnEn: '6.15 and 7
  * i stopka (`where` — gdzie działa / z jaką usługą łączy).
  */
 const PLUGINS = [
+  cati,
   {
     id: 'LimeControlElectionPolls',
     group: 'open',
@@ -34,6 +46,7 @@ const PLUGINS = [
   },
   {
     id: 'StrefaSurveyExchange',
+    strefa: { key: 'exchange' },
     group: 'open',
     kind: 'plugin',
     title: { pl: 'Wymiana kwestionariuszy', en: 'Questionnaire exchange', de: 'Fragebogenaustausch' },
@@ -51,6 +64,7 @@ const PLUGINS = [
   },
   {
     id: 'StrefaResponseExport',
+    strefa: { key: 'responses' },
     group: 'open',
     kind: 'plugin',
     title: { pl: 'Eksport odpowiedzi', en: 'Response export', de: 'Antwortexport' },
@@ -68,6 +82,7 @@ const PLUGINS = [
   },
   {
     id: 'StrefaConverters',
+    strefa: { key: 'converters', tool: true },
     group: 'open',
     kind: 'cli',
     title: { pl: 'Konwertery LSS, JSON i CSV', en: 'LSS, JSON and CSV converters', de: 'Konverter für LSS, JSON und CSV' },
@@ -224,6 +239,7 @@ const PLUGINS = [
   },
   {
     id: 'StrefaWorkspace',
+    strefa: { key: 'workspace', account: true },
     group: 'strefa',
     kind: 'plugin',
     title: { pl: 'Menu badania', en: 'Study menu', de: 'Studienmenü' },
@@ -241,6 +257,7 @@ const PLUGINS = [
   },
   {
     id: 'StrefaInvitationRelay',
+    strefa: { key: 'relay', account: true },
     group: 'strefa',
     kind: 'plugin',
     title: { pl: 'Wysyłki przez Amazon SES', en: 'Mailing through Amazon SES', de: 'Versand über Amazon SES' },
@@ -258,6 +275,7 @@ const PLUGINS = [
   },
   {
     id: 'StrefaResearch',
+    strefa: { key: 'research', account: true },
     group: 'strefa',
     kind: 'plugin',
     title: { pl: 'Realizacja CATI i CAPI, analizy', en: 'CATI and CAPI fieldwork, analysis', de: 'CATI- und CAPI-Feldarbeit, Analyse' },
@@ -287,7 +305,6 @@ const S = {
     h1: 'Wtyczki dla LimeSurvey. <span class="lime">Darmowe, z otwartym kodem</span>.',
     lead: 'Dwie grupy do wyboru. <strong>Otwarte wtyczki</strong> działają w Twoim LimeSurvey bez konta i bez rejestracji. <strong>Wtyczki StrefaAnkiet</strong> łączą ankietę z usługami platformy: zarządzaną wysyłką przez Amazon SES, telefonią VoIP do wywiadów CATI, pracą ankieterów w terenie i analizą wyników. Kod obu grup jest bezpłatny — płacisz tylko za konto i usługi StrefaAnkiet, z których korzystasz.',
     ctaDownload: 'Pobierz wtyczki',
-    ctaAsk: 'Poproś o wtyczki',
     ctaPricing: 'Cennik StrefaAnkiet',
     meta: ['Wtyczki: 0 zł, otwarty kod', `Sprawdzone na LimeSurvey ${SUITE.testedOn}`, `PHP ${SUITE.php}+`, 'Dane zostają w Twoim LimeSurvey'],
     ids: { model: 'darmowe-i-platne', modes: 'tryby', plugins: 'wtyczki', strefa: 'strefaankiet', compare: 'porownanie', connect: 'limecontrol', start: 'start' },
@@ -298,7 +315,7 @@ const S = {
     freeH: 'Wtyczki i narzędzia',
     freeP: 'Instalujesz je w swoim LimeSurvey i używasz bez ograniczeń czasowych.',
     freeList: [
-      'Sześć wtyczek i narzędzi StrefaAnkiet oraz cztery wtyczki LimeControl dla LimeSurvey — z kodem źródłowym',
+      'Sześć wtyczek i narzędzi StrefaAnkiet oraz pięć wtyczek LimeControl dla LimeSurvey z kodem źródłowym',
       'Wymiana kwestionariuszy, eksport odpowiedzi i konwertery działają bez konta',
       `Aplikacja LimeControl (iOS, Android, web), <a href="${ROUTES.themes.pl}">motywy</a> i <a href="${ROUTES.templates.pl}">szablony ankiet</a>`,
       `Zestawy wdrożeniowe Docker dla LimeSurvey i LimeControl`,
@@ -319,7 +336,7 @@ const S = {
     modesP: 'Kwestionariusz i odpowiedzi pozostają w LimeSurvey. Zmienia się tylko to, kto i jak prowadzi wywiad.',
     modes: [
       ['CAWI', 'Ankieta internetowa', 'Respondent wypełnia ankietę sam, z linku lub zaproszenia e-mail. To natywny tryb LimeSurvey — w LimeControl aktywujesz ankietę, wysyłasz zaproszenia i śledzisz wyniki.', 'Darmowe w LimeControl'],
-      ['CATI', 'Wywiad telefoniczny', 'Ankieter dzwoni i zapisuje odpowiedzi. Platforma dodaje próbę, kolejkę spraw, przydziały, oddzwonienia, telefon w przeglądarce i nagrania rozmów.', 'Darmowa wtyczka + telefonia StrefaAnkiet'],
+      ['CATI', 'Wywiad telefoniczny', 'Ankieter pobiera sprawę, dzwoni i zapisuje odpowiedzi. LimeControl CATI obsługuje konto telefoniczne organizacji. Usługi telefonii zarządzanej oferuje StrefaAnkiet.', 'Własna telefonia lub usługa StrefaAnkiet'],
       ['CAPI', 'Wywiad bezpośredni', 'Ankieter prowadzi wywiad na tablecie lub telefonie. Platforma dodaje przydziały z celami i terminami, potwierdzanie wywiadów oraz aplikację ankietera do pracy bez sieci.', 'Darmowa wtyczka + konto StrefaAnkiet'],
       ['Mixed-mode', 'Łączenie trybów', 'Jedno badanie realizowane kilkoma kanałami, ze wspólnymi kwotami, jednym zbiorem danych i analizą w R.', 'Konto StrefaAnkiet'],
     ],
@@ -333,8 +350,8 @@ const S = {
     kind: { plugin: 'Wtyczka LimeSurvey', cli: 'Narzędzie wiersza poleceń' },
     whereLabel: { open: 'Działa w', strefa: 'Łączy z' },
     sharedNote: 'Wtyczki z pakietu nie dodają własnych tabel do bazy LimeSurvey.',
-    releaseReady: (url) => `<strong>Pakiet StrefaAnkiet.</strong> Aktualne wydanie pakietu (${SUITE.version}) wraz z instrukcją instalacji jest dostępne w <a href="${url}" target="_blank" rel="noopener">publicznym repozytorium wtyczek</a>. Sprawdzone na LimeSurvey ${SUITE.testedOn}.`,
-    releasePending: (mailto) => `<strong>Pakiet StrefaAnkiet.</strong> Pakiet jest w wersji kandydującej ${SUITE.version} (pilotaż), sprawdzony na LimeSurvey ${SUITE.testedOn}. Publiczne repozytorium z paczkami instalacyjnymi jest w przygotowaniu — do tego czasu <a href="${mailto}">napisz do nas</a>, a prześlemy wtyczki bezpłatnie razem z instrukcją.`,
+    releaseReady: () => `<strong>Pakiet StrefaAnkiet ${SUITE.version}.</strong> Stabilne wydanie sześciu wtyczek i narzędzi na licencji GPL-2.0 lub nowszej, sprawdzone na LimeSurvey CE ${SUITE.testedOn} (PHP ${SUITE.php}+). Pobierz pojedyncze wtyczki z kart powyżej albo wybierz z listy:`,
+    suiteFiles: { guide: 'Instrukcja instalacji i konfiguracji', sums: 'Sumy kontrolne SHA256SUMS' },
     compareEyebrow: 'Co jest darmowe, a co płatne',
     compareH: 'Od darmowych narzędzi do usług platformy',
     compareP: 'Zacznij od tego, co darmowe. Konto StrefaAnkiet dołączasz, gdy badanie potrzebuje infrastruktury i zespołu.',
@@ -342,10 +359,10 @@ const S = {
     compare: [
       ['Zarządzanie ankietami z telefonu', 'Aplikacja na iOS, Androida i web: aktywacja, harmonogram, uczestnicy, eksport', '—'],
       ['Wygląd ankiety', 'Szesnaście motywów WCAG 2.2 AA (w tym CATI, CAPI i ciemny) i wtyczka z logotypami w nagłówku i stopce', '—'],
-      ['Gotowe kwestionariusze', 'Dwanaście szablonów PL/EN, w tym szkielety CATI i CAPI', 'Biblioteka szablonów badań i raportów'],
+      ['Gotowe kwestionariusze', '25 szablonów PL/EN, w tym szkielety CATI i CAPI oraz szablony branżowe', 'Biblioteka szablonów badań i raportów'],
       ['Połączenie LimeSurvey z platformą', 'Wtyczki: instalacja, aktualizacje i kod źródłowy', 'Konto organizacji z rolami zespołu'],
       ['Wysyłka zaproszeń', 'Poczta LimeSurvey, harmonogram zaproszeń i przypomnień w LimeControl', 'Zarządzany Amazon SES: nadawca we własnej domenie, potwierdzenia doręczeń, odbicia i skargi'],
-      ['Wywiady telefoniczne', 'Motyw CATI ze skrótami klawiszowymi, szkielet wywiadu z wynikiem kontaktu', 'Kolejka spraw, przydziały, oddzwonienia, telefon VoIP w przeglądarce, serwer VoIP, nagrania'],
+      ['Wywiady telefoniczne', 'Motyw CATI, kwestionariusz i panel LimeControl CATI z kolejką oraz oddzwonieniami przez własną telefonię', 'Kolejka spraw, przydziały, oddzwonienia, telefon VoIP w przeglądarce, serwer VoIP, nagrania'],
       ['Wywiady terenowe', 'Motyw CAPI i pętla wywiadów na tablecie (online)', 'Przydziały i cele ankieterów, potwierdzanie wywiadów, aplikacja do pracy bez sieci'],
       ['Kwoty i kontrola jakości', 'Natywne kwoty LimeSurvey', 'Kwoty łączone między trybami, kontrola jakości wywiadów'],
       ['Analiza wyników', 'Podsumowania i wykresy, eksport CSV / Excel / JSON, konwertery', 'Wersjonowane zbiory, analizy w R, raporty PDF i DOCX'],
@@ -383,7 +400,6 @@ const S = {
     h1: 'Plugins for LimeSurvey. <span class="lime">Free and open source</span>.',
     lead: 'Two groups to choose from. <strong>Open plugins</strong> run in your LimeSurvey with no account and no sign-up. <strong>StrefaAnkiet plugins</strong> connect the survey to the platform’s services: managed mailing through Amazon SES, VoIP telephony for CATI interviews, interviewers in the field and analysis of the results. The code of both groups is free — you pay only for the StrefaAnkiet account and the services you use.',
     ctaDownload: 'Download the plugins',
-    ctaAsk: 'Request the plugins',
     ctaPricing: 'StrefaAnkiet pricing',
     meta: ['Plugins: free, open source', `Tested on LimeSurvey ${SUITE.testedOnEn}`, `PHP ${SUITE.php}+`, 'Data stays in your LimeSurvey'],
     ids: { model: 'free-and-paid', modes: 'modes', plugins: 'plugins', strefa: 'strefaankiet', compare: 'compare', connect: 'limecontrol', start: 'start' },
@@ -394,7 +410,7 @@ const S = {
     freeH: 'Plugins and tools',
     freeP: 'You install them in your LimeSurvey and use them with no time limit.',
     freeList: [
-      'Six StrefaAnkiet plugins and tools plus four LimeControl plugins for LimeSurvey — with source code',
+      'Six StrefaAnkiet plugins and tools plus five LimeControl plugins for LimeSurvey with source code',
       'Questionnaire exchange, response export and the converters work without an account',
       `The LimeControl app (iOS, Android, web), <a href="${ROUTES.themes.en}">themes</a> and <a href="${ROUTES.templates.en}">survey templates</a>`,
       'Docker deployment kits for LimeSurvey and LimeControl',
@@ -415,7 +431,7 @@ const S = {
     modesP: 'The questionnaire and the responses stay in LimeSurvey. Only who conducts the interview, and how, changes.',
     modes: [
       ['CAWI', 'Web survey', 'Respondents complete the survey themselves, from a link or an email invitation. This is the native LimeSurvey mode — in LimeControl you activate the survey, send invitations and follow the results.', 'Free in LimeControl'],
-      ['CATI', 'Telephone interview', 'An interviewer calls and records the answers. The platform adds a sample, a case queue, assignments, callbacks, an in-browser phone and call recordings.', 'Free plugin + StrefaAnkiet telephony'],
+      ['CATI', 'Telephone interview', 'Interviewers claim cases, make calls and enter answers. LimeControl CATI uses your organisation’s phone account. StrefaAnkiet offers managed telephony.', 'Your own phone service or StrefaAnkiet telephony'],
       ['CAPI', 'Face-to-face interview', 'An interviewer conducts the interview on a tablet or phone. The platform adds assignments with targets and deadlines, interview confirmation and an interviewer app that works offline.', 'Free plugin + StrefaAnkiet account'],
       ['Mixed-mode', 'Combining modes', 'One study run through several channels, with shared quotas, one dataset and analysis in R.', 'StrefaAnkiet account'],
     ],
@@ -429,8 +445,8 @@ const S = {
     kind: { plugin: 'LimeSurvey plugin', cli: 'Command-line tool' },
     whereLabel: { open: 'Runs in', strefa: 'Connects to' },
     sharedNote: 'The suite’s plugins do not add their own tables to the LimeSurvey database.',
-    releaseReady: (url) => `<strong>StrefaAnkiet suite.</strong> The current release of the suite (${SUITE.version}) and the installation guide are available in the <a href="${url}" target="_blank" rel="noopener">public plugin repository</a>. Tested on LimeSurvey ${SUITE.testedOnEn}.`,
-    releasePending: (mailto) => `<strong>StrefaAnkiet suite.</strong> The suite is at release-candidate stage ${SUITE.version} (pilot), tested on LimeSurvey ${SUITE.testedOnEn}. A public repository with the installation packages is being prepared — until then <a href="${mailto}">write to us</a> and we will send you the plugins free of charge together with the guide.`,
+    releaseReady: () => `<strong>StrefaAnkiet suite ${SUITE.version}.</strong> A stable release of six plugins and tools under the GPL-2.0-or-later licence, tested on LimeSurvey CE ${SUITE.testedOnEn} (PHP ${SUITE.php}+). Download individual plugins from the cards above or pick from the list:`,
+    suiteFiles: { guide: 'Installation and configuration guide', sums: 'SHA256SUMS checksums' },
     compareEyebrow: 'What is free and what is paid',
     compareH: 'From free tools to platform services',
     compareP: 'Start with what is free. Add a StrefaAnkiet account when a study needs infrastructure and a team.',
@@ -438,10 +454,10 @@ const S = {
     compare: [
       ['Managing surveys from a phone', 'The iOS, Android and web app: activation, scheduling, participants, export', '—'],
       ['Survey look', 'Sixteen WCAG 2.2 AA themes (including CATI, CAPI and a dark one) and a plugin for header and footer logos', '—'],
-      ['Ready-made questionnaires', 'Twelve EN/PL templates, including CATI and CAPI skeletons', 'A library of study and report templates'],
+      ['Ready-made questionnaires', '25 EN/PL templates, including CATI and CAPI skeletons and industry templates', 'A library of study and report templates'],
       ['Connecting LimeSurvey to the platform', 'The plugins: installation, updates and source code', 'An organisation account with team roles'],
       ['Sending invitations', 'LimeSurvey mail, scheduled invitations and reminders in LimeControl', 'Managed Amazon SES: a sender on your own domain, delivery confirmations, bounces and complaints'],
-      ['Telephone interviews', 'The CATI theme with keyboard shortcuts, an interview skeleton with call outcome', 'Case queue, assignments, callbacks, in-browser VoIP phone, VoIP server, recordings'],
+      ['Telephone interviews', 'CATI theme, questionnaire and LimeControl CATI panel with a queue and callbacks using your own phone account', 'Case queue, assignments, callbacks, in-browser VoIP phone, VoIP server, recordings'],
       ['Field interviews', 'The CAPI theme and the interview loop on a tablet (online)', 'Interviewer assignments and targets, interview confirmation, an offline app'],
       ['Quotas and quality control', 'Native LimeSurvey quotas', 'Quotas shared across modes, interview quality control'],
       ['Analysing results', 'Summaries and charts, CSV / Excel / JSON export, converters', 'Versioned datasets, analyses in R, PDF and DOCX reports'],
@@ -479,7 +495,6 @@ const S = {
     h1: 'Plugins für LimeSurvey. <span class="lime">Kostenlos und Open Source</span>.',
     lead: 'Zwei Gruppen zur Auswahl. <strong>Offene Plugins</strong> laufen in Ihrem LimeSurvey ohne Konto und ohne Registrierung. <strong>StrefaAnkiet-Plugins</strong> verbinden die Umfrage mit den Diensten der Plattform: verwalteter Versand über Amazon SES, VoIP-Telefonie für CATI-Interviews, Interviewer im Feld und die Analyse der Ergebnisse. Der Code beider Gruppen ist kostenlos — bezahlt werden nur das StrefaAnkiet-Konto und die Dienste, die Sie nutzen.',
     ctaDownload: 'Plugins herunterladen',
-    ctaAsk: 'Plugins anfordern',
     ctaPricing: 'Preise von StrefaAnkiet',
     meta: ['Plugins: kostenlos, Open Source', `Getestet mit LimeSurvey ${SUITE.testedOnDe}`, `PHP ${SUITE.php}+`, 'Daten bleiben in Ihrem LimeSurvey'],
     ids: { model: 'kostenlos-und-kostenpflichtig', modes: 'modi', plugins: 'plugins', strefa: 'strefaankiet', compare: 'vergleich', connect: 'limecontrol', start: 'start' },
@@ -490,7 +505,7 @@ const S = {
     freeH: 'Plugins und Werkzeuge',
     freeP: 'Sie installieren sie in Ihrem LimeSurvey und nutzen sie ohne zeitliche Begrenzung.',
     freeList: [
-      'Sechs StrefaAnkiet-Plugins und -Werkzeuge sowie vier LimeControl-Plugins für LimeSurvey — mit Quellcode',
+      'Sechs StrefaAnkiet-Plugins und -Werkzeuge sowie fünf LimeControl-Plugins für LimeSurvey mit Quellcode',
       'Fragebogenaustausch, Antwortexport und Konverter funktionieren ohne Konto',
       `Die App LimeControl (iOS, Android, Web), <a href="${ROUTES.themes.de}">Designs</a> und <a href="${ROUTES.templates.de}">Umfragevorlagen</a>`,
       'Docker-Deployment-Kits für LimeSurvey und LimeControl',
@@ -511,7 +526,7 @@ const S = {
     modesP: 'Fragebogen und Antworten bleiben in LimeSurvey. Es ändert sich nur, wer das Interview führt und wie.',
     modes: [
       ['CAWI', 'Online-Umfrage', 'Befragte füllen die Umfrage selbst aus, über einen Link oder eine E-Mail-Einladung. Das ist der native Modus von LimeSurvey — in LimeControl aktivieren Sie die Umfrage, versenden Einladungen und verfolgen die Ergebnisse.', 'Kostenlos in LimeControl'],
-      ['CATI', 'Telefoninterview', 'Ein Interviewer ruft an und erfasst die Antworten. Die Plattform ergänzt Stichprobe, Fallwarteschlange, Zuteilungen, Rückrufe, ein Telefon im Browser und Gesprächsaufzeichnungen.', 'Kostenloses Plugin + Telefonie von StrefaAnkiet'],
+      ['CATI', 'Telefoninterview', 'Interviewer übernehmen Fälle, rufen an und erfassen Antworten. LimeControl CATI nutzt das Telefoniekonto der Organisation. StrefaAnkiet bietet verwaltete Telefonie an.', 'Eigene Telefonie oder Dienst von StrefaAnkiet'],
       ['CAPI', 'Persönliches Interview', 'Ein Interviewer führt das Interview auf Tablet oder Smartphone. Die Plattform ergänzt Zuteilungen mit Zielen und Fristen, die Bestätigung von Interviews und eine Interviewer-App, die offline funktioniert.', 'Kostenloses Plugin + StrefaAnkiet-Konto'],
       ['Mixed-Mode', 'Modi kombinieren', 'Eine Studie über mehrere Kanäle, mit gemeinsamen Quoten, einem Datensatz und Analyse in R.', 'StrefaAnkiet-Konto'],
     ],
@@ -525,8 +540,8 @@ const S = {
     kind: { plugin: 'LimeSurvey-Plugin', cli: 'Kommandozeilen-Werkzeug' },
     whereLabel: { open: 'Läuft in', strefa: 'Verbindet mit' },
     sharedNote: 'Die Plugins des Pakets legen keine eigenen Tabellen in der LimeSurvey-Datenbank an.',
-    releaseReady: (url) => `<strong>StrefaAnkiet-Paket.</strong> Die aktuelle Version des Pakets (${SUITE.version}) samt Installationsanleitung finden Sie im <a href="${url}" target="_blank" rel="noopener">öffentlichen Plugin-Repository</a>. Getestet mit LimeSurvey ${SUITE.testedOnDe}.`,
-    releasePending: (mailto) => `<strong>StrefaAnkiet-Paket.</strong> Das Paket liegt als Release Candidate ${SUITE.version} vor (Pilotphase), getestet mit LimeSurvey ${SUITE.testedOnDe}. Ein öffentliches Repository mit den Installationspaketen ist in Vorbereitung — bis dahin <a href="${mailto}">schreiben Sie uns</a>, und wir senden Ihnen die Plugins kostenlos samt Anleitung.`,
+    releaseReady: () => `<strong>StrefaAnkiet-Paket ${SUITE.version}.</strong> Eine stabile Version von sechs Plugins und Werkzeugen unter der Lizenz GPL-2.0 oder neuer, getestet mit LimeSurvey CE ${SUITE.testedOnDe} (PHP ${SUITE.php}+). Laden Sie einzelne Plugins über die Karten oben herunter oder wählen Sie aus der Liste:`,
+    suiteFiles: { guide: 'Installations- und Konfigurationsanleitung (EN)', sums: 'Prüfsummen SHA256SUMS' },
     compareEyebrow: 'Was kostenlos ist und was nicht',
     compareH: 'Von kostenlosen Werkzeugen zu Plattformdiensten',
     compareP: 'Beginnen Sie mit dem, was kostenlos ist. Ein StrefaAnkiet-Konto kommt dazu, wenn eine Studie Infrastruktur und ein Team braucht.',
@@ -534,10 +549,10 @@ const S = {
     compare: [
       ['Umfragen vom Smartphone verwalten', 'Die App für iOS, Android und Web: Aktivierung, Zeitplan, Teilnehmer, Export', '—'],
       ['Aussehen der Umfrage', 'Sechzehn Designs nach WCAG 2.2 AA (darunter CATI, CAPI und ein dunkles) und ein Plugin für Logos in Kopf- und Fußzeile', '—'],
-      ['Fertige Fragebögen', 'Zwölf Vorlagen (EN/PL), darunter Gerüste für CATI und CAPI', 'Eine Bibliothek mit Studien- und Berichtsvorlagen'],
+      ['Fertige Fragebögen', '25 Vorlagen (EN/PL), darunter Gerüste für CATI und CAPI sowie Branchenvorlagen', 'Eine Bibliothek mit Studien- und Berichtsvorlagen'],
       ['LimeSurvey mit der Plattform verbinden', 'Die Plugins: Installation, Updates und Quellcode', 'Ein Organisationskonto mit Teamrollen'],
       ['Einladungen versenden', 'LimeSurvey-Mail, geplante Einladungen und Erinnerungen in LimeControl', 'Verwaltetes Amazon SES: Absender in der eigenen Domain, Zustellbestätigungen, Bounces und Beschwerden'],
-      ['Telefoninterviews', 'Das CATI-Design mit Tastenkürzeln, ein Interviewgerüst mit Kontaktergebnis', 'Fallwarteschlange, Zuteilungen, Rückrufe, VoIP-Telefon im Browser, VoIP-Server, Aufzeichnungen'],
+      ['Telefoninterviews', 'CATI-Design, Fragebogen und LimeControl-CATI-Panel mit Warteschlange und Rückrufen über die eigene Telefonie', 'Fallwarteschlange, Zuteilungen, Rückrufe, VoIP-Telefon im Browser, VoIP-Server, Aufzeichnungen'],
       ['Feldinterviews', 'Das CAPI-Design und die Interview-Schleife auf dem Tablet (online)', 'Zuteilungen und Ziele für Interviewer, Bestätigung von Interviews, eine Offline-App'],
       ['Quoten und Qualitätskontrolle', 'Native LimeSurvey-Quoten', 'Modusübergreifende Quoten, Qualitätskontrolle der Interviews'],
       ['Ergebnisse analysieren', 'Übersichten und Diagramme, Export als CSV / Excel / JSON, Konverter', 'Versionierte Datensätze, Analysen in R, Berichte als PDF und DOCX'],
@@ -577,10 +592,15 @@ const campaignsTile = {
 export function renderPluginsPage(lang) {
   const s = S[lang];
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(s.mailSubject)}`;
-  const primaryCta = PLUGINS_URL
-    ? `<a class="btn btn-primary" href="${PLUGINS_URL}" target="_blank" rel="noopener">${s.ctaDownload}</a>`
-    : `<a class="btn btn-primary" href="${mailto}">${s.ctaAsk}</a>`;
-  const panel = (p) => (p.release ? downloadPanel(p.release, lang) : p.suite ? suitePanel(p.suite, lang) : '');
+  const primaryCta = `<a class="btn btn-primary" href="#${SUITE_DOWNLOAD_ID}">${s.ctaDownload}</a>`;
+  const suiteList = PLUGINS.filter((p) => p.strefa).map((p) => `<li><a href="${strefaAssetUrl(p.strefa.key)}" download>${esc(p.title[lang])} — <code>${esc(strefaSuiteRelease.assets[p.strefa.key].file)}</code></a></li>`)
+    .concat([`<li><a href="${strefaGuideUrl(lang)}">${s.suiteFiles.guide}</a></li>`, `<li><a href="${strefaSumsUrl()}">${s.suiteFiles.sums}</a></li>`]).join('');
+  const panel = (p) => {
+    if (p === cati) return catiDownloads(lang);
+    if (p.strefa) return strefaPanel(p.strefa.key, lang, p.strefa);
+    if (p.release) return downloadPanel(p.release, lang);
+    return p.suite ? suitePanel(p.suite, lang) : '';
+  };
   const card = (p) => {
     if (p.page) return `<a class="card pcard is-open pcard-product" id="${p.id}" href="${ROUTES[p.page][lang]}" aria-labelledby="${p.id}-title">
             <span class="status is-free">${s.kind[p.kind]}</span>
@@ -643,8 +663,10 @@ export function renderPluginsPage(lang) {
 
     ${pluginGroup('open', s.ids.plugins, s.openEyebrow, s.openH, s.openP, '')}
 
-    ${pluginGroup('strefa', s.ids.strefa, s.strefaEyebrow, s.strefaH, s.strefaP, 'section-soft', `<div class="callout" style="margin-top:32px">
-          <p>${PLUGINS_URL ? s.releaseReady(PLUGINS_URL) : s.releasePending(mailto)} ${s.sharedNote}</p>
+    ${pluginGroup('strefa', s.ids.strefa, s.strefaEyebrow, s.strefaH, s.strefaP, 'section-soft', `<div class="callout" id="${SUITE_DOWNLOAD_ID}" style="margin-top:32px">
+          <p>${s.releaseReady()}</p>
+          <ul>${suiteList}</ul>
+          <p>${s.sharedNote}</p>
         </div>`)}
 
     <section id="${s.ids.model}" aria-labelledby="model-h">

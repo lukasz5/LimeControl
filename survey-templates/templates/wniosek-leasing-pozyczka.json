@@ -1,0 +1,193 @@
+{
+  "id": "wniosek-leasing-pozyczka",
+  "order": 190,
+  "category": "finance",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 4,
+  "languages": ["pl", "en"],
+  "title": ["Ocena wniosku o leasing lub pożyczkę", "Leasing or loan application feedback"],
+  "summary": ["Ankieta po rozpatrzeniu wniosku: produkt (leasing, pożyczka, raty), klient i kanał złożenia wniosku, ocena etapów (formularz, dokumenty, weryfikacja, umowa), czas decyzji, przejrzystość kosztów (RRSO, opłaty), powody rezygnacji, obsługa doradcy, wysiłek klienta (CES) i NPS.", "A survey after an application decision: the product (leasing, loan, instalments), customer type and channel, a rating of each step (form, documents, verification, contract), decision time, cost transparency (APR, fees), reasons for dropping out, the adviser's service, customer effort (CES) and NPS."],
+  "description": ["Ankieta o Twoim wniosku o finansowanie. Zajmie około 4 minut.", "A survey about your financing application. It takes about 4 minutes."],
+  "welcome": ["Chcemy, aby wniosek o finansowanie był szybki i zrozumiały. Powiedz nam, jak było w Twoim przypadku — niezależnie od decyzji.", "We want applying for financing to be quick and clear. Tell us how it was for you — whatever the decision."],
+  "end": ["Dziękujemy za poświęcony czas i szczere odpowiedzi.", "Thank you for your time and honest answers."],
+  "groups": [
+    {
+      "title": ["Wniosek", "Your application"],
+      "questions": [
+        {
+          "code": "PRODUCT",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Czego dotyczył Twój wniosek?", "What was your application for?"],
+          "options": [
+            { "code": "1", "text": ["Leasing samochodu", "Car leasing"] },
+            { "code": "2", "text": ["Leasing maszyn lub sprzętu", "Machinery or equipment leasing"] },
+            { "code": "3", "text": ["Pożyczka gotówkowa", "A personal loan"] },
+            { "code": "4", "text": ["Pożyczka lub kredyt dla firmy", "A business loan"] },
+            { "code": "5", "text": ["Zakupy na raty", "Buying in instalments"] }
+          ]
+        },
+        {
+          "code": "CUSTTYPE",
+          "type": "radio",
+          "text": ["Wniosek składałeś(-aś) jako:", "You applied as:"],
+          "options": [
+            { "code": "1", "text": ["Osoba prywatna", "A private individual"] },
+            { "code": "2", "text": ["Jednoosobowa działalność gospodarcza", "A sole trader"] },
+            { "code": "3", "text": ["Spółka lub inna organizacja", "A company or other organisation"] }
+          ]
+        },
+        {
+          "code": "CHANNEL",
+          "type": "radio",
+          "text": ["Jak złożyłeś(-aś) wniosek?", "How did you apply?"],
+          "options": [
+            { "code": "1", "text": ["Online, samodzielnie", "Online, on my own"] },
+            { "code": "2", "text": ["Online, z pomocą doradcy", "Online, with an adviser's help"] },
+            { "code": "3", "text": ["W placówce lub u partnera (np. dealer, sklep)", "At a branch or a partner (e.g. a dealer, a shop)"] },
+            { "code": "4", "text": ["Przez pośrednika lub brokera", "Through an intermediary or broker"] },
+            { "code": "5", "text": ["Telefonicznie", "By phone"] }
+          ]
+        },
+        {
+          "code": "STEPS",
+          "type": "array",
+          "text": ["Jak oceniasz poszczególne etapy?", "How do you rate each step?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Formularz wniosku", "The application form"] },
+            { "code": "Q02", "text": ["Lista wymaganych dokumentów", "The list of required documents"] },
+            { "code": "Q03", "text": ["Przesyłanie dokumentów", "Sending the documents"] },
+            { "code": "Q04", "text": ["Weryfikacja tożsamości", "Identity verification"] },
+            { "code": "Q05", "text": ["Informacje o statusie wniosku", "Application status updates"] },
+            { "code": "Q06", "text": ["Podpisanie umowy", "Signing the contract"] }
+          ],
+          "options": "@quality5na"
+        }
+      ]
+    },
+    {
+      "title": ["Decyzja i warunki", "Decision and terms"],
+      "questions": [
+        {
+          "code": "OUTCOME",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jaka była decyzja?", "What was the decision?"],
+          "options": [
+            { "code": "1", "text": ["Pozytywna — umowa podpisana", "Approved — contract signed"] },
+            { "code": "2", "text": ["Pozytywna, ale nie podpisałem(-am) umowy", "Approved, but I did not sign the contract"] },
+            { "code": "3", "text": ["Negatywna", "Declined"] },
+            { "code": "4", "text": ["Wniosek jest nadal rozpatrywany", "The application is still being processed"] },
+            { "code": "5", "text": ["Wycofałem(-am) wniosek", "I withdrew the application"] }
+          ]
+        },
+        {
+          "code": "DECTIME",
+          "type": "radio",
+          "relevance": "OUTCOME.NAOK <= 3",
+          "text": ["Ile czasu minęło od złożenia kompletnego wniosku do decyzji?", "How long did it take from a complete application to the decision?"],
+          "options": [
+            { "code": "1", "text": ["Do 1 godziny", "Up to 1 hour"] },
+            { "code": "2", "text": ["Tego samego dnia", "The same day"] },
+            { "code": "3", "text": ["1–2 dni robocze", "1–2 business days"] },
+            { "code": "4", "text": ["3–5 dni roboczych", "3–5 business days"] },
+            { "code": "5", "text": ["Ponad tydzień", "More than a week"] }
+          ]
+        },
+        {
+          "code": "TERMS",
+          "type": "array",
+          "relevance": "OUTCOME.NAOK == 1 or OUTCOME.NAOK == 2",
+          "text": ["Na ile zgadzasz się z poniższymi stwierdzeniami?", "How much do you agree with the following statements?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Całkowity koszt (np. RRSO, suma rat leasingowych) został jasno przedstawiony.", "The total cost (e.g. the APR or the total of lease payments) was presented clearly."] },
+            { "code": "Q02", "text": ["Wszystkie opłaty i prowizje znałem(-am) przed podpisaniem umowy.", "I knew all the fees and commissions before signing the contract."] },
+            { "code": "Q03", "text": ["Warunki umowy były zgodne z wcześniejszą ofertą.", "The contract terms matched the earlier offer."] },
+            { "code": "Q04", "text": ["Harmonogram spłat jest dla mnie zrozumiały.", "I understand the repayment schedule."] },
+            { "code": "Q05", "text": ["Miałem(-am) czas, by spokojnie zapoznać się z umową.", "I had enough time to read the contract."] }
+          ],
+          "options": "@agree5"
+        },
+        {
+          "code": "NOTSIGNED",
+          "type": "radio",
+          "other": true,
+          "relevance": "OUTCOME.NAOK == 2 or OUTCOME.NAOK == 5",
+          "text": ["Dlaczego nie podpisałeś(-aś) umowy lub wycofałeś(-aś) wniosek?", "Why did you not sign the contract or withdraw the application?"],
+          "options": [
+            { "code": "1", "text": ["Znalazłem(-am) lepszą ofertę", "I found a better offer"] },
+            { "code": "2", "text": ["Koszt okazał się wyższy, niż zakładałem(-am)", "The cost was higher than I expected"] },
+            { "code": "3", "text": ["Proces trwał zbyt długo", "The process took too long"] },
+            { "code": "4", "text": ["Wymagano zbyt wielu dokumentów lub zabezpieczeń", "Too many documents or too much collateral were required"] },
+            { "code": "5", "text": ["Zmieniły się moje plany", "My plans changed"] }
+          ]
+        },
+        {
+          "code": "DECLINEINFO",
+          "type": "radio",
+          "relevance": "OUTCOME.NAOK == 3",
+          "text": ["Otrzymałem(-am) zrozumiałą informację o decyzji i o tym, co mogę zrobić dalej.", "I received clear information about the decision and what I can do next."],
+          "help": ["Zaznacz, na ile zgadzasz się z tym stwierdzeniem.", "Indicate how much you agree with this statement."],
+          "options": "@agree5"
+        }
+      ]
+    },
+    {
+      "title": ["Obsługa i ocena ogólna", "Service and overall rating"],
+      "questions": [
+        {
+          "code": "ADVISOR",
+          "type": "array",
+          "text": ["Jak oceniasz kontakt z doradcą lub opiekunem?", "How do you rate your contact with the adviser or account manager?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Dostępność i czas odpowiedzi", "Availability and response time"] },
+            { "code": "Q02", "text": ["Kompetencje", "Expertise"] },
+            { "code": "Q03", "text": ["Uprzejmość", "Courtesy"] },
+            { "code": "Q04", "text": ["Rzetelność informacji", "Accuracy of the information"] }
+          ],
+          "options": "@quality5na"
+        },
+        {
+          "code": "CES",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Ogólnie — jak łatwo było przejść cały proces?", "Overall, how easy was the whole process?"],
+          "options": "@ease5"
+        },
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz nas znajomym lub partnerom biznesowym?", "How likely are you to recommend us to friends or business partners?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "CES.NAOK <= 3 or NPS_SQ001.NAOK <= 6",
+          "text": ["Co było najtrudniejsze lub co powinniśmy poprawić?", "What was the hardest part, or what should we improve?"]
+        },
+        {
+          "code": "PRAISE",
+          "type": "longtext",
+          "relevance": "CES.NAOK >= 4 and NPS_SQ001.NAOK >= 7",
+          "text": ["Co sprawdziło się najlepiej?", "What worked best?"]
+        }
+      ]
+    }
+  ]
+}

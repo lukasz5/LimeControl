@@ -1,0 +1,427 @@
+{
+  "id": "zgloszenie-szkody",
+  "order": 240,
+  "category": "insurance",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 8,
+  "languages": ["pl", "en"],
+  "title": ["Zgłoszenie szkody — komunikacyjnej lub majątkowej, ze zdjęciami", "Insurance claim form — motor or property, with photos"],
+  "summary": ["Formularz zgłoszenia szkody na telefon: rodzaj szkody (komunikacyjna lub majątkowa), data i miejsce zdarzenia, sprawca, policja i świadkowie w pytaniach warunkowych, zdjęcia prosto z aparatu telefonu (JPG, PNG, HEIC, PDF) z tytułem i opisem, dane kontaktowe, oświadczenie i klauzula RODO.", "A mobile-friendly claim form: claim type (motor or property), date and place of the incident, the party at fault, police and witnesses as conditional questions, photos straight from the phone camera (JPG, PNG, HEIC, PDF) with a title and description, contact details, a declaration and a GDPR notice."],
+  "description": ["Zgłoś szkodę komunikacyjną lub majątkową. Formularz działa na telefonie — zdjęcia dodasz prosto z aparatu. Zajmie około 8 minut.", "Report a motor or property claim. The form works on your phone — you can add photos straight from the camera. It takes about 8 minutes."],
+  "welcome": ["<p><strong>Jeśli ktoś został ranny, najpierw zadzwoń pod numer alarmowy 112.</strong></p><p>Przygotuj numer polisy i — jeśli to możliwe — zrób zdjęcia szkody. Szkody na osobie zgłoś telefonicznie: [numer infolinii].</p>", "<p><strong>If anyone has been injured, call the emergency number 112 first.</strong></p><p>Have your policy number ready and, if possible, take photos of the damage. Report personal injury by phone: [helpline number].</p>"],
+  "end": ["<p>Dziękujemy — Twoje zgłoszenie zostało przyjęte.</p><p>Potwierdzenie z numerem szkody wyślemy na podany adres e-mail [w ciągu 1 dnia roboczego]. W razie pytań zadzwoń: [numer infolinii].</p>", "<p>Thank you — your claim has been received.</p><p>We will email you a confirmation with the claim number [within 1 business day]. If you have any questions, call [helpline number].</p>"],
+  "settings": {
+    "datestamp": "Y"
+  },
+  "groups": [
+    {
+      "title": ["Zgłaszający", "Claimant"],
+      "questions": [
+        {
+          "code": "ROLE",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Kim jesteś w tym zdarzeniu?", "What is your role in this incident?"],
+          "options": [
+            { "code": "1", "text": ["Ubezpieczonym — mam polisę u [nazwa ubezpieczyciela]", "The policyholder — I am insured with [insurer name]"] },
+            { "code": "2", "text": ["Poszkodowanym — sprawca ma polisę u [nazwa ubezpieczyciela]", "The injured party — the person at fault is insured with [insurer name]"] },
+            { "code": "3", "text": ["Pełnomocnikiem lub osobą zgłaszającą w czyimś imieniu", "A representative reporting on someone else's behalf"] }
+          ]
+        },
+        {
+          "code": "POLICYNO",
+          "type": "text",
+          "relevance": "ROLE.NAOK != 2",
+          "text": ["Numer polisy", "Policy number"],
+          "help": ["Znajdziesz go na polisie lub w potwierdzeniu zakupu. Jeśli go nie masz, przejdź dalej — odszukamy polisę po numerze rejestracyjnym lub adresie.", "You will find it on the policy or the purchase confirmation. If you do not have it, continue — we will find the policy by the registration number or address."]
+        },
+        {
+          "code": "PERPPOLICY",
+          "type": "text",
+          "relevance": "ROLE.NAOK == 2",
+          "text": ["Numer polisy sprawcy (jeśli go znasz)", "Policy number of the person at fault (if known)"]
+        },
+        {
+          "code": "CLAIMANT",
+          "type": "multitext",
+          "mandatory": true,
+          "text": ["Twoje imię i nazwisko", "Your name"],
+          "subquestions": [
+            { "code": "FNAME", "text": ["Imię", "First name"] },
+            { "code": "LNAME", "text": ["Nazwisko", "Last name"] }
+          ]
+        },
+        {
+          "code": "EMAIL",
+          "type": "text",
+          "mandatory": true,
+          "preg": "/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/",
+          "text": ["Adres e-mail", "Email address"],
+          "help": ["Wyślemy na niego potwierdzenie i numer szkody.", "We will send the confirmation and the claim number to this address."]
+        },
+        {
+          "code": "PHONE",
+          "type": "text",
+          "mandatory": true,
+          "preg": "/^\\+?[0-9 ()-]{7,20}$/",
+          "text": ["Numer telefonu", "Phone number"],
+          "help": ["Zadzwonimy, jeśli będziemy potrzebować dodatkowych informacji.", "We will call you if we need more information."]
+        }
+      ]
+    },
+    {
+      "title": ["Zdarzenie", "The incident"],
+      "questions": [
+        {
+          "code": "CLAIMTYPE",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Czego dotyczy szkoda?", "What does the claim concern?"],
+          "options": [
+            { "code": "1", "text": ["Pojazdu — szkoda komunikacyjna", "A vehicle — motor claim"] },
+            { "code": "2", "text": ["Domu, mieszkania lub innego mienia — szkoda majątkowa", "A house, flat or other property — property claim"] }
+          ]
+        },
+        {
+          "code": "EVDATE",
+          "type": "date",
+          "mandatory": true,
+          "text": ["Data zdarzenia", "Date of the incident"]
+        },
+        {
+          "code": "EVTIME",
+          "type": "text",
+          "preg": "/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/",
+          "text": ["Przybliżona godzina zdarzenia", "Approximate time of the incident"],
+          "help": ["W formacie GG:MM, np. 14:30.", "In HH:MM format, e.g. 14:30."]
+        },
+        {
+          "code": "EVPLACE",
+          "type": "multitext",
+          "mandatory": true,
+          "text": ["Miejsce zdarzenia", "Place of the incident"],
+          "help": ["Np. skrzyżowanie ulic, numer drogi i kilometr, parking przy sklepie. Przy szkodzie majątkowej podaj adres ubezpieczonego mienia.", "E.g. a road junction, a road number and kilometre, a shop car park. For a property claim, give the address of the insured property."],
+          "subquestions": [
+            { "code": "CITY", "text": ["Miejscowość", "Town or city"] },
+            { "code": "STREET", "text": ["Ulica, droga lub opis miejsca", "Street, road or description of the place"] }
+          ]
+        },
+        {
+          "code": "DESC",
+          "type": "longtext",
+          "mandatory": true,
+          "text": ["Opisz przebieg zdarzenia", "Describe what happened"],
+          "help": ["Co się stało, w jakiej kolejności i jakie są skutki. Im dokładniejszy opis, tym szybciej rozpatrzymy zgłoszenie.", "What happened, in what order and what the consequences are. The more detail you give, the faster we can handle the claim."]
+        }
+      ]
+    },
+    {
+      "title": ["Szkoda komunikacyjna", "Motor claim"],
+      "relevance": "CLAIMTYPE.NAOK == 1",
+      "questions": [
+        {
+          "code": "MOTORTYPE",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Rodzaj zdarzenia", "Type of incident"],
+          "options": [
+            { "code": "1", "text": ["Kolizja lub wypadek z udziałem innego pojazdu", "A collision with another vehicle"] },
+            { "code": "2", "text": ["Uszkodzenie na parkingu przez nieznanego sprawcę", "Damage while parked, by an unknown person"] },
+            { "code": "3", "text": ["Uderzenie w przeszkodę lub zwierzę", "Hitting an obstacle or an animal"] },
+            { "code": "4", "text": ["Kradzież pojazdu lub jego części", "Theft of the vehicle or its parts"] },
+            { "code": "5", "text": ["Uszkodzenie szyby", "Glass damage"] },
+            { "code": "6", "text": ["Zjawiska atmosferyczne (grad, wichura, powódź)", "Weather (hail, storm, flood)"] },
+            { "code": "7", "text": ["Wandalizm", "Vandalism"] }
+          ]
+        },
+        {
+          "code": "VEHREG",
+          "type": "text",
+          "mandatory": true,
+          "text": ["Numer rejestracyjny Twojego pojazdu", "Your vehicle's registration number"]
+        },
+        {
+          "code": "VEHMODEL",
+          "type": "text",
+          "text": ["Marka i model pojazdu", "Make and model"]
+        },
+        {
+          "code": "FAULT",
+          "type": "radio",
+          "mandatory": true,
+          "relevance": "MOTORTYPE.NAOK == 1",
+          "text": ["Kto spowodował zdarzenie?", "Who caused the incident?"],
+          "options": [
+            { "code": "1", "text": ["Kierowca drugiego pojazdu", "The driver of the other vehicle"] },
+            { "code": "2", "text": ["Ja lub kierowca mojego pojazdu", "Me or the driver of my vehicle"] },
+            { "code": "3", "text": ["Wina jest sporna lub niejasna", "Fault is disputed or unclear"] },
+            { "code": "4", "text": ["Nie wiem", "I don't know"] }
+          ]
+        },
+        {
+          "code": "OTHERVEH",
+          "type": "multitext",
+          "relevance": "MOTORTYPE.NAOK == 1",
+          "text": ["Dane drugiego pojazdu", "Details of the other vehicle"],
+          "help": ["Wypełnij to, co znasz — pozostałe pola zostaw puste.", "Fill in what you know and leave the rest blank."],
+          "subquestions": [
+            { "code": "REG", "text": ["Numer rejestracyjny", "Registration number"] },
+            { "code": "INSURER", "text": ["Ubezpieczyciel OC", "Liability insurer"] },
+            { "code": "POLICY", "text": ["Numer polisy OC", "Liability policy number"] },
+            { "code": "DRIVER", "text": ["Imię i nazwisko kierowcy", "Driver's name"] }
+          ]
+        },
+        {
+          "code": "STATEMENT",
+          "type": "radio",
+          "relevance": "MOTORTYPE.NAOK == 1",
+          "text": ["Czy spisano oświadczenie sprawcy kolizji?", "Was a joint accident statement completed?"],
+          "help": ["Jeśli tak, dodaj jego zdjęcie w kroku „Zdjęcia i dokumenty”.", "If so, add a photo of it in the “Photos and documents” step."],
+          "options": [
+            { "code": "1", "text": ["Tak", "Yes"] },
+            { "code": "2", "text": ["Nie", "No"] },
+            { "code": "3", "text": ["Nie wiem", "I don't know"] }
+          ]
+        },
+        {
+          "code": "DRIVABLE",
+          "type": "yesno",
+          "relevance": "MOTORTYPE.NAOK != 4",
+          "text": ["Czy pojazd może bezpiecznie jechać?", "Can the vehicle be driven safely?"]
+        },
+        {
+          "code": "TOWING",
+          "type": "yesno",
+          "relevance": "DRIVABLE.NAOK == \"N\"",
+          "text": ["Czy potrzebujesz holowania lub pojazdu zastępczego?", "Do you need towing or a replacement vehicle?"],
+          "help": ["Jeśli pomoc jest potrzebna teraz, zadzwoń do assistance: [numer assistance].", "If you need help right now, call assistance: [assistance number]."]
+        },
+        {
+          "code": "INSPECTION",
+          "type": "radio",
+          "relevance": "MOTORTYPE.NAOK != 4",
+          "text": ["Jaką formę oględzin wolisz?", "How would you prefer the vehicle to be inspected?"],
+          "options": [
+            { "code": "1", "text": ["Na podstawie zdjęć z tego formularza", "Based on the photos in this form"] },
+            { "code": "2", "text": ["Rzeczoznawca pod moim adresem", "An assessor at my address"] },
+            { "code": "3", "text": ["W warsztacie, który wskażę", "At a repair shop of my choice"] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": ["Szkoda majątkowa", "Property claim"],
+      "relevance": "CLAIMTYPE.NAOK == 2",
+      "questions": [
+        {
+          "code": "PROPTYPE",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Co się stało?", "What happened?"],
+          "options": [
+            { "code": "1", "text": ["Zalanie (np. awaria instalacji, zalanie przez sąsiada)", "Water damage (e.g. a burst pipe, a leak from a neighbour)"] },
+            { "code": "2", "text": ["Pożar lub dym", "Fire or smoke"] },
+            { "code": "3", "text": ["Kradzież z włamaniem lub rabunek", "Burglary or robbery"] },
+            { "code": "4", "text": ["Zjawiska atmosferyczne (wichura, grad, piorun)", "Weather (storm, hail, lightning)"] },
+            { "code": "5", "text": ["Przepięcie lub awaria sprzętu", "Power surge or equipment failure"] },
+            { "code": "6", "text": ["Stłuczenie szyby lub inne uszkodzenie mechaniczne", "Broken glass or other accidental damage"] },
+            { "code": "7", "text": ["Wandalizm", "Vandalism"] }
+          ]
+        },
+        {
+          "code": "PROPOBJ",
+          "type": "checkbox",
+          "mandatory": true,
+          "other": true,
+          "text": ["Co zostało uszkodzone lub utracone?", "What was damaged or lost?"],
+          "help": ["Możesz zaznaczyć kilka odpowiedzi.", "You can select more than one answer."],
+          "subquestions": [
+            { "code": "BUILDING", "text": ["Budynek (ściany, dach, konstrukcja)", "The building (walls, roof, structure)"] },
+            { "code": "FINISH", "text": ["Wykończenie (podłogi, tynki, malowanie)", "Fixtures and finishes (floors, plaster, paint)"] },
+            { "code": "CONTENTS", "text": ["Meble i sprzęt domowy", "Furniture and household appliances"] },
+            { "code": "VALUABLES", "text": ["Biżuteria, gotówka lub dokumenty", "Jewellery, cash or documents"] },
+            { "code": "OUTSIDE", "text": ["Ogrodzenie, garaż lub budynek gospodarczy", "A fence, garage or outbuilding"] }
+          ]
+        },
+        {
+          "code": "PROPTHIRD",
+          "type": "radio",
+          "text": ["Czy szkodę spowodowała inna osoba?", "Was the damage caused by another person?"],
+          "options": [
+            { "code": "1", "text": ["Tak — wiem kto (np. sąsiad, wykonawca)", "Yes — I know who (e.g. a neighbour, a contractor)"] },
+            { "code": "2", "text": ["Tak — sprawca jest nieznany", "Yes — the person is unknown"] },
+            { "code": "3", "text": ["Nie", "No"] },
+            { "code": "4", "text": ["Nie wiem", "I don't know"] }
+          ]
+        },
+        {
+          "code": "PROPTHIRDDATA",
+          "type": "longtext",
+          "relevance": "PROPTHIRD.NAOK == 1",
+          "text": ["Dane osoby, która spowodowała szkodę", "Details of the person who caused the damage"],
+          "help": ["Imię i nazwisko, adres lub numer mieszkania, kontakt — w zakresie, w jakim je znasz.", "Name, address or flat number and contact details — as far as you know them."]
+        },
+        {
+          "code": "TEMPFIX",
+          "type": "yesno",
+          "text": ["Czy wykonałeś(-aś) już naprawy zabezpieczające (np. zakręcenie wody, zabezpieczenie dachu)?", "Have you already carried out emergency repairs (e.g. turning off the water, covering the roof)?"],
+          "help": ["Zachowaj uszkodzone elementy i rachunki — mogą być potrzebne przy oględzinach.", "Keep the damaged items and receipts — they may be needed for the inspection."]
+        },
+        {
+          "code": "ESTVALUE",
+          "type": "number",
+          "attributes": {
+            "min_num_value_n": "0"
+          },
+          "text": ["Szacunkowa wartość szkody", "Estimated value of the loss"],
+          "help": ["Kwota w walucie polisy (np. zł). Jeśli nie wiesz, zostaw puste.", "Amount in the policy currency. Leave blank if you are not sure."]
+        }
+      ]
+    },
+    {
+      "title": ["Policja i świadkowie", "Police and witnesses"],
+      "questions": [
+        {
+          "code": "POLICE",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Czy zdarzenie zgłoszono policji lub innym służbom?", "Was the incident reported to the police or other emergency services?"],
+          "options": [
+            { "code": "1", "text": ["Tak, policji", "Yes, to the police"] },
+            { "code": "2", "text": ["Tak, straży pożarnej lub innym służbom", "Yes, to the fire service or other emergency services"] },
+            { "code": "3", "text": ["Nie", "No"] }
+          ]
+        },
+        {
+          "code": "POLICEWARN",
+          "type": "info",
+          "relevance": "POLICE.NAOK == 3 and (MOTORTYPE.NAOK == 4 or PROPTYPE.NAOK == 3)",
+          "text": ["<strong>Ważne:</strong> kradzież i włamanie zgłoś na policję jak najszybciej. Bez potwierdzenia zgłoszenia wypłata odszkodowania może nie być możliwa.", "<strong>Important:</strong> report a theft or burglary to the police as soon as possible. Without proof of the report we may not be able to pay the claim."]
+        },
+        {
+          "code": "POLICEREF",
+          "type": "multitext",
+          "relevance": "POLICE.NAOK == 1 or POLICE.NAOK == 2",
+          "text": ["Dane zgłoszenia", "Report details"],
+          "help": ["Wypełnij to, co znasz.", "Fill in what you know."],
+          "subquestions": [
+            { "code": "UNIT", "text": ["Jednostka (np. komisariat, komenda)", "Unit or station"] },
+            { "code": "CASENO", "text": ["Numer sprawy lub notatki", "Case or report number"] }
+          ]
+        },
+        {
+          "code": "TICKET",
+          "type": "radio",
+          "relevance": "POLICE.NAOK == 1 and MOTORTYPE.NAOK == 1",
+          "text": ["Czy policja ukarała kogoś mandatem?", "Did the police fine anyone?"],
+          "options": [
+            { "code": "1", "text": ["Tak, kierowcę drugiego pojazdu", "Yes, the driver of the other vehicle"] },
+            { "code": "2", "text": ["Tak, mnie lub kierowcę mojego pojazdu", "Yes, me or the driver of my vehicle"] },
+            { "code": "3", "text": ["Nie", "No"] },
+            { "code": "4", "text": ["Nie wiem", "I don't know"] }
+          ]
+        },
+        {
+          "code": "WITNESS",
+          "type": "yesno",
+          "mandatory": true,
+          "text": ["Czy byli świadkowie zdarzenia?", "Were there any witnesses?"]
+        },
+        {
+          "code": "WITNESSDATA",
+          "type": "longtext",
+          "relevance": "WITNESS.NAOK == \"Y\"",
+          "text": ["Dane świadków", "Witness details"],
+          "help": ["Imię, nazwisko i telefon lub e-mail każdego świadka. Podaj je tylko, jeśli świadek się na to zgodził.", "The name and phone number or email of each witness. Only include them if the witness has agreed."]
+        }
+      ]
+    },
+    {
+      "title": ["Zdjęcia i dokumenty", "Photos and documents"],
+      "description": ["Na telefonie możesz zrobić zdjęcie aparatem albo wybrać je z galerii.", "On a phone you can take a photo with the camera or pick one from your gallery."],
+      "questions": [
+        {
+          "code": "TIPSMOTOR",
+          "type": "info",
+          "relevance": "CLAIMTYPE.NAOK == 1",
+          "text": ["<strong>Jakie zdjęcia zrobić:</strong> cały pojazd z czterech stron z widoczną tablicą rejestracyjną, uszkodzenia z bliska i z odległości 2–3 m, licznik przebiegu, miejsce zdarzenia oraz oświadczenie sprawcy, jeśli je spisano.", "<strong>Which photos to take:</strong> the whole vehicle from all four sides with the number plate visible, the damage close up and from 2–3 m away, the odometer, the scene of the incident and the joint accident statement, if there is one."]
+        },
+        {
+          "code": "TIPSPROP",
+          "type": "info",
+          "relevance": "CLAIMTYPE.NAOK == 2",
+          "text": ["<strong>Jakie zdjęcia zrobić:</strong> całe pomieszczenie lub budynek, uszkodzenia z bliska, źródło szkody (np. pęknięta rura, wybite okno) i uszkodzone przedmioty.", "<strong>Which photos to take:</strong> the whole room or building, the damage close up, the source of the damage (e.g. a burst pipe, a broken window) and the damaged items."]
+        },
+        {
+          "code": "PHOTOS",
+          "type": "upload",
+          "text": ["Zdjęcia szkody", "Photos of the damage"],
+          "help": ["Do 10 plików JPG, PNG, HEIC lub PDF, każdy do 10 MB. Przy każdym zdjęciu możesz dodać tytuł i opis, np. „Lewe przednie drzwi”. Zdjęcia przyspieszają rozpatrzenie zgłoszenia.", "Up to 10 JPG, PNG, HEIC or PDF files, each up to 10 MB. You can add a title and a description to each photo, e.g. “Front left door”. Photos help us handle your claim faster."],
+          "attributes": {
+            "allowed_filetypes": "jpg, jpeg, png, heic, heif, pdf",
+            "max_filesize": "10240",
+            "max_num_of_files": "10",
+            "min_num_of_files": "0",
+            "show_title": "1",
+            "show_comment": "1"
+          }
+        },
+        {
+          "code": "DOCS",
+          "type": "upload",
+          "text": ["Dokumenty (opcjonalnie)", "Documents (optional)"],
+          "help": ["Np. oświadczenie sprawcy, potwierdzenie zgłoszenia na policji, faktury lub rachunki, kosztorys naprawy. Do 5 plików PDF, JPG, PNG lub HEIC, każdy do 10 MB.", "E.g. the accident statement, the police report confirmation, invoices or receipts, a repair estimate. Up to 5 PDF, JPG, PNG or HEIC files, each up to 10 MB."],
+          "attributes": {
+            "allowed_filetypes": "pdf, jpg, jpeg, png, heic, heif",
+            "max_filesize": "10240",
+            "max_num_of_files": "5",
+            "min_num_of_files": "0",
+            "show_title": "1",
+            "show_comment": "0"
+          }
+        }
+      ]
+    },
+    {
+      "title": ["Oświadczenia i zgody", "Declarations and consent"],
+      "questions": [
+        {
+          "code": "GDPRINFO",
+          "type": "info",
+          "text": ["<p><strong>Informacja o przetwarzaniu danych osobowych</strong></p><p>Administratorem Twoich danych jest [nazwa ubezpieczyciela, adres]. Przetwarzamy je, aby rozpatrzyć zgłoszenie i wypłacić odszkodowanie (art. 6 ust. 1 lit. b, c i f RODO). Odbiorcami danych mogą być podmioty uczestniczące w likwidacji szkody, np. rzeczoznawcy, warsztaty i assistance. Dane przechowujemy do czasu przedawnienia roszczeń [okres].</p><p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przenoszenia, prawo sprzeciwu oraz skargi do Prezesa UODO. Kontakt z inspektorem ochrony danych: [e-mail IOD]. Pełna informacja: [link do polityki prywatności].</p>", "<p><strong>How we process your personal data</strong></p><p>The controller of your data is [insurer name, address]. We process it to handle your claim and pay compensation (Art. 6(1)(b), (c) and (f) GDPR). Recipients may include parties involved in handling the claim, such as assessors, repair shops and assistance providers. We keep the data until the claims become time-barred [period].</p><p>You have the right to access, rectify and erase your data, to restrict its processing and to data portability, the right to object and the right to lodge a complaint with the supervisory authority. Data protection officer: [DPO email]. Full notice: [privacy policy link].</p>"]
+        },
+        {
+          "code": "TRUTH",
+          "type": "checkbox",
+          "mandatory": true,
+          "text": ["Oświadczenie", "Declaration"],
+          "subquestions": [
+            { "code": "ACK", "text": ["Oświadczam, że informacje podane w zgłoszeniu są prawdziwe i zgodne z moją wiedzą.", "I declare that the information in this claim is true to the best of my knowledge."] }
+          ]
+        },
+        {
+          "code": "GDPR",
+          "type": "checkbox",
+          "mandatory": true,
+          "text": ["Informacja o danych osobowych", "Personal data notice"],
+          "subquestions": [
+            { "code": "ACK", "text": ["Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.", "I have read the information on how my personal data is processed."] }
+          ]
+        },
+        {
+          "code": "MARKETING",
+          "type": "checkbox",
+          "text": ["Zgody dobrowolne", "Optional consent"],
+          "help": ["Zgody nie mają wpływu na rozpatrzenie zgłoszenia. Możesz je wycofać w każdej chwili.", "Your consent does not affect how we handle the claim. You can withdraw it at any time."],
+          "subquestions": [
+            { "code": "EMAIL", "text": ["Zgadzam się na otrzymywanie od [nazwa ubezpieczyciela] informacji o ofertach e-mailem.", "I agree to receive offers from [insurer name] by email."] },
+            { "code": "PHONE", "text": ["Zgadzam się na kontakt w sprawie ofert telefonicznie i SMS-em.", "I agree to be contacted about offers by phone and text message."] }
+          ]
+        }
+      ]
+    }
+  ]
+}

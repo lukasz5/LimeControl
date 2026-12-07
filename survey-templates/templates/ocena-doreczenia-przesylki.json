@@ -1,0 +1,173 @@
+{
+  "id": "ocena-doreczenia-przesylki",
+  "order": 130,
+  "category": "logistics",
+  "modes": ["cawi"],
+  "theme": "professional",
+  "minutes": 3,
+  "languages": ["pl", "en"],
+  "title": ["Ocena doręczenia przesyłki", "Parcel delivery feedback"],
+  "summary": ["Ankieta po doręczeniu (link w SMS-ie lub e-mailu): miejsce i termin doręczenia, stan paczki, powiadomienia o statusie, kontakt z kurierem lub infolinią, wysiłek klienta (CES), NPS i pytania pogłębiające przy problemach. Ukryte pole na numer przesyłki uzupełnisz z linku.", "A post-delivery survey (link in a text message or email): delivery point and timing, parcel condition, status notifications, contact with the courier or helpline, customer effort (CES), NPS and follow-up questions when something went wrong. A hidden field takes the tracking number from the link."],
+  "description": ["Krótka ankieta o doręczeniu Twojej przesyłki. Zajmie około 3 minut.", "A short survey about the delivery of your parcel. It takes about 3 minutes."],
+  "welcome": ["Dziękujemy za skorzystanie z naszych usług. Twoja opinia pomoże kurierom i obsłudze klienta pracować lepiej.", "Thank you for using our services. Your feedback will help our couriers and customer service do a better job."],
+  "end": ["Dziękujemy za opinię! Każda odpowiedź trafia do zespołu odpowiedzialnego za doręczenia w Twojej okolicy.", "Thank you for your feedback! Every answer goes to the team responsible for deliveries in your area."],
+  "groups": [
+    {
+      "title": ["Doręczenie", "Delivery"],
+      "questions": [
+        {
+          "code": "PARCELNO",
+          "type": "text",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["Numer przesyłki — pole ukryte, uzupełniane z linku do ankiety, np. …?PARCELNO=123456789", "Tracking number — hidden field filled in from the survey link, e.g. …?PARCELNO=123456789"]
+        },
+        {
+          "code": "DELIVPOINT",
+          "type": "radio",
+          "mandatory": true,
+          "other": true,
+          "text": ["Jak odebrałeś(-aś) przesyłkę?", "How did you receive the parcel?"],
+          "options": [
+            { "code": "1", "text": ["Pod moim adresem, z rąk kuriera", "At my address, from the courier"] },
+            { "code": "2", "text": ["Odebrał(a) ją sąsiad, recepcja lub inna osoba", "A neighbour, reception or someone else took it"] },
+            { "code": "3", "text": ["Zostawiona w bezpiecznym miejscu (np. pod drzwiami)", "Left in a safe place (e.g. at the door)"] },
+            { "code": "4", "text": ["W automacie paczkowym", "From a parcel locker"] },
+            { "code": "5", "text": ["W punkcie odbioru", "At a pickup point"] }
+          ]
+        },
+        {
+          "code": "ONTIME",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Czy przesyłka dotarła w zapowiedzianym terminie?", "Did the parcel arrive on the expected date?"],
+          "options": [
+            { "code": "1", "text": ["Tak, w terminie lub wcześniej", "Yes, on time or early"] },
+            { "code": "2", "text": ["Z opóźnieniem do 1 dnia", "Up to 1 day late"] },
+            { "code": "3", "text": ["Z opóźnieniem 2–3 dni", "2–3 days late"] },
+            { "code": "4", "text": ["Z opóźnieniem ponad 3 dni", "More than 3 days late"] },
+            { "code": "5", "text": ["Nie wiem, jaki był termin", "I don't know what the expected date was"] }
+          ]
+        },
+        {
+          "code": "CONDITION",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["W jakim stanie była przesyłka?", "What condition was the parcel in?"],
+          "options": [
+            { "code": "1", "text": ["Bez uszkodzeń", "Undamaged"] },
+            { "code": "2", "text": ["Uszkodzone opakowanie, zawartość cała", "Damaged packaging, contents intact"] },
+            { "code": "3", "text": ["Uszkodzona zawartość", "Damaged contents"] },
+            { "code": "4", "text": ["Brakowało części zawartości", "Some contents were missing"] }
+          ]
+        },
+        {
+          "code": "DAMAGEINFO",
+          "type": "info",
+          "relevance": "CONDITION.NAOK >= 3",
+          "text": ["Przykro nam. Reklamację zgłosisz w formularzu: [adres formularza reklamacji]. Przygotuj numer przesyłki i zdjęcia uszkodzeń, a opakowanie zachowaj do czasu rozpatrzenia sprawy.", "We are sorry. You can submit a complaint using this form: [complaint form address]. Have the tracking number and photos of the damage ready, and keep the packaging until the case is resolved."]
+        },
+        {
+          "code": "STAGES",
+          "type": "array",
+          "text": ["Jak oceniasz poszczególne elementy dostawy?", "How do you rate each part of the delivery?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Informacje o statusie (SMS, e-mail, aplikacja)", "Status updates (text, email, app)"] },
+            { "code": "Q02", "text": ["Możliwość zmiany terminu lub miejsca doręczenia", "Option to change the delivery date or place"] },
+            { "code": "Q03", "text": ["Dotrzymanie zapowiedzianego przedziału godzin", "Keeping to the announced time window"] },
+            { "code": "Q04", "text": ["Uprzejmość kuriera", "Courier's courtesy"] },
+            { "code": "Q05", "text": ["Obchodzenie się z przesyłką", "Care taken with the parcel"] }
+          ],
+          "options": "@quality5na"
+        }
+      ]
+    },
+    {
+      "title": ["Kontakt z kurierem", "Contact with the courier"],
+      "questions": [
+        {
+          "code": "CONTACTED",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Czy kontaktowałeś(-aś) się z nami w sprawie tej przesyłki?", "Did you contact us about this parcel?"],
+          "options": [
+            { "code": "1", "text": ["Nie", "No"] },
+            { "code": "2", "text": ["Tak, z kurierem (telefon lub SMS)", "Yes, the courier (phone or text)"] },
+            { "code": "3", "text": ["Tak, z infolinią", "Yes, the helpline"] },
+            { "code": "4", "text": ["Tak, przez czat, aplikację lub formularz", "Yes, by chat, app or web form"] }
+          ]
+        },
+        {
+          "code": "CONTACTWHY",
+          "type": "radio",
+          "other": true,
+          "relevance": "CONTACTED.NAOK >= 2",
+          "text": ["W jakiej sprawie?", "What was it about?"],
+          "options": [
+            { "code": "1", "text": ["Ustalenie godziny lub miejsca doręczenia", "Arranging the delivery time or place"] },
+            { "code": "2", "text": ["Przesyłka się opóźniała", "The parcel was late"] },
+            { "code": "3", "text": ["Kurier mnie nie zastał", "The courier missed me"] },
+            { "code": "4", "text": ["Problem z odbiorem z automatu lub punktu", "A problem collecting from a locker or pickup point"] },
+            { "code": "5", "text": ["Uszkodzenie lub brak zawartości", "Damaged or missing contents"] }
+          ]
+        },
+        {
+          "code": "CONTACTRATE",
+          "type": "array",
+          "relevance": "CONTACTED.NAOK >= 2",
+          "text": ["Jak oceniasz ten kontakt?", "How do you rate this contact?"],
+          "subquestions": [
+            { "code": "Q01", "text": ["Łatwość nawiązania kontaktu", "How easy it was to get through"] },
+            { "code": "Q02", "text": ["Uprzejmość", "Courtesy"] },
+            { "code": "Q03", "text": ["Skuteczność — sprawa została załatwiona", "Effectiveness — the issue was resolved"] }
+          ],
+          "options": "@quality5na"
+        }
+      ]
+    },
+    {
+      "title": ["Podsumowanie", "Summary"],
+      "questions": [
+        {
+          "code": "CES",
+          "type": "radio",
+          "mandatory": true,
+          "text": ["Jak łatwo było odebrać tę przesyłkę?", "How easy was it to receive this parcel?"],
+          "options": "@ease5"
+        },
+        {
+          "code": "NPS",
+          "type": "array",
+          "mandatory": true,
+          "text": ["Na ile prawdopodobne jest, że polecisz nas znajomym jako firmę kurierską?", "How likely are you to recommend us as a courier company to friends?"],
+          "help": ["0 — zdecydowanie nie polecę, 10 — zdecydowanie polecę.", "0 — not at all likely, 10 — extremely likely."],
+          "subquestions": [
+            { "code": "SQ001", "text": ["Prawdopodobieństwo polecenia", "Likelihood to recommend"] }
+          ],
+          "options": "@nps11"
+        },
+        {
+          "code": "NPSSEG",
+          "type": "equation",
+          "attributes": {
+            "hidden": "1"
+          },
+          "text": ["{if(NPS_SQ001.NAOK >= 9, \"promotor\", if(NPS_SQ001.NAOK >= 7, \"pasywny\", \"krytyk\"))}", "{if(NPS_SQ001.NAOK >= 9, \"promoter\", if(NPS_SQ001.NAOK >= 7, \"passive\", \"detractor\"))}"]
+        },
+        {
+          "code": "IMPROVE",
+          "type": "longtext",
+          "relevance": "NPS_SQ001.NAOK <= 6 or CES.NAOK <= 2 or CONDITION.NAOK >= 2",
+          "text": ["Co powinniśmy poprawić?", "What should we improve?"]
+        },
+        {
+          "code": "COMMENT",
+          "type": "longtext",
+          "relevance": "NPS_SQ001.NAOK >= 7 and CES.NAOK >= 3 and CONDITION.NAOK == 1",
+          "text": ["Czy chcesz coś dodać?", "Is there anything you would like to add?"]
+        }
+      ]
+    }
+  ]
+}

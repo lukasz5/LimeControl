@@ -86,7 +86,31 @@ Teksty widoczne dla respondenta to pary `["po polsku", "in English"]` w kolejno�
 | `tokenAttributes` | dodatkowe pola uczestnika: `[{ "name": ["Telefon", "Phone"] }]` |
 
 Typy pytań (`type`): `radio`, `dropdown`, `checkbox`, `scale5`, `yesno`, `text`, `longtext`, `number`, `date`,
-`array`, `ranking`, `multitext`, `info` (tekst bez odpowiedzi, np. skrypt ankietera), `equation` (pole wyliczane).
+`array`, `ranking`, `multitext`, `info` (tekst bez odpowiedzi, np. skrypt ankietera), `equation` (pole wyliczane),
+`upload` (przesyłanie plików, np. zdjęć z aparatu telefonu).
+
+Pytanie `upload` musi jawnie podać w `attributes` dozwolone rozszerzenia i limity — domyślne wartości LimeSurvey
+(png, gif, doc, odt; 1 plik) nie pasują do zdjęć z telefonu:
+
+```json
+{
+  "code": "PHOTOS",
+  "type": "upload",
+  "text": ["Zdjęcia szkody", "Photos of the damage"],
+  "attributes": {
+    "allowed_filetypes": "jpg, jpeg, png, heic, heif, pdf",
+    "max_filesize": "10240",
+    "max_num_of_files": "10",
+    "min_num_of_files": "0",
+    "show_title": "1",
+    "show_comment": "1"
+  }
+}
+```
+
+`max_filesize` jest w KB (10240 = 10 MB) i nie może przekraczać ustawień PHP serwera (`upload_max_filesize`,
+`post_max_size`). `show_title` i `show_comment` pokazują przy każdym pliku pola na tytuł i opis. Pliki zapisują się
+tylko w aktywnej ankiecie.
 
 Pola pytania: `code` (litera + do 19 liter i cyfr), `text`, opcjonalnie `help`, `mandatory`, `other`,
 `relevance` (wyrażenie ExpressionScript), `options` (lista `{ "code", "text" }` albo `"@zestaw"`),
