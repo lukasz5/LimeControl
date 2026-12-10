@@ -1,0 +1,58 @@
+<!--meta
+{
+  "slug": "import-limesurvey-survey-template",
+  "title": "How to import a ready-made survey template into LimeSurvey (.lss)",
+  "description": "Three ways to import an .lss file into LimeSurvey: the admin panel, the LimeControl app and the API. Plus free NPS, CSAT, HR and CATI survey templates.",
+  "lead": "You do not have to build every survey from scratch. A ready-made questionnaire in an .lss file imports into LimeSurvey in a minute — questions, conditions and invitation texts included. Here are three ways to do it and what to check right after.",
+  "tags": ["Survey templates", "Import", "LSS"]
+}
+-->
+<section id="lss-file">
+  <h2>What an .lss file is</h2>
+  <p>An <code>.lss</code> file (LimeSurvey Survey Structure) is an XML export of a survey's structure: groups, questions, answers, conditions, languages, settings and message templates. It holds no responses, which makes it ideal for sharing questionnaires and moving surveys between servers.</p>
+  <p>You will find ready-made files in our <a href="{{templates}}">survey template library</a>: NPS, CSAT, employee engagement, exit interview, training evaluation, patient satisfaction, SUS, e-commerce, banking, insurance and CATI/CAPI interview skeletons. Each comes in English and Polish, is tested on LimeSurvey 6 and 7 and is released under CC0.</p>
+</section>
+
+<section id="admin-panel">
+  <h2>Option 1: import in the LimeSurvey admin panel</h2>
+  <ol>
+    <li>Download the <code>.lss</code> file from the <a href="{{templates}}">Survey templates</a> page.</li>
+    <li>In LimeSurvey choose <strong>Surveys → Create survey</strong>, then the <strong>Import</strong> tab.</li>
+    <li>Pick the file and click <strong>Import survey</strong>.</li>
+  </ol>
+  <p>LimeSurvey shows a summary with the number of imported groups, questions and conditions, plus any warnings. The new survey gets its own ID.</p>
+</section>
+
+<section id="in-the-app">
+  <h2>Option 2: the template library in LimeControl</h2>
+  <p>If you use <a href="{{APP_URL}}">LimeControl</a>, there is nothing to download:</p>
+  <ol>
+    <li>Connect to your server and open <strong>Surveys → Template library</strong>.</li>
+    <li>Filter by category. Each template shows its modes (CAWI, CATI, CAPI), number of questions and estimated completion time.</li>
+    <li>Tap <strong>Import</strong>. The survey appears in the list, inactive and already selected.</li>
+  </ol>
+  <p>The app verifies each file's SHA-256 checksum before sending it, and the library works even in a self-hosted installation with no internet access.</p>
+</section>
+
+<section id="via-api">
+  <h2>Option 3: import through the API</h2>
+  <p>For automation — say, when the same survey goes to many servers — use the <code>import_survey</code> method of the RemoteControl 2 API. Pass the file Base64-encoded:</p>
+<pre>import base64
+<span class="c"># rpc() and the session key as in the API guide</span>
+with open("customer-nps.lss", "rb") as f:
+    data = base64.b64encode(f.read()).decode()
+new_id = rpc("import_survey", key, data, "lss")
+print("New survey:", new_id)</pre>
+  <p>The <code>rpc()</code> helper and session handling are explained in the <a href="{{post:api-remotecontrol}}">LimeSurvey API guide</a>. The account needs permission to create surveys.</p>
+</section>
+
+<section id="after-import">
+  <h2>What to do after importing</h2>
+  <ol>
+    <li><strong>Fill in the text in square brackets</strong> — your company, product or study topic.</li>
+    <li><strong>Preview the survey</strong> in every language.</li>
+    <li><strong>Set the theme.</strong> Templates point to a LimeControl theme such as <code>lc_professional</code>. If it is not installed, LimeSurvey falls back to the default — the <a href="{{themes}}">free themes</a> install in minutes (<a href="{{post:motyw-ankiety}}">theme installation guide</a>).</li>
+    <li><strong>Activate the survey</strong> in the panel or the app and share its link or QR code.</li>
+  </ol>
+  <div class="callout"><p>Once a survey is active you cannot add or remove questions without deactivating it (which archives the responses collected so far). Make structural changes before activation.</p></div>
+</section>

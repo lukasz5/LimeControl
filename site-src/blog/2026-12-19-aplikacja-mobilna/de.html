@@ -1,0 +1,63 @@
+<!--meta
+{
+  "slug": "limesurvey-app-iphone-android",
+  "title": "LimeSurvey-App: Umfragen auf iPhone und Android verwalten",
+  "description": "LimeSurvey-Umfragen vom Smartphone verwalten: Server verbinden, Face ID, QR-Code, Umfragen aktivieren, Statistiken prüfen und Antworten exportieren.",
+  "lead": "Das LimeSurvey-Admin-Panel ist auf dem Smartphone unhandlich — dabei will man Rücklaufzahlen oft unterwegs prüfen oder eine Umfrage verlängern. Die kostenlose App LimeControl für iOS und Android erledigt das mit wenigen Fingertipps, ohne Installation auf dem Server.",
+  "tags": ["Mobile App", "iOS", "Android"]
+}
+-->
+<section id="funktionen">
+  <h2>Was Sie mit der App erledigen</h2>
+  <ul>
+    <li>Alle Umfragen mehrerer LimeSurvey-Server (3.x–7.x) samt Status im Blick.</li>
+    <li>Umfragen aktivieren, schließen, kopieren und den Zeitraum festlegen.</li>
+    <li>Statistiken prüfen und zwei Umfragen vergleichen.</li>
+    <li>Antworten als CSV, Excel oder JSON exportieren und direkt teilen.</li>
+    <li>Teilnehmende hinzufügen und Einladungen oder Erinnerungen senden.</li>
+    <li>Den Umfragelink teilen oder als QR-Code zeigen.</li>
+  </ul>
+  <p>Die App nutzt die eingebaute RemoteControl-2-API von LimeSurvey — ein Plugin auf dem Server ist nicht nötig.</p>
+</section>
+
+<section id="server-vorbereiten">
+  <h2>Server vorbereiten</h2>
+  <p>Zwei Dinge genügen:</p>
+  <ol>
+    <li><strong>JSON-RPC</strong> aktiviert unter <em>Konfiguration → Globale Einstellungen → Schnittstellen</em> — die <a href="{{post:api-remotecontrol}}">Anleitung zur LimeSurvey-API</a> zeigt, wie es geht, samt Test.</li>
+    <li>Ein LimeSurvey-Konto mit Rechten für die Umfragen, die Sie mobil verwalten möchten.</li>
+  </ol>
+  <p>Unter Android muss der Server per HTTPS erreichbar sein. CORS-Header sind nicht nötig — die native App verbindet sich direkt mit dem Server.</p>
+</section>
+
+<section id="erste-verbindung">
+  <h2>Die erste Verbindung</h2>
+  <ol>
+    <li>Installieren Sie LimeControl aus dem <a href="https://apps.apple.com/app/id6836539897" target="_blank" rel="noopener">App Store</a> oder von <a href="https://play.google.com/store/apps/details?id=eu.limecontrol.app" target="_blank" rel="noopener">Google Play</a>.</li>
+    <li>Legen Sie im Tab <strong>Instanzen</strong> ein Profil an: Name, Serveradresse (z.&nbsp;B. <code>https://umfragen.ihrefirma.de</code>), Login und Passwort.</li>
+    <li>Tippen Sie auf <strong>Verbinden</strong> — kurz darauf erscheinen Ihre Umfragen.</li>
+  </ol>
+  <p>Ein Konto ist nicht nötig: Serverprofile bleiben auf dem Gerät.</p>
+  <div class="callout"><p><strong>Schneller per QR-Code:</strong> Klicken Sie in der Browserversion von LimeControl auf das QR-Symbol der Profilkarte und wählen Sie am Smartphone <strong>QR-Code scannen</strong>. Der Code enthält Serveradresse und Login, nie das Passwort.</p></div>
+</section>
+
+<section id="sicherheit">
+  <h2>Passwort mit Face ID oder Fingerabdruck</h2>
+  <p>Aktivieren Sie <strong>Passwort auf diesem Gerät merken</strong>, dann landet das Passwort im Schlüsselbund des Systems. Beim nächsten Mal genügen Face ID, Touch ID oder ein Fingerabdruck. Ohne diese Option speichert die App kein Passwort. <strong>Passwort vergessen</strong> auf der Profilkarte entfernt es wieder.</p>
+  <p>Empfehlung: Nutzen Sie für die App ein eigenes LimeSurvey-Konto, beschränkt auf die benötigten Umfragen.</p>
+</section>
+
+<section id="unterwegs">
+  <h2>Unterwegs und im Feld</h2>
+  <ul>
+    <li><strong>Liste ohne Netz</strong> — die zuletzt geladene Umfrageliste (Titel, Status, Daten) bleibt auch offline sichtbar. Zum Aktualisieren nach unten ziehen.</li>
+    <li><strong>Teilen</strong> — Umfragelinks und Ergebnisdateien landen im Teilen-Menü des Systems: per E-Mail oder Messenger senden oder in Dateien sichern.</li>
+    <li><strong>Tablets</strong> — auf dem iPad stehen Liste und Details nebeneinander.</li>
+    <li><strong>CAPI-Interviews</strong> — <strong>Interview starten</strong> öffnet die Umfrage als neues, leeres Interview, die Interview-Schleife beginnt danach automatisch das nächste.</li>
+  </ul>
+</section>
+
+<section id="browser-oder-smartphone">
+  <h2>Browser oder Smartphone?</h2>
+  <p>Es ist dieselbe App. Die <a href="{{APP_URL}}">Browserversion</a> (Anmeldung mit Google) synchronisiert Profile zwischen Geräten und führt geplante Aufgaben aus, etwa Erinnerungen zu einer festen Uhrzeit. Die mobile App kommt ohne Konto und ohne CORS-Grenzen aus. Sie können beide nutzen — die <a href="{{docs}}#mobile-app">Dokumentation</a> vergleicht die Verbindungsarten im Detail.</p>
+</section>

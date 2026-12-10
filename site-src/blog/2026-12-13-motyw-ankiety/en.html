@@ -1,0 +1,53 @@
+<!--meta
+{
+  "slug": "install-limesurvey-survey-theme",
+  "title": "LimeSurvey survey themes: how to install one and change the look",
+  "description": "Install a survey theme in LimeSurvey 6 and 7 step by step: the ZIP file, assigning it to a survey, adding a logo, the default theme, updates and common issues.",
+  "lead": "How a survey looks affects how many respondents finish it. In this guide you will install a new theme in LimeSurvey 6 or 7, assign it to a survey, add your logo and learn how to update it later.",
+  "tags": ["Survey themes", "Design", "Accessibility"]
+}
+-->
+<section id="why">
+  <h2>Why change the theme</h2>
+  <p>LimeSurvey's default theme is fine but generic. A tailored theme helps with three things:</p>
+  <ul>
+    <li><strong>Trust</strong> — your colours and logo tell respondents who is asking.</li>
+    <li><strong>Readability on phones</strong> — most surveys are now filled in on a smartphone.</li>
+    <li><strong>Accessibility</strong> — contrast, keyboard focus and large touch targets are WCAG requirements, and often legal ones too.</li>
+  </ul>
+  <p>The example uses one of the 16 free, WCAG 2.2 AA <a href="{{themes}}">LimeControl themes</a>, but the steps are the same for any theme packaged as a ZIP.</p>
+</section>
+
+<section id="install">
+  <h2>Installing a theme from a ZIP file</h2>
+  <ol>
+    <li><strong>Check your LimeSurvey version</strong> — it is shown in the admin panel footer. Download the 6.x or 7.x package and keep the file name: LimeSurvey names the theme folder after the file.</li>
+    <li>Open <strong>Configuration → Themes</strong>, the <strong>Survey themes</strong> tab.</li>
+    <li>Click <strong>Upload &amp; install</strong>, choose the ZIP file and confirm.</li>
+  </ol>
+  <p>You need a superadministrator account or the permission to import themes.</p>
+</section>
+
+<section id="assign">
+  <h2>Assigning the theme to a survey</h2>
+  <p><strong>In the panel:</strong> open the survey, go to <em>Survey settings → General settings → Theme</em>, pick the theme and save.</p>
+  <p><strong>In the LimeControl app:</strong> open the survey details, the <strong>Link, CAPI mode and theme</strong> card, choose a theme and tap <strong>Save theme</strong>. The app immediately checks that the survey really uses it — if the theme is missing on the server, it tells you which one applies instead.</p>
+  <p><strong>For all new surveys:</strong> <em>Configuration → Global settings → General → Default theme</em>. Existing surveys keep their current theme.</p>
+</section>
+
+<section id="logo">
+  <h2>Logo and brand colours</h2>
+  <p>Without add-ons: <em>Theme options → Images</em>, set <em>Logo: Yes</em> and upload a PNG or JPG.</p>
+  <p>It is easier with the free <strong>LimeControlBranding</strong> plugin (LimeSurvey 6 and 7): the header logo, partner logos in the footer and your brand colour all live in one form — once for every survey or separately for each. Install it under <em>Configuration → Plugins → Upload &amp; install</em>.</p>
+  <div class="callout"><p>Changing colours by hand in CSS? Check the contrast: text at least 4.5:1, borders and icons at least 3:1.</p></div>
+</section>
+
+<section id="troubleshooting">
+  <h2>Updates and common problems</h2>
+  <ul>
+    <li><strong>Uploading through the panel fails</strong> — usually the <code>upload_max_filesize</code> limit or folder permissions. Unzip the file over FTP/SSH into <code>upload/themes/survey/&lt;theme-name&gt;/</code> (with <code>config.xml</code> directly inside) and click <strong>Install</strong> in the theme list.</li>
+    <li><strong>A new theme version will not import</strong> — LimeSurvey does not overwrite an existing theme on import. Replace the files in the theme folder and click <strong>Clear assets cache</strong> in <em>Global settings</em>.</li>
+    <li><strong>The survey still looks the same</strong> — clear the assets cache and reload the survey page bypassing the browser cache.</li>
+  </ul>
+  <p>Ready-made surveys that already use LimeControl themes are in the <a href="{{templates}}">template library</a>.</p>
+</section>

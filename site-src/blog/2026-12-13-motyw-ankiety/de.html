@@ -1,0 +1,53 @@
+<!--meta
+{
+  "slug": "limesurvey-design-installieren",
+  "title": "Umfrage-Design in LimeSurvey installieren und das Aussehen ändern",
+  "description": "Ein Umfrage-Design in LimeSurvey 6 und 7 installieren: ZIP-Datei, Zuweisung zur Umfrage, Logo, Standarddesign, Updates und typische Probleme — Schritt für Schritt.",
+  "lead": "Das Aussehen einer Umfrage beeinflusst, wie viele Befragte bis zum Ende durchhalten. In dieser Anleitung installieren Sie ein neues Design in LimeSurvey 6 oder 7, weisen es einer Umfrage zu, fügen Ihr Logo hinzu und erfahren, wie Sie es später aktualisieren.",
+  "tags": ["Umfrage-Designs", "Gestaltung", "Barrierefreiheit"]
+}
+-->
+<section id="warum">
+  <h2>Warum ein eigenes Design</h2>
+  <p>Das Standarddesign von LimeSurvey ist solide, aber beliebig. Ein passendes Design hilft dreifach:</p>
+  <ul>
+    <li><strong>Vertrauen</strong> — Farben und Logo zeigen, wer fragt.</li>
+    <li><strong>Lesbarkeit auf dem Smartphone</strong> — die meisten Umfragen werden heute mobil ausgefüllt.</li>
+    <li><strong>Barrierefreiheit</strong> — Kontrast, Tastaturfokus und große Touch-Flächen sind WCAG-Anforderungen und oft auch gesetzlich gefordert.</li>
+  </ul>
+  <p>Im Beispiel nutzen wir eines der 16 kostenlosen <a href="{{themes}}">LimeControl-Designs</a> nach WCAG 2.2 AA — die Schritte gelten aber für jedes Design im ZIP-Format.</p>
+</section>
+
+<section id="installation">
+  <h2>Design aus einer ZIP-Datei installieren</h2>
+  <ol>
+    <li><strong>LimeSurvey-Version prüfen</strong> — sie steht in der Fußzeile des Admin-Panels. Laden Sie das Paket für 6.x oder 7.x und behalten Sie den Dateinamen bei: LimeSurvey benennt den Design-Ordner nach der Datei.</li>
+    <li>Öffnen Sie <strong>Konfiguration → Designs</strong>, Tab <strong>Umfrage-Designs</strong>.</li>
+    <li>Klicken Sie auf <strong>Hochladen &amp; installieren</strong>, wählen Sie die ZIP-Datei und bestätigen Sie.</li>
+  </ol>
+  <p>Sie benötigen ein Superadministrator-Konto oder das Recht, Designs zu importieren.</p>
+</section>
+
+<section id="zuweisen">
+  <h2>Design einer Umfrage zuweisen</h2>
+  <p><strong>Im Panel:</strong> In der Umfrage unter <em>Umfrageeinstellungen → Allgemein → Design</em> das Design wählen und speichern.</p>
+  <p><strong>In der App LimeControl:</strong> In den Umfragedetails die Karte mit Link, CAPI-Modus und Design öffnen, ein Design wählen und <strong>Design speichern</strong> antippen. Die App prüft sofort, ob die Umfrage es wirklich verwendet — fehlt das Design auf dem Server, sehen Sie, welches stattdessen gilt.</p>
+  <p><strong>Für alle neuen Umfragen:</strong> <em>Konfiguration → Globale Einstellungen → Allgemein → Standarddesign</em>. Bestehende Umfragen behalten ihr bisheriges Design.</p>
+</section>
+
+<section id="logo">
+  <h2>Logo und Markenfarben</h2>
+  <p>Ohne Zusatz: <em>Design-Optionen → Bilder</em>, <em>Logo: Ja</em> einstellen und eine PNG- oder JPG-Datei hochladen.</p>
+  <p>Bequemer geht es mit dem kostenlosen Plugin <strong>LimeControlBranding</strong> (LimeSurvey 6 und 7): Logo im Kopf, Partnerlogos in der Fußzeile und Markenfarbe in einem Formular — einmal für alle Umfragen oder für jede einzeln. Installation unter <em>Konfiguration → Plugins → Hochladen &amp; installieren</em>.</p>
+  <div class="callout"><p>Farben selbst im CSS ändern? Prüfen Sie den Kontrast: Text mindestens 4,5:1, Rahmen und Symbole mindestens 3:1.</p></div>
+</section>
+
+<section id="probleme">
+  <h2>Updates und typische Probleme</h2>
+  <ul>
+    <li><strong>Hochladen im Panel schlägt fehl</strong> — meist wegen <code>upload_max_filesize</code> oder Ordnerrechten. Entpacken Sie die Datei per FTP/SSH nach <code>upload/themes/survey/&lt;design-name&gt;/</code> (<code>config.xml</code> direkt darin) und klicken Sie in der Designliste auf <strong>Installieren</strong>.</li>
+    <li><strong>Neue Design-Version lässt sich nicht importieren</strong> — LimeSurvey überschreibt ein vorhandenes Design beim Import nicht. Ersetzen Sie die Dateien im Design-Ordner und klicken Sie in den globalen Einstellungen auf <strong>Asset-Cache leeren</strong>.</li>
+    <li><strong>Die Umfrage sieht unverändert aus</strong> — Asset-Cache leeren und die Umfrageseite ohne Browser-Cache neu laden.</li>
+  </ul>
+  <p>Fertige Umfragen, die LimeControl-Designs bereits nutzen, finden Sie in der <a href="{{templates}}">Vorlagenbibliothek</a>.</p>
+</section>

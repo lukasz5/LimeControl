@@ -1,0 +1,63 @@
+<!--meta
+{
+  "slug": "aplikacja-mobilna-limesurvey",
+  "title": "Aplikacja mobilna do LimeSurvey: ankiety na iPhonie i Androidzie",
+  "description": "Jak zarządzać ankietami LimeSurvey z telefonu: podłączenie serwera, Face ID, kod QR, aktywacja ankiet, statystyki i eksport wyników w darmowej aplikacji.",
+  "lead": "Panel LimeSurvey na telefonie jest niewygodny, a sprawdzić liczbę odpowiedzi czy przedłużyć ankietę trzeba często w biegu. Darmowa aplikacja LimeControl na iOS i Androida robi to w kilka dotknięć — bez instalowania czegokolwiek na serwerze.",
+  "tags": ["Aplikacja mobilna", "iOS", "Android"]
+}
+-->
+<section id="co-potrafi">
+  <h2>Co zrobisz w aplikacji</h2>
+  <ul>
+    <li>Zobaczysz wszystkie ankiety z kilku serwerów LimeSurvey (3.x–7.x) i ich stan.</li>
+    <li>Aktywujesz, zamkniesz lub skopiujesz ankietę i ustawisz daty jej dostępności.</li>
+    <li>Sprawdzisz statystyki odpowiedzi i porównasz dwie ankiety.</li>
+    <li>Wyeksportujesz wyniki do CSV, Excela lub JSON i wyślesz je dalej z telefonu.</li>
+    <li>Dodasz uczestników i wyślesz zaproszenia lub przypomnienia.</li>
+    <li>Udostępnisz link do ankiety albo pokażesz jej kod QR.</li>
+  </ul>
+  <p>Aplikacja korzysta z wbudowanego API RemoteControl 2, więc nie wymaga żadnej wtyczki w LimeSurvey.</p>
+</section>
+
+<section id="przygotowanie">
+  <h2>Przygotowanie serwera</h2>
+  <p>Wystarczą dwie rzeczy:</p>
+  <ol>
+    <li>Włączony interfejs <strong>JSON-RPC</strong> w <em>Konfiguracja → Ustawienia globalne → Interfejsy</em> — dokładną instrukcję i test znajdziesz w poradniku <a href="{{post:api-remotecontrol}}">API LimeSurvey krok po kroku</a>.</li>
+    <li>Konto LimeSurvey z uprawnieniami do ankiet, które chcesz obsługiwać z telefonu.</li>
+  </ol>
+  <p>Na Androidzie serwer musi działać przez HTTPS. Nagłówki CORS nie są potrzebne — aplikacja natywna łączy się z serwerem bezpośrednio.</p>
+</section>
+
+<section id="pierwsze-polaczenie">
+  <h2>Pierwsze połączenie</h2>
+  <ol>
+    <li>Zainstaluj LimeControl z <a href="https://apps.apple.com/app/id6836539897" target="_blank" rel="noopener">App Store</a> lub <a href="https://play.google.com/store/apps/details?id=eu.limecontrol.app" target="_blank" rel="noopener">Google Play</a>.</li>
+    <li>W zakładce <strong>Instancje</strong> dodaj profil: nazwę, adres serwera (np. <code>https://ankiety.twojafirma.pl</code>), login i hasło.</li>
+    <li>Dotknij <strong>Połącz</strong> — po chwili zobaczysz listę ankiet.</li>
+  </ol>
+  <p>Aplikacja nie wymaga zakładania konta: profile serwerów zostają tylko na urządzeniu.</p>
+  <div class="callout"><p><strong>Szybciej przez kod QR:</strong> w wersji przeglądarkowej LimeControl kliknij ikonę kodu QR na karcie profilu, a w telefonie wybierz <strong>Skanuj kod QR</strong>. Kod zawiera adres serwera i login, nigdy hasło.</p></div>
+</section>
+
+<section id="bezpieczenstwo">
+  <h2>Hasło z Face ID i odciskiem palca</h2>
+  <p>Zaznacz <strong>Zapamiętaj hasło na tym urządzeniu</strong>, a hasło trafi do systemowego pęku kluczy. Przy następnym połączeniu wystarczy Face ID, Touch ID albo odcisk palca. Bez tej opcji aplikacja hasła nie zapisuje. Przycisk <strong>Zapomnij hasło</strong> na karcie profilu usuwa je z urządzenia.</p>
+  <p>Dobra praktyka: do aplikacji użyj osobnego konta LimeSurvey z uprawnieniami tylko do potrzebnych ankiet.</p>
+</section>
+
+<section id="w-terenie">
+  <h2>Praca w biegu i w terenie</h2>
+  <ul>
+    <li><strong>Lista bez sieci</strong> — ostatnio pobrana lista ankiet (tytuły, stan, daty) jest widoczna także bez internetu. Pociągnij ją w dół, żeby odświeżyć.</li>
+    <li><strong>Udostępnianie</strong> — link do ankiety i pliki z wynikami trafiają do systemowego okna udostępniania: wyślesz je e-mailem, komunikatorem albo zapiszesz w plikach.</li>
+    <li><strong>Tablety</strong> — na iPadzie lista ankiet i szczegóły są obok siebie.</li>
+    <li><strong>Wywiady CAPI</strong> — przycisk <strong>Rozpocznij wywiad</strong> otwiera ankietę jako nowy, pusty wywiad, a pętla wywiadów sama zaczyna kolejny po zakończeniu poprzedniego.</li>
+  </ul>
+</section>
+
+<section id="przegladarka-czy-telefon">
+  <h2>Przeglądarka czy telefon?</h2>
+  <p>To ta sama aplikacja. <a href="{{APP_URL}}">Wersja w przeglądarce</a> (logowanie kontem Google) synchronizuje profile między urządzeniami i obsługuje harmonogram zadań, np. wysyłkę przypomnień o ustalonej godzinie. Aplikacja mobilna działa bez konta i bez ograniczeń CORS. Możesz korzystać z obu — pełne porównanie trybów połączenia opisuje <a href="{{docs}}#aplikacja-mobilna">dokumentacja</a>.</p>
+</section>

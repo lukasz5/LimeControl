@@ -1,0 +1,58 @@
+<!--meta
+{
+  "slug": "import-szablonu-ankiety-limesurvey",
+  "title": "Jak zaimportować gotowy szablon ankiety do LimeSurvey (.lss)",
+  "description": "Trzy sposoby importu pliku .lss do LimeSurvey: w panelu, w aplikacji LimeControl i przez API. Plus darmowe szablony ankiet NPS, CSAT, HR i CATI do pobrania.",
+  "lead": "Nie musisz budować każdej ankiety od zera. Gotowy kwestionariusz w pliku .lss zaimportujesz do LimeSurvey w minutę — razem z pytaniami, logiką warunkową i treścią zaproszeń. Pokazujemy trzy sposoby i to, co zrobić zaraz po imporcie.",
+  "tags": ["Szablony ankiet", "Import", "LSS"]
+}
+-->
+<section id="plik-lss">
+  <h2>Czym jest plik .lss</h2>
+  <p>Plik <code>.lss</code> (LimeSurvey Survey Structure) to eksport struktury ankiety w formacie XML: grupy, pytania, odpowiedzi, warunki, wersje językowe, ustawienia i szablony wiadomości. Nie zawiera odpowiedzi respondentów — dlatego świetnie nadaje się do dzielenia się kwestionariuszami i do przenoszenia ankiet między serwerami.</p>
+  <p>Gotowe pliki znajdziesz w naszej <a href="{{templates}}">bibliotece szablonów ankiet</a>: NPS, CSAT, zaangażowanie pracowników, exit interview, ewaluacja szkolenia, satysfakcja pacjenta, SUS, e-commerce, bankowość, ubezpieczenia oraz szkielety wywiadów CATI i CAPI. Każdy ma wersję polską i angielską, jest przetestowany na LimeSurvey 6 i 7 i udostępniony na licencji CC0.</p>
+</section>
+
+<section id="w-panelu">
+  <h2>Sposób 1: import w panelu LimeSurvey</h2>
+  <ol>
+    <li>Pobierz plik <code>.lss</code> ze strony <a href="{{templates}}">Szablony ankiet</a>.</li>
+    <li>W panelu LimeSurvey wybierz <strong>Ankiety → Utwórz ankietę</strong>, a potem zakładkę <strong>Importuj</strong>.</li>
+    <li>Wskaż plik i kliknij <strong>Importuj ankietę</strong>.</li>
+  </ol>
+  <p>LimeSurvey pokaże podsumowanie: liczbę zaimportowanych grup, pytań i warunków oraz ewentualne ostrzeżenia. Nowa ankieta dostaje własny numer ID.</p>
+</section>
+
+<section id="w-aplikacji">
+  <h2>Sposób 2: biblioteka szablonów w LimeControl</h2>
+  <p>Jeśli korzystasz z <a href="{{APP_URL}}">LimeControl</a>, nie musisz nic pobierać:</p>
+  <ol>
+    <li>Połącz się z serwerem i otwórz <strong>Ankiety → Biblioteka szablonów</strong>.</li>
+    <li>Zawęź listę kategorią. Przy każdym szablonie widać tryby realizacji (CAWI, CATI, CAPI), liczbę pytań i szacowany czas wypełniania.</li>
+    <li>Dotknij <strong>Importuj</strong>. Ankieta pojawi się na liście jako nieaktywna i od razu zaznaczona.</li>
+  </ol>
+  <p>Przed wysłaniem aplikacja sprawdza sumę kontrolną SHA-256 pliku, a biblioteka działa nawet we własnej instalacji bez dostępu do internetu.</p>
+</section>
+
+<section id="przez-api">
+  <h2>Sposób 3: import przez API</h2>
+  <p>Do automatyzacji — np. gdy ta sama ankieta trafia na wiele serwerów — użyj metody <code>import_survey</code> API RemoteControl 2. Plik przekazujesz zakodowany w Base64:</p>
+<pre>import base64
+<span class="c"># rpc() i klucz sesji jak w poradniku o API</span>
+with open("nps-klienta.lss", "rb") as f:
+    data = base64.b64encode(f.read()).decode()
+new_id = rpc("import_survey", key, data, "lss")
+print("Nowa ankieta:", new_id)</pre>
+  <p>Funkcję <code>rpc()</code> i obsługę klucza sesji opisaliśmy w poradniku <a href="{{post:api-remotecontrol}}">API LimeSurvey krok po kroku</a>. Konto musi mieć uprawnienie do tworzenia ankiet.</p>
+</section>
+
+<section id="po-imporcie">
+  <h2>Co zrobić po imporcie</h2>
+  <ol>
+    <li><strong>Uzupełnij teksty w nawiasach kwadratowych</strong> — nazwę firmy, produktu czy tematu badania.</li>
+    <li><strong>Sprawdź ankietę w podglądzie</strong>, w każdej wersji językowej.</li>
+    <li><strong>Ustaw motyw.</strong> Szablony wskazują motyw LimeControl, np. <code>lc_professional</code>. Jeśli nie jest zainstalowany, LimeSurvey użyje motywu domyślnego — <a href="{{themes}}">darmowe motywy</a> zainstalujesz w kilka minut (<a href="{{post:motyw-ankiety}}">instrukcja instalacji motywu</a>).</li>
+    <li><strong>Aktywuj ankietę</strong> w panelu lub w aplikacji i udostępnij link albo kod QR.</li>
+  </ol>
+  <div class="callout"><p>Po aktywacji nie da się już dodawać ani usuwać pytań bez dezaktywacji (a ta archiwizuje zebrane odpowiedzi). Dlatego zmiany w strukturze rób przed aktywacją.</p></div>
+</section>

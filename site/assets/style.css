@@ -121,6 +121,12 @@ code, pre, kbd { font-family: var(--font-mono); font-size: .88em; }
 .nav-links a:not(.btn) { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: .95rem; transition: color .2s; }
 .nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { color: var(--text); }
 .nav-links a.nav-gh { display: inline-flex; align-items: center; gap: 8px; }
+.nav-links > li > a:not(.btn) { white-space: nowrap; }
+/* Między menu mobilnym a szerokim ekranem: ciaśniej i sam znak GitHuba, żeby menu mieściło się w jednym wierszu. */
+@media (min-width: 1041px) and (max-width: 1340px) {
+  .nav-links { gap: 16px; }
+  .nav-links a.nav-gh span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .nav-gh svg { flex: none; transition: transform .3s ease; }
 .nav-gh:hover svg { transform: rotate(-12deg) scale(1.1); }
 
@@ -776,3 +782,30 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .4em; border: 1px 
   .cookie-actions { flex: 1 1 100%; }
   .cookie-actions .btn { flex: 1; }
 }
+
+/* ---------- Blog ---------- */
+.blog-list { padding: 56px 0 96px; }
+.post-card { display: flex; flex-direction: column; gap: 10px; }
+.post-card h2, .post-card h3 { font-size: 1.22rem; margin: 0; line-height: 1.3; }
+.post-card h2 a, .post-card h3 a { color: inherit; text-decoration: none; }
+.post-card h2 a:hover, .post-card h3 a:hover { color: var(--accent); }
+.post-card > p:not(.post-meta) { flex: 1; }
+.post-meta { font-size: .86rem; color: var(--text-muted); margin: 0; }
+.post-tags { list-style: none; padding: 0 !important; margin: 0 !important; display: flex; flex-wrap: wrap; gap: 6px; }
+.post-tags li { font: 600 .74rem/1 var(--font-display); padding: 5px 9px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-muted); margin: 0 !important; }
+.post-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .93rem; color: var(--accent); text-decoration: none; margin-top: 4px; }
+.post-header { margin-bottom: 40px; }
+.post-header h1 { margin-top: 8px; }
+.post-header .post-meta { margin-top: 12px; }
+.crumbs { font-size: .88rem; color: var(--text-muted); }
+.crumbs a { color: var(--text-muted); }
+.post .prose > article > section { padding: 0 0 40px; scroll-margin-top: 90px; }
+.docs-nav p:has(.post-back) { text-transform: none; letter-spacing: 0; margin-top: 28px; }
+.post-back { font-size: .92rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--accent); text-decoration: none; }
+.post-cta { margin-top: 8px; }
+.post-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px !important; }
+.post-related { margin-top: 56px; }
+.post-related h2 { font-size: 1.4rem; }
+.post figure { margin: 0 0 1.4em; }
+.post figcaption { font-size: .88rem; color: var(--text-muted); margin-top: 6px; }
+@media (max-width: 900px) { .post .docs-nav { display: none; } .post { padding-top: 36px; } }

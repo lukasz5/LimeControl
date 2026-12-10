@@ -1,0 +1,63 @@
+<!--meta
+{
+  "slug": "limesurvey-mobile-app",
+  "title": "LimeSurvey mobile app: manage surveys on iPhone and Android",
+  "description": "Manage LimeSurvey surveys from your phone: connect a server, unlock with Face ID, scan a QR code, activate surveys, check statistics and export responses.",
+  "lead": "The LimeSurvey admin panel is awkward on a phone, yet checking response counts or extending a survey often happens on the go. The free LimeControl app for iOS and Android does it in a few taps — with nothing to install on your server.",
+  "tags": ["Mobile app", "iOS", "Android"]
+}
+-->
+<section id="what-it-does">
+  <h2>What you can do in the app</h2>
+  <ul>
+    <li>See every survey on several LimeSurvey servers (3.x–7.x) and its status.</li>
+    <li>Activate, close or copy a survey and set when it is available.</li>
+    <li>Check response statistics and compare two surveys.</li>
+    <li>Export responses to CSV, Excel or JSON and share them from your phone.</li>
+    <li>Add participants and send invitations or reminders.</li>
+    <li>Share the survey link or show its QR code.</li>
+  </ul>
+  <p>The app uses LimeSurvey's built-in RemoteControl 2 API, so no plugin is needed on the server.</p>
+</section>
+
+<section id="server-setup">
+  <h2>Preparing the server</h2>
+  <p>Two things are enough:</p>
+  <ol>
+    <li><strong>JSON-RPC</strong> enabled under <em>Configuration → Global settings → Interfaces</em> — the <a href="{{post:api-remotecontrol}}">LimeSurvey API guide</a> shows how, including a quick test.</li>
+    <li>A LimeSurvey account with permissions for the surveys you want to manage from your phone.</li>
+  </ol>
+  <p>On Android the server must use HTTPS. CORS headers are not needed — the native app talks to the server directly.</p>
+</section>
+
+<section id="first-connection">
+  <h2>Your first connection</h2>
+  <ol>
+    <li>Install LimeControl from the <a href="https://apps.apple.com/app/id6836539897" target="_blank" rel="noopener">App Store</a> or <a href="https://play.google.com/store/apps/details?id=eu.limecontrol.app" target="_blank" rel="noopener">Google Play</a>.</li>
+    <li>In the <strong>Instances</strong> tab add a profile: a name, the server address (e.g. <code>https://surveys.yourcompany.com</code>), login and password.</li>
+    <li>Tap <strong>Connect</strong> — your surveys appear a moment later.</li>
+  </ol>
+  <p>No account is needed: server profiles stay on the device.</p>
+  <div class="callout"><p><strong>Faster with a QR code:</strong> in the browser version of LimeControl click the QR icon on a profile card, then choose <strong>Scan QR code</strong> on your phone. The code holds the server address and login, never the password.</p></div>
+</section>
+
+<section id="security">
+  <h2>Password with Face ID or fingerprint</h2>
+  <p>Tick <strong>Remember the password on this device</strong> and the password goes into the system keychain. Next time Face ID, Touch ID or a fingerprint is enough. Without that option the app never stores the password. <strong>Forget password</strong> on the profile card removes it.</p>
+  <p>Good practice: use a separate LimeSurvey account for the app, limited to the surveys it needs.</p>
+</section>
+
+<section id="on-the-go">
+  <h2>On the go and in the field</h2>
+  <ul>
+    <li><strong>Offline list</strong> — the last downloaded survey list (titles, status, dates) is visible without a connection. Pull down to refresh.</li>
+    <li><strong>Sharing</strong> — survey links and result files go to the system share sheet: send them by e-mail or chat, or save them to Files.</li>
+    <li><strong>Tablets</strong> — on iPad the survey list and details sit side by side.</li>
+    <li><strong>CAPI interviews</strong> — <strong>Start an interview</strong> opens the survey as a fresh, empty interview, and the interview loop starts the next one automatically.</li>
+  </ul>
+</section>
+
+<section id="browser-or-phone">
+  <h2>Browser or phone?</h2>
+  <p>It is the same app. The <a href="{{APP_URL}}">browser version</a> (Google sign-in) syncs profiles across devices and runs scheduled jobs, such as sending reminders at a set time. The mobile app works without an account and without CORS limits. You can use both — the <a href="{{docs}}#mobile-app">documentation</a> compares the connection modes in detail.</p>
+</section>

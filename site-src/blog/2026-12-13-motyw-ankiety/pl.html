@@ -1,0 +1,53 @@
+<!--meta
+{
+  "slug": "motyw-ankiety-limesurvey-instalacja",
+  "title": "Motyw ankiety w LimeSurvey: jak zainstalować i zmienić wygląd",
+  "description": "Instalacja motywu ankiety w LimeSurvey 6 i 7 krok po kroku: plik ZIP, przypisanie do ankiety, logo, motyw domyślny, aktualizacja i najczęstsze problemy.",
+  "lead": "Wygląd ankiety wpływa na to, ilu respondentów dotrwa do końca. W tym poradniku zainstalujesz nowy motyw w LimeSurvey 6 lub 7, przypiszesz go do ankiety, dodasz logo i dowiesz się, jak go później zaktualizować.",
+  "tags": ["Motywy ankiet", "Wygląd", "Dostępność"]
+}
+-->
+<section id="dlaczego-motyw">
+  <h2>Dlaczego warto zmienić motyw</h2>
+  <p>Domyślny motyw LimeSurvey jest poprawny, ale ogólny. Dopasowany motyw pomaga w trzech sprawach:</p>
+  <ul>
+    <li><strong>Zaufanie</strong> — barwy i logo firmy sprawiają, że respondent wie, kto pyta.</li>
+    <li><strong>Czytelność na telefonie</strong> — większość ankiet wypełnia się dziś na smartfonie.</li>
+    <li><strong>Dostępność</strong> — kontrast, fokus klawiatury i duże pola dotykowe to wymóg WCAG, a często także przepisów.</li>
+  </ul>
+  <p>W przykładzie użyjemy jednego z 16 darmowych <a href="{{themes}}">motywów LimeControl</a> zgodnych z WCAG 2.2 AA, ale kroki są takie same dla każdego motywu w pliku ZIP.</p>
+</section>
+
+<section id="instalacja">
+  <h2>Instalacja motywu z pliku ZIP</h2>
+  <ol>
+    <li><strong>Sprawdź wersję LimeSurvey</strong> — widać ją w stopce panelu. Pobierz paczkę dla wersji 6.x albo 7.x i nie zmieniaj nazwy pliku: LimeSurvey nazywa katalog motywu tak jak plik.</li>
+    <li>Otwórz <strong>Konfiguracja → Motywy</strong>, zakładkę <strong>Motywy ankiet</strong>.</li>
+    <li>Kliknij <strong>Prześlij i zainstaluj</strong>, wskaż plik ZIP i potwierdź.</li>
+  </ol>
+  <p>Potrzebujesz konta superadministratora lub uprawnienia do importu motywów.</p>
+</section>
+
+<section id="przypisanie">
+  <h2>Przypisanie motywu do ankiety</h2>
+  <p><strong>W panelu:</strong> w ankiecie wybierz <em>Ustawienia ankiety → Ogólne → Motyw</em>, wskaż motyw i zapisz.</p>
+  <p><strong>W aplikacji LimeControl:</strong> w szczegółach ankiety otwórz kartę <strong>Link, tryb CAPI i motyw</strong>, wybierz motyw i dotknij <strong>Zapisz motyw</strong>. Aplikacja od razu sprawdza, czy ankieta naprawdę go używa — jeśli motywu nie ma na serwerze, zobaczysz, który obowiązuje zamiast niego.</p>
+  <p><strong>Dla wszystkich nowych ankiet:</strong> <em>Konfiguracja → Ustawienia globalne → Ogólne → Domyślny motyw</em>. Istniejące ankiety zachowują swój dotychczasowy motyw.</p>
+</section>
+
+<section id="logo">
+  <h2>Logo i kolory marki</h2>
+  <p>Bez dodatków: <em>Opcje motywu → Obrazy</em>, ustaw <em>Logo: Tak</em> i wgraj plik PNG lub JPG.</p>
+  <p>Wygodniej z darmową wtyczką <strong>LimeControlBranding</strong> (LimeSurvey 6 i 7): logo w nagłówku, logotypy partnerów w stopce i kolor marki ustawisz w jednym formularzu — raz dla wszystkich ankiet albo osobno dla każdej. Wtyczkę instalujesz w <em>Konfiguracja → Wtyczki → Prześlij i zainstaluj</em>.</p>
+  <div class="callout"><p>Zmieniasz kolory ręcznie w CSS? Sprawdź kontrast: tekst co najmniej 4,5:1, obramowania i ikony co najmniej 3:1.</p></div>
+</section>
+
+<section id="problemy">
+  <h2>Aktualizacja i najczęstsze problemy</h2>
+  <ul>
+    <li><strong>Przesyłanie przez panel nie działa</strong> — zwykle blokuje je limit <code>upload_max_filesize</code> albo uprawnienia katalogu. Rozpakuj ZIP przez FTP/SSH do <code>upload/themes/survey/&lt;nazwa-motywu&gt;/</code> (z plikiem <code>config.xml</code> bezpośrednio w środku) i kliknij <strong>Zainstaluj</strong> na liście motywów.</li>
+    <li><strong>Nowa wersja motywu się nie wgrywa</strong> — LimeSurvey nie nadpisuje istniejącego motywu przy imporcie. Podmień pliki w katalogu motywu i w <em>Ustawieniach globalnych</em> kliknij <strong>Wyczyść pamięć podręczną zasobów</strong>.</li>
+    <li><strong>Ankieta wciąż wygląda po staremu</strong> — wyczyść pamięć podręczną zasobów i odśwież stronę ankiety bez cache przeglądarki.</li>
+  </ul>
+  <p>Gotowe ankiety, które od razu korzystają z motywów LimeControl, znajdziesz w <a href="{{templates}}">bibliotece szablonów</a>.</p>
+</section>

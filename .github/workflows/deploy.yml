@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Codziennie rano (06:15 czasu zimowego w Polsce) publikuje artykuły bloga, których data właśnie nadeszła.
+  # Wdrożenie rusza tylko wtedy, gdy blog się zmienił — patrz job „blog”.
+  schedule:
+    - cron: '15 5 * * *'
 
 concurrency:
   group: deploy-production
@@ -13,7 +17,35 @@ permissions:
   contents: read
 
 jobs:
+  blog:
+    name: Scheduled blog posts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Is there anything new to publish?
+        id: check
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          node site-src/blog.mjs
+          if [ -n "$(git status --porcelain -- site)" ]; then
+            echo "New blog content for today:"; git status --short -- site
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing new to publish today."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
+    needs: blog
+    if: needs.blog.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -21,6 +53,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Artykuły z datą publikacji ≤ dziś (Europe/Warsaw) — także te zaplanowane po ostatnim commicie.
+      - name: Render blog posts due today
+        run: node site-src/blog.mjs
 
       - name: Write Firebase web config
         env:
@@ -68,6 +108,8 @@ jobs:
           curl -fsS http://127.0.0.1:18080/api/health
           curl -fsS http://127.0.0.1:18080/ | grep -q '<div id="root"'
           curl -fsS http://127.0.0.1:18081/ | grep -q 'LimeControl'
+          curl -fsS http://127.0.0.1:18081/blog/ | grep -q 'BlogPosting'
+          curl -fsS http://127.0.0.1:18081/sitemap.xml | grep -q '/blog/'
           site=http://127.0.0.1:18081
           # Previously shared forms must not be able to record a new application.
           status=$(curl -sS -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:18080/api/campaigns/pilot)
