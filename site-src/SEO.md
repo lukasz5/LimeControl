@@ -59,7 +59,7 @@ szybka statyczna strona i otwarte narzędzia, do których można linkować (apli
 
 | Filar (strona produktowa) | Słowa kluczowe | Poradniki |
 | --- | --- | --- |
-| Dokumentacja → API RemoteControl 2 | limesurvey api, remotecontrol 2, json-rpc, export_responses, python | API krok po kroku ✔, eksport wyników do CSV/Excel/SPSS, automatyczny eksport do Google Sheets, dodawanie uczestników z CSV przez API, błędy API (CORS, session key) |
+| Dokumentacja → API RemoteControl 2 | limesurvey api, remotecontrol 2, json-rpc, export_responses, python | API krok po kroku ✔, eksport wyników do CSV/Excel/SPSS ✔, automatyczny eksport do Google Sheets, dodawanie uczestników z CSV przez API, błędy API (CORS, session key) |
 | Strona główna → hosting | limesurvey docker, serwer ankiet, limesurvey kostenlos / free, instalacja limesurvey | Docker krok po kroku ✔, czy LimeSurvey jest darmowy (CE, Cloud, własny serwer), backup i odtwarzanie LimeSurvey, aktualizacja LimeSurvey 6 → 7, HTTPS i CORS dla LimeSurvey, LimeSurvey za Traefikiem/Nginx |
 | Strona główna → aplikacja | limesurvey app, limesurvey mobile, zarządzanie ankietami | aplikacja mobilna ✔, harmonogram ankiet (aktywacja/zamknięcie o godzinie), kod QR do ankiety, wiele serwerów LimeSurvey w jednym miejscu |
 | Szablony ankiet | limesurvey templates, przykładowa ankieta, ankieta NPS/CSAT, lss | import .lss ✔, ankieta NPS (jak ją zbudować i liczyć wynik), ankieta satysfakcji pracowników, ewaluacja szkolenia, SUS — kwestionariusz użyteczności |
@@ -80,8 +80,8 @@ wyświetlenia i pozycje 4–26), Docker na koniec pierwszej serii (pozycje 31–
 | 2026-12-16 | `2026-12-16-import-szablonu` | Import szablonu ankiety (.lss) |
 | 2026-12-19 | `2026-12-19-aplikacja-mobilna` | Aplikacja mobilna dla LimeSurvey |
 | 2026-12-22 | `2026-12-22-limesurvey-docker` | Serwer LimeSurvey w Dockerze |
-| 2026-12-25 | — do napisania — | Eksport wyników LimeSurvey do CSV, Excela i SPSS |
-| 2026-12-28 | — | Logo i kolory marki w ankiecie (motywy, klaster „themes”) |
+| 2026-12-25 | `2026-12-25-eksport-wynikow` | Eksport wyników LimeSurvey do CSV, Excela i SPSS |
+| 2026-12-28 | — do napisania — | Logo i kolory marki w ankiecie (motywy, klaster „themes”) |
 | 2026-12-31 | — | Zaproszenia i przypomnienia e-mail w LimeSurvey (SMTP, tokeny) |
 | 2027-01-03 | — | Ankieta NPS w LimeSurvey: budowa i liczenie wyniku |
 | 2027-01-06 | — | Czy LimeSurvey jest darmowy? CE, Cloud i własny serwer („kostenlos”, „free”) |

@@ -1,0 +1,95 @@
+<!--meta
+{
+  "slug": "limesurvey-export-csv-excel-spss",
+  "title": "LimeSurvey-Antworten nach CSV, Excel und SPSS exportieren",
+  "description": "LimeSurvey-Ergebnisse nach CSV, Excel, SPSS und R exportieren: die richtigen Optionen, Umlaute in Excel und automatischer Export per API und mit der LimeControl-App.",
+  "lead": "Die Umfrage hat Antworten gesammelt – jetzt sollen sie in eine Tabelle oder ein Statistikprogramm. LimeSurvey exportiert nach CSV, Excel, SPSS, R und in weitere Formate. Hier steht, welche Optionen Sie wählen, wie Umlaute in Excel heil bleiben und wie der Export automatisch läuft.",
+  "tags": ["Export", "Excel", "SPSS"]
+}
+-->
+<section id="formate">
+  <h2>Welches Format passt</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Format</th><th>Wofür es sich eignet</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CSV</strong></td><td>Universell: Excel, Google Tabellen, Python (pandas), Datenbanken. Am besten für Weiterverarbeitung und Automatisierung.</td></tr>
+        <tr><td><strong>Excel</strong></td><td>Eine fertige Tabelle ohne Probleme mit Zeichensatz und Trennzeichen – für alle, die sofort filtern und rechnen wollen.</td></tr>
+        <tr><td><strong>SPSS</strong></td><td>Datendatei und Syntaxdatei mit Frage- und Antwortlabels. Standard in Sozial- und Marktforschung.</td></tr>
+        <tr><td><strong>R</strong></td><td>Wie SPSS: Daten plus ein Skript, das Labels und Variablentypen setzt.</td></tr>
+        <tr><td><strong>Stata, PDF, Word, HTML</strong></td><td>Stata für ökonometrische Analysen; PDF, Word und HTML zum Drucken oder Lesen einzelner Antworten.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Exportieren lässt sich nur eine Umfrage, die aktiviert wurde – erst die Aktivierung legt die Antworttabelle an. Ihr Konto braucht außerdem die Berechtigung, Antworten dieser Umfrage zu exportieren.</p>
+</section>
+
+<section id="adminbereich">
+  <h2>Export im LimeSurvey-Adminbereich</h2>
+  <ol>
+    <li>Öffnen Sie die Umfrage und wechseln Sie zu <strong>Antworten</strong> (Ansicht Antworten und Statistiken).</li>
+    <li>Wählen Sie im Menü <strong>Export</strong> den Antwortexport.</li>
+    <li>Wählen Sie das <strong>Format</strong> (CSV, Excel, PDF, Word, HTML, Stata, R).</li>
+    <li>Legen Sie den <strong>Abschlussstatus</strong> fest: alle, nur abgeschlossene oder nur unvollständige Antworten.</li>
+    <li>Wählen Sie <strong>Überschriften</strong> und <strong>Antworten</strong> (siehe unten) und bei Bedarf Spalten und ID-Bereich.</li>
+    <li>Klicken Sie auf <strong>Exportieren</strong> und speichern Sie die Datei.</li>
+  </ol>
+  <p>Die genauen Bezeichnungen hängen von LimeSurvey-Version und Sprache des Adminbereichs ab, der Aufbau der Exportseite ist in den Versionen 5, 6 und 7 aber gleich.</p>
+</section>
+
+<section id="optionen">
+  <h2>Optionen, die das Ergebnis verändern</h2>
+  <ul>
+    <li><strong>Spaltenüberschriften</strong> – der <em>Fragecode</em> (z. B. <code>Q1</code>, <code>NPS</code>) ist kurz und stabil, ideal für Skripte; der <em>volle Fragetext</em> ist lesbar, aber lang. Für Auswertungen nehmen Sie Codes – den Wortlaut finden Sie ohnehin in der Umfragestruktur.</li>
+    <li><strong>Antworten</strong> – <em>Antwortcodes</em> (<code>A1</code>, <code>5</code>) oder <em>volle Antworten</em> („Stimme voll zu“). Für Mittelwerte und NPS brauchen Sie Codes, für den Bericht an die Geschäftsführung volle Antworten.</li>
+    <li><strong>Ja/Nein umwandeln</strong> – Ja/Nein-Fragen und Mehrfachauswahl lassen sich in <code>1</code> und <code>0</code> umwandeln, das erleichtert das Summieren.</li>
+    <li><strong>Abschlussstatus</strong> – „unvollständig“ sind Befragte, die abgebrochen haben. Nützlich für Abbruchanalysen, in die Ergebnisse gehören sie meist nicht.</li>
+    <li><strong>Spalten</strong> – IP-Adressen, Zeitstempel oder Felder der Teilnehmertabelle können Sie weglassen, wenn die Datei an Personen geht, die sie nicht sehen sollen.</li>
+  </ul>
+</section>
+
+<section id="excel">
+  <h2>CSV in Excel: Umlaute und alles in einer Spalte</h2>
+  <p>Die zwei häufigsten Probleme nach einem Doppelklick auf die CSV-Datei:</p>
+  <ul>
+    <li><strong>Kaputte Umlaute</strong> – LimeSurvey schreibt CSV in UTF-8, Excel liest sie aber mitunter als Windows-1252. Öffnen Sie die Datei nicht direkt, sondern über <strong>Daten → Aus Text/CSV</strong>, und wählen Sie <em>65001: Unicode (UTF-8)</em>.</li>
+    <li><strong>Alles in einer Spalte</strong> – deutsches Excel erwartet Semikolons, die Datei hat Kommas. Stellen Sie im selben Importdialog das Komma als Trennzeichen ein oder exportieren Sie in LimeSurvey gleich als <strong>Excel</strong>.</li>
+  </ul>
+  <div class="callout"><p><strong>Tipp:</strong> Sollen die Ergebnisse in Google Tabellen landen, lässt sich eine UTF-8-CSV dort ohne weitere Einstellungen importieren: <em>Datei → Importieren</em>.</p></div>
+</section>
+
+<section id="spss">
+  <h2>Export nach SPSS und R</h2>
+  <p>SPSS hat im Exportmenü einen eigenen Eintrag. Sie erhalten zwei Dateien:</p>
+  <ul>
+    <li><code>.dat</code> – die Daten,</li>
+    <li><code>.sps</code> – Syntax, die die Daten einliest und Variablen mit Fragelabels sowie Werte mit Antwortlabels versieht.</li>
+  </ul>
+  <p>Speichern Sie beide Dateien im selben Ordner, öffnen Sie die <code>.sps</code>-Datei in SPSS, passen Sie bei Bedarf den Pfad zur <code>.dat</code>-Datei im Befehl <code>FILE=</code> an und führen Sie die gesamte Syntax aus. So entsteht ein beschrifteter Datensatz, ohne Variablen von Hand zu beschreiben. Der R-Export funktioniert genauso: Datendatei plus Skript, das sie einliest und die Labels setzt.</p>
+  <p>Wählen Sie beim SPSS-Export auch die SPSS-Version – ältere Versionen haben engere Grenzen für die Länge von Variablennamen und Labels.</p>
+</section>
+
+<section id="api">
+  <h2>Automatischer Export über die API</h2>
+  <p>Sollen die Ergebnisse täglich in eine Tabelle oder ein Data Warehouse fließen, ist Klicken im Adminbereich keine Lösung. Die Methode <code>export_responses</code> der RemoteControl-2-API liefert dieselbe Datei wie der Adminbereich, Base64-kodiert:</p>
+<pre><span class="c"># Sitzungsschlüssel, Umfrage-ID, Format, Sprache, Status, Überschriften, Antworten</span>
+rpc("export_responses", key, 123456, "csv", "de", "complete", "code", "short")</pre>
+  <ul>
+    <li>Format: <code>csv</code>, <code>xls</code>, <code>json</code>, <code>pdf</code> oder <code>doc</code>,</li>
+    <li>Status: <code>all</code>, <code>complete</code> oder <code>incomplete</code>,</li>
+    <li>Überschriften: <code>code</code>, <code>abbreviated</code> oder <code>full</code>; Antworten: <code>short</code> (Codes) oder <code>long</code> (voller Text).</li>
+  </ul>
+  <p>Die Hilfsfunktion <code>rpc()</code>, das Aktivieren der API und die Fehlerbehandlung beschreibt die <a href="{{post:api-remotecontrol}}">Anleitung zur LimeSurvey-API</a>. Läuft so ein Skript jeden Morgen per Cron, haben Sie immer eine aktuelle Ergebnisdatei.</p>
+</section>
+
+<section id="limecontrol">
+  <h2>Export mit einem Klick in LimeControl</h2>
+  <p>In der App <a href="{{APP_URL}}">LimeControl</a> finden Sie den Export auf dem Umfragebildschirm – auch auf dem Smartphone:</p>
+  <ol>
+    <li>Verbinden Sie sich mit Ihrem LimeSurvey-Server und wählen Sie eine Umfrage aus der Liste.</li>
+    <li>Stellen Sie in der Karte <strong>Antworten exportieren (export_responses)</strong> das <strong>Dateiformat</strong> ein: CSV, Excel (.xls) oder JSON.</li>
+    <li>Wählen Sie unter <strong>Antwortbereich</strong> <strong>Alle Antworten</strong>, <strong>Nur abgeschlossene</strong> oder <strong>Nur unvollständige</strong>.</li>
+    <li>Tippen Sie auf <strong>Ergebnisse herunterladen</strong>. Bei CSV und JSON zeigt die App außerdem die ersten Zeilen als Vorschau.</li>
+  </ol>
+  <p>Die Schaltfläche funktioniert bei aktiven Umfragen. Die App exportiert den vollen Frage- und Antworttext, die Datei ist also sofort lesbar. Für statistische Auswertungen mit Variablencodes nutzen Sie den LimeSurvey-Adminbereich oder die API. Den Einstieg beschreibt der Abschnitt <a href="{{docs}}#quick-start">Schnellstart</a> der Dokumentation.</p>
+</section>

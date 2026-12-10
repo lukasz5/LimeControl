@@ -1,0 +1,95 @@
+<!--meta
+{
+  "slug": "eksport-wynikow-limesurvey-csv-excel-spss",
+  "title": "Eksport wyników LimeSurvey do CSV, Excela i SPSS",
+  "description": "Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl.",
+  "lead": "Ankieta zebrała odpowiedzi, czas je przeanalizować. LimeSurvey eksportuje wyniki do CSV, Excela, SPSS, R i kilku innych formatów. Pokazujemy, które opcje wybrać, jak uniknąć krzaczków zamiast polskich znaków i jak pobierać wyniki automatycznie.",
+  "tags": ["Eksport", "Excel", "SPSS"]
+}
+-->
+<section id="formaty">
+  <h2>Który format wybrać</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Format</th><th>Kiedy się przydaje</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CSV</strong></td><td>Uniwersalny: Excel, Arkusze Google, Python (pandas), bazy danych. Najlepszy do dalszej obróbki i automatyzacji.</td></tr>
+        <tr><td><strong>Excel</strong></td><td>Gotowy arkusz bez problemów z kodowaniem i separatorem — dla osób, które od razu chcą filtrować i liczyć.</td></tr>
+        <tr><td><strong>SPSS</strong></td><td>Plik danych i plik składni z etykietami pytań i odpowiedzi. Standard w badaniach społecznych i rynkowych.</td></tr>
+        <tr><td><strong>R</strong></td><td>Jak SPSS: dane plus skrypt, który nadaje etykiety i typy zmiennych.</td></tr>
+        <tr><td><strong>Stata, PDF, Word, HTML</strong></td><td>Stata do analiz ekonometrycznych; PDF, Word i HTML do wydruku lub przejrzenia pojedynczych odpowiedzi.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Eksport działa tylko dla ankiety, która była aktywowana — dopiero aktywacja tworzy tabelę odpowiedzi. Konto musi mieć uprawnienie do eksportu odpowiedzi w danej ankiecie.</p>
+</section>
+
+<section id="panel">
+  <h2>Eksport z panelu LimeSurvey krok po kroku</h2>
+  <ol>
+    <li>Otwórz ankietę i przejdź do <strong>Odpowiedzi</strong> (widok odpowiedzi i statystyk).</li>
+    <li>Z menu <strong>Eksport</strong> wybierz eksport odpowiedzi.</li>
+    <li>Wybierz <strong>format</strong> (CSV, Excel, PDF, Word, HTML, Stata, R).</li>
+    <li>Ustaw <strong>stan ukończenia</strong>: wszystkie, tylko ukończone albo tylko nieukończone odpowiedzi.</li>
+    <li>Wybierz <strong>nagłówki</strong> i <strong>odpowiedzi</strong> (opisane niżej) oraz — w razie potrzeby — kolumny i zakres ID.</li>
+    <li>Kliknij <strong>Eksportuj</strong> i zapisz plik.</li>
+  </ol>
+  <p>Dokładne nazwy pozycji zależą od wersji LimeSurvey i języka panelu, ale układ strony eksportu jest w wersjach 5, 6 i 7 taki sam.</p>
+</section>
+
+<section id="opcje">
+  <h2>Opcje, które zmieniają wynik</h2>
+  <ul>
+    <li><strong>Nagłówki kolumn</strong> — <em>kod pytania</em> (np. <code>Q1</code>, <code>NPS</code>) jest krótki i stabilny, idealny do skryptów; <em>pełna treść pytania</em> jest czytelna dla ludzi, ale długa. Do analiz wybieraj kody — treść pytań i tak znajdziesz w strukturze ankiety.</li>
+    <li><strong>Odpowiedzi</strong> — <em>kody odpowiedzi</em> (<code>A1</code>, <code>5</code>) albo <em>pełne odpowiedzi</em> („Zdecydowanie się zgadzam”). Do liczenia średnich i NPS potrzebujesz kodów; do raportu dla zarządu — pełnych odpowiedzi.</li>
+    <li><strong>Konwersja Tak/Nie</strong> — pytania typu Tak/Nie i pola wyboru wielokrotnego możesz zamienić na <code>1</code> i <code>0</code>, co ułatwia sumowanie.</li>
+    <li><strong>Stan ukończenia</strong> — „nieukończone” to osoby, które przerwały ankietę. Przydają się do analizy porzuceń, ale zwykle nie wchodzą do wyników.</li>
+    <li><strong>Kolumny</strong> — możesz pominąć np. adres IP, znaczniki czasu czy dane z tabeli uczestników, jeśli plik trafi do osób, które nie powinny ich widzieć.</li>
+  </ul>
+</section>
+
+<section id="excel">
+  <h2>CSV w Excelu: polskie znaki i jedna kolumna</h2>
+  <p>Dwa najczęstsze problemy po dwukrotnym kliknięciu pliku CSV:</p>
+  <ul>
+    <li><strong>Krzaczki zamiast „ą”, „ł”, „ż”</strong> — LimeSurvey zapisuje CSV w UTF-8, a Excel bywa, że czyta go jako Windows-1250. Zamiast otwierać plik bezpośrednio, użyj <strong>Dane → Z pliku tekstowego/CSV</strong> i wybierz kodowanie <em>65001: Unicode (UTF-8)</em>.</li>
+    <li><strong>Wszystko w jednej kolumnie</strong> — polski Excel oczekuje średnika, a plik ma przecinki. W tym samym oknie importu wskaż przecinek jako separator albo od razu wybierz w LimeSurvey format <strong>Excel</strong>.</li>
+  </ul>
+  <div class="callout"><p><strong>Wskazówka:</strong> jeśli wyniki mają trafić do Arkuszy Google, CSV w UTF-8 importuje się tam bez żadnych ustawień: <em>Plik → Importuj</em>.</p></div>
+</section>
+
+<section id="spss">
+  <h2>Eksport do SPSS i R</h2>
+  <p>SPSS ma w menu eksportu osobną pozycję. Wynikiem są dwa pliki:</p>
+  <ul>
+    <li><code>.dat</code> — same dane,</li>
+    <li><code>.sps</code> — składnia, która wczytuje dane i nadaje zmiennym etykiety pytań oraz wartościom etykiety odpowiedzi.</li>
+  </ul>
+  <p>Zapisz oba pliki w jednym katalogu, otwórz <code>.sps</code> w SPSS, popraw w poleceniu <code>FILE=</code> ścieżkę do pliku <code>.dat</code> (jeśli trzeba) i uruchom całą składnię. Dostajesz gotowy zbiór z etykietami — bez ręcznego opisywania zmiennych. Eksport do R działa tak samo: plik danych plus skrypt, który je wczytuje i ustawia etykiety.</p>
+  <p>Przy eksporcie do SPSS wybierz też wersję programu — starsze wersje mają krótsze limity długości nazw zmiennych i etykiet.</p>
+</section>
+
+<section id="api">
+  <h2>Automatyczny eksport przez API</h2>
+  <p>Gdy wyniki mają codziennie trafiać do arkusza lub hurtowni danych, klikanie w panelu się nie sprawdzi. Metoda <code>export_responses</code> API RemoteControl 2 zwraca ten sam plik co panel, zakodowany w Base64:</p>
+<pre><span class="c"># klucz sesji, ID ankiety, format, język, stan, nagłówki, odpowiedzi</span>
+rpc("export_responses", key, 123456, "csv", "pl", "complete", "code", "short")</pre>
+  <ul>
+    <li>format: <code>csv</code>, <code>xls</code>, <code>json</code>, <code>pdf</code> lub <code>doc</code>,</li>
+    <li>stan: <code>all</code>, <code>complete</code> albo <code>incomplete</code>,</li>
+    <li>nagłówki: <code>code</code>, <code>abbreviated</code> lub <code>full</code>; odpowiedzi: <code>short</code> (kody) lub <code>long</code> (pełne).</li>
+  </ul>
+  <p>Funkcję <code>rpc()</code>, włączenie API i obsługę błędów opisaliśmy w poradniku <a href="{{post:api-remotecontrol}}">API LimeSurvey krok po kroku</a>. Taki skrypt uruchomiony z crona codziennie rano daje zawsze aktualny plik z wynikami.</p>
+</section>
+
+<section id="limecontrol">
+  <h2>Eksport jednym kliknięciem w LimeControl</h2>
+  <p>W aplikacji <a href="{{APP_URL}}">LimeControl</a> eksport jest na ekranie ankiety — także na telefonie:</p>
+  <ol>
+    <li>Połącz się ze swoim serwerem LimeSurvey i wybierz ankietę z listy.</li>
+    <li>W karcie <strong>Eksport odpowiedzi (export_responses)</strong> ustaw <strong>Format pliku</strong>: CSV, Excel (.xls) albo JSON.</li>
+    <li>W polu <strong>Zakres odpowiedzi</strong> wybierz <strong>Wszystkie odpowiedzi</strong>, <strong>Tylko ukończone</strong> lub <strong>Tylko nieukończone</strong>.</li>
+    <li>Kliknij <strong>Pobierz wyniki</strong>. Dla CSV i JSON aplikacja pokazuje też podgląd pierwszych wierszy.</li>
+  </ol>
+  <p>Przycisk działa dla aktywnych ankiet. Aplikacja eksportuje pełną treść pytań i odpowiedzi, więc plik od razu nadaje się do przejrzenia. Do analiz statystycznych z kodami zmiennych użyj panelu LimeSurvey albo API. Jak zacząć, opisuje sekcja <a href="{{docs}}#szybki-start">Szybki start</a> w dokumentacji.</p>
+</section>
