@@ -1,0 +1,99 @@
+<!--meta
+{
+  "slug": "limesurvey-survey-logo-brand-colours",
+  "title": "Add your logo and brand colours to a LimeSurvey survey",
+  "description": "Add your logo, partner or EU funding logos and a brand colour to a LimeSurvey 6 or 7 survey — no template editing, with WCAG contrast kept intact.",
+  "lead": "Respondents who can see straight away who runs a survey are more willing to answer and less likely to take the link for a scam. This guide shows how to add a logo, a partner logo strip and your brand colour to a survey in LimeSurvey 6 and 7 — without touching Twig templates and without breaking contrast.",
+  "tags": ["Survey themes", "Branding", "Accessibility"]
+}
+-->
+<section id="why">
+  <h2>Why brand a survey</h2>
+  <ul>
+    <li><strong>Trust</strong> — a survey link in an email looks like any other link. Your organisation's logo on the first page shows it is not phishing.</li>
+    <li><strong>Project requirements</strong> — research co-funded by the EU has to show the funding logo strip and a co-funding statement.</li>
+    <li><strong>GDPR</strong> — the footer is a good place for the data controller, contact details and a link to the privacy policy.</li>
+  </ul>
+</section>
+
+<section id="without-plugin">
+  <h2>A logo without add-ons: theme options</h2>
+  <p>Most LimeSurvey themes have a built-in logo option. In the survey open <em>Theme options → Images</em>, set <em>Logo: Yes</em> and upload a PNG or JPG. The exact tab names depend on the version and the theme.</p>
+  <p>That is enough for one logo. It gets harder when you need more:</p>
+  <ul>
+    <li>a second logo (the client's or a research partner's),</li>
+    <li>logos and text in the footer,</li>
+    <li>your own colour — that means extending the theme (<em>Theme editor → Extend</em>) and editing CSS, and carrying the changes over by hand after every theme update.</li>
+  </ul>
+  <p>Installing and assigning a theme is covered in the <a href="{{post:motyw-ankiety}}">survey themes guide</a>.</p>
+</section>
+
+<section id="plugin">
+  <h2>The LimeControlBranding plugin: installation</h2>
+  <p>The free <strong>LimeControlBranding</strong> plugin for LimeSurvey 6.x and 7.x adds header and footer logos, footer text and a brand colour — in one form, with no code.</p>
+  <ol>
+    <li>Download <code>LimeControlBranding.zip</code> from the <a href="{{themes}}#branding">LimeControl themes page</a>.</li>
+    <li>In the admin panel: <em>Configuration → Plugins → Upload &amp; install</em>, choose the ZIP file and confirm.</li>
+    <li>In the plugin list, click <strong>Activate</strong> next to LimeControlBranding.</li>
+  </ol>
+  <p>The plugin works best with the <a href="{{themes}}">LimeControl themes</a> (named <code>lc_*</code>). Other themes still show the logos and the footer, but the brand colour changes LimeControl themes only.</p>
+</section>
+
+<section id="settings">
+  <h2>Defaults and per-survey settings</h2>
+  <p><strong>For all surveys:</strong> <em>Configuration → Plugins</em>, click LimeControlBranding and open the <em>Settings</em> tab. <strong>Where the defaults apply</strong> decides whether the branding goes only into surveys with a LimeControl theme or into every survey.</p>
+  <p><strong>For one survey:</strong> <em>Survey settings → Simple plugins → LimeControlBranding</em>, field <strong>Branding in this survey</strong>:</p>
+  <table>
+    <thead><tr><th>Value</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Default</td><td>the survey uses the plugin configuration</td></tr>
+      <tr><td>Own for this survey</td><td>its own logos, footer and colour — in any theme</td></tr>
+      <tr><td>Off</td><td>the plugin adds nothing to this survey</td></tr>
+    </tbody>
+  </table>
+  <p>The survey form is pre-filled with the defaults, so you only change what should differ. Research agencies usually set their own logo as the default and add the client's logo in a particular survey.</p>
+</section>
+
+<section id="header">
+  <h2>Header: your logo and a second logo</h2>
+  <ul>
+    <li><strong>Header logo</strong> and an optional <strong>Second logo (partner, sponsor)</strong>. Click <em>Choose image…</em> — the file goes straight into the survey resources.</li>
+    <li><strong>Height:</strong> small (32 px), medium (44 px) or large (60 px).</li>
+    <li><strong>Layout:</strong> logo on the left and the second one on the right, both on the left, or centred.</li>
+    <li><strong>White background behind the logos</strong> — useful when a logo has a white background and the theme header is dark or coloured.</li>
+    <li><strong>Link on click</strong> opens in a new tab so respondents do not lose the survey.</li>
+  </ul>
+</section>
+
+<section id="footer">
+  <h2>Footer: EU funding logos, data controller, a link</h2>
+  <p>The footer has four parts: a <strong>heading</strong> (e.g. “Co-funded by the European Union”), <strong>up to 12 logos</strong> that you can reorder, <strong>text</strong> (each new line starts a new row) and <strong>one link</strong>, e.g. “Privacy policy”.</p>
+  <p>There are three styles: <em>A card like the questions</em>, <em>A white card</em> and <em>No background</em>.</p>
+  <div class="callout"><p>EU funding logo strip: style <strong>A white card</strong> and height <strong>Large (80 px)</strong>. The white card stays white in a dark theme too, so the official logo colours are not lost.</p></div>
+</section>
+
+<section id="colour">
+  <h2>A brand colour that keeps its contrast</h2>
+  <p>Enter a value such as <code>#0057b8</code> in <strong>Brand colour (HEX)</strong>. It replaces the accent colour of a LimeControl theme, for example on buttons and selected answers.</p>
+  <p>Brand colours are often too light for text — lime green or yellow on white fails WCAG. The plugin checks the contrast and, when needed, darkens or lightens the colour to the <strong>WCAG 2.2 AA</strong> threshold (4.5:1 for text), including in the dark Midnight theme. You do not have to calculate contrast yourself.</p>
+  <p><strong>Header in the brand colour</strong> paints the header background in your exact colour and picks the text colour (white or black) automatically.</p>
+</section>
+
+<section id="languages">
+  <h2>Multilingual surveys</h2>
+  <p>The texts — alternative text, footer heading and text, link text — can carry language versions:</p>
+  <pre><code>[pl] Partnerzy badania [en] Research partners [de] Projektpartner</code></pre>
+  <p>Respondents see the version in the survey language. If it is missing, the plugin shows the untagged text, then English, then the first version given.</p>
+</section>
+
+<section id="good-practice">
+  <h2>Good practice and limitations</h2>
+  <ul>
+    <li><strong>The file:</strong> a PNG with a transparent background, at least twice the displayed height (e.g. 120 px for a large header logo). PNG, JPG, GIF and WebP up to 2 MB are accepted.</li>
+    <li><strong>SVG is not accepted</strong> because it can contain scripts. Export your logo to PNG or WebP.</li>
+    <li><strong>Alternative text</strong> — always fill it in with the organisation name shown in the logo; screen readers read it out. The form warns you when it is missing.</li>
+    <li><strong>Survey exports</strong> (<code>.lss</code>, <code>.lsa</code>) do not include plugin settings. After copying or importing a survey, set the branding again or leave it on “Default” — which is why good defaults pay off.</li>
+    <li><strong>Privacy:</strong> the plugin makes no requests to external servers, sets no cookies and stores nothing about respondents.</li>
+  </ul>
+  <p>Ready-made surveys that use the LimeControl themes, ready for your logo, are in the <a href="{{templates}}">template library</a>.</p>
+</section>
