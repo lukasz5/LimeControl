@@ -12,7 +12,8 @@
  *        pages/plugins.mjs              → site/wtyczki.html,    site/en/plugins.html,   site/de/plugins.html
  *        pages/themes.mjs               → site/szablony.html,   site/en/themes.html,    site/de/designs.html
  *        pages/templates.mjs            → site/ankiety.html,    site/en/templates.html, site/de/vorlagen.html
- *   4. site/sitemap.xml ze wszystkimi podstronami i ich wersjami językowymi
+ *   4. blog/<RRRR-MM-DD>-<id>/<lang>.html → site/blog/, site/en/blog/, site/de/blog/ (site-src/blog.mjs)
+ *      oraz site/sitemap.xml ze wszystkimi podstronami i ich wersjami językowymi
  *
  * Kroki 1–2 to otwarte oprogramowanie (motywy i szablony); krok 3 — treść i szkielet strony — jest
  * w całości w tym katalogu i nie jest częścią otwartego kodu (patrz LICENSE.md obok).
@@ -36,6 +37,7 @@ import {
   STORES_LIVE, STREFAANKIET_PRICING_URL, STREFAANKIET_URL, SUPPORT_URL,
   absolute, esc, layout, outputPath,
 } from './chrome.mjs';
+import { buildBlog } from './blog.mjs';
 import { renderPluginsPage } from './pages/plugins.mjs';
 import { renderCampaigns } from './pages/campaigns.mjs';
 import { renderElections } from './pages/elections.mjs';
@@ -243,31 +245,5 @@ for (const lang of LANGS) {
   ]) write(rendered.path, rendered.html);
 }
 
-// ---------- 4: sitemap.xml — każda podstrona w każdym języku, z alternatywami hreflang ----------
-const PRIORITY = { home: '1.0', themes: '0.9', templates: '0.9', plugins: '0.8', campaigns: '0.8', election: '0.8', electionPoland: '0.8', docs: '0.8', privacy: '0.3' };
-const localizedUrls = (routes) => Object.entries(routes).map(([lang, path]) =>
-  `    <xhtml:link rel="alternate" hreflang="${lang}" href="${absolute(path)}" />`).join('\n');
-
-const urls = Object.entries(ROUTES).flatMap(([page, routes]) =>
-  LANGS.map((lang) => `  <url>
-    <loc>${absolute(routes[lang])}</loc>
-${localizedUrls(routes)}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${absolute(routes.en)}" />
-    <changefreq>monthly</changefreq>
-    <priority>${lang === 'pl' ? PRIORITY[page] : (Number(PRIORITY[page]) - 0.1).toFixed(1)}</priority>
-  </url>`));
-
-const jsonDemoRoutes = { pl: '/pytania-json/', en: '/pytania-json/en/' };
-for (const path of Object.values(jsonDemoRoutes)) {
-  urls.push(`  <url>
-    <loc>${absolute(path)}</loc>
-${localizedUrls(jsonDemoRoutes)}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${absolute(jsonDemoRoutes.en)}" />
-  </url>`);
-}
-writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls.join('\n')}
-</urlset>
-`);
-console.log('✓ site/sitemap.xml');
+// ---------- 4: blog (artykuły z datą publikacji ≤ dziś) i sitemap.xml z wersjami językowymi ----------
+buildBlog({ drafts: process.argv.includes('--drafts') });

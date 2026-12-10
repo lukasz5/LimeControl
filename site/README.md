@@ -20,6 +20,7 @@ npm run check:site     # linki wewnętrzne, kotwice, wersje językowe
 | Polityka prywatności | `prywatnosc.html` | `en/privacy.html` | `de/datenschutz.html` | `site-src/pages/privacy.<lang>.html` |
 | Motywy ankiet | `szablony.html` | `en/themes.html` | `de/designs.html` | `site-src/pages/themes.mjs` + dane z `limesurvey-themes/` |
 | Szablony ankiet | `ankiety.html` | `en/templates.html` | `de/vorlagen.html` | `site-src/pages/templates.mjs` + dane z `survey-templates/` |
+| Blog i poradniki | `blog/` | `en/blog/` | `de/blog/` | `site-src/blog.mjs` + artykuły w `site-src/blog/` |
 
 Pozostałe pliki:
 
@@ -43,6 +44,21 @@ w języku strony), `{{THEME_COUNT}}`, `{{TEMPLATE_COUNT}}`, `{{VERSION}}`. Niezn
 
 Po zmianie `assets/style.css` lub `assets/site.js` podbij `ASSET_VERSION` w `site-src/chrome.mjs`
 (pliki są cache'owane przez 7 dni).
+
+## Blog i poradniki
+
+Każdy artykuł to katalog `site-src/blog/<RRRR-MM-DD>-<id>/` z plikami `pl.html`, `en.html` i `de.html`
+(format opisany na początku `site-src/blog.mjs`). Data w nazwie katalogu to dzień publikacji: artykuł z przyszłą
+datą jest w repozytorium, ale nie trafia na stronę ani do `sitemap.xml`, dopóki ta data nie nadejdzie.
+
+```bash
+node site-src/blog.mjs            # tylko blog i sitemap.xml, stan na dziś
+node site-src/blog.mjs --drafts   # podgląd wszystkich artykułów, także zaplanowanych
+```
+
+Publikacja jest automatyczna: workflow „Deploy (sb)” uruchamia się codziennie o 06:15 (czasu zimowego),
+renderuje artykuły z datą ≤ dziś i wdraża stronę tylko wtedy, gdy pojawiło się coś nowego. Strategia, kalendarz
+tematów i zasady pisania: [`site-src/SEO.md`](../site-src/SEO.md).
 
 ## SEO, statystyki i pliki cookie
 

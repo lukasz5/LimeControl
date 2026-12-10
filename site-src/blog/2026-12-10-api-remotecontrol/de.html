@@ -1,0 +1,112 @@
+<!--meta
+{
+  "slug": "limesurvey-api-remotecontrol-2",
+  "title": "LimeSurvey-API (RemoteControl 2): aktivieren, testen, Beispiele",
+  "description": "So aktivieren Sie die RemoteControl-2-API in LimeSurvey, testen sie mit curl, exportieren Antworten mit Python und beheben typische JSON-RPC-Fehler.",
+  "lead": "RemoteControl 2 ist die in LimeSurvey eingebaute API. Damit listen Sie Umfragen auf, aktivieren sie, fügen Teilnehmende hinzu und laden Antworten herunter — ohne das Admin-Panel zu öffnen. In dieser Anleitung aktivieren Sie die API, testen sie im Terminal und schreiben Ihr erstes Skript.",
+  "tags": ["API", "JSON-RPC", "Python"]
+}
+-->
+<section id="was-ist-das">
+  <h2>Was RemoteControl 2 ist</h2>
+  <p>RemoteControl 2 (RC2) ist die Programmierschnittstelle, die jede LimeSurvey-Installation von Version 2.x bis 7.x mitbringt. Sie arbeitet mit <strong>JSON-RPC</strong> (optional XML-RPC): Sie senden eine <code>POST</code>-Anfrage mit Methodenname und Parametern, der Server antwortet mit einem JSON-Objekt mit dem Feld <code>result</code>.</p>
+  <p>Typische Einsatzzwecke:</p>
+  <ul>
+    <li>automatischer Export von Antworten in eine Tabelle, ein Data Warehouse oder ein BI-Tool,</li>
+    <li>Teilnehmende aus dem CRM übernehmen und Einladungen verschicken,</li>
+    <li>Umfragen zu festen Zeiten aktivieren und schließen,</li>
+    <li>mehrere LimeSurvey-Server zentral verwalten — genau das macht die App <a href="{{home}}">LimeControl</a>.</li>
+  </ul>
+  <p>Die API braucht kein Plugin. Sie müssen sie nur einschalten und ein LimeSurvey-Konto mit passenden Rechten verwenden.</p>
+</section>
+
+<section id="aktivieren">
+  <h2>So aktivieren Sie die API in LimeSurvey</h2>
+  <ol>
+    <li>Melden Sie sich als Superadministrator im Admin-Panel an.</li>
+    <li>Öffnen Sie <strong>Konfiguration → Globale Einstellungen → Schnittstellen</strong>.</li>
+    <li>Wählen Sie bei <strong>RPC-Schnittstelle</strong> die Option <strong>JSON-RPC</strong> und speichern Sie.</li>
+  </ol>
+  <p>Die API-Adresse hängt davon ab, ob suchmaschinenfreundliche URLs aktiv sind:</p>
+<pre><span class="c"># freundliche URLs an</span>
+https://umfragen.example.com/index.php/admin/remotecontrol
+
+<span class="c"># freundliche URLs aus</span>
+https://umfragen.example.com/index.php?r=admin/remotecontrol</pre>
+  <div class="callout"><p><strong>Empfehlung:</strong> Legen Sie ein eigenes Konto nur für die API an, beschränkt auf die benötigten Umfragen. Gerät ein Skript in falsche Hände, bleibt Ihr Administratorkonto geschützt.</p></div>
+</section>
+
+<section id="curl-test">
+  <h2>Test im Terminal: drei curl-Aufrufe</h2>
+  <p>Jede API-Sitzung beginnt mit einem Sitzungsschlüssel und endet mit dessen Freigabe. Den Schlüssel übergeben Sie als ersten Parameter jeder weiteren Methode.</p>
+<pre><span class="c"># 1. Sitzungsschlüssel</span>
+curl -s https://umfragen.example.com/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"get_session_key","params":["api-user","passwort"],"id":1}'
+<span class="c"># → {"id":1,"result":"Qx3…","error":null}</span>
+
+<span class="c"># 2. Umfragen auflisten</span>
+curl -s https://umfragen.example.com/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"list_surveys","params":["Qx3…"],"id":2}'
+
+<span class="c"># 3. Schlüssel freigeben</span>
+curl -s https://umfragen.example.com/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"release_session_key","params":["Qx3…"],"id":3}'</pre>
+  <p>Wenn Sie sich per LDAP oder über ein anderes Authentifizierungs-Plugin anmelden, geben Sie dessen Namen als dritten Parameter von <code>get_session_key</code> an, z.&nbsp;B. <code>["login","passwort","AuthLDAP"]</code>.</p>
+</section>
+
+<section id="python">
+  <h2>Python-Beispiel: Umfragen auflisten und Antworten exportieren</h2>
+  <p>Dieses Skript listet Ihre Umfragen auf und speichert danach die abgeschlossenen Antworten einer Umfrage als CSV-Datei. Es benötigt nur die Bibliothek <code>requests</code>.</p>
+<pre>import base64
+import requests
+
+URL = "https://umfragen.example.com/index.php/admin/remotecontrol"
+
+def rpc(method, *params):
+    reply = requests.post(URL, json={"method": method, "params": list(params), "id": 1}, timeout=60)
+    reply.raise_for_status()
+    data = reply.json()
+    result = data.get("result")
+    <span class="c"># LimeSurvey meldet viele Fehler als {"status": "…"} im Feld result</span>
+    if data.get("error") or (isinstance(result, dict) and result.get("status") not in (None, "OK")):
+        raise RuntimeError(data.get("error") or result["status"])
+    return result
+
+key = rpc("get_session_key", "api-user", "passwort")
+try:
+    for survey in rpc("list_surveys", key):
+        print(survey["sid"], survey["active"], survey["surveyls_title"])
+
+    <span class="c"># Umfrage-ID, Format (csv, xls, json, pdf, doc), Sprache, Status der Antworten</span>
+    exported = rpc("export_responses", key, 123456, "csv", "de", "complete")
+    with open("antworten.csv", "wb") as f:
+        f.write(base64.b64decode(exported))
+finally:
+    rpc("release_session_key", key)</pre>
+  <p><code>export_responses</code> liefert die Datei Base64-kodiert — dekodieren Sie sie vor dem Speichern. Nach demselben Muster funktionieren <code>get_summary</code> (Anzahl der Antworten), <code>add_participants</code> (Teilnehmende hinzufügen) und <code>invite_participants</code> (Einladungen senden). Die von LimeControl genutzten Methoden finden Sie in der <a href="{{docs}}#api-methods">Dokumentation</a>.</p>
+</section>
+
+<section id="fehler">
+  <h2>Häufige Fehler und ihre Ursachen</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>Ursache und Lösung</th></tr></thead>
+      <tbody>
+        <tr><td>Antwort ist eine HTML-Seite statt JSON</td><td>JSON-RPC ist aus oder die Adresse stimmt nicht. Prüfen Sie die Einstellung <em>RPC-Schnittstelle</em> und versuchen Sie die Variante <code>?r=admin/remotecontrol</code>.</td></tr>
+        <tr><td><code>Invalid user name or password</code></td><td>Falscher Login, falsches Passwort oder Plugin. Nach mehreren Fehlversuchen kann LimeSurvey Anmeldungen von dieser IP-Adresse vorübergehend sperren.</td></tr>
+        <tr><td><code>Invalid session key</code></td><td>Der Schlüssel ist abgelaufen oder wurde schon freigegeben. Holen Sie mit <code>get_session_key</code> einen neuen.</td></tr>
+        <tr><td><code>No permission</code></td><td>Dem Konto fehlen Rechte für diese Umfrage oder Aktion, etwa den Export. Ergänzen Sie sie in der Benutzerverwaltung.</td></tr>
+        <tr><td>CORS-Fehler im Browser</td><td>JavaScript-Aufrufe von einer anderen Domain brauchen CORS-Header auf dem LimeSurvey-Server — <a href="{{docs}}#cors">Beispiele für Apache und Nginx</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ohne-code">
+  <h2>Die API ohne Programmieren: LimeControl</h2>
+  <p>Wenn Sie die API lieber nutzen als Skripte schreiben wollen, öffnen Sie <a href="{{APP_URL}}">LimeControl</a>. Die App verbindet sich per RemoteControl 2 mit Ihrem Server und bietet fertige Ansichten: Umfrageliste, Aktivierung, Statistiken, Export als CSV/Excel/JSON, Teilnehmende, Einladungen und geplante Aufgaben. Das <strong>RPC-Protokoll</strong> zeigt jeden Aufruf mit Antwortzeit — praktisch auch bei der Fehlersuche in eigenen Integrationen.</p>
+  <p>Die App ist kostenlos und quelloffen — im Browser, auf iOS und Android. Die Einrichtung beschreibt der <a href="{{docs}}#quick-start">Schnellstart</a>.</p>
+</section>

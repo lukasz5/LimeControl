@@ -1,0 +1,134 @@
+# Strategia SEO limecontrol.eu
+
+Dokument wewnętrzny (nie jest publikowany na stronie). Stan na 10 grudnia 2026.
+
+## 1. Punkt wyjścia — Search Console, 19 listopada – 7 grudnia 2026
+
+Dane pobrane 10.12.2026 (usługa `sc-domain:limecontrol.eu`; Google ma dane dopiero od 19.11).
+
+**Razem:** 10 kliknięć, 629 wyświetleń, CTR 1,6%, średnia pozycja 30,3.
+
+Zapytania (kliknięcia / wyświetlenia / pozycja):
+
+| Zapytanie | Kl. | Wyśw. | Poz. | Wniosek |
+| --- | --- | --- | --- | --- |
+| limesurvey themes download | 1 | 4 | 4,2 | motywy to jedyny klaster, który już przynosi kliknięcia |
+| limesurvey themes | 0 | 4 | 6,0 | j.w. — poradnik o motywach przesunięty na 13.12 |
+| lime ankiety | 0 | 4 | 5,0 | marka PL, strona `ankiety.html` |
+| limequery | 0 | 3 | 8,3 | marka konkurencji — nie celujemy |
+| limesurvey app | 0 | 2 | 8,5 | blisko top 5 — poradnik o aplikacji 19.12 |
+| limesurvey templates / examples | 0 | 3 / 2 | 24 | szablony — poradnik o imporcie 16.12 |
+| docker limesurvey / limesurvey docker | 0 | 2 / 1 | 31–60 | słabo — poradnik Docker 22.12, potem linki z README stacku |
+| limesurvey api / api documentation | 0 | 1 / 1 | 23–34 | poradnik API opublikowany 10.12 |
+| lime server, limes demo management, listware plugin | 0 | 3–14 | 67–89 | przypadkowe, ignorujemy |
+| limesurvey oidc | 0 | 2 | 56 | nie mamy takiej funkcji — nie piszemy |
+| limesurvey kostenlos | 0 | 1 | 37 | DE: „czy LimeSurvey jest darmowy” → temat w kalendarzu |
+
+Strony (kliknięcia / wyświetlenia / pozycja):
+
+- `/en/themes.html` — **8 / 99 / 17,4** (CTR 8,1%) — najlepsza strona serwisu.
+- `/en/docs.html` 0 / 143 / 38,3 i `/en/` 0 / 137 / 42,5 — dużo wyświetleń, za nisko na kliknięcia.
+- `/en/templates.html` 0 / 78 / 26,1, `/en/plugins.html` 0 / 70 / 35,2.
+- `ankiety.html` 1 / 19 / 7,8, `/de/vorlagen.html` 1 / 10 / 12,5, `app.limecontrol.eu` 0 / 17 / 5,4.
+- Strony PL (`/`, `docs.html`, `szablony.html`) są na pozycjach 5–8, ale mają po kilka wyświetleń — mały rynek.
+
+Kraje: Niemcy 66 wyświetleń (2 kliknięcia), Polska 39, potem Brazylia 64 i Wietnam 53 na pozycji ~41
+(angielskie strony). Wersje EN i DE są ważniejsze dla zasięgu niż PL.
+
+Indeksowanie: **56 stron w indeksie, 12 poza** — 7 duplikatów bez kanonicznego adresu
+(`/pytania-json/?example=…` i `/pytania-json/en/?example=…`), 3 „zeskanowane, niezaindeksowane”
+(`/pytania-json/LICENSE`, `packages/SHA256SUMS`, dokumentacja), 1 błąd 403, 1 przekierowanie.
+
+**Mapa witryn:** `sitemap.xml` zgłoszona 28.11 ze stanem „Nie udało się pobrać” i 0 wykrytych stron.
+10.12 plik zwraca 200, `application/xml`, poprawny XML i jest wskazany w `robots.txt` — trzeba go
+**zgłosić ponownie** w Search Console (*Mapy witryn → sitemap.xml → Prześlij ponownie*).
+
+Przewaga: niszowy, techniczny temat, mała konkurencja w PL i DE, trzy wersje językowe z hreflang,
+szybka statyczna strona i otwarte narzędzia, do których można linkować (aplikacja, motywy, szablony, stack Docker).
+
+## 2. Cele na 3 miesiące (do marca 2027)
+
+1. Wyświetlenia i kliknięcia z Google — wzrost miesiąc do miesiąca; punkt odniesienia: 10 kliknięć / 629 wyświetleń (19.11–7.12.2026).
+   Cel na marzec: 100 kliknięć / 5000 wyświetleń w 28 dni.
+2. Każdy poradnik w indeksie Google w ciągu 7 dni od publikacji (raport *Strony* w Search Console).
+3. Średnia pozycja < 10 dla klastrów „limesurvey themes”, „limesurvey templates”, „limesurvey app” i „limesurvey api”
+   (EN i DE), < 20 dla „limesurvey docker”. `/en/docs.html` i `/en/` z pozycji ~40 do < 20.
+4. Ruch z bloga do aplikacji (app.limecontrol.eu) i do stron motywów/szablonów — mierzone w GA4 po zgodzie.
+
+## 3. Klastry tematów (filary → poradniki)
+
+| Filar (strona produktowa) | Słowa kluczowe | Poradniki |
+| --- | --- | --- |
+| Dokumentacja → API RemoteControl 2 | limesurvey api, remotecontrol 2, json-rpc, export_responses, python | API krok po kroku ✔, eksport wyników do CSV/Excel/SPSS ✔, automatyczny eksport do Google Sheets, dodawanie uczestników z CSV przez API, błędy API (CORS, session key) |
+| Strona główna → hosting | limesurvey docker, serwer ankiet, limesurvey kostenlos / free, instalacja limesurvey | Docker krok po kroku ✔, czy LimeSurvey jest darmowy (CE, Cloud, własny serwer), backup i odtwarzanie LimeSurvey, aktualizacja LimeSurvey 6 → 7, HTTPS i CORS dla LimeSurvey, LimeSurvey za Traefikiem/Nginx |
+| Strona główna → aplikacja | limesurvey app, limesurvey mobile, zarządzanie ankietami | aplikacja mobilna ✔, harmonogram ankiet (aktywacja/zamknięcie o godzinie), kod QR do ankiety, wiele serwerów LimeSurvey w jednym miejscu |
+| Szablony ankiet | limesurvey templates, przykładowa ankieta, ankieta NPS/CSAT, lss | import .lss ✔, ankieta NPS (jak ją zbudować i liczyć wynik), ankieta satysfakcji pracowników, ewaluacja szkolenia, SUS — kwestionariusz użyteczności |
+| Motywy ankiet (**najsilniejszy klaster**) | limesurvey themes (download), wygląd ankiety, wcag ankieta | instalacja motywu ✔, logo i kolory marki w ankiecie ✔, dostępność ankiet WCAG 2.2, motyw ciemny / dla dzieci / dla urzędów |
+| Wtyczki / CATI | ankieta telefoniczna, cati limesurvey, capi | wywiady CATI w LimeSurvey, CAPI na tablecie, zaproszenia i przypomnienia e-mail (SMTP) |
+
+✔ = napisane (patrz kalendarz).
+
+## 4. Kalendarz publikacji (co 3 dni)
+
+Kolejność zmieniona 10.12 według danych z Search Console: najpierw motywy i szablony (już mają
+wyświetlenia i pozycje 4–26), Docker na koniec pierwszej serii (pozycje 31–60).
+
+| Data | Katalog `site-src/blog/` | Temat |
+| --- | --- | --- |
+| 2026-12-10 | `2026-12-10-api-remotecontrol` | API LimeSurvey (RemoteControl 2): włączenie, test, Python |
+| 2026-12-13 | `2026-12-13-motyw-ankiety` | Instalacja motywu ankiety |
+| 2026-12-16 | `2026-12-16-import-szablonu` | Import szablonu ankiety (.lss) |
+| 2026-12-19 | `2026-12-19-aplikacja-mobilna` | Aplikacja mobilna dla LimeSurvey |
+| 2026-12-22 | `2026-12-22-limesurvey-docker` | Serwer LimeSurvey w Dockerze |
+| 2026-12-25 | `2026-12-25-eksport-wynikow` | Eksport wyników LimeSurvey do CSV, Excela i SPSS |
+| 2026-12-28 | `2026-12-28-logo-kolory-marki` | Logo i kolory marki w ankiecie (wtyczka LimeControlBranding) |
+| 2026-12-31 | — | Zaproszenia i przypomnienia e-mail w LimeSurvey (SMTP, tokeny) |
+| 2027-01-03 | — | Ankieta NPS w LimeSurvey: budowa i liczenie wyniku |
+| 2027-01-06 | — | Czy LimeSurvey jest darmowy? CE, Cloud i własny serwer („kostenlos”, „free”) |
+| 2027-01-09 | — | Harmonogram: aktywacja i zamknięcie ankiety o zadanej godzinie |
+| 2027-01-12 | — | Wywiady telefoniczne CATI w LimeSurvey |
+| 2027-01-15 | — | Dostępność ankiety: WCAG 2.2 w LimeSurvey |
+| 2027-01-18 | — | Kod QR do ankiety: plakaty, ulotki, wydarzenia |
+| 2027-01-21 | — | Backup i aktualizacja LimeSurvey 6 → 7 |
+
+Poradnik może linkować (`{{post:<id>}}`) tylko do artykułów o tej samej lub wcześniejszej dacie —
+przy zmianie kolejności trzeba to sprawdzić (`npm run check:site` po buildzie z `--drafts`).
+Następny przegląd danych: **24.12.2026**.
+
+## 5. Zasady pisania poradnika
+
+- Jeden poradnik = jedno główne zapytanie. Słowo kluczowe w `title` (≤ 60 znaków), w `description`
+  (≤ 155 znaków), w pierwszym akapicie (`lead`) i w co najmniej jednym nagłówku `h2`.
+- Trzy wersje językowe (PL, EN, DE) w jednym katalogu — każda z własnym, przetłumaczonym `slug`.
+  Nie tłumaczymy dosłownie: w EN i DE używamy fraz, które ludzie faktycznie wpisują w tych językach.
+- Konkretne kroki, polecenia i nazwy przycisków z panelu LimeSurvey oraz z aplikacji (`src/i18n/*.ts`).
+  Każdy fakt o naszych narzędziach sprawdzamy w kodzie lub dokumentacji — żadnych wymyślonych funkcji.
+- Linki wewnętrzne: do strony-filaru (dokumentacja, motywy, szablony) i do 1–2 wcześniejszych poradników
+  (`{{post:<id>}}`). Wezwanie do działania (aplikacja, dokumentacja) dodaje szablon artykułu.
+- Znak towarowy: piszemy „dla LimeSurvey” / „oparty na silniku LimeSurvey”, nigdy nie nazywamy naszych
+  usług „… LimeSurvey”.
+- Bez lania wody: 600–1200 słów, sekcje `<section id><h2>` (z nich powstaje spis treści).
+
+## 6. Rytm pracy
+
+- **Co 3 dni** — publikacja kolejnego poradnika. Codzienny przebieg workflow „Deploy (sb)” o 06:15 sam
+  wdraża artykuły, których data nadeszła; nowe artykuły wystarczy wcześniej scalić do `main`.
+- **Co 2 tygodnie** — przegląd Search Console (*Skuteczność*, 28 dni, porównanie z poprzednim okresem):
+  - zapytania z pozycją 5–20 i niskim CTR → popraw `title`/`description` strony, która się na nie pokazuje,
+  - nowe zapytania bez pasującej strony → dopisz poradnik do kalendarza,
+  - raport *Strony* → czy nowe poradniki są zaindeksowane; jeśli nie, *Sprawdź URL → Poproś o zindeksowanie*.
+- **Co miesiąc** — odświeżenie najlepszych poradników (nowe wersje LimeSurvey, zrzuty, pole `updated`).
+
+## 7. Poza treścią
+
+- Mapa witryny `https://limecontrol.eu/sitemap.xml` ma `lastmod` dla artykułów. W Search Console ma stan
+  „Nie udało się pobrać” (zgłoszona 28.11) — zgłosić ponownie i sprawdzić, czy pokazuje wykryte strony.
+- Demo `/pytania-json/` (źródło: `limesurvey-plugins/limecontrol-plugin-json-questions/demo/`) potrzebuje
+  `<link rel="canonical">` wskazującego adres bez `?example=…`, a pliki `LICENSE` i `SHA256SUMS` nie muszą być
+  w indeksie — 10 z 12 niezaindeksowanych adresów pochodzi stąd.
+- `/en/docs.html` i `/en/` mają najwięcej wyświetleń, ale pozycję ~40: poradniki linkują do nich jako do
+  filarów, a tytuł `/en/docs.html` zaczyna się od „LimeSurvey API”, czyli frazy, na którą się pokazuje.
+- Dane strukturalne: `BlogPosting` na artykułach, `Blog` na liście, `BreadcrumbList` wszędzie.
+- Linki zewnętrzne (budowanie autorytetu): README repozytoriów na GitHubie (LimeControl, limesurvey-stack)
+  linkują do odpowiednich poradników; wątki na forum LimeSurvey i w społecznościach, gdzie poradnik
+  odpowiada na zadane pytanie; strona strefabadan.pl → blog.

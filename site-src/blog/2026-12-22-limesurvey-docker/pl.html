@@ -1,0 +1,71 @@
+<!--meta
+{
+  "slug": "serwer-limesurvey-docker",
+  "title": "Serwer LimeSurvey w Dockerze krok po kroku (HTTPS i backup)",
+  "description": "Jak uruchomić własny serwer LimeSurvey 7 w Dockerze: MariaDB, HTTPS z Let's Encrypt, codzienny backup i aktualizacje — jednym skryptem install.sh.",
+  "lead": "Własny serwer ankiet nie musi oznaczać godzin konfiguracji. Pokażemy, jak w kilkanaście minut postawić LimeSurvey 7 w kontenerach Docker — z certyfikatem HTTPS, zabezpieczonym panelem i codzienną kopią zapasową.",
+  "tags": ["Docker", "Serwer", "Bezpieczeństwo"]
+}
+-->
+<section id="dlaczego-docker">
+  <h2>Dlaczego LimeSurvey w Dockerze</h2>
+  <p>Klasyczna instalacja LimeSurvey to serwer WWW, PHP z odpowiednimi rozszerzeniami, baza danych i ręczna konfiguracja certyfikatu. Każdy z tych elementów trzeba potem aktualizować. Docker zamyka je w osobnych kontenerach opisanych jednym plikiem, więc:</p>
+  <ul>
+    <li>instalacja na nowym serwerze wygląda zawsze tak samo,</li>
+    <li>aktualizacja to wymiana obrazu, a nie grzebanie w systemie,</li>
+    <li>baza danych nie jest wystawiona do internetu,</li>
+    <li>kopię zapasową i odtworzenie da się zautomatyzować.</li>
+  </ul>
+  <p>Użyjemy otwartego zestawu <a href="{{STACK_URL}}" target="_blank" rel="noopener"><code>limesurvey-stack</code></a>, który przygotowaliśmy właśnie do takich wdrożeń.</p>
+</section>
+
+<section id="co-w-srodku">
+  <h2>Co jest w zestawie</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Usługa</th><th>Rola</th></tr></thead>
+      <tbody>
+        <tr><td>Traefik</td><td>HTTPS z Let's Encrypt, nagłówki bezpieczeństwa, limity zapytań do panelu</td></tr>
+        <tr><td>LimeSurvey 7</td><td>PHP 8.3 + Apache, kod tylko do odczytu, obraz budowany z oficjalnego wydania i weryfikowany sumą SHA-256</td></tr>
+        <tr><td>MariaDB 11.4 LTS</td><td>baza danych dostępna wyłącznie w sieci wewnętrznej</td></tr>
+        <tr><td>Backup</td><td>codzienna kopia bazy, plików i kluczy szyfrowania</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="wymagania">
+  <h2>Czego potrzebujesz</h2>
+  <ul>
+    <li>Serwer z Ubuntu 22.04/24.04 lub Debianem 12 (wystarczy niewielki VPS).</li>
+    <li>Wolne porty 80 i 443.</li>
+    <li>Domenę lub subdomenę, np. <code>ankiety.twojafirma.pl</code>, z rekordem DNS A/AAAA wskazującym na serwer — bez tego nie powstanie certyfikat.</li>
+  </ul>
+  <p>Dockera nie musisz instalować wcześniej: instalator może go dodać z oficjalnego repozytorium.</p>
+</section>
+
+<section id="instalacja">
+  <h2>Instalacja w trzech poleceniach</h2>
+<pre>git clone {{STACK_URL}}.git
+cd limesurvey-stack
+sudo ./install.sh</pre>
+  <p>Otworzy się kreator w terminalu. Zapyta o domenę (i od razu sprawdzi DNS), e-mail do Let's Encrypt, dane pierwszego administratora, strefę czasową, godzinę backupu oraz o to, czy włączyć zaporę <code>ufw</code>. Do ekranu podsumowania nic nie jest zmieniane.</p>
+  <p>Potem skrypt wygeneruje losowe hasła, zbuduje obraz i uruchomi usługi. Po kilku minutach panel będzie dostępny pod <code>https://twoja-domena/admin</code>. Początkowe hasło administratora odczytasz poleceniem:</p>
+<pre>sudo cat secrets/admin_password</pre>
+  <div class="callout"><p><strong>Testujesz?</strong> Wybierz w kreatorze certyfikaty testowe Let's Encrypt — nie mają limitów wydawania. Na produkcję przełączysz je później w menu.</p></div>
+</section>
+
+<section id="obsluga">
+  <h2>Codzienna obsługa: backup, logi, aktualizacje</h2>
+  <p>Ponowne uruchomienie <code>sudo ./install.sh</code> otwiera menu zarządzania. Znajdziesz w nim stan usług, backup na żądanie, odtwarzanie kopii z listy dat, podgląd logów, zmianę konfiguracji i aktualizację. Przy aktualizacji LimeSurvey menu podpowiada najnowszą wersję, najpierw robi kopię zapasową i nie pozwala cofnąć wersji.</p>
+  <p>Jeśli wolisz polecenia:</p>
+<pre>docker compose ps                    <span class="c"># stan usług</span>
+docker compose logs -f limesurvey    <span class="c"># logi aplikacji</span></pre>
+  <div class="callout warn"><p>Plik <code>security.php</code> zawiera klucze szyfrowania odpowiedzi. Nie zmieniaj go i trzymaj jego kopię — bez niego zaszyfrowanych danych nie da się odczytać.</p></div>
+</section>
+
+<section id="api-i-aplikacja">
+  <h2>Następny krok: API i aplikacja</h2>
+  <p>Serwer działa przez HTTPS, więc od razu możesz włączyć API RemoteControl 2 (<a href="{{post:api-remotecontrol}}">poradnik</a>) i podłączyć <a href="{{APP_URL}}">LimeControl</a>, by zarządzać ankietami z przeglądarki lub telefonu. Gotowe kwestionariusze do pierwszego badania znajdziesz w <a href="{{templates}}">bibliotece szablonów ankiet</a>.</p>
+  <p>Nie chcesz utrzymywać serwera samodzielnie? Wdrożenie i opiekę nad środowiskiem ankietowym opartym na silniku LimeSurvey możesz zlecić nam — szczegóły w sekcji <a href="{{home}}#hosting">Hosting i wdrożenia</a>.</p>
+</section>

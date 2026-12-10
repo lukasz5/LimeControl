@@ -1,0 +1,99 @@
+<!--meta
+{
+  "slug": "logo-i-kolory-marki-w-ankiecie-limesurvey",
+  "title": "Logo i kolory marki w ankiecie LimeSurvey: nagłówek i stopka",
+  "description": "Jak dodać logo, logotypy partnerów lub funduszy UE i kolor marki do ankiety w LimeSurvey 6 i 7 — bez edycji szablonów, z zachowaniem kontrastu WCAG.",
+  "lead": "Respondent, który od razu widzi, kto prowadzi badanie, chętniej odpowiada i rzadziej uznaje link za podejrzany. Pokażemy, jak dodać logo, pasek logotypów partnerów i kolor marki do ankiety w LimeSurvey 6 i 7 — bez grzebania w szablonach Twig i bez psucia kontrastu.",
+  "tags": ["Motywy ankiet", "Branding", "Dostępność"]
+}
+-->
+<section id="dlaczego">
+  <h2>Po co branding w ankiecie</h2>
+  <ul>
+    <li><strong>Zaufanie</strong> — link do ankiety w e-mailu wygląda jak każdy inny. Logo organizacji na pierwszej stronie potwierdza, że to nie phishing.</li>
+    <li><strong>Wymogi projektów</strong> — badania współfinansowane ze środków UE muszą pokazywać pasek logotypów funduszy i informację o współfinansowaniu.</li>
+    <li><strong>RODO</strong> — stopka to dobre miejsce na administratora danych, kontakt i link do polityki prywatności.</li>
+  </ul>
+</section>
+
+<section id="bez-wtyczki">
+  <h2>Logo bez dodatków: opcje motywu</h2>
+  <p>Większość motywów LimeSurvey ma wbudowaną opcję logo. W ankiecie otwórz <em>Opcje motywu → Obrazy</em>, ustaw <em>Logo: Tak</em> i wgraj plik PNG lub JPG. Dokładne nazwy zakładek zależą od wersji i motywu.</p>
+  <p>To wystarcza dla jednego logo. Gorzej, gdy potrzebujesz więcej:</p>
+  <ul>
+    <li>drugiego logo (klienta, partnera badania),</li>
+    <li>logotypów i tekstu w stopce,</li>
+    <li>własnego koloru — wymaga rozszerzenia motywu (<em>Edytor motywów → Rozszerz</em>) i edycji CSS, a po aktualizacji motywu zmiany trzeba przenieść ręcznie.</li>
+  </ul>
+  <p>Instalację i przypisanie motywu opisaliśmy w <a href="{{post:motyw-ankiety}}">poradniku o motywach ankiet</a>.</p>
+</section>
+
+<section id="wtyczka">
+  <h2>Wtyczka LimeControlBranding: instalacja</h2>
+  <p>Darmowa wtyczka <strong>LimeControlBranding</strong> dla LimeSurvey 6.x i 7.x dodaje logotypy w nagłówku i stopce, tekst stopki i kolor marki — w jednym formularzu, bez kodu.</p>
+  <ol>
+    <li>Pobierz <code>LimeControlBranding.zip</code> ze strony <a href="{{themes}}#branding">motywów LimeControl</a>.</li>
+    <li>W panelu: <em>Konfiguracja → Wtyczki → Prześlij i zainstaluj</em>, wskaż plik ZIP i potwierdź.</li>
+    <li>Na liście wtyczek kliknij <strong>Aktywuj</strong> przy LimeControlBranding.</li>
+  </ol>
+  <p>Wtyczka działa najlepiej z <a href="{{themes}}">motywami LimeControl</a> (nazwy <code>lc_*</code>). W innych motywach logotypy i stopka też się pojawią, ale kolor marki zmienia tylko motywy LimeControl.</p>
+</section>
+
+<section id="ustawienia">
+  <h2>Ustawienia domyślne i ustawienia jednej ankiety</h2>
+  <p><strong>Dla wszystkich ankiet:</strong> <em>Konfiguracja → Wtyczki</em>, kliknij LimeControlBranding i otwórz zakładkę <em>Ustawienia</em>. Pole <strong>Gdzie działają ustawienia domyślne</strong> decyduje, czy branding trafia tylko do ankiet z motywem LimeControl, czy do wszystkich.</p>
+  <p><strong>W jednej ankiecie:</strong> <em>Ustawienia ankiety → Proste wtyczki → LimeControlBranding</em>, pole <strong>Branding w tej ankiecie</strong>:</p>
+  <table>
+    <thead><tr><th>Wartość</th><th>Działanie</th></tr></thead>
+    <tbody>
+      <tr><td>Domyślny</td><td>ankieta używa ustawień z konfiguracji wtyczki</td></tr>
+      <tr><td>Własny dla tej ankiety</td><td>własne logotypy, stopka i kolor — w każdym motywie</td></tr>
+      <tr><td>Wyłączony</td><td>wtyczka nic nie dodaje do tej ankiety</td></tr>
+    </tbody>
+  </table>
+  <p>Formularz ankiety jest wstępnie wypełniony wartościami domyślnymi, więc zmieniasz tylko to, co ma być inne. Agencje badawcze ustawiają zwykle własne logo jako domyślne, a logo klienta dodają w konkretnej ankiecie.</p>
+</section>
+
+<section id="naglowek">
+  <h2>Nagłówek: logo i drugie logo</h2>
+  <ul>
+    <li><strong>Logo w nagłówku</strong> i opcjonalnie <strong>Drugie logo (partner, sponsor)</strong>. Kliknij <em>Wybierz obraz…</em> — plik trafi prosto do zasobów ankiety.</li>
+    <li><strong>Wysokość:</strong> mała (32 px), średnia (44 px) lub duża (60 px).</li>
+    <li><strong>Układ:</strong> logo po lewej i drugie po prawej, oba po lewej albo wyśrodkowane.</li>
+    <li><strong>Białe tło pod logotypami</strong> — przydaje się, gdy logo ma białe tło, a nagłówek motywu jest ciemny lub kolorowy.</li>
+    <li><strong>Link po kliknięciu</strong> otwiera się w nowej karcie, żeby respondent nie stracił ankiety.</li>
+  </ul>
+</section>
+
+<section id="stopka">
+  <h2>Stopka: logotypy funduszy UE, administrator danych, link</h2>
+  <p>Stopka ma cztery elementy: <strong>nagłówek</strong> (np. „Projekt współfinansowany ze środków Unii Europejskiej”), <strong>do 12 logotypów</strong> z możliwością zmiany kolejności, <strong>tekst</strong> (każda nowa linia to nowy wiersz) i <strong>jeden link</strong>, np. „Polityka prywatności”.</p>
+  <p>Do wyboru są trzy style: <em>Karta jak pytania</em>, <em>Biała karta</em> i <em>Bez tła</em>.</p>
+  <div class="callout"><p>Pasek logotypów funduszy UE: styl <strong>Biała karta</strong> i wysokość <strong>Duża (80 px)</strong>. Biała karta zostaje biała także w ciemnym motywie, więc oficjalne barwy logotypów nie giną.</p></div>
+</section>
+
+<section id="kolor">
+  <h2>Kolor marki bez psucia kontrastu</h2>
+  <p>W polu <strong>Kolor marki (HEX)</strong> wpisz np. <code>#0057b8</code>. Kolor zastępuje kolor akcentu motywu LimeControl, np. przycisków i zaznaczonych odpowiedzi.</p>
+  <p>Kolory marki często są za jasne na tekst — limonkowa zieleń czy żółty na białym tle nie spełniają WCAG. Wtyczka sprawdza kontrast i w razie potrzeby sama przyciemnia lub rozjaśnia kolor do progu <strong>WCAG 2.2 AA</strong> (tekst 4,5:1), także w ciemnym motywie Midnight. Nie musisz liczyć kontrastu ręcznie.</p>
+  <p>Opcja <strong>Nagłówek w kolorze marki</strong> maluje tło nagłówka dokładnie Twoim kolorem, a kolor tekstu (biały lub czarny) dobiera automatycznie.</p>
+</section>
+
+<section id="jezyki">
+  <h2>Ankiety wielojęzyczne</h2>
+  <p>Teksty — tekst alternatywny, nagłówek i tekst stopki, tekst linku — mogą mieć wersje językowe:</p>
+  <pre><code>[pl] Partnerzy badania [en] Research partners [de] Projektpartner</code></pre>
+  <p>Respondent zobaczy wersję w języku ankiety. Gdy jej brakuje, wtyczka pokaże tekst bez znacznika, potem wersję angielską, a na końcu pierwszą podaną.</p>
+</section>
+
+<section id="dobre-praktyki">
+  <h2>Dobre praktyki i ograniczenia</h2>
+  <ul>
+    <li><strong>Plik:</strong> PNG z przezroczystym tłem, co najmniej 2× wyższy niż wyświetlany (np. 120 px dla dużego logo w nagłówku). Dozwolone PNG, JPG, GIF i WebP do 2 MB.</li>
+    <li><strong>SVG nie jest przyjmowany</strong>, bo może zawierać skrypty. Wyeksportuj logo do PNG lub WebP.</li>
+    <li><strong>Tekst alternatywny</strong> uzupełniaj zawsze — to nazwa organizacji z logo, którą czytają czytniki ekranu. Formularz ostrzega, gdy go brakuje.</li>
+    <li><strong>Eksport ankiety</strong> (<code>.lss</code>, <code>.lsa</code>) nie zawiera ustawień wtyczek. Po skopiowaniu lub imporcie ankiety ustaw branding ponownie albo zostaw „Domyślny” — dlatego warto dobrze ustawić wartości domyślne.</li>
+    <li><strong>Prywatność:</strong> wtyczka nie łączy się z zewnętrznymi serwerami, nie ustawia ciasteczek i nie zapisuje niczego o respondentach.</li>
+  </ul>
+  <p>Gotowe ankiety z motywami LimeControl, do których od razu dodasz swoje logo, znajdziesz w <a href="{{templates}}">bibliotece szablonów</a>.</p>
+</section>

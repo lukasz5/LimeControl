@@ -1,0 +1,99 @@
+<!--meta
+{
+  "slug": "limesurvey-logo-markenfarbe-umfrage",
+  "title": "Logo und Markenfarbe in einer LimeSurvey-Umfrage",
+  "description": "Logo, Partner- oder EU-Förderlogos und Markenfarbe in einer Umfrage in LimeSurvey 6 und 7 — ohne Template-Bearbeitung und mit WCAG-Kontrast.",
+  "lead": "Wer sofort sieht, wer hinter einer Umfrage steht, antwortet eher und hält den Link seltener für Betrug. Diese Anleitung zeigt, wie Sie Logo, eine Partner-Logoleiste und Ihre Markenfarbe in einer Umfrage in LimeSurvey 6 und 7 einbinden — ohne Twig-Templates anzufassen und ohne den Kontrast zu verschlechtern.",
+  "tags": ["Umfrage-Designs", "Branding", "Barrierefreiheit"]
+}
+-->
+<section id="warum">
+  <h2>Warum Branding in der Umfrage</h2>
+  <ul>
+    <li><strong>Vertrauen</strong> — ein Umfragelink in einer E-Mail sieht aus wie jeder andere. Das Logo Ihrer Organisation auf der ersten Seite zeigt, dass es kein Phishing ist.</li>
+    <li><strong>Projektvorgaben</strong> — EU-kofinanzierte Studien müssen die Förderlogoleiste und einen Hinweis auf die Kofinanzierung zeigen.</li>
+    <li><strong>DSGVO</strong> — die Fußzeile ist der richtige Ort für den Verantwortlichen, Kontaktdaten und einen Link zur Datenschutzerklärung.</li>
+  </ul>
+</section>
+
+<section id="ohne-plugin">
+  <h2>Logo ohne Zusatz: Design-Optionen</h2>
+  <p>Die meisten LimeSurvey-Designs haben eine eingebaute Logo-Option. Öffnen Sie in der Umfrage <em>Design-Optionen → Bilder</em>, stellen Sie <em>Logo: Ja</em> ein und laden Sie eine PNG- oder JPG-Datei hoch. Die genauen Tab-Namen hängen von Version und Design ab.</p>
+  <p>Für ein Logo reicht das. Schwieriger wird es, wenn Sie mehr brauchen:</p>
+  <ul>
+    <li>ein zweites Logo (Auftraggeber, Forschungspartner),</li>
+    <li>Logos und Text in der Fußzeile,</li>
+    <li>eine eigene Farbe — dafür müssen Sie das Design erweitern (<em>Design-Editor → Erweitern</em>), CSS bearbeiten und die Änderungen nach jedem Design-Update von Hand übertragen.</li>
+  </ul>
+  <p>Installation und Zuweisung eines Designs beschreibt die <a href="{{post:motyw-ankiety}}">Anleitung zu Umfrage-Designs</a>.</p>
+</section>
+
+<section id="plugin">
+  <h2>Das Plugin LimeControlBranding installieren</h2>
+  <p>Das kostenlose Plugin <strong>LimeControlBranding</strong> für LimeSurvey 6.x und 7.x ergänzt Logos in Kopf- und Fußzeile, Fußzeilentext und eine Markenfarbe — in einem Formular, ohne Code.</p>
+  <ol>
+    <li>Laden Sie <code>LimeControlBranding.zip</code> von der <a href="{{themes}}#branding">Seite der LimeControl-Designs</a> herunter.</li>
+    <li>Im Admin-Panel: <em>Konfiguration → Plugins → Hochladen &amp; installieren</em>, ZIP-Datei wählen und bestätigen.</li>
+    <li>In der Plugin-Liste bei LimeControlBranding auf <strong>Aktivieren</strong> klicken.</li>
+  </ol>
+  <p>Am besten funktioniert das Plugin mit den <a href="{{themes}}">LimeControl-Designs</a> (Namen <code>lc_*</code>). In anderen Designs erscheinen Logos und Fußzeile ebenfalls, die Markenfarbe ändert aber nur LimeControl-Designs.</p>
+</section>
+
+<section id="einstellungen">
+  <h2>Standardwerte und Einstellungen pro Umfrage</h2>
+  <p><strong>Für alle Umfragen:</strong> <em>Konfiguration → Plugins</em>, auf LimeControlBranding klicken und den Tab <em>Einstellungen</em> öffnen. <strong>Wo die Standardwerte gelten</strong> legt fest, ob das Branding nur in Umfragen mit LimeControl-Design oder in allen Umfragen erscheint.</p>
+  <p><strong>Für eine Umfrage:</strong> <em>Umfrageeinstellungen → Einfache Plugins → LimeControlBranding</em>, Feld <strong>Branding in dieser Umfrage</strong>:</p>
+  <table>
+    <thead><tr><th>Wert</th><th>Wirkung</th></tr></thead>
+    <tbody>
+      <tr><td>Standard</td><td>die Umfrage nutzt die Plugin-Konfiguration</td></tr>
+      <tr><td>Eigenes für diese Umfrage</td><td>eigene Logos, Fußzeile und Farbe — in jedem Design</td></tr>
+      <tr><td>Aus</td><td>das Plugin fügt dieser Umfrage nichts hinzu</td></tr>
+    </tbody>
+  </table>
+  <p>Das Formular der Umfrage ist mit den Standardwerten vorausgefüllt, Sie ändern also nur, was abweichen soll. Marktforschungsinstitute legen meist das eigene Logo als Standard fest und ergänzen das Logo des Auftraggebers in der jeweiligen Umfrage.</p>
+</section>
+
+<section id="kopfzeile">
+  <h2>Kopfzeile: Logo und zweites Logo</h2>
+  <ul>
+    <li><strong>Logo in der Kopfzeile</strong> und optional <strong>Zweites Logo (Partner, Sponsor)</strong>. Klicken Sie auf <em>Bild wählen…</em> — die Datei landet direkt bei den Ressourcen der Umfrage.</li>
+    <li><strong>Höhe:</strong> klein (32 px), mittel (44 px) oder groß (60 px).</li>
+    <li><strong>Layout:</strong> Logo links und zweites Logo rechts, beide links oder zentriert.</li>
+    <li><strong>Weißer Hintergrund hinter den Logos</strong> — nützlich, wenn ein Logo einen weißen Hintergrund hat und die Kopfzeile des Designs dunkel oder farbig ist.</li>
+    <li><strong>Link beim Klick</strong> öffnet in einem neuen Tab, damit Befragte die Umfrage nicht verlieren.</li>
+  </ul>
+</section>
+
+<section id="fusszeile">
+  <h2>Fußzeile: EU-Förderlogos, Verantwortlicher, ein Link</h2>
+  <p>Die Fußzeile hat vier Teile: eine <strong>Überschrift</strong> (z. B. „Kofinanziert von der Europäischen Union“), <strong>bis zu 12 Logos</strong> in frei wählbarer Reihenfolge, <strong>Text</strong> (jede neue Zeile beginnt einen neuen Absatz) und <strong>einen Link</strong>, z. B. „Datenschutzerklärung“.</p>
+  <p>Es gibt drei Stile: <em>Karte wie die Fragen</em>, <em>Weiße Karte</em> und <em>Ohne Hintergrund</em>.</p>
+  <div class="callout"><p>EU-Förderlogoleiste: Stil <strong>Weiße Karte</strong> und Höhe <strong>Groß (80 px)</strong>. Die weiße Karte bleibt auch im dunklen Design weiß, die offiziellen Logofarben gehen also nicht verloren.</p></div>
+</section>
+
+<section id="markenfarbe">
+  <h2>Markenfarbe ohne Kontrastverlust</h2>
+  <p>Tragen Sie im Feld <strong>Markenfarbe (HEX)</strong> z. B. <code>#0057b8</code> ein. Sie ersetzt die Akzentfarbe eines LimeControl-Designs, etwa bei Schaltflächen und ausgewählten Antworten.</p>
+  <p>Markenfarben sind für Text oft zu hell — Limettengrün oder Gelb auf Weiß erfüllt WCAG nicht. Das Plugin prüft den Kontrast und dunkelt die Farbe bei Bedarf bis zur Schwelle von <strong>WCAG 2.2 AA</strong> (Text 4,5:1) ab oder hellt sie auf, auch im dunklen Design Midnight. Sie müssen den Kontrast nicht selbst berechnen.</p>
+  <p><strong>Kopfzeile in der Markenfarbe</strong> färbt den Hintergrund der Kopfzeile genau in Ihrer Farbe und wählt die Textfarbe (Weiß oder Schwarz) automatisch.</p>
+</section>
+
+<section id="sprachen">
+  <h2>Mehrsprachige Umfragen</h2>
+  <p>Die Texte — Alternativtext, Überschrift und Text der Fußzeile, Linktext — können Sprachversionen enthalten:</p>
+  <pre><code>[de] Projektpartner [en] Research partners [pl] Partnerzy badania</code></pre>
+  <p>Befragte sehen die Version in der Umfragesprache. Fehlt sie, zeigt das Plugin den Text ohne Kennzeichnung, dann die englische Version und zuletzt die erste angegebene.</p>
+</section>
+
+<section id="praxis">
+  <h2>Gute Praxis und Grenzen</h2>
+  <ul>
+    <li><strong>Die Datei:</strong> PNG mit transparentem Hintergrund, mindestens doppelt so hoch wie angezeigt (z. B. 120 px für ein großes Logo in der Kopfzeile). Erlaubt sind PNG, JPG, GIF und WebP bis 2 MB.</li>
+    <li><strong>SVG wird nicht angenommen</strong>, weil es Skripte enthalten kann. Exportieren Sie das Logo als PNG oder WebP.</li>
+    <li><strong>Alternativtext</strong> — immer ausfüllen, mit dem Namen der Organisation im Logo; Screenreader lesen ihn vor. Das Formular warnt, wenn er fehlt.</li>
+    <li><strong>Umfrage-Export</strong> (<code>.lss</code>, <code>.lsa</code>) enthält keine Plugin-Einstellungen. Nach dem Kopieren oder Importieren einer Umfrage das Branding neu setzen oder auf „Standard“ lassen — gute Standardwerte zahlen sich also aus.</li>
+    <li><strong>Datenschutz:</strong> Das Plugin stellt keine Anfragen an externe Server, setzt keine Cookies und speichert nichts über Befragte.</li>
+  </ul>
+  <p>Fertige Umfragen mit LimeControl-Designs, bereit für Ihr Logo, finden Sie in der <a href="{{templates}}">Vorlagenbibliothek</a>.</p>
+</section>

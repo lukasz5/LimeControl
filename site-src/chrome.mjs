@@ -39,7 +39,7 @@ export const GSC_VERIFICATION = 'CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0';
 /** Domyślny obrazek podglądu linku (1200×630) dla podstron bez własnego (generuje site-src/og-image.mjs). */
 export const defaultOgImage = (lang) => `/assets/og/${lang}.png?v=${ASSET_VERSION}`;
 /** Podbij po zmianie site/assets/style.css lub site.js (nagłówki cache: 7 dni). */
-export const ASSET_VERSION = '10';
+export const ASSET_VERSION = '11';
 
 export const LANGS = ['pl', 'en', 'de'];
 /** Nazwy języków w przełączniku (każdy we własnym języku). */
@@ -56,6 +56,8 @@ export const ROUTES = {
   electionPoland: { pl: '/elections/poland/', en: '/en/elections/poland/', de: '/de/elections/poland/' },
   docs: { pl: '/docs.html', en: '/en/docs.html', de: '/de/docs.html' },
   privacy: { pl: '/prywatnosc.html', en: '/en/privacy.html', de: '/de/datenschutz.html' },
+  blog: { pl: '/blog/', en: '/en/blog/', de: '/de/blog/' },
+  // Artykuły bloga dopisuje do ROUTES site-src/blog.mjs (klucze „post:<id>”).
 };
 
 /** Ścieżka pliku wyjściowego względem katalogu site/. */
@@ -92,11 +94,11 @@ const T = {
     toTop: 'Wróć na górę strony',
     tagline: 'Otwarta aplikacja do zarządzania ankietami LimeSurvey — w przeglądarce i na urządzeniach mobilnych.',
     cols: { product: 'Produkt', resources: 'Zasoby', project: 'Projekt' },
-    nav: { features: 'Funkcje', themes: 'Motywy', templates: 'Szablony', plugins: 'Wtyczki', hosting: 'Hosting i wdrożenia', docs: 'Dokumentacja' },
+    nav: { features: 'Funkcje', themes: 'Motywy', templates: 'Szablony', plugins: 'Wtyczki', hosting: 'Hosting i wdrożenia', docs: 'Dokumentacja', blog: 'Poradniki' },
     github: 'Kod źródłowy LimeControl na GitHubie',
     openApp: 'Otwórz aplikację',
     switchLabel: 'Wersja polska',
-    footer: { features: 'Funkcje', themes: 'Motywy ankiet', templates: 'Szablony ankiet', plugins: 'Wtyczki StrefaAnkiet', docs: 'Dokumentacja', hosting: 'Hosting i wdrożenia', app: 'Aplikacja', privacy: 'Prywatność' },
+    footer: { features: 'Funkcje', themes: 'Motywy ankiet', templates: 'Szablony ankiet', plugins: 'Wtyczki StrefaAnkiet', docs: 'Dokumentacja', hosting: 'Hosting i wdrożenia', app: 'Aplikacja', privacy: 'Prywatność', blog: 'Blog i poradniki' },
     coffee: 'Postaw mi kawę',
     madeBy: 'Made with ♥ by',
     rights: 'Aplikacja, motywy, wtyczki i wdrożenia są otwartym oprogramowaniem; treść i wygląd tej strony — wszelkie prawa zastrzeżone.',
@@ -121,11 +123,11 @@ const T = {
     toTop: 'Back to top',
     tagline: 'Open-source app for managing LimeSurvey surveys — in the browser and on mobile devices.',
     cols: { product: 'Product', resources: 'Resources', project: 'Project' },
-    nav: { features: 'Features', themes: 'Themes', templates: 'Templates', plugins: 'Plugins', hosting: 'Hosting & deployment', docs: 'Docs' },
+    nav: { features: 'Features', themes: 'Themes', templates: 'Templates', plugins: 'Plugins', hosting: 'Hosting & deployment', docs: 'Docs', blog: 'Guides' },
     github: 'LimeControl source code on GitHub',
     openApp: 'Open the app',
     switchLabel: 'English version',
-    footer: { features: 'Features', themes: 'Survey themes', templates: 'Survey templates', plugins: 'StrefaAnkiet plugins', docs: 'Documentation', hosting: 'Hosting & deployment', app: 'App', privacy: 'Privacy' },
+    footer: { features: 'Features', themes: 'Survey themes', templates: 'Survey templates', plugins: 'StrefaAnkiet plugins', docs: 'Documentation', hosting: 'Hosting & deployment', app: 'App', privacy: 'Privacy', blog: 'Blog & guides' },
     coffee: 'Buy me a coffee',
     madeBy: 'Made with ♥ by',
     rights: 'The app, themes, plugins and deployment kits are open-source software; the content and design of this website — all rights reserved.',
@@ -150,11 +152,11 @@ const T = {
     toTop: 'Nach oben',
     tagline: 'Open-Source-App zur Verwaltung von LimeSurvey-Umfragen — im Browser und auf Mobilgeräten.',
     cols: { product: 'Produkt', resources: 'Ressourcen', project: 'Projekt' },
-    nav: { features: 'Funktionen', themes: 'Designs', templates: 'Vorlagen', plugins: 'Plugins', hosting: 'Hosting & Betrieb', docs: 'Doku' },
+    nav: { features: 'Funktionen', themes: 'Designs', templates: 'Vorlagen', plugins: 'Plugins', hosting: 'Hosting & Betrieb', docs: 'Doku', blog: 'Ratgeber' },
     github: 'Quellcode von LimeControl auf GitHub',
     openApp: 'App öffnen',
     switchLabel: 'Deutsche Version',
-    footer: { features: 'Funktionen', themes: 'Umfrage-Designs', templates: 'Umfragevorlagen', plugins: 'StrefaAnkiet-Plugins', docs: 'Dokumentation', hosting: 'Hosting & Betrieb', app: 'App', privacy: 'Datenschutz' },
+    footer: { features: 'Funktionen', themes: 'Umfrage-Designs', templates: 'Umfragevorlagen', plugins: 'StrefaAnkiet-Plugins', docs: 'Dokumentation', hosting: 'Hosting & Betrieb', app: 'App', privacy: 'Datenschutz', blog: 'Blog & Ratgeber' },
     coffee: 'Spendier mir einen Kaffee',
     madeBy: 'Made with ♥ by',
     rights: 'App, Designs, Plugins und Deployment-Kits sind Open-Source-Software; Inhalt und Gestaltung dieser Website — alle Rechte vorbehalten.',
@@ -178,9 +180,11 @@ const GITHUB_ICON =
 /**
  * <head> dokumentu.
  * @param {{ lang: 'pl'|'en'|'de', page: keyof typeof ROUTES, title: string, description: string,
- *           ogTitle?: string, ogDescription?: string, ogImage?: string, jsonLd?: object, extraHead?: string }} o
+ *           ogTitle?: string, ogDescription?: string, ogImage?: string, jsonLd?: object, extraHead?: string,
+ *           ogType?: string, crumbs?: { name: string, path: string }[] }} o
+ *   `crumbs` zastępuje domyślne okruszki (Strona główna › podstrona), np. dla artykułów bloga.
  */
-export function head({ lang, page, title, description, ogTitle, ogDescription, ogImage, jsonLd, extraHead = '' }) {
+export function head({ lang, page, title, description, ogTitle, ogDescription, ogImage, jsonLd, extraHead = '', ogType = 'website', crumbs }) {
   const t = T[lang];
   const canonical = absolute(ROUTES[page][lang]);
   const image = ogImage || defaultOgImage(lang);
@@ -201,7 +205,7 @@ ${alternates}
   <link rel="alternate" hreflang="x-default" href="${absolute(ROUTES[page].en)}" />
   <meta name="theme-color" content="#1b5e36" />
 
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="${esc(ogType)}" />
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:title" content="${esc(ogTitle || title)}" />
@@ -219,27 +223,31 @@ ${LANGS.filter((l) => l !== lang).map((l) => `  <meta property="og:locale:altern
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css?v=${ASSET_VERSION}" />
   <script>document.documentElement.classList.add('js')</script>
-${[jsonLd, breadcrumbs(lang, page)].filter(Boolean).map((data) => `\n  <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/^/gm, '  ')}\n  </script>`).join('')}${extraHead}
+${[jsonLd, breadcrumbs(lang, page, crumbs)].filter(Boolean).map((data) => `\n  <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/^/gm, '  ')}\n  </script>`).join('')}${extraHead}
 </head>`;
 }
 
 /** Okruszki (schema.org BreadcrumbList) dla podstron: Strona główna › podstrona. */
-function breadcrumbs(lang, page) {
+function breadcrumbs(lang, page, crumbs) {
   if (page === 'home') return null;
   const poland = { pl: 'Moduł Polska', en: 'Poland module', de: 'Modul Polen' };
   const names = { ...T[lang].footer, home: 'LimeControl', campaigns: 'LimeControl Campaigns', election: 'LimeControl Elections', electionPoland: poland[lang] };
   const parents = { campaigns: ['home', 'plugins'], election: ['home', 'plugins'], electionPoland: ['home', 'plugins', 'election'] };
+  const items = crumbs || [...(parents[page] ?? ['home']), page].map((p) => ({ name: names[p], path: ROUTES[p][lang] }));
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [...(parents[page] ?? ['home']), page].map((p, i) => ({
+    itemListElement: items.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: names[p],
-      item: absolute(ROUTES[p][lang]),
+      name: c.name,
+      item: absolute(c.path),
     })),
   };
 }
+
+/** Teksty szkieletu w danym języku (np. nazwy podstron dla okruszków bloga). */
+export const chromeText = (lang) => T[lang];
 
 /** Nagłówek z nawigacją. `page` wyróżnia bieżącą podstronę. */
 export function nav({ lang, page }) {
@@ -268,6 +276,7 @@ ${[
     item(ROUTES.plugins[lang], t.nav.plugins, page === 'plugins'),
     item(hostingHref, t.nav.hosting, false),
     item(ROUTES.docs[lang], t.nav.docs, page === 'docs'),
+    item(ROUTES.blog[lang], t.nav.blog, page === 'blog' || page.startsWith('post:')),
   ].join('\n')}
         <li><a class="nav-gh" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="${t.github}">${GITHUB_ICON}<span>GitHub</span></a></li>
 ${langMenu(lang, page)}
@@ -337,6 +346,7 @@ ${col(t.cols.resources, [
     link(ROUTES.themes[lang], t.footer.themes),
     link(ROUTES.templates[lang], t.footer.templates),
     link(ROUTES.plugins[lang], t.footer.plugins),
+    link(ROUTES.blog[lang], t.footer.blog),
   ])}
 ${col(t.cols.project, [
     link(GITHUB_URL, 'GitHub', ' rel="noopener"'),

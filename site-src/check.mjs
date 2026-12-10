@@ -13,9 +13,13 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadPosts, registerRoutes } from './blog.mjs';
 import { LANGS, ROUTES, SITE_URL, outputPath } from './chrome.mjs';
 import { campaignsInstaller, campaignsVersion } from './pages/campaigns.mjs';
 import { electionRelease } from './pages/election-research.mjs';
+
+// Artykuły bloga opublikowane na dziś (te same, które zbudował build.mjs) — jako trasy do sprawdzenia.
+registerRoutes(loadPosts());
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
 

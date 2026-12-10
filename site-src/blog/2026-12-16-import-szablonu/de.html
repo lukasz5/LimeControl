@@ -1,0 +1,58 @@
+<!--meta
+{
+  "slug": "limesurvey-umfragevorlage-importieren",
+  "title": "Fertige Umfragevorlage in LimeSurvey importieren (.lss)",
+  "description": "Drei Wege, eine .lss-Datei in LimeSurvey zu importieren: im Admin-Panel, in der App LimeControl und per API. Dazu kostenlose Vorlagen für NPS, CSAT, HR und CATI.",
+  "lead": "Sie müssen nicht jede Umfrage neu bauen. Ein fertiger Fragebogen als .lss-Datei ist in einer Minute in LimeSurvey importiert — samt Fragen, Bedingungen und Einladungstexten. Wir zeigen drei Wege und was Sie direkt danach prüfen sollten.",
+  "tags": ["Umfragevorlagen", "Import", "LSS"]
+}
+-->
+<section id="lss-datei">
+  <h2>Was eine .lss-Datei ist</h2>
+  <p>Eine <code>.lss</code>-Datei (LimeSurvey Survey Structure) ist ein XML-Export der Umfragestruktur: Gruppen, Fragen, Antworten, Bedingungen, Sprachen, Einstellungen und E-Mail-Vorlagen. Antworten enthält sie nicht — ideal also, um Fragebögen weiterzugeben oder Umfragen zwischen Servern umzuziehen.</p>
+  <p>Fertige Dateien finden Sie in unserer <a href="{{templates}}">Bibliothek der Umfragevorlagen</a>: NPS, CSAT, Mitarbeiterengagement, Austrittsgespräch, Schulungsevaluation, Patientenzufriedenheit, SUS, E-Commerce, Banken, Versicherungen sowie Gerüste für CATI- und CAPI-Interviews. Die Vorlagen sind auf Englisch und Polnisch, unter LimeSurvey 6 und 7 getestet und stehen unter CC0.</p>
+</section>
+
+<section id="admin-panel">
+  <h2>Weg 1: Import im LimeSurvey-Admin-Panel</h2>
+  <ol>
+    <li>Laden Sie die <code>.lss</code>-Datei auf der Seite <a href="{{templates}}">Umfragevorlagen</a> herunter.</li>
+    <li>Wählen Sie in LimeSurvey <strong>Umfragen → Umfrage erstellen</strong> und dort den Tab <strong>Importieren</strong>.</li>
+    <li>Wählen Sie die Datei und klicken Sie auf <strong>Umfrage importieren</strong>.</li>
+  </ol>
+  <p>LimeSurvey zeigt eine Zusammenfassung mit der Anzahl importierter Gruppen, Fragen und Bedingungen sowie eventuelle Warnungen. Die neue Umfrage erhält eine eigene ID.</p>
+</section>
+
+<section id="in-der-app">
+  <h2>Weg 2: die Vorlagenbibliothek in LimeControl</h2>
+  <p>Mit <a href="{{APP_URL}}">LimeControl</a> müssen Sie nichts herunterladen:</p>
+  <ol>
+    <li>Verbinden Sie sich mit dem Server und öffnen Sie <strong>Umfragen → Vorlagenbibliothek</strong>.</li>
+    <li>Filtern Sie nach Kategorie. Zu jeder Vorlage sehen Sie Erhebungsarten (CAWI, CATI, CAPI), Fragenanzahl und geschätzte Dauer.</li>
+    <li>Tippen Sie auf <strong>Importieren</strong>. Die Umfrage erscheint inaktiv und bereits ausgewählt in der Liste.</li>
+  </ol>
+  <p>Vor dem Senden prüft die App die SHA-256-Prüfsumme jeder Datei, und die Bibliothek funktioniert auch in einer eigenen Installation ohne Internetzugang.</p>
+</section>
+
+<section id="per-api">
+  <h2>Weg 3: Import per API</h2>
+  <p>Für Automatisierung — etwa wenn dieselbe Umfrage auf viele Server soll — nutzen Sie die Methode <code>import_survey</code> der RemoteControl-2-API. Die Datei wird Base64-kodiert übergeben:</p>
+<pre>import base64
+<span class="c"># rpc() und Sitzungsschlüssel wie in der API-Anleitung</span>
+with open("kunden-nps.lss", "rb") as f:
+    data = base64.b64encode(f.read()).decode()
+new_id = rpc("import_survey", key, data, "lss")
+print("Neue Umfrage:", new_id)</pre>
+  <p>Die Hilfsfunktion <code>rpc()</code> und den Umgang mit dem Sitzungsschlüssel erklärt die <a href="{{post:api-remotecontrol}}">Anleitung zur LimeSurvey-API</a>. Das Konto braucht das Recht, Umfragen zu erstellen.</p>
+</section>
+
+<section id="nach-dem-import">
+  <h2>Was nach dem Import zu tun ist</h2>
+  <ol>
+    <li><strong>Texte in eckigen Klammern ergänzen</strong> — Firma, Produkt oder Thema der Studie.</li>
+    <li><strong>Umfrage in der Vorschau prüfen</strong>, in jeder Sprache.</li>
+    <li><strong>Design festlegen.</strong> Die Vorlagen verweisen auf ein LimeControl-Design wie <code>lc_professional</code>. Ist es nicht installiert, nutzt LimeSurvey das Standarddesign — die <a href="{{themes}}">kostenlosen Designs</a> sind in Minuten installiert (<a href="{{post:motyw-ankiety}}">Anleitung zur Design-Installation</a>).</li>
+    <li><strong>Umfrage aktivieren</strong> im Panel oder in der App und Link oder QR-Code teilen.</li>
+  </ol>
+  <div class="callout"><p>Ist eine Umfrage aktiv, lassen sich Fragen nur nach einer Deaktivierung hinzufügen oder löschen (dabei werden die bisherigen Antworten archiviert). Strukturänderungen daher vor der Aktivierung vornehmen.</p></div>
+</section>

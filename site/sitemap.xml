@@ -244,6 +244,66 @@
     <priority>0.2</priority>
   </url>
   <url>
+    <loc>https://limecontrol.eu/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-api-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-api-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/blog/limesurvey-api-remotecontrol-2.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-api-remotecontrol-2.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://limecontrol.eu/pytania-json/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/pytania-json/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/pytania-json/en/" />

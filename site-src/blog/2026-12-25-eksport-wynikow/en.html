@@ -1,0 +1,95 @@
+<!--meta
+{
+  "slug": "export-limesurvey-responses-csv-excel-spss",
+  "title": "How to export LimeSurvey responses to CSV, Excel and SPSS",
+  "description": "Export LimeSurvey responses to CSV, Excel, SPSS and R: which options to pick, fixing CSV encoding in Excel, and automatic exports via the API and LimeControl.",
+  "lead": "Your survey has collected responses — now you need them in a spreadsheet or a stats package. LimeSurvey exports to CSV, Excel, SPSS, R and more. Here is which options to choose, how to avoid broken characters in Excel and how to automate the export.",
+  "tags": ["Export", "Excel", "SPSS"]
+}
+-->
+<section id="formats">
+  <h2>Which format to choose</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Format</th><th>When it helps</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CSV</strong></td><td>Works everywhere: Excel, Google Sheets, Python (pandas), databases. Best for further processing and automation.</td></tr>
+        <tr><td><strong>Excel</strong></td><td>A ready spreadsheet with no encoding or delimiter issues — for people who want to filter and count right away.</td></tr>
+        <tr><td><strong>SPSS</strong></td><td>A data file and a syntax file with question and answer labels. The standard in social and market research.</td></tr>
+        <tr><td><strong>R</strong></td><td>Like SPSS: the data plus a script that applies labels and variable types.</td></tr>
+        <tr><td><strong>Stata, PDF, Word, HTML</strong></td><td>Stata for econometrics; PDF, Word and HTML for printing or reading individual responses.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Export only works for a survey that has been activated — activation is what creates the responses table. Your account also needs permission to export responses for that survey.</p>
+</section>
+
+<section id="admin-panel">
+  <h2>Exporting from the LimeSurvey admin panel</h2>
+  <ol>
+    <li>Open the survey and go to <strong>Responses</strong> (the responses and statistics view).</li>
+    <li>From the <strong>Export</strong> menu choose the response export.</li>
+    <li>Pick the <strong>format</strong> (CSV, Excel, PDF, Word, HTML, Stata, R).</li>
+    <li>Set the <strong>completion state</strong>: all, completed only or incomplete only.</li>
+    <li>Choose <strong>headings</strong> and <strong>responses</strong> (explained below) and, if needed, the columns and the ID range.</li>
+    <li>Click <strong>Export</strong> and save the file.</li>
+  </ol>
+  <p>Exact labels vary with the LimeSurvey version and admin language, but the export page has the same layout in versions 5, 6 and 7.</p>
+</section>
+
+<section id="options">
+  <h2>The options that change the result</h2>
+  <ul>
+    <li><strong>Headings</strong> — the <em>question code</em> (e.g. <code>Q1</code>, <code>NPS</code>) is short and stable, ideal for scripts; the <em>full question text</em> is readable but long. For analysis pick codes — the wording is in the survey structure anyway.</li>
+    <li><strong>Responses</strong> — <em>answer codes</em> (<code>A1</code>, <code>5</code>) or <em>full answers</em> ("Strongly agree"). You need codes for averages and NPS, full answers for a management report.</li>
+    <li><strong>Yes/No conversion</strong> — Yes/No questions and multiple-choice checkboxes can become <code>1</code> and <code>0</code>, which makes summing easy.</li>
+    <li><strong>Completion state</strong> — "incomplete" means respondents who dropped out. Useful for drop-off analysis, but usually left out of the results.</li>
+    <li><strong>Columns</strong> — you can leave out IP addresses, timestamps or participant table fields when the file goes to people who should not see them.</li>
+  </ul>
+</section>
+
+<section id="excel">
+  <h2>CSV in Excel: broken characters and one column</h2>
+  <p>The two usual problems after double-clicking a CSV file:</p>
+  <ul>
+    <li><strong>Garbled accented characters</strong> — LimeSurvey writes CSV in UTF-8, while Excel may read it with your system's legacy code page. Instead of opening the file directly, use <strong>Data → From Text/CSV</strong> and pick <em>65001: Unicode (UTF-8)</em>.</li>
+    <li><strong>Everything in one column</strong> — in locales that use a comma as the decimal mark, Excel expects semicolons. Set the comma as the delimiter in the same import dialog, or export straight to <strong>Excel</strong> from LimeSurvey.</li>
+  </ul>
+  <div class="callout"><p><strong>Tip:</strong> if the results are going to Google Sheets, a UTF-8 CSV imports with no settings at all: <em>File → Import</em>.</p></div>
+</section>
+
+<section id="spss">
+  <h2>Exporting to SPSS and R</h2>
+  <p>SPSS has its own entry in the export menu. You get two files:</p>
+  <ul>
+    <li><code>.dat</code> — the data,</li>
+    <li><code>.sps</code> — syntax that reads the data and applies question labels to variables and answer labels to values.</li>
+  </ul>
+  <p>Save both files in one folder, open the <code>.sps</code> file in SPSS, fix the path to the <code>.dat</code> file in the <code>FILE=</code> command if needed and run the whole syntax. You get a labelled dataset without describing variables by hand. The R export works the same way: a data file plus a script that loads it and sets the labels.</p>
+  <p>When exporting to SPSS also choose the SPSS version — older versions have tighter limits on variable name and label length.</p>
+</section>
+
+<section id="api">
+  <h2>Automatic export through the API</h2>
+  <p>When results should land in a spreadsheet or a data warehouse every day, clicking through the panel does not scale. The <code>export_responses</code> method of the RemoteControl 2 API returns the same file as the panel, Base64-encoded:</p>
+<pre><span class="c"># session key, survey ID, format, language, completion, headings, responses</span>
+rpc("export_responses", key, 123456, "csv", "en", "complete", "code", "short")</pre>
+  <ul>
+    <li>format: <code>csv</code>, <code>xls</code>, <code>json</code>, <code>pdf</code> or <code>doc</code>,</li>
+    <li>completion: <code>all</code>, <code>complete</code> or <code>incomplete</code>,</li>
+    <li>headings: <code>code</code>, <code>abbreviated</code> or <code>full</code>; responses: <code>short</code> (codes) or <code>long</code> (full text).</li>
+  </ul>
+  <p>The <code>rpc()</code> helper, enabling the API and error handling are covered in the <a href="{{post:api-remotecontrol}}">LimeSurvey API guide</a>. Run such a script from cron every morning and you always have an up-to-date results file.</p>
+</section>
+
+<section id="limecontrol">
+  <h2>One-click export in LimeControl</h2>
+  <p>In the <a href="{{APP_URL}}">LimeControl</a> app the export sits on the survey screen — on your phone too:</p>
+  <ol>
+    <li>Connect to your LimeSurvey server and pick a survey from the list.</li>
+    <li>In the <strong>Export responses (export_responses)</strong> card set the <strong>File format</strong>: CSV, Excel (.xls) or JSON.</li>
+    <li>Under <strong>Response range</strong> choose <strong>All responses</strong>, <strong>Completed only</strong> or <strong>Incomplete only</strong>.</li>
+    <li>Tap <strong>Download results</strong>. For CSV and JSON the app also previews the first rows.</li>
+  </ol>
+  <p>The button works for active surveys. The app exports full question and answer text, so the file is ready to read. For statistical analysis with variable codes use the LimeSurvey panel or the API. The <a href="{{docs}}#quick-start">Quick start</a> section of the docs shows how to get going.</p>
+</section>
