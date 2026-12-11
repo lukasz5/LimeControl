@@ -222,7 +222,7 @@ ${posts.length ? `        <div class="grid grid-3">\n${posts.map((p) => card(p, 
     description: s.indexDescription,
     url: absolute(ROUTES.blog[lang]),
     inLanguage: lang,
-    publisher: { '@type': 'Organization', name: 'LimeControl', url: SITE_URL },
+    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'LimeControl', url: SITE_URL },
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: p.langs[lang].title,
@@ -299,7 +299,7 @@ ${related.slice(0, 2).map((p) => card(p, lang, 'h3')).join('\n')}
     image: absolute(defaultOgImage(lang)),
     keywords: (m.tags || []).join(', '),
     author: { '@type': 'Organization', name: 'strefabadan.pl', url: AUTHOR_URL },
-    publisher: { '@type': 'Organization', name: 'LimeControl', url: SITE_URL, logo: { '@type': 'ImageObject', url: absolute('/apple-touch-icon.png') } },
+    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'LimeControl', url: SITE_URL, logo: { '@type': 'ImageObject', url: absolute('/apple-touch-icon.png') } },
   };
   return {
     path: outputPath(page, lang),

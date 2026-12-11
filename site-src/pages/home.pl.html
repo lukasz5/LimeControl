@@ -6,17 +6,91 @@
   "ogDescription": "Aplikacja, motywy, szablony ankiet i wdrożenia dla LimeSurvey 3.x–7.x. Darmowe i open source.",
   "jsonLd": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "LimeControl",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "iOS, Android, Web",
-    "url": "https://limecontrol.eu/",
-    "softwareVersion": "{{VERSION}}",
-    "inLanguage": ["pl", "en"],
-    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
-    "description": "Otwarty zestaw narzędzi dla LimeSurvey: aplikacja na iOS, Androida i do przeglądarki (PWA) do zarządzania ankietami przez API RemoteControl 2, motywy WCAG 2.2 AA, szablony ankiet i wdrożenia Docker.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-    "author": { "@type": "Organization", "name": "strefabadan.pl", "url": "https://strefabadan.pl" }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://limecontrol.eu/#organization",
+        "name": "LimeControl",
+        "url": "https://limecontrol.eu/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://limecontrol.eu/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        },
+        "description": "LimeControl — darmowe, otwarte narzędzia dla LimeSurvey: aplikacja mobilna, motywy WCAG, szablony ankiet i serwer w Dockerze.",
+        "sameAs": [
+          "https://github.com/lukasz5/LimeControl",
+          "https://github.com/lukasz5/limesurvey-stack",
+          "https://apps.apple.com/app/id6836539897",
+          "https://play.google.com/store/apps/details?id=eu.limecontrol.app"
+        ],
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "strefabadan.pl",
+          "url": "https://strefabadan.pl"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://limecontrol.eu/#website",
+        "name": "LimeControl",
+        "url": "https://limecontrol.eu/",
+        "inLanguage": [
+          "pl",
+          "en",
+          "de"
+        ],
+        "publisher": {
+          "@id": "https://limecontrol.eu/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://limecontrol.eu/#app",
+        "name": "LimeControl",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "iOS, Android, Web",
+        "url": "https://limecontrol.eu/",
+        "softwareVersion": "{{VERSION}}",
+        "inLanguage": [
+          "pl",
+          "en",
+          "de"
+        ],
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "description": "Otwarty zestaw narzędzi dla LimeSurvey: aplikacja na iOS, Androida i do przeglądarki (PWA) do zarządzania ankietami przez API RemoteControl 2, motywy WCAG 2.2 AA, szablony ankiet i wdrożenia Docker.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "strefabadan.pl",
+          "url": "https://strefabadan.pl"
+        },
+        "image": "https://limecontrol.eu/assets/og/pl.png",
+        "screenshot": [
+          "https://limecontrol.eu/assets/screens/pl/surveys.webp",
+          "https://limecontrol.eu/assets/screens/pl/summary.webp",
+          "https://limecontrol.eu/assets/screens/pl/participants.webp"
+        ],
+        "downloadUrl": [
+          "https://apps.apple.com/app/id6836539897",
+          "https://play.google.com/store/apps/details?id=eu.limecontrol.app"
+        ],
+        "installUrl": "https://app.limecontrol.eu/",
+        "sameAs": [
+          "https://apps.apple.com/app/id6836539897",
+          "https://play.google.com/store/apps/details?id=eu.limecontrol.app",
+          "https://github.com/lukasz5/LimeControl"
+        ],
+        "publisher": {
+          "@id": "https://limecontrol.eu/#organization"
+        }
+      }
+    ]
   }
 }
 -->
