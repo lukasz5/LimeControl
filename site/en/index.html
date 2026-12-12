@@ -40,28 +40,91 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "LimeControl",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "iOS, Android, Web",
-    "url": "https://limecontrol.eu/en/",
-    "softwareVersion": "1.2.0",
-    "inLanguage": [
-      "en",
-      "pl"
-    ],
-    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
-    "description": "An open-source toolkit for LimeSurvey: an iOS, Android and web (PWA) app for managing surveys through the RemoteControl 2 API, WCAG 2.2 AA themes, survey templates and Docker deployments.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "EUR"
-    },
-    "author": {
-      "@type": "Organization",
-      "name": "strefabadan.pl",
-      "url": "https://strefabadan.pl"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://limecontrol.eu/#organization",
+        "name": "LimeControl",
+        "url": "https://limecontrol.eu/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://limecontrol.eu/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        },
+        "description": "LimeControl — free, open-source tools for LimeSurvey: a mobile app, WCAG themes, survey templates and a Docker server stack.",
+        "sameAs": [
+          "https://github.com/lukasz5/LimeControl",
+          "https://github.com/lukasz5/limesurvey-stack",
+          "https://apps.apple.com/app/id6836539897",
+          "https://play.google.com/store/apps/details?id=eu.limecontrol.app"
+        ],
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "strefabadan.pl",
+          "url": "https://strefabadan.pl"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://limecontrol.eu/#website",
+        "name": "LimeControl",
+        "url": "https://limecontrol.eu/",
+        "inLanguage": [
+          "pl",
+          "en",
+          "de"
+        ],
+        "publisher": {
+          "@id": "https://limecontrol.eu/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://limecontrol.eu/#app",
+        "name": "LimeControl",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "iOS, Android, Web",
+        "url": "https://limecontrol.eu/en/",
+        "softwareVersion": "1.2.0",
+        "inLanguage": [
+          "pl",
+          "en",
+          "de"
+        ],
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "description": "An open-source toolkit for LimeSurvey: an iOS, Android and web (PWA) app for managing surveys through the RemoteControl 2 API, WCAG 2.2 AA themes, survey templates and Docker deployments.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "strefabadan.pl",
+          "url": "https://strefabadan.pl"
+        },
+        "image": "https://limecontrol.eu/assets/og/en.png",
+        "screenshot": [
+          "https://limecontrol.eu/assets/screens/en/surveys.webp",
+          "https://limecontrol.eu/assets/screens/en/summary.webp",
+          "https://limecontrol.eu/assets/screens/en/participants.webp"
+        ],
+        "downloadUrl": [
+          "https://apps.apple.com/app/id6836539897",
+          "https://play.google.com/store/apps/details?id=eu.limecontrol.app"
+        ],
+        "installUrl": "https://app.limecontrol.eu/",
+        "sameAs": [
+          "https://apps.apple.com/app/id6836539897",
+          "https://play.google.com/store/apps/details?id=eu.limecontrol.app",
+          "https://github.com/lukasz5/LimeControl"
+        ],
+        "publisher": {
+          "@id": "https://limecontrol.eu/#organization"
+        }
+      }
+    ]
   }
   </script>
 </head>

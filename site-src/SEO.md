@@ -132,3 +132,83 @@ Następny przegląd danych: **24.12.2026**.
 - Linki zewnętrzne (budowanie autorytetu): README repozytoriów na GitHubie (LimeControl, limesurvey-stack)
   linkują do odpowiednich poradników; wątki na forum LimeSurvey i w społecznościach, gdzie poradnik
   odpowiada na zadane pytanie; strona strefabadan.pl → blog.
+
+## 8. Rozpoznawalność marki (plan od 11.12.2026)
+
+### Stan 11.12.2026 (Search Console, 28 dni do 9.12)
+
+| Wskaźnik | Wartość | Wniosek |
+| --- | --- | --- |
+| Kliknięcia / wyświetlenia | 13 / 684, CTR 1,9 %, śr. pozycja 28,9 | ruch prawie wyłącznie z fraz ogólnych |
+| Zapytania z nazwą marki („limecontrol”) | **0** | marki nikt jeszcze nie szuka — to główny cel tego planu |
+| Najlepsza strona | `/en/themes.html`: 10 z 13 kliknięć | motywy są „wizytówką” — przez nie ludzie poznają markę |
+| Linki zewnętrzne | 10, z 3 domen: github.com (6), google.com (2), strefabadan.pl (2) | brak niezależnych źródeł, które polecają LimeControl |
+| Indeks | 56 stron zaindeksowanych, 12 nie (7 duplikatów `/pytania-json/?example=`, 3 „zeskanowane”, 1×403 `/szablony/img/`, 1 przekierowanie) | do sprzątnięcia, bez wpływu na markę |
+| Mapa witryny | wciąż „Nie udało się pobrać”, brak ostatniego odczytu (plik działa, także dla User-Agenta Googlebota) | sprawdzić 24.12; jeśli bez zmian — usunąć i dodać ponownie |
+| Blog | `/blog/` wysłany do indeksowania 11.12 (*Sprawdzenie adresu URL → Poproś o zindeksowanie*) | sprawdzić 18.12 |
+| Wyszukiwarka (zapytanie „LimeControl” LimeSurvey) | brak jakiejkolwiek wzmianki poza naszą stroną | marka nie istnieje poza limecontrol.eu i GitHubem |
+
+Kraje: Niemcy 80 wyświetleń, Polska 42, potem rozproszone (101 krajów). Rynek DE jest dla nas
+równie ważny jak PL.
+
+### Cel
+
+Do marca 2027: **zapytania z nazwą „limecontrol” w Search Console** (choćby kilkanaście wyświetleń w miesiącu),
+**≥ 30 linków zewnętrznych z ≥ 10 domen** i obecność w miejscach, w których użytkownicy LimeSurvey szukają
+narzędzi: forum LimeSurvey, GitHub, katalogi oprogramowania, sklepy z aplikacjami.
+
+### Etap 1 — fundament encji marki ✔ (12.12.2026)
+
+Google rozpoznaje markę jako „byt”, gdy wszystkie źródła mówią o niej spójnie i wskazują na siebie nawzajem.
+
+1. ✔ **Dane strukturalne** na stronie głównej (PL/EN/DE, `site-src/pages/home.*.html`) jako jeden `@graph`:
+   `Organization` (`#organization`: logo, opis, `sameAs` → GitHub, App Store, Google Play, `parentOrganization`
+   strefabadan.pl), `WebSite` (`#website`) i `SoftwareApplication` (`#app`: `image`, `screenshot`, `downloadUrl`,
+   `installUrl`, `sameAs`, `inLanguage` z `de`, `publisher` → `#organization`). Artykuły i lista bloga wskazują
+   wydawcę przez ten sam `@id`.
+2. ✔ **Opis marki w jednym zdaniu** — używać wszędzie (strona, GitHub, sklepy, katalogi):
+   - PL: „LimeControl — darmowe, otwarte narzędzia dla LimeSurvey: aplikacja mobilna, motywy WCAG, szablony ankiet i serwer w Dockerze.”
+   - EN: „LimeControl — free, open-source tools for LimeSurvey: a mobile app, WCAG themes, survey templates and a Docker server stack.”
+   - DE: „LimeControl — kostenlose Open-Source-Werkzeuge für LimeSurvey: mobile App, WCAG-Designs, Umfragevorlagen und ein Docker-Server-Stack.”
+3. ✔ **Profile GitHub**: `lukasz5/LimeControl` — *Website* `https://limecontrol.eu`, opis marki, tematy
+   `limesurvey`, `survey`, `remotecontrol`, `capacitor`, `pwa`, `wcag`, `survey-themes`;
+   `lukasz5/limesurvey-stack` — *Website* `https://limecontrol.eu/blog/` (po 22.12 zmienić na poradnik Docker).
+4. ✔ **Sprzątanie indeksu**: demo `/pytania-json/` ma już canonical (adresy `?example=` wypadną z raportu
+   duplikatów po ponownym skanowaniu); `LICENSE` i `packages/` dostają nagłówek `X-Robots-Tag: noindex`
+   (`deploy/nginx-site.conf`).
+5. Po wdrożeniu: sprawdzić stronę główną w [Rich Results Test](https://search.google.com/test/rich-results)
+   i w *Sprawdzeniu adresu URL* poprosić o ponowne zindeksowanie `/`, `/en/`, `/de/`.
+
+### Etap 2 — obecność tam, gdzie są użytkownicy LimeSurvey (grudzień–styczeń)
+
+| Kanał | Działanie | Rytm |
+| --- | --- | --- |
+| Forum LimeSurvey (forums.limesurvey.org, EN i DE) | odpowiadać na pytania o motywy, API, eksport, Docker; link do poradnika tylko tam, gdzie naprawdę odpowiada na pytanie | 2–3 odpowiedzi tygodniowo |
+| LimeSurvey Marketplace / lista rozszerzeń | zgłosić motywy i LimeControlBranding, gdy będzie dostęp | jednorazowo |
+| GitHub | osobne repozytorium z motywami (instalowalne ZIP-y, README z podglądami i linkiem do strony) — repozytoria są indeksowane i dają linki | jednorazowo, potem wydania |
+| Listy „awesome” (np. awesome-selfhosted przy stacku Docker, listy narzędzi do ankiet) | PR z wpisem zgodnie z zasadami listy | jednorazowo |
+| Katalogi: AlternativeTo (jako dodatek do LimeSurvey), SourceForge, Product Hunt, F-Droid (jeśli aplikacja spełnia zasady) | profil z opisem z pkt 3 i linkami | jednorazowo |
+| App Store i Google Play | nazwa „LimeControl — LimeSurvey app”, słowa kluczowe, link do strony w opisie; prośba o ocenę w aplikacji | przy wydaniach |
+| LinkedIn / społeczności badaczy (PL: badacze rynku, ewaluatorzy projektów UE; DE: Marktforschung, Hochschulen) | krótki post o każdym poradniku z konkretną korzyścią | co tydzień |
+| strefabadan.pl | sekcja „Narzędzia” z linkami do motywów, szablonów i bloga (tekst linku: „LimeControl”) | jednorazowo |
+
+### Etap 3 — treści, które się linkuje (styczeń–marzec)
+
+Poradniki przyciągają wyszukiwania, ale linki zdobywa się treściami, które inni cytują:
+
+- **Darmowe zasoby z nazwą marki**: paczka motywów WCAG, biblioteka szablonów `.lss`, generator ankiety NPS.
+  W każdym README i pliku `config.xml` link do limecontrol.eu.
+- **„Raport” lub zestawienie** raz na kwartał, np. „Dostępność motywów LimeSurvey — test WCAG 2.2” albo
+  „LimeSurvey 7 — co się zmieniło dla administratorów”. Takie teksty linkują blogi i forum.
+- **Poradniki gościnne** dla uczelni i instytucji, które używają LimeSurvey (wiele ma własne strony pomocy —
+  zob. wyniki wyszukiwania dla „LimeSurvey” z domen uczelni): zaproponować link do motywów WCAG jako pomocy
+  w dostępności.
+- **Nazwa marki w treści**: w poradnikach pisać „w aplikacji LimeControl”, „motywy LimeControl” — tak,
+  żeby ludzie zapamiętali nazwę, a nie tylko trafiali na stronę.
+
+### Pomiar (co 2 tygodnie, razem z przeglądem z sekcji 6)
+
+- Search Console → *Skuteczność* → filtr zapytania zawiera „limecontrol” (wyświetlenia marki).
+- Search Console → *Linki* → liczba linków zewnętrznych i domen.
+- Liczba gwiazdek i pobrań wydań na GitHubie, instalacje w sklepach.
+- GA4 (po zgodzie): wejścia bezpośrednie i z odesłań (forum, GitHub, katalogi).
