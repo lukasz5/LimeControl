@@ -1,12 +1,13 @@
 import { esc } from '../chrome.mjs';
 
-const release = '0.1.0';
+export const catiRelease = '0.1.0';
+export const catiZip = `/cati/LimeControlCati-${catiRelease}.zip`;
 
 export const cati = {
   id: 'LimeControlCati',
   group: 'open',
   kind: 'plugin',
-  title: { pl: 'Panel wywiadów telefonicznych CATI', en: 'CATI telephone interviewing', de: 'CATI-Telefoninterviews' },
+  title: { pl: 'CATI dla LimeSurvey: wywiady telefoniczne', en: 'CATI for LimeSurvey: telephone interviews', de: 'CATI für LimeSurvey: Telefoninterviews' },
   lead: {
     pl: 'Przygotuj próbę z uczestników ankiety. Ankieter pobiera sprawę, otwiera telefon i zapisuje odpowiedzi w kwestionariuszu LimeSurvey.',
     en: 'Build a sample from survey participants. The interviewer claims a case, opens the phone and enters answers in the LimeSurvey questionnaire.',
@@ -34,8 +35,8 @@ export function catiDownloads(lang) {
   const [heading, button, ...linkLabels] = labels[lang];
   const files = [lang + '.md', 'cati-library.lss', 'participants.csv', 'provider.example.json', 'SHA256SUMS'];
   return `<div class="pcard-downloads">
-    <h4>${esc(heading)} ${release}</h4>
-    <a class="btn btn-primary" href="/cati/LimeControlCati-${release}.zip">${esc(button)} (ZIP)</a>
+    <p class="pcard-version">${esc(heading)} ${catiRelease}</p>
+    <a class="btn btn-primary" href="${catiZip}" download>${esc(button)} (ZIP)</a>
     <ul>${files.map((file, i) => `<li><a href="/cati/${file}">${esc(linkLabels[i])}</a></li>`).join('')}</ul>
   </div>`;
 }

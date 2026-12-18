@@ -260,7 +260,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
           <li><strong>Wywiad CATI</strong> — skrypt powitania, wynik kontaktu (rozmowa, oddzwonienie, odmowa), zgoda, blok pytań, metryczka i notatki ankietera. Zawiera pola uczestnika (telefon, status kontaktu, termin oddzwonienia, notatka), które aplikacja utworzy razem z tabelą uczestników (<a href="#uczestnicy">Uczestnicy</a>).</li>
           <li><strong>Wywiad CAPI</strong> — dane wywiadu (ankieter, punkt, miejsce), zgoda i kwalifikacja, blok pytań z rankingiem, metryczka oraz obserwacje ankietera po wywiadzie.</li>
         </ul>
-        <p>Przydziały ankieterów, kolejkę rozmów, telefonię VoIP, oddzwonienia i kwoty między trybami zapewnia platforma StrefaAnkiet. Z LimeSurvey łączą ją <a href="{{plugins}}">darmowe wtyczki</a>, a stan realizacji zobaczysz w karcie <a href="#strefaankiet">Realizacja CATI / CAPI</a>.</p>
+        <p>Kolejkę rozmów i oddzwonienia przez własną telefonię daje darmowa <a href="{{plugins}}#LimeControlCati">wtyczka CATI dla LimeSurvey</a> (wydanie pilotażowe). Przydziały ankieterów CAPI, zarządzaną telefonię VoIP i kwoty między trybami zapewnia płatne konto StrefaAnkiet. Platformę StrefaAnkiet łączą z LimeSurvey <a href="{{plugins}}#strefaankiet">darmowe wtyczki</a>, a stan realizacji zobaczysz w karcie <a href="#strefaankiet">Realizacja CATI / CAPI</a>.</p>
       </section>
 
       <section id="statystyki">
@@ -481,7 +481,7 @@ sudo ./install.sh</pre>
 
       <section id="open-source">
         <h2>Open source</h2>
-        <p>Otwarty kod mają: aplikacja LimeControl z serwerem, motywy ankiet, zestawy wdrożeniowe i wtyczki StrefaAnkiet dla LimeSurvey. Aplikacja, motywy i szablony ankiet są w repozytorium <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">lukasz5/LimeControl</a>, a zabezpieczony LimeSurvey w Dockerze — w repozytorium <a href="{{STACK_URL}}" target="_blank" rel="noopener">limesurvey-stack</a>.</p>
+        <p>Otwarty kod mają: aplikacja LimeControl z serwerem, motywy ankiet, zestawy wdrożeniowe i <a href="{{plugins}}">wtyczki dla LimeSurvey</a>. Aplikacja, motywy i szablony ankiet są w repozytorium <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">lukasz5/LimeControl</a>, a zabezpieczony LimeSurvey w Dockerze — w repozytorium <a href="{{STACK_URL}}" target="_blank" rel="noopener">limesurvey-stack</a>.</p>
         <ul>
           <li><strong>Licencje:</strong> aplikacja, motywy i zestawy wdrożeniowe — GPL-2.0-or-later (motywy dziedziczą po Fruity TwentyThree © LimeSurvey GmbH); szablony ankiet — CC0 1.0.</li>
           <li><strong>Co nie jest otwartym kodem:</strong> treść i wygląd tej strony oraz nazwa i logo LimeControl. Płatne są też usługi — konto StrefaAnkiet i hosting (<a href="{{home}}#darmowe-i-platne">darmowe i płatne</a>).</li>

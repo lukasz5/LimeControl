@@ -187,7 +187,7 @@
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.7 0 2.5-1.2 2-2.5-.6-1.6.4-3 2-3H18a4 4 0 0 0 4-4c0-5.5-4.5-10.5-10-10.5z"/></svg></div>
             <h3>Umfrage-Designs</h3>
             <p>{{THEME_COUNT}} Designs nach WCAG 2.2 AA für LimeSurvey 6 und 7 — von Medizin bis Minimal, dazu CATI- und CAPI-Designs für Interviewer mit Tastenkürzeln. Die Designs bringen deutsche Oberflächentexte mit.</p>
-            <a class="card-link" href="{{themes}}">Designs herunterladen →</a>
+            <a class="card-link" href="{{themes}}">Umfrage-Designs für LimeSurvey ansehen →</a>
           </article>
 
           <article class="card">
@@ -199,9 +199,9 @@
 
           <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-            <h3>StrefaAnkiet-Plugins</h3>
-            <p>Kostenlose Plugins, die LimeSurvey mit der Plattform StrefaAnkiet verbinden: Versand über Amazon SES, VoIP-Telefonie für CATI, Feldarbeit der Interviewer und Analyse. Kostenpflichtig sind nur das Plattformkonto und die Dienste.</p>
-            <a class="card-link" href="{{plugins}}">Plugins entdecken →</a>
+            <h3>Plugins für LimeSurvey</h3>
+            <p>Kostenlose GPL-Plugins: CATI-Telefoninterviews, Antwortexport, <a href="{{menuOrders}}">QR-Speisekarte mit Bestellung</a>, Shop-Feedback und Logos in der Umfrage. Die meisten laufen ohne Konto, drei verbinden die Umfrage mit der Plattform StrefaAnkiet.</p>
+            <a class="card-link" href="{{plugins}}">Alle Plugins für LimeSurvey ansehen →</a>
           </article>
 
           <article class="card">
@@ -342,9 +342,9 @@
         <div>
           <span class="eyebrow">CATI und CAPI</span>
           <h2>Telefon- und Face-to-Face-Interviews mit LimeSurvey</h2>
-          <p class="muted">Die kostenlosen LimeControl-Werkzeuge machen eine Umfrage interviewertauglich: ein komfortables Design, ein fertiges Interviewgerüst und ein Modus „Interview nach Interview“. Braucht eine Studie Zuteilungen, eine Anrufwarteschlange, Telefonie und Quoten, ergänzen Sie die kostenlosen Plugins und ein Konto auf der Plattform StrefaAnkiet — und verfolgen den Feldfortschritt in der App.</p>
+          <p class="muted">Die kostenlosen LimeControl-Werkzeuge machen eine Umfrage interviewertauglich: ein komfortables Design, ein fertiges Interviewgerüst und ein Modus „Interview nach Interview“. Das kostenlose CATI-Plugin (Pilotversion) ergänzt eine Anrufwarteschlange und Rückrufe. Braucht eine Studie CAPI-Zuteilungen, verwaltete Telefonie und gemeinsame Quoten, kommt ein Konto auf der Plattform StrefaAnkiet dazu — und Sie verfolgen den Feldfortschritt in der App.</p>
           <div class="hero-cta" style="margin-bottom:0">
-            <a class="btn btn-primary" href="{{plugins}}">Kostenlose StrefaAnkiet-Plugins</a>
+            <a class="btn btn-primary" href="{{plugins}}#LimeControlCati">CATI-Plugin für LimeSurvey</a>
             <a class="btn btn-ghost" href="{{docs}}#interviews">So führen Sie Interviews</a>
           </div>
         </div>
@@ -374,7 +374,7 @@
             <ul>
               <li>Die App LimeControl: für iOS und Android, im Browser (PWA) und auf Ihrem eigenen Server</li>
               <li>{{THEME_COUNT}} Umfrage-Designs und {{TEMPLATE_COUNT}} Umfragevorlagen</li>
-              <li>StrefaAnkiet-Plugins für LimeSurvey</li>
+              <li><a href="{{plugins}}">Plugins für LimeSurvey</a> unter der GPL</li>
               <li>Docker-Kits für LimeSurvey und LimeControl</li>
             </ul>
             <div class="actions">
@@ -407,14 +407,14 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Hosting und Betrieb</span>
-          <h2>Eigener LimeSurvey-Server mit Docker — oder uns überlassen</h2>
+          <h2>Eigener Umfrageserver mit Docker — oder uns überlassen</h2>
           <p>Ihren eigenen Umfrageserver und LimeControl können Sie selbst mit offenen Docker-Kits betreiben. Oder wir richten einen Umfrageserver für Sie ein und betreuen ihn — einsatzbereit ab dem ersten Tag.</p>
         </div>
 
         <div class="grid grid-3">
           <article class="card host-card">
             <span class="tag">Open Source · Umfrageserver</span>
-            <h3>LimeSurvey-Server: ein fertiger Docker-Stack auf GitHub</h3>
+            <h3>Umfrageserver mit LimeSurvey: ein fertiger Docker-Stack auf GitHub</h3>
             <p>Ein Kit, mit dem Sie Ihren eigenen Umfrageserver (LimeSurvey 7) unter Ubuntu mit einem einzigen <code>install.sh</code>-Skript aufsetzen.</p>
             <ul>
               <li>HTTPS mit Let's Encrypt (Traefik), TLS 1.2+, HSTS</li>
@@ -493,7 +493,7 @@
         <div class="faq">
           <details>
             <summary>Ist LimeControl kostenlos?</summary>
-            <p>Ja. App, Designs, Umfragevorlagen, Plugins und Deployment-Kits sind kostenlos — ohne Begrenzung bei Umfragen oder Instanzen. Wenn sie Ihnen nützen, können Sie die Weiterentwicklung über den Link „Spendier mir einen Kaffee“ in der Fußzeile unterstützen.</p>
+            <p>Ja. App, Designs, Umfragevorlagen, Plugins und Deployment-Kits sind kostenlos — ohne Begrenzung bei Umfragen oder Instanzen. Wenn sie Ihnen nützen, können Sie die Weiterentwicklung über den Link „Einen Kaffee spendieren“ in der Fußzeile unterstützen.</p>
           </details>
           <details>
             <summary>Was ist dann kostenpflichtig?</summary>
@@ -501,7 +501,7 @@
           </details>
           <details>
             <summary>Ist LimeControl Open Source?</summary>
-            <p>Ja. Der Code der App, der Umfrage-Designs und der Deployment-Kits liegt auf <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHub</a> unter GPL-2.0-or-later, die Umfragevorlagen stehen unter CC0. Auch die StrefaAnkiet-Plugins für LimeSurvey sind Open Source. Fehlerberichte und Pull Requests sind willkommen. Inhalt und Gestaltung dieser Website gehören nicht zum Open-Source-Code.</p>
+            <p>Ja. Der Code der App, der Umfrage-Designs und der Deployment-Kits liegt auf <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHub</a> unter GPL-2.0-or-later, die Umfragevorlagen stehen unter CC0. Auch unsere <a href="{{plugins}}">Plugins für LimeSurvey</a> sind Open Source. Fehlerberichte und Pull Requests sind willkommen. Inhalt und Gestaltung dieser Website gehören nicht zum Open-Source-Code.</p>
           </details>
           <details>
             <summary>Gibt es die App auf Deutsch?</summary>
@@ -521,7 +521,7 @@
           </details>
           <details>
             <summary>Muss ich ein Plugin in LimeSurvey installieren?</summary>
-            <p>Nein. LimeControl nutzt die eingebaute RemoteControl-2-API — aktivieren Sie einfach die JSON-RPC-Schnittstelle in den globalen Einstellungen. Die Umfrage-Designs und die StrefaAnkiet-Plugins sind optional.</p>
+            <p>Nein. LimeControl nutzt die eingebaute RemoteControl-2-API — aktivieren Sie einfach die JSON-RPC-Schnittstelle in den globalen Einstellungen. Die Umfrage-Designs und die Plugins sind optional.</p>
           </details>
           <details>
             <summary>Funktioniert es mit LimeSurvey Cloud und mit einem selbst gehosteten Server?</summary>
@@ -529,7 +529,7 @@
           </details>
           <details>
             <summary>Unterstützt LimeControl CATI- und CAPI-Studien?</summary>
-            <p>Die kostenlosen Werkzeuge umfassen Interviewer-Designs, Interviewgerüste, die CAPI-Interview-Schleife in der App und die <a href="{{plugins}}">StrefaAnkiet-Plugins</a>. Interviewer-Zuteilungen, Anrufwarteschlange, VoIP-Telefonie und modusübergreifende Quoten bietet ein kostenpflichtiges Konto auf der Plattform StrefaAnkiet.</p>
+            <p>Die kostenlosen Werkzeuge umfassen Interviewer-Designs, Interviewgerüste und die CAPI-Interview-Schleife in der App. Das kostenlose <a href="{{plugins}}#LimeControlCati">CATI-Plugin für LimeSurvey</a> (Pilotversion) ergänzt eine Anrufwarteschlange und Rückrufe über Ihre eigene Telefonie. CAPI-Zuteilungen, verwaltete VoIP-Telefonie und modusübergreifende Quoten bietet ein kostenpflichtiges StrefaAnkiet-Konto.</p>
           </details>
           <details>
             <summary>Wie importiere ich eine Umfragevorlage?</summary>

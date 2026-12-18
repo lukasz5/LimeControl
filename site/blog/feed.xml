@@ -5,7 +5,7 @@
   <link rel="self" type="application/atom+xml" href="https://limecontrol.eu/blog/feed.xml" />
   <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/" />
   <id>https://limecontrol.eu/blog/</id>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
   <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
   <entry>
@@ -20,11 +20,11 @@
     <category term="LSS" />
   </entry>
   <entry>
-    <title>Motyw ankiety w LimeSurvey: jak zainstalować i zmienić wygląd</title>
+    <title>Jak zainstalować motyw ankiety w LimeSurvey 6 i 7</title>
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html" />
     <id>https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-18T00:00:00Z</updated>
     <summary>Instalacja motywu ankiety w LimeSurvey 6 i 7 krok po kroku: plik ZIP, przypisanie do ankiety, logo, motyw domyślny, aktualizacja i najczęstsze problemy.</summary>
     <category term="Motywy ankiet" />
     <category term="Wygląd" />

@@ -5,7 +5,7 @@ const product = 'LimeControl Elections';
 
 const copy = {
   pl: {
-    title: 'LimeControl Elections – planer kampanii dla komitetu wyborczego',
+    title: 'LimeControl Elections – planer kampanii wyborczej',
     description: 'Wybierz kraj i obszar kampanii, zaplanuj wydarzenia, zadania i budżet. Sprawdź oficjalne wyniki wyborów w archiwach 29 krajów.',
     lead: 'Prowadź kampanię komitetu w jednym kalendarzu. Przy każdym wydarzeniu widzisz, kto odpowiada za przygotowania, co trzeba zrobić na czas i ile wydano w stosunku do planu.',
     setup: 'Zakładając kampanię, wybierz kraj i obszar działania. Możesz od razu ułożyć trasę spotkań i przypisać wydarzenia do miejsc z krajowego wykazu. Dwie fale sondażu możesz dołączyć później.',
@@ -28,7 +28,7 @@ const copy = {
     exitText: 'W Polsce pracownia może przygotować exit poll z losowaniem obwodów w warstwach.',
   },
   en: {
-    title: 'LimeControl Elections – campaign planner for election committees',
+    title: 'LimeControl Elections – election campaign planner',
     description: 'Choose a country and campaign area, schedule events and tasks, set a budget and look up official election results in 29 country archives.',
     lead: 'Run your committee’s campaign from one calendar. For each event, see who is responsible, what is due and how actual spending compares with the budget.',
     setup: 'When you create a campaign, choose the country and the area you cover. You can plan a daily route and assign events to places in that country’s directory. You can link two polling waves later. The planner interface is in Polish.',

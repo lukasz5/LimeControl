@@ -419,8 +419,11 @@ export function build({ quiet = false } = {}) {
     const preview = join(ROOT, 'previews', `${t.id}.png`);
     if (!existsSync(preview)) console.warn(`  ! brak podglądu previews/${t.id}.png — motyw będzie bez miniatury w LimeSurvey`);
     for (const v of ['desktop', 'mobile', 'errors']) {
-      const img = join(ROOT, 'previews', `${t.id}-${v}.jpg`);
-      if (existsSync(img)) copyFileSync(img, join(SITE, 'img', `${t.id}-${v}.jpg`));
+      // JPG dla przeglądarek bez WebP i podglądów linków; WebP (cwebp -q 80, desktop także w szerokości 720 px) dla reszty.
+      for (const file of [`${t.id}-${v}.jpg`, `${t.id}-${v}.webp`, ...(v === 'desktop' ? [`${t.id}-${v}-720.webp`] : [])]) {
+        const img = join(ROOT, 'previews', file);
+        if (existsSync(img)) copyFileSync(img, join(SITE, 'img', file));
+      }
     }
 
     // Fonty motywu: do paczki (fonts/) i na stronę (próbki pisma w galerii).

@@ -1,0 +1,11 @@
+{
+  "version": "0.1.1",
+  "released": "2026-12-18",
+  "license": "GPL-2.0-or-later",
+  "dir": "/menu-orders",
+  "requires": ["6.15+", "7.10+"],
+  "qualifiedOn": ["6.15.12"],
+  "php": "8.3",
+  "file": "LimeControlMenuOrders-0.1.1.zip",
+  "sha256": "0eeb4835310adb32fbbecf61ca53936717f6654c6c26a0064b845fac8f220fd2"
+}

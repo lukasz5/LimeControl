@@ -5,6 +5,9 @@ import { esc } from '../chrome.mjs';
 
 export const surveySuiteRelease = JSON.parse(readFileSync(new URL('../releases/survey-suite.json', import.meta.url), 'utf8'));
 
+/** Adres paczki z przypiętego commitu. */
+export const suiteZip = (key) => `${surveySuiteRelease.repository}/raw/${surveySuiteRelease.commit}/${surveySuiteRelease.distPath}/${surveySuiteRelease.assets[key].file}`;
+
 const LABELS = {
   crm: { pl: 'CRM', en: 'CRM', de: 'CRM' },
   crmDesk: { pl: 'Oferty, skrzynka i kalendarz', en: 'Quotes, inbox and calendar', de: 'Angebote, Postfach und Kalender' },
@@ -25,12 +28,12 @@ const copy = {
   },
   en: {
     version: 'Version', tested: 'Tested LimeSurvey CE versions', download: 'Download plugin', source: 'Source code',
-    guide: 'Guide', extras: 'Additional packages', sums: 'SHA-256 checksums', checksumFile: 'Download SHA256SUMS',
+    guide: 'Guide (in Polish)', extras: 'Additional packages', sums: 'SHA-256 checksums', checksumFile: 'Download SHA256SUMS',
     pending: 'Release in preparation',
   },
   de: {
     version: 'Version', tested: 'Getestete LimeSurvey-CE-Versionen', download: 'Plugin herunterladen', source: 'Quellcode',
-    guide: 'Anleitung', extras: 'Weitere Pakete', sums: 'SHA-256-Prüfsummen', checksumFile: 'SHA256SUMS herunterladen',
+    guide: 'Anleitung (Polnisch)', extras: 'Weitere Pakete', sums: 'SHA-256-Prüfsummen', checksumFile: 'SHA256SUMS herunterladen',
     pending: 'Veröffentlichung in Vorbereitung',
   },
 };
@@ -52,7 +55,7 @@ export function suitePanel(pkg, lang) {
   const guide = esc(`${r.repository}/blob/${r.commit}/${pkg.guide}`);
   if (r.status !== 'published') {
     return `<div class="pcard-downloads">
-              <h4>${s.version} ${esc(r.version)}</h4>
+              <p class="pcard-version">${s.version} ${esc(r.version)}</p>
               <p>${s.pending}</p>
               <a class="btn btn-ghost" href="${esc(r.repository)}">${s.source}</a>
             </div>`;
@@ -62,7 +65,7 @@ export function suitePanel(pkg, lang) {
               <ul>${pkg.extras.map((k) => `<li><a href="${url(k)}">${esc(LABELS[k][lang])} (ZIP)</a></li>`).join('')}</ul>`
     : '';
   return `<div class="pcard-downloads">
-              <h4>${s.version} ${esc(r.version)}</h4>
+              <p class="pcard-version">${s.version} ${esc(r.version)}</p>
               <p>${s.tested} · ${r.qualifiedOn.map(esc).join(', ')}</p>
               <p>${pkg.install[lang]}</p>
               <div class="hero-cta"><a class="btn btn-primary" href="${url(pkg.main)}">${s.download} (ZIP)</a>

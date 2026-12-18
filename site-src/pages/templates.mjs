@@ -69,7 +69,7 @@ const S = {
     fwCards: (plugins) => [
       ['Pola uczestnika w szablonie CATI', 'Szablon definiuje cztery atrybuty uczestnika: <em>Telefon</em>, <em>Status kontaktu</em>, <em>Termin oddzwonienia</em> i&nbsp;<em>Notatka ankietera</em>. Przy inicjalizacji tabeli uczestników w&nbsp;LimeControl zaznacz „Utwórz pola z&nbsp;szablonu”.'],
       ['Wywiad za wywiadem na tablecie', 'W&nbsp;LimeControl otwórz ankietę w&nbsp;trybie CAPI — po zakończeniu wywiadu ankieta zaczyna się od nowa, bez danych poprzedniego respondenta.'],
-      ['Kolejka rozmów, przydziały i kwoty', `Pełną realizację CATI/CAPI — kolejkę spraw, telefon VoIP, przydziały ankieterów, kwoty i&nbsp;kontrolę jakości — zapewnia konto platformy StrefaAnkiet. Z&nbsp;LimeSurvey łączą je <a href="${plugins}">darmowe wtyczki</a>.`],
+      ['Kolejka rozmów, przydziały i kwoty', `Kolejkę rozmów i oddzwonienia przez własną telefonię daje darmowa <a href="${plugins}#LimeControlCati">wtyczka CATI dla LimeSurvey</a> (wydanie pilotażowe). Przydziały ankieterów CAPI, zarządzaną telefonię VoIP i kwoty między trybami zapewnia płatne konto StrefaAnkiet.`],
     ],
     faqTitle: 'Pytania i odpowiedzi',
     faq: [
@@ -139,7 +139,7 @@ const S = {
     fwCards: (plugins) => [
       ['Participant fields in the CATI template', 'The template defines four participant attributes: <em>Phone</em>, <em>Contact status</em>, <em>Callback time</em> and <em>Interviewer note</em>. When initialising the participant table in LimeControl, tick “Create fields from the template”.'],
       ['Interview after interview on a tablet', 'In LimeControl open the survey in CAPI mode — when an interview is finished the survey starts again, without the previous respondent’s data.'],
-      ['Call queue, assignments and quotas', `Full CATI/CAPI fieldwork — a case queue, a VoIP phone, interviewer assignments, quotas and quality control — is provided by a StrefaAnkiet platform account. The <a href="${plugins}">free plugins</a> connect it to LimeSurvey.`],
+      ['Call queue, assignments and quotas', `The free <a href="${plugins}#LimeControlCati">CATI plugin for LimeSurvey</a> (pilot release) adds a call queue and callbacks through your own phone service. CAPI interviewer assignments, managed VoIP telephony and quotas across modes come with a paid StrefaAnkiet account.`],
     ],
     faqTitle: 'Questions and answers',
     faq: [
@@ -209,7 +209,7 @@ const S = {
     fwCards: (plugins) => [
       ['Teilnehmerfelder in der CATI-Vorlage', 'Die Vorlage definiert vier Teilnehmerattribute: <em>Telefon</em>, <em>Kontaktstatus</em>, <em>Rückrufzeit</em> und <em>Interviewernotiz</em>. Setzen Sie beim Initialisieren der Teilnehmertabelle in LimeControl das Häkchen bei „Create fields from the template“.'],
       ['Interview nach Interview auf dem Tablet', 'Öffnen Sie die Umfrage in LimeControl im CAPI-Modus — nach jedem Interview beginnt die Umfrage neu, ohne die Daten der vorherigen befragten Person.'],
-      ['Anrufwarteschlange, Zuteilungen und Quoten', `Die vollständige CATI/CAPI-Feldarbeit — Fallwarteschlange, VoIP-Telefon, Interviewer-Zuteilungen, Quoten und Qualitätskontrolle — bietet ein Konto auf der Plattform StrefaAnkiet. Die <a href="${plugins}">kostenlosen Plugins</a> verbinden sie mit LimeSurvey.`],
+      ['Anrufwarteschlange, Zuteilungen und Quoten', `Das kostenlose <a href="${plugins}#LimeControlCati">CATI-Plugin für LimeSurvey</a> (Pilotversion) ergänzt eine Anrufwarteschlange und Rückrufe über Ihre eigene Telefonie. CAPI-Zuteilungen, verwaltete VoIP-Telefonie und modusübergreifende Quoten bietet ein kostenpflichtiges StrefaAnkiet-Konto.`],
     ],
     faqTitle: 'Fragen und Antworten',
     faq: [

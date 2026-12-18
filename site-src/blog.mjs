@@ -27,7 +27,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  APP_URL, AUTHOR_URL, CONTACT_EMAIL, GITHUB_URL, LANGS, ROUTES, SITE_URL, STACK_URL, STREFAANKIET_URL,
+  APP_URL, AUTHOR_URL, CONTACT_EMAIL, GITHUB_URL, LANGS, PAGE_DATES, ROUTES, SITE_URL, STACK_URL, STREFAANKIET_URL,
   absolute, chromeText, defaultOgImage, esc, layout, outputPath,
 } from './chrome.mjs';
 
@@ -334,16 +334,19 @@ export function renderBlog(posts) {
   return LANGS.flatMap((lang) => [renderIndex(posts, lang), ...posts.map((p) => renderPost(p, lang, posts))]);
 }
 
-const PRIORITY = { home: '1.0', themes: '0.9', templates: '0.9', plugins: '0.8', campaigns: '0.8', election: '0.8', electionPoland: '0.8', docs: '0.8', blog: '0.7', privacy: '0.3' };
+const PRIORITY = { home: '1.0', themes: '0.9', templates: '0.9', plugins: '0.9', menuOrders: '0.8', campaigns: '0.8', election: '0.8', electionPoland: '0.8', docs: '0.8', blog: '0.7', privacy: '0.3' };
 
 /** Demo pytań JSON (osobna aplikacja w site/pytania-json/, tylko PL i EN). */
 const JSON_DEMO_ROUTES = { pl: '/pytania-json/', en: '/pytania-json/en/' };
 
-/** sitemap.xml: każda trasa z ROUTES w każdym języku, z alternatywami hreflang; artykuły z datą lastmod. */
+/** sitemap.xml: każda trasa z ROUTES w każdym języku, z alternatywami hreflang; <lastmod> dla artykułów i stron z PAGE_DATES. */
 export function sitemap(posts) {
-  const lastmod = Object.fromEntries(posts.map((p) => [`post:${p.id}`, p.langs.pl.updated && p.langs.pl.updated > p.date ? p.langs.pl.updated : p.date]));
+  const lastmod = {
+    ...PAGE_DATES,
+    ...Object.fromEntries(posts.map((p) => [`post:${p.id}`, p.langs.pl.updated && p.langs.pl.updated > p.date ? p.langs.pl.updated : p.date])),
+  };
   if (posts.length) lastmod.blog = posts[0].date;
-  const urls = Object.keys(ROUTES).flatMap((page) =>
+  const urls = Object.keys(ROUTES).filter((page) => page !== 'notFound').flatMap((page) =>
     LANGS.map((lang) => {
       const base = Number(PRIORITY[page] ?? '0.6');
       return `  <url>
@@ -414,7 +417,7 @@ export const PILLAR_POSTS = {
   themes: ['motyw-ankiety', 'logo-kolory-marki'],
   templates: ['import-szablonu', 'eksport-wynikow', 'ankieta-nps'],
   docs: ['api-remotecontrol', 'limesurvey-docker', 'eksport-wynikow', 'aplikacja-mobilna', 'zaproszenia-email', 'czy-limesurvey-darmowy'],
-  plugins: ['zaproszenia-email'],
+  plugins: ['logo-kolory-marki', 'zaproszenia-email', 'api-remotecontrol'],
 };
 
 const PILLAR_START = '<!--pillar-guides-->';

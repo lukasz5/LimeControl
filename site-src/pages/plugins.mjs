@@ -1,17 +1,18 @@
-// Strona „Wtyczki StrefaAnkiet” — darmowe wtyczki łączące LimeSurvey z platformą StrefaAnkiet
-// oraz płatne usługi platformy (konto, zarządzany Amazon SES, telefonia VoIP).
+// Strona „Wtyczki dla LimeSurvey” — katalog darmowych wtyczek LimeControl i StrefaAnkiet:
+// tabela z wersjami i plikami ZIP, karty, pytania oraz porównanie z płatnym kontem StrefaAnkiet.
 //   site/wtyczki.html (PL), site/en/plugins.html (EN) i site/de/plugins.html (DE)
-import {
-  APP_URL, CONTACT_EMAIL, ROUTES, STREFAANKIET_PRICING_URL, STREFAANKIET_URL,
-  esc, homeUrl, layout, outputPath,
-} from '../chrome.mjs';
-import { downloadPanel, jsonQuestionsRelease } from './json-questions.mjs';
-import { suitePanel, surveySuiteRelease } from './survey-suite.mjs';
-import { cati, catiDownloads } from './cati.mjs';
+import { CONTACT_EMAIL, PAGE_DATES, ROUTES, SITE_URL, STREFAANKIET_PRICING_URL, STREFAANKIET_URL, absolute, esc, homeUrl, layout, outputPath } from '../chrome.mjs';
+import { campaignsInstaller, campaignsVersion } from './campaigns.mjs';
+import { electionRelease } from './election-research.mjs';
+import { downloadPanel, jsonQuestionsRelease, jsonQuestionsZip } from './json-questions.mjs';
+import { assertMenuOrdersFiles, menuOrdersCard, menuOrdersPanel, menuOrdersRelease, menuOrdersZip } from './menu-orders.mjs';
+import { suitePanel, suiteZip, surveySuiteRelease } from './survey-suite.mjs';
+import { cati, catiDownloads, catiRelease, catiZip } from './cati.mjs';
 import { assertStrefaSuiteFiles, strefaAssetUrl, strefaGuideUrl, strefaPanel, strefaSuiteRelease, strefaSumsUrl } from './strefa-suite.mjs';
 
 /** Stan pakietu wtyczek opisany na stronie — zaktualizuj przy nowym wydaniu StrefaAnkiet dla LimeSurvey. */
 assertStrefaSuiteFiles();
+assertMenuOrdersFiles();
 const SUITE = {
   version: strefaSuiteRelease.version,
   testedOn: strefaSuiteRelease.qualifiedOn.join(' i '),
@@ -19,6 +20,8 @@ const SUITE = {
   testedOnDe: strefaSuiteRelease.qualifiedOn.join(' und '),
   php: strefaSuiteRelease.php,
 };
+/** Minimalne wydania LimeSurvey z config.xml paczek StrefaAnkiet — starsze wydanie odmówi instalacji. */
+const SUITE_MIN = ['6.0', '7.10'];
 /** Kotwica zbiorczego panelu pobierania pakietu StrefaAnkiet (ta sama we wszystkich językach). */
 const SUITE_DOWNLOAD_ID = 'pobierz-strefaankiet';
 
@@ -26,48 +29,33 @@ const SUITE_DOWNLOAD_ID = 'pobierz-strefaankiet';
  * Dwie grupy na stronie:
  *   group: 'open'   — otwarte wtyczki i narzędzia, działają samodzielnie, bez konta StrefaAnkiet;
  *   group: 'strefa' — wtyczki łączące LimeSurvey z usługami platformy StrefaAnkiet (wymagają konta).
+ * `min` — najniższe wydanie LimeSurvey 6 i 7 z config.xml paczki, `ui` — języki panelu wtyczki.
  * Każda karta ma ten sam układ: rodzaj, tytuł, nazwa techniczna, opis, dokładnie trzy punkty
  * i stopka (`where` — gdzie działa / z jaką usługą łączy).
  */
 const PLUGINS = [
-  cati,
   {
-    id: 'LimeControlElectionPolls',
-    group: 'open',
-    kind: 'plugin',
-    title: 'LimeControl Elections',
-    lead: {
-      pl: 'Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Na mapie wyników wcześniejszych wyborów centrala widzi wydarzenia i trasy udostępnione przez lokalne sztaby.',
-      en: 'A shared planner for the team’s calendar, tasks, budget and routes. Headquarters can view events and routes shared by local teams on a map of past election results.',
-      de: 'Kalender, Aufgaben, Budget und Routen in einem Wahlkampfplaner. Auf der Karte mit früheren Wahlergebnissen sieht die Zentrale Veranstaltungen und Routen, die örtliche Teams freigegeben haben.',
-    },
-    action: { pl: 'Zobacz planer kampanii', en: 'Explore the campaign planner', de: 'Zum Wahlkampfplaner' },
-    page: 'election',
+    ...cati,
+    version: catiRelease, testedOn: ['6.17.19', '7.11.0'], min: ['6.17', '7.11'], ui: ['pl', 'en', 'de'], zip: catiZip, pilot: true,
+    purpose: { pl: 'Kolejka wywiadów telefonicznych i oddzwonienia przez własną telefonię', en: 'Telephone interview queue and callbacks through your own phone service', de: 'Warteschlange für Telefoninterviews und Rückrufe über die eigene Telefonie' },
   },
   {
-    id: 'StrefaSurveyExchange',
-    strefa: { key: 'exchange' },
-    group: 'open',
-    kind: 'plugin',
-    title: { pl: 'Wymiana kwestionariuszy', en: 'Questionnaire exchange', de: 'Fragebogenaustausch' },
-    lead: {
-      pl: 'Pobiera kwestionariusz z LimeSurvey jako strukturę .lss albo pakiet JSON z mapą pól i raportem różnic.',
-      en: 'Downloads a questionnaire from LimeSurvey as an .lss structure or a JSON package with a field map and a difference report.',
-      de: 'Lädt einen Fragebogen aus LimeSurvey als .lss-Struktur oder als JSON-Paket mit Feldzuordnung und Differenzbericht herunter.',
+    ...menuOrdersCard,
+    version: menuOrdersRelease.version, testedOn: menuOrdersRelease.qualifiedOn, min: ['6.15', '7.10'], ui: ['pl', 'en', 'de'], zip: menuOrdersZip,
+    purpose: { pl: 'Menu pod kodem QR i zamówienia z telefonu gościa', en: 'A menu behind a QR code and orders from the guest’s phone', de: 'Speisekarte per QR-Code und Bestellungen vom Smartphone der Gäste' },
+    shot: {
+      src: { pl: '/menu-orders/img/pl-orders.webp', en: '/menu-orders/img/en-orders.webp', de: '/menu-orders/img/de-orders.webp' }, width: 1600, height: 1075,
+      alt: { pl: 'Tablica zamówień w panelu LimeSurvey: numery stolików, pozycje, kwoty i statusy', en: 'The order board in the LimeSurvey admin panel: table numbers, items, amounts and statuses', de: 'Bestellübersicht im LimeSurvey-Admin-Panel: Tischnummern, Positionen, Beträge und Status' },
     },
-    points: {
-      pl: ['Eksport struktury (.lss) lub pakietu JSON z mapą kodów pól', 'Lista elementów, których nie da się przenieść — bez cichego upraszczania', 'Ustawienia innych wtyczek są usuwane z eksportu'],
-      en: ['Export of the structure (.lss) or a JSON package with a field-code map', 'A list of elements that cannot be transferred — nothing is silently simplified', 'Settings of other plugins are stripped from the export'],
-      de: ['Export der Struktur (.lss) oder eines JSON-Pakets mit Feldcode-Zuordnung', 'Eine Liste nicht übertragbarer Elemente — nichts wird stillschweigend vereinfacht', 'Einstellungen anderer Plugins werden aus dem Export entfernt'],
-    },
-    where: { pl: `LimeSurvey (sprawdzone na ${SUITE.testedOn})`, en: `LimeSurvey (tested on ${SUITE.testedOnEn})`, de: `LimeSurvey (getestet mit ${SUITE.testedOnDe})` },
   },
   {
     id: 'StrefaResponseExport',
+    version: SUITE.version, testedOn: strefaSuiteRelease.qualifiedOn, min: SUITE_MIN, ui: ['pl', 'en'], zip: strefaAssetUrl('responses'),
+    purpose: { pl: 'Zakodowane odpowiedzi w JSON, bez tokenów i adresów IP', en: 'Coded responses as JSON, without tokens or IP addresses', de: 'Codierte Antworten als JSON, ohne Tokens und IP-Adressen' },
     strefa: { key: 'responses' },
     group: 'open',
     kind: 'plugin',
-    title: { pl: 'Eksport odpowiedzi', en: 'Response export', de: 'Antwortexport' },
+    title: { pl: 'Eksport odpowiedzi do JSON', en: 'Response export to JSON', de: 'Antwortexport als JSON' },
     lead: {
       pl: 'Udostępnia zakodowane odpowiedzi aktywnej ankiety do analiz — stronicowane i bez technicznych identyfikatorów.',
       en: 'Provides coded responses of an active survey for analysis — paginated and without technical identifiers.',
@@ -81,25 +69,29 @@ const PLUGINS = [
     where: { pl: `LimeSurvey (sprawdzone na ${SUITE.testedOn})`, en: `LimeSurvey (tested on ${SUITE.testedOnEn})`, de: `LimeSurvey (getestet mit ${SUITE.testedOnDe})` },
   },
   {
-    id: 'StrefaConverters',
-    strefa: { key: 'converters', tool: true },
+    id: 'StrefaSurveyExchange',
+    version: SUITE.version, testedOn: strefaSuiteRelease.qualifiedOn, min: SUITE_MIN, ui: ['pl', 'en'], zip: strefaAssetUrl('exchange'),
+    purpose: { pl: 'Kwestionariusz jako plik .lss lub JSON z raportem różnic', en: 'A questionnaire as .lss or JSON with a difference report', de: 'Fragebogen als .lss oder JSON mit Differenzbericht' },
+    strefa: { key: 'exchange' },
     group: 'open',
-    kind: 'cli',
-    title: { pl: 'Konwertery LSS, JSON i CSV', en: 'LSS, JSON and CSV converters', de: 'Konverter für LSS, JSON und CSV' },
+    kind: 'plugin',
+    title: { pl: 'Eksport kwestionariusza do LSS i JSON', en: 'Questionnaire export to LSS and JSON', de: 'Fragebogenexport als LSS und JSON' },
     lead: {
-      pl: 'Niezależne narzędzia do konwersji kwestionariuszy i odpowiedzi — przydatne przy migracjach i archiwizacji.',
-      en: 'Standalone tools for converting questionnaires and responses — useful for migrations and archiving.',
-      de: 'Eigenständige Werkzeuge zum Konvertieren von Fragebögen und Antworten — nützlich für Migrationen und Archivierung.',
+      pl: 'Pobiera kwestionariusz z LimeSurvey jako strukturę .lss albo pakiet JSON z mapą pól i raportem różnic.',
+      en: 'Downloads a questionnaire from LimeSurvey as an .lss structure or a JSON package with a field map and a difference report.',
+      de: 'Lädt einen Fragebogen aus LimeSurvey als .lss-Struktur oder als JSON-Paket mit Feldzuordnung und Differenzbericht herunter.',
     },
     points: {
-      pl: ['LSS ↔ JSON z kontrolą sumy SHA-256', 'Odpowiedzi z JSON, CSV i eksportu VV', 'Zachowuje kody z zerami wiodącymi (np. 001) jako tekst'],
-      en: ['LSS ↔ JSON with a SHA-256 checksum', 'Responses from JSON, CSV and the VV export', 'Keeps codes with leading zeros (e.g. 001) as text'],
-      de: ['LSS ↔ JSON mit SHA-256-Prüfsumme', 'Antworten aus JSON, CSV und dem VV-Export', 'Behält Codes mit führenden Nullen (z. B. 001) als Text'],
+      pl: ['Eksport struktury (.lss) lub pakietu JSON z mapą kodów pól', 'Lista elementów, których nie da się przenieść — bez cichego upraszczania', 'Ustawienia innych wtyczek są usuwane z eksportu'],
+      en: ['Export of the structure (.lss) or a JSON package with a field-code map', 'A list of elements that cannot be transferred — nothing is silently simplified', 'Settings of other plugins are stripped from the export'],
+      de: ['Export der Struktur (.lss) oder eines JSON-Pakets mit Feldcode-Zuordnung', 'Eine Liste nicht übertragbarer Elemente — nichts wird stillschweigend vereinfacht', 'Einstellungen anderer Plugins werden aus dem Export entfernt'],
     },
-    where: { pl: 'Wiersz poleceń, poza LimeSurvey', en: 'The command line, outside LimeSurvey', de: 'Kommandozeile, außerhalb von LimeSurvey' },
+    where: { pl: `LimeSurvey (sprawdzone na ${SUITE.testedOn})`, en: `LimeSurvey (tested on ${SUITE.testedOnEn})`, de: `LimeSurvey (getestet mit ${SUITE.testedOnDe})` },
   },
   {
     id: 'LimeControlJsonQuestions',
+    version: jsonQuestionsRelease.version, testedOn: jsonQuestionsRelease.qualifiedOn, min: ['6.15.12', '7.11'], ui: ['pl', 'en', 'de'], zip: jsonQuestionsZip('plugin'),
+    purpose: { pl: 'Pytania i tabele budowane z wcześniejszych odpowiedzi', en: 'Questions and tables built from earlier answers', de: 'Fragen und Tabellen auf Basis früherer Antworten' },
     group: 'open',
     kind: 'plugin',
     release: jsonQuestionsRelease,
@@ -121,67 +113,9 @@ const PLUGINS = [
     },
   },
   {
-    id: 'LimeControlCrm',
-    group: 'open',
-    kind: 'plugin',
-    suite: {
-      main: 'crm',
-      guide: 'limesurvey-plugins/limecontrol-crm/README.md',
-      install: {
-        pl: 'Wgraj ZIP w menedżerze wtyczek i aktywuj. Aktywacja tworzy tabele CRM w bazie tej instalacji, a wyłączenie wtyczki zachowuje dane.',
-        en: 'Upload the ZIP in Plugin Manager and activate it. Activation creates the CRM tables in this installation’s database; deactivating the plugin keeps the data.',
-        de: 'Laden Sie die ZIP-Datei im Plugin-Manager hoch und aktivieren Sie sie. Die Aktivierung legt die CRM-Tabellen in der Datenbank dieser Installation an; beim Deaktivieren bleiben die Daten erhalten.',
-      },
-    },
-    title: { pl: 'CRM: firmy, kontakty i sprawy', en: 'CRM: companies, contacts and cases', de: 'CRM: Firmen, Kontakte und Fälle' },
-    lead: {
-      pl: 'Dodaje do panelu LimeSurvey pozycję CRM: firmy, kontakty, szanse sprzedaży, zadania i sprawy klientów. Po wypełnieniu formularza zapytanie z prośbą o kontakt trafia do wskazanego zespołu jako szansa sprzedaży lub sprawa obsługi.',
-      en: 'Adds a CRM item to the LimeSurvey admin panel: companies, contacts, sales opportunities, tasks and customer cases. Once the inquiry form is submitted, a request to be contacted reaches the assigned team as a sales opportunity or a service case.',
-      de: 'Ergänzt das LimeSurvey-Admin-Panel um den Menüpunkt CRM: Firmen, Kontakte, Verkaufschancen, Aufgaben und Kundenfälle. Nach dem Absenden des Anfrageformulars landet ein Kontaktwunsch beim zugewiesenen Team als Verkaufschance oder Servicefall.',
-    },
-    points: {
-      pl: ['Zespoły oparte na grupach użytkowników LimeSurvey: kierownik widzi zespół, pracownik własne rekordy', 'Lejek sprzedaży, historia zmian i raport kwot osobno dla każdej waluty', 'Import kontaktów z CSV z podglądem duplikatów przed zapisem'],
-      en: ['Teams built on LimeSurvey user groups: the manager sees the team, staff see their own records', 'A sales pipeline, change history and a report of amounts per currency', 'Contact import from CSV with a duplicate preview before saving'],
-      de: ['Teams auf Basis von LimeSurvey-Benutzergruppen: die Leitung sieht das Team, Mitarbeitende ihre eigenen Datensätze', 'Vertriebstrichter, Änderungsverlauf und Betragsbericht je Währung', 'Kontaktimport aus CSV mit Dublettenvorschau vor dem Speichern'],
-    },
-    where: {
-      pl: `LimeSurvey CE (sprawdzone na ${surveySuiteRelease.qualifiedOn.join(', ')})`,
-      en: `LimeSurvey CE (tested on ${surveySuiteRelease.qualifiedOn.join(', ')})`,
-      de: `LimeSurvey CE (getestet mit ${surveySuiteRelease.qualifiedOn.join(', ')})`,
-    },
-  },
-  {
-    id: 'LimeControlCrmDesk',
-    group: 'open',
-    kind: 'plugin',
-    suite: {
-      main: 'crmDesk',
-      guide: 'limesurvey-plugins/limecontrol-crm-desk/README.md',
-      install: {
-        pl: 'Najpierw zainstaluj i aktywuj CRM, potem wgraj ten ZIP. Pocztę pobiera cykliczne polecenie konsoli LimeSurvey.',
-        en: 'Install and activate the CRM first, then upload this ZIP. Mail is fetched by a scheduled LimeSurvey console command.',
-        de: 'Installieren und aktivieren Sie zuerst das CRM, dann laden Sie diese ZIP-Datei hoch. E-Mails holt ein regelmäßig ausgeführter LimeSurvey-Konsolenbefehl ab.',
-      },
-    },
-    title: { pl: 'Oferty, skrzynka zespołu i kalendarz', en: 'Quotes, team inbox and calendar', de: 'Angebote, Team-Postfach und Kalender' },
-    lead: {
-      pl: 'Rozszerzenie CRM dla handlowców i obsługi klienta: oferty w kolejnych wersjach z PDF, korespondencja ze wspólnej skrzynki przypisywana do spraw i terminy zadań w prywatnym kalendarzu.',
-      en: 'A CRM extension for sales and customer service: quotes in successive versions with a PDF, mail from a shared inbox assigned to cases, and task deadlines in a private calendar feed.',
-      de: 'Eine CRM-Erweiterung für Vertrieb und Kundenservice: Angebote in aufeinanderfolgenden Versionen mit PDF, E-Mails aus einem gemeinsamen Postfach, die Fällen zugeordnet werden, und Aufgabentermine in einem privaten Kalender-Feed.',
-    },
-    points: {
-      pl: ['Wersje oferty z pozycjami, walutą, PDF i zapisaną decyzją klienta', 'Poczta z IMAP przez TLS (tylko odczyt) lub z katalogu Maildir, bez załączników', 'Subskrypcja ICS własnych zadań; nowy adres unieważnia poprzedni'],
-      en: ['Quote versions with line items, currency, a PDF and the customer’s recorded decision', 'Mail from IMAP over TLS (read-only) or a Maildir folder, without attachments', 'An ICS subscription to your own tasks; a new address revokes the previous one'],
-      de: ['Angebotsversionen mit Positionen, Währung, PDF und erfasster Kundenentscheidung', 'E-Mails per IMAP über TLS (nur lesend) oder aus einem Maildir-Ordner, ohne Anhänge', 'ICS-Abonnement der eigenen Aufgaben; eine neue Adresse macht die vorherige ungültig'],
-    },
-    where: {
-      pl: `LimeSurvey CE z wtyczką CRM (sprawdzone na ${surveySuiteRelease.qualifiedOn.join(', ')})`,
-      en: `LimeSurvey CE with the CRM plugin (tested on ${surveySuiteRelease.qualifiedOn.join(', ')})`,
-      de: `LimeSurvey CE mit dem CRM-Plugin (getestet mit ${surveySuiteRelease.qualifiedOn.join(', ')})`,
-    },
-  },
-  {
     id: 'LimeControlFeedback',
+    version: surveySuiteRelease.version, testedOn: surveySuiteRelease.qualifiedOn, min: ['6.15.12', '7.11'], ui: ['pl', 'en'], zip: suiteZip('feedback'),
+    purpose: { pl: 'Ankiety CSAT i NPS po zakupie, dostawie i zwrocie', en: 'CSAT and NPS surveys after purchase, delivery and return', de: 'CSAT- und NPS-Umfragen nach Kauf, Lieferung und Rücksendung' },
     group: 'open',
     kind: 'plugin',
     suite: {
@@ -218,6 +152,8 @@ const PLUGINS = [
   },
   {
     id: 'LimeControlBranding',
+    version: '1.0.0', testedOn: ['6.15.12'], min: ['6.0', '7.0'], ui: ['pl', 'en', 'de'], zip: '/szablony/pobierz/LimeControlBranding.zip',
+    purpose: { pl: 'Logo w nagłówku i stopce oraz kolor marki w motywach LimeControl', en: 'Header and footer logos and a brand colour in the LimeControl themes', de: 'Logos in Kopf- und Fußzeile und eine Markenfarbe in den LimeControl-Designs' },
     group: 'open',
     kind: 'plugin',
     title: { pl: 'Logotypy i kolor marki w ankiecie', en: 'Logos and brand colour in surveys', de: 'Logos und Markenfarbe in Umfragen' },
@@ -232,31 +168,133 @@ const PLUGINS = [
       de: ['Logos direkt im Einstellungsformular hochladen, mit Vorschau und Alternativtext', 'Standardwerte für alle Umfragen oder eigene Einstellungen je Umfrage', 'Eine Markenfarbe mit automatischer Kontrastkorrektur nach WCAG 2.2 AA'],
     },
     where: { pl: 'LimeSurvey 6.x i 7.x, motywy LimeControl', en: 'LimeSurvey 6.x and 7.x, LimeControl themes', de: 'LimeSurvey 6.x und 7.x, LimeControl-Designs' },
+    shot: {
+      src: '/szablony/img/branding-header.jpg', width: 960, height: 450,
+      alt: { pl: 'Nagłówek ankiety z logo instytutu po lewej i logo partnera po prawej', en: 'A survey header (a Polish example) with the institute logo on the left and a partner logo on the right', de: 'Kopfzeile einer Umfrage (Beispiel auf Polnisch) mit dem Logo des Instituts links und einem Partnerlogo rechts' },
+    },
     more: {
       href: Object.fromEntries(Object.entries(ROUTES.themes).map(([lang, url]) => [lang, `${url}#branding`])),
-      label: { pl: 'Pobierz i zobacz zrzuty', en: 'Download and see screenshots', de: 'Herunterladen und Screenshots ansehen' },
+      label: { pl: 'Zobacz zrzuty i instrukcję', en: 'See screenshots and instructions', de: 'Screenshots und Anleitung ansehen' },
     },
   },
   {
-    id: 'StrefaWorkspace',
-    strefa: { key: 'workspace', account: true },
-    group: 'strefa',
+    id: 'LimeControlCampaigns',
+    version: campaignsVersion, testedOn: ['6.17.19', '7.11.0'], min: ['6.17', '7.11'], ui: ['pl', 'en', 'de'], zip: campaignsInstaller,
+    purpose: { pl: 'Plan, budżet i pomiar efektów kampanii społecznej', en: 'Plan, budget and results of a community campaign', de: 'Planung, Budget und Wirkungsmessung gesellschaftlicher Kampagnen' },
+    group: 'open',
     kind: 'plugin',
-    title: { pl: 'Menu badania', en: 'Study menu', de: 'Studienmenü' },
+    title: 'LimeControl Campaigns',
     lead: {
-      pl: 'Łączy ankietę LimeSurvey z badaniem w StrefieAnkiet i dodaje do menu ankiety skróty do całego warsztatu.',
-      en: 'Links a LimeSurvey survey to a study in StrefaAnkiet and adds shortcuts to the whole workspace to the survey menu.',
-      de: 'Verknüpft eine LimeSurvey-Umfrage mit einer Studie in StrefaAnkiet und ergänzt das Umfragemenü um Verknüpfungen zum gesamten Arbeitsbereich.',
+      pl: 'Wtyczka dla gmin i NGO: kalendarz, zadania i budżet kampanii. Porównaj wyniki ankiet, korzystanie z usługi i koszty w kolejnych latach i pobierz zestawienie w PDF lub CSV.',
+      en: 'For municipalities and NGOs: the campaign calendar, tasks and budget. Compare survey results, service use and costs year by year and download the figures as PDF or CSV.',
+      de: 'Für Kommunen und NGOs: Termine, Aufgaben und Kosten einer Kampagne. Vergleichen Sie Befragungsergebnisse, Nutzung und Ausgaben über mehrere Jahre und laden Sie den Vergleich als PDF oder CSV herunter.',
+    },
+    action: { pl: 'Pobierz wtyczkę i zobacz porównanie trzech edycji', en: 'Get the plugin and compare three annual editions', de: 'Plugin herunterladen und drei Kampagnenrunden vergleichen' },
+    page: 'campaigns',
+  },
+  {
+    id: 'LimeControlCrm',
+    version: surveySuiteRelease.version, testedOn: surveySuiteRelease.qualifiedOn, min: ['6.15.12', '7.11'], ui: ['pl'], zip: suiteZip('crm'),
+    purpose: { pl: 'Firmy, kontakty, szanse sprzedaży i sprawy w panelu LimeSurvey', en: 'Companies, contacts, opportunities and cases in the LimeSurvey admin panel', de: 'Firmen, Kontakte, Verkaufschancen und Fälle im LimeSurvey-Admin-Panel' },
+    group: 'open',
+    kind: 'plugin',
+    suite: {
+      main: 'crm',
+      guide: 'limesurvey-plugins/limecontrol-crm/README.md',
+      install: {
+        pl: 'Wgraj ZIP w menedżerze wtyczek i aktywuj. Aktywacja tworzy tabele CRM w bazie tej instalacji, a wyłączenie wtyczki zachowuje dane.',
+        en: 'Upload the ZIP in Plugin Manager and activate it. Activation creates the CRM tables in this installation’s database; deactivating the plugin keeps the data.',
+        de: 'Laden Sie die ZIP-Datei im Plugin-Manager hoch und aktivieren Sie sie. Die Aktivierung legt die CRM-Tabellen in der Datenbank dieser Installation an; beim Deaktivieren bleiben die Daten erhalten.',
+      },
+    },
+    title: { pl: 'CRM dla LimeSurvey: firmy, kontakty i sprawy', en: 'CRM for LimeSurvey: companies, contacts and cases', de: 'CRM für LimeSurvey: Firmen, Kontakte und Fälle' },
+    lead: {
+      pl: 'Dodaje do panelu LimeSurvey pozycję CRM: firmy, kontakty, szanse sprzedaży, zadania i sprawy klientów. Po wypełnieniu formularza zapytanie z prośbą o kontakt trafia do wskazanego zespołu jako szansa sprzedaży lub sprawa obsługi.',
+      en: 'Adds a CRM item to the LimeSurvey admin panel: companies, contacts, sales opportunities, tasks and customer cases. Once the inquiry form is submitted, a request to be contacted reaches the assigned team as a sales opportunity or a service case. The CRM panel is currently in Polish only.',
+      de: 'Ergänzt das LimeSurvey-Admin-Panel um den Menüpunkt CRM: Firmen, Kontakte, Verkaufschancen, Aufgaben und Kundenfälle. Nach dem Absenden des Anfrageformulars landet ein Kontaktwunsch beim zugewiesenen Team als Verkaufschance oder Servicefall. Die Oberfläche des CRM ist derzeit nur auf Polnisch verfügbar.',
     },
     points: {
-      pl: ['Realizacja CAWI, CATI i CAPI, wyniki, analizy, respondenci i zespół — z poziomu ankiety', 'Jawne mapowanie numeru ankiety (SID) na badanie', 'Linki nie nadają uprawnień — obowiązują role z platformy'],
-      en: ['CAWI, CATI and CAPI fieldwork, results, analyses, respondents and team — from within the survey', 'An explicit mapping of the survey ID (SID) to a study', 'Links grant no permissions — the platform roles still apply'],
-      de: ['CAWI-, CATI- und CAPI-Feldarbeit, Ergebnisse, Analysen, Befragte und Team — direkt aus der Umfrage', 'Eine explizite Zuordnung der Umfrage-ID (SID) zu einer Studie', 'Links vergeben keine Rechte — es gelten die Rollen der Plattform'],
+      pl: ['Zespoły oparte na grupach użytkowników LimeSurvey: kierownik widzi zespół, pracownik własne rekordy', 'Lejek sprzedaży, historia zmian i raport kwot osobno dla każdej waluty', 'Import kontaktów z CSV z podglądem duplikatów przed zapisem'],
+      en: ['Teams built on LimeSurvey user groups: the manager sees the team, staff see their own records', 'A sales pipeline, change history and a report of amounts per currency', 'Contact import from CSV with a duplicate preview before saving'],
+      de: ['Teams auf Basis von LimeSurvey-Benutzergruppen: die Leitung sieht das Team, Mitarbeitende ihre eigenen Datensätze', 'Vertriebstrichter, Änderungsverlauf und Betragsbericht je Währung', 'Kontaktimport aus CSV mit Dublettenvorschau vor dem Speichern'],
     },
-    where: { pl: 'Przestrzeń zespołu w StrefieAnkiet', en: 'The team workspace in StrefaAnkiet', de: 'Team-Arbeitsbereich in StrefaAnkiet' },
+    where: {
+      pl: `LimeSurvey CE (sprawdzone na ${surveySuiteRelease.qualifiedOn.join(', ')})`,
+      en: `LimeSurvey CE (tested on ${surveySuiteRelease.qualifiedOn.join(', ')})`,
+      de: `LimeSurvey CE (getestet mit ${surveySuiteRelease.qualifiedOn.join(', ')})`,
+    },
+  },
+  {
+    id: 'LimeControlCrmDesk',
+    version: surveySuiteRelease.version, testedOn: surveySuiteRelease.qualifiedOn, min: ['6.15.12', '7.11'], ui: ['pl', 'en'], zip: suiteZip('crmDesk'),
+    purpose: { pl: 'Rozszerzenie CRM: oferty z PDF, poczta zespołu i kalendarz zadań', en: 'An add-on to the CRM: quotes with a PDF, team mail and a task calendar', de: 'Erweiterung zum CRM: Angebote mit PDF, Team-Postfach und Aufgabenkalender' },
+    group: 'open',
+    kind: 'plugin',
+    suite: {
+      main: 'crmDesk',
+      guide: 'limesurvey-plugins/limecontrol-crm-desk/README.md',
+      install: {
+        pl: 'Najpierw zainstaluj i aktywuj CRM, potem wgraj ten ZIP. Pocztę pobiera cykliczne polecenie konsoli LimeSurvey.',
+        en: 'Install and activate the CRM first, then upload this ZIP. Mail is fetched by a scheduled LimeSurvey console command.',
+        de: 'Installieren und aktivieren Sie zuerst das CRM, dann laden Sie diese ZIP-Datei hoch. E-Mails holt ein regelmäßig ausgeführter LimeSurvey-Konsolenbefehl ab.',
+      },
+    },
+    title: { pl: 'Oferty, skrzynka zespołu i kalendarz', en: 'Quotes, team inbox and calendar', de: 'Angebote, Team-Postfach und Kalender' },
+    lead: {
+      pl: 'Rozszerzenie CRM dla handlowców i obsługi klienta: oferty w kolejnych wersjach z PDF, korespondencja ze wspólnej skrzynki przypisywana do spraw i terminy zadań w prywatnym kalendarzu.',
+      en: 'A CRM extension for sales and customer service: quotes in successive versions with a PDF, mail from a shared inbox assigned to cases, and task deadlines in a private calendar feed.',
+      de: 'Eine CRM-Erweiterung für Vertrieb und Kundenservice: Angebote in aufeinanderfolgenden Versionen mit PDF, E-Mails aus einem gemeinsamen Postfach, die Fällen zugeordnet werden, und Aufgabentermine in einem privaten Kalender-Feed.',
+    },
+    points: {
+      pl: ['Wersje oferty z pozycjami, walutą, PDF i zapisaną decyzją klienta', 'Poczta z IMAP przez TLS (tylko odczyt) lub z katalogu Maildir, bez załączników', 'Subskrypcja ICS własnych zadań; nowy adres unieważnia poprzedni'],
+      en: ['Quote versions with line items, currency, a PDF and the customer’s recorded decision', 'Mail from IMAP over TLS (read-only) or a Maildir folder, without attachments', 'An ICS subscription to your own tasks; a new address revokes the previous one'],
+      de: ['Angebotsversionen mit Positionen, Währung, PDF und erfasster Kundenentscheidung', 'E-Mails per IMAP über TLS (nur lesend) oder aus einem Maildir-Ordner, ohne Anhänge', 'ICS-Abonnement der eigenen Aufgaben; eine neue Adresse macht die vorherige ungültig'],
+    },
+    where: {
+      pl: `LimeSurvey CE z wtyczką CRM (sprawdzone na ${surveySuiteRelease.qualifiedOn.join(', ')})`,
+      en: `LimeSurvey CE with the CRM plugin (tested on ${surveySuiteRelease.qualifiedOn.join(', ')})`,
+      de: `LimeSurvey CE mit dem CRM-Plugin (getestet mit ${surveySuiteRelease.qualifiedOn.join(', ')})`,
+    },
+  },
+  {
+    id: 'LimeControlElectionPolls',
+    version: electionRelease.version, testedOn: ['6.17.19', '7.11.0'], min: ['6.17', '7.11'], ui: ['pl'], zip: `${electionRelease.directory}${electionRelease.zip}`,
+    purpose: { pl: 'Kalendarz, zadania, budżet i trasy kampanii wyborczej', en: 'Calendar, tasks, budget and routes for an election campaign', de: 'Kalender, Aufgaben, Budget und Routen für den Wahlkampf' },
+    group: 'open',
+    kind: 'plugin',
+    title: 'LimeControl Elections',
+    lead: {
+      pl: 'Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Na mapie wyników wcześniejszych wyborów centrala widzi wydarzenia i trasy udostępnione przez lokalne sztaby.',
+      en: 'A shared planner for the team’s calendar, tasks, budget and routes. Headquarters can view events and routes shared by local teams on a map of past election results. The planner interface is in Polish.',
+      de: 'Kalender, Aufgaben, Budget und Routen in einem Wahlkampfplaner. Auf der Karte mit früheren Wahlergebnissen sieht die Zentrale Veranstaltungen und Routen, die örtliche Teams freigegeben haben. Die Bedienoberfläche ist auf Polnisch.',
+    },
+    action: { pl: 'Zobacz planer kampanii', en: 'Explore the campaign planner', de: 'Zum Wahlkampfplaner' },
+    page: 'election',
+  },
+  {
+    id: 'StrefaConverters',
+    version: SUITE.version, testedOn: null, min: null, ui: null, zip: strefaAssetUrl('converters'),
+    purpose: { pl: 'Konwersja kwestionariuszy i odpowiedzi z wiersza poleceń', en: 'Converts questionnaires and responses on the command line', de: 'Konvertiert Fragebögen und Antworten auf der Kommandozeile' },
+    strefa: { key: 'converters', tool: true },
+    group: 'open',
+    kind: 'cli',
+    title: { pl: 'Konwertery LSS, JSON i CSV', en: 'LSS, JSON and CSV converters', de: 'Konverter für LSS, JSON und CSV' },
+    lead: {
+      pl: 'Niezależne narzędzia do konwersji kwestionariuszy i odpowiedzi — przydatne przy migracjach i archiwizacji.',
+      en: 'Standalone tools for converting questionnaires and responses — useful for migrations and archiving.',
+      de: 'Eigenständige Werkzeuge zum Konvertieren von Fragebögen und Antworten — nützlich für Migrationen und Archivierung.',
+    },
+    points: {
+      pl: ['LSS ↔ JSON z kontrolą sumy SHA-256', 'Odpowiedzi z JSON, CSV i eksportu VV', 'Zachowuje kody z zerami wiodącymi (np. 001) jako tekst'],
+      en: ['LSS ↔ JSON with a SHA-256 checksum', 'Responses from JSON, CSV and the VV export', 'Keeps codes with leading zeros (e.g. 001) as text'],
+      de: ['LSS ↔ JSON mit SHA-256-Prüfsumme', 'Antworten aus JSON, CSV und dem VV-Export', 'Behält Codes mit führenden Nullen (z. B. 001) als Text'],
+    },
+    where: { pl: 'Wiersz poleceń, poza LimeSurvey', en: 'The command line, outside LimeSurvey', de: 'Kommandozeile, außerhalb von LimeSurvey' },
   },
   {
     id: 'StrefaInvitationRelay',
+    version: SUITE.version, testedOn: strefaSuiteRelease.qualifiedOn, min: SUITE_MIN, ui: ['pl', 'en'], zip: strefaAssetUrl('relay'),
+    purpose: { pl: 'Zaproszenia i przypomnienia przez zarządzany Amazon SES', en: 'Invitations and reminders through managed Amazon SES', de: 'Einladungen und Erinnerungen über verwaltetes Amazon SES' },
     strefa: { key: 'relay', account: true },
     group: 'strefa',
     kind: 'plugin',
@@ -274,7 +312,29 @@ const PLUGINS = [
     where: { pl: 'Zarządzany Amazon SES', en: 'Managed Amazon SES', de: 'Verwaltetes Amazon SES' },
   },
   {
+    id: 'StrefaWorkspace',
+    version: SUITE.version, testedOn: strefaSuiteRelease.qualifiedOn, min: SUITE_MIN, ui: ['pl', 'en'], zip: strefaAssetUrl('workspace'),
+    purpose: { pl: 'Przejście z ankiety do badania na platformie StrefaAnkiet', en: 'Opens the linked StrefaAnkiet study from the survey menu', de: 'Öffnet die verknüpfte StrefaAnkiet-Studie aus dem Umfragemenü' },
+    strefa: { key: 'workspace', account: true },
+    group: 'strefa',
+    kind: 'plugin',
+    title: { pl: 'Skróty do badania w menu ankiety', en: 'Study shortcuts in the survey menu', de: 'Verknüpfungen zur Studie im Umfragemenü' },
+    lead: {
+      pl: 'Łączy ankietę LimeSurvey z badaniem w StrefieAnkiet i dodaje do menu ankiety skróty do całego warsztatu.',
+      en: 'Links a LimeSurvey survey to a study in StrefaAnkiet and adds shortcuts to the whole workspace to the survey menu.',
+      de: 'Verknüpft eine LimeSurvey-Umfrage mit einer Studie in StrefaAnkiet und ergänzt das Umfragemenü um Verknüpfungen zum gesamten Arbeitsbereich.',
+    },
+    points: {
+      pl: ['Realizacja CAWI, CATI i CAPI, wyniki, analizy, respondenci i zespół — z poziomu ankiety', 'Jawne mapowanie numeru ankiety (SID) na badanie', 'Linki nie nadają uprawnień — obowiązują role z platformy'],
+      en: ['CAWI, CATI and CAPI fieldwork, results, analyses, respondents and team — from within the survey', 'An explicit mapping of the survey ID (SID) to a study', 'Links grant no permissions — the platform roles still apply'],
+      de: ['CAWI-, CATI- und CAPI-Feldarbeit, Ergebnisse, Analysen, Befragte und Team — direkt aus der Umfrage', 'Eine explizite Zuordnung der Umfrage-ID (SID) zu einer Studie', 'Links vergeben keine Rechte — es gelten die Rollen der Plattform'],
+    },
+    where: { pl: 'Przestrzeń zespołu w StrefieAnkiet', en: 'The team workspace in StrefaAnkiet', de: 'Team-Arbeitsbereich in StrefaAnkiet' },
+  },
+  {
     id: 'StrefaResearch',
+    version: SUITE.version, testedOn: strefaSuiteRelease.qualifiedOn, min: SUITE_MIN, ui: ['pl', 'en'], zip: strefaAssetUrl('research'),
+    purpose: { pl: 'Przydziały CAPI, kolejka CATI i analiza odpowiedzi', en: 'CAPI assignments, CATI queue and response analysis', de: 'CAPI-Zuteilungen, CATI-Warteschlange und Antwortanalyse' },
     strefa: { key: 'research', account: true },
     group: 'strefa',
     kind: 'plugin',
@@ -293,44 +353,47 @@ const PLUGINS = [
   },
 ];
 
-const jsonQuestions = PLUGINS.find((plugin) => plugin.release === jsonQuestionsRelease);
+/** Liczby w tekstach liczymy z katalogu, żeby po dodaniu wtyczki nie trzeba było ich poprawiać. */
+const ALL = PLUGINS.filter((p) => p.kind === 'plugin');
+const N = ALL.length;
+const FREE = ALL.filter((p) => p.group === 'open').length;
+const LINKED = { pl: ['', 'Jedna', 'Dwie', 'Trzy', 'Cztery'], en: ['', 'One', 'Two', 'Three', 'Four'], de: ['', 'Eines', 'Zwei', 'Drei', 'Vier'] };
+const linked = (lang) => LINKED[lang][N - FREE];
 
 const S = {
   pl: {
-    title: 'Wtyczki StrefaAnkiet dla LimeSurvey — CATI, CAPI, Amazon SES',
-    description: 'Darmowe, otwarte wtyczki StrefaAnkiet dla LimeSurvey: wysyłka przez Amazon SES, VoIP do CATI, ankieterzy CAPI i analiza wyników. Płatne jest tylko konto.',
-    ogDescription: 'Wtyczki StrefaAnkiet dla LimeSurvey są bezpłatne i mają otwarty kod. Łączą ankietę z platformą StrefaAnkiet: zarządzana wysyłka przez Amazon SES, telefonia VoIP do wywiadów CATI, praca ankieterów CAPI i analiza wyników. Płatne jest konto i usługi platformy.',
-    ogTitle: 'Darmowe wtyczki łączące LimeSurvey ze StrefąAnkiet',
+    title: 'Darmowe wtyczki dla LimeSurvey: pobierz CRM, CATI i inne',
+    description: 'Wtyczki GPL dla LimeSurvey 6 i 7: CRM, wywiady CATI, eksport odpowiedzi, menu z zamówieniami, opinie klientów. Pobierz ZIP, większość działa bez konta.',
+    ogDescription: 'CRM, wywiady telefoniczne CATI, eksport odpowiedzi, menu z zamówieniami i opinie klientów sklepu. Otwarty kod na licencji GPL, większość wtyczek działa bez konta.',
+    ogTitle: 'Darmowe wtyczki dla LimeSurvey 6 i 7 — pobierz ZIP',
     eyebrow: 'Darmowe wtyczki dla LimeSurvey',
     h1: 'Wtyczki dla LimeSurvey. <span class="lime">Darmowe, z otwartym kodem</span>.',
-    lead: 'Dwie grupy do wyboru. <strong>Otwarte wtyczki</strong> działają w Twoim LimeSurvey bez konta i bez rejestracji. <strong>Wtyczki StrefaAnkiet</strong> łączą ankietę z usługami platformy: zarządzaną wysyłką przez Amazon SES, telefonią VoIP do wywiadów CATI, pracą ankieterów w terenie i analizą wyników. Kod obu grup jest bezpłatny — płacisz tylko za konto i usługi StrefaAnkiet, z których korzystasz.',
-    ctaDownload: 'Pobierz wtyczki',
+    lead: `${N} wtyczek i jedno narzędzie wiersza poleceń dla LimeSurvey 6 i 7: CRM, wywiady telefoniczne CATI, eksport odpowiedzi, pytania zależne od wcześniejszych odpowiedzi, menu z zamówieniami, opinie klientów sklepu i logo w ankiecie. Pobierasz plik ZIP i wgrywasz go w menedżerze wtyczek. <strong>${FREE} wtyczek działa bez konta i bez rejestracji.</strong> ${linked('pl')} łączą ankietę z płatną platformą StrefaAnkiet: wysyłką przez Amazon SES, telefonią VoIP i pracą ankieterów w terenie.`,
+    ctaDownload: 'Zobacz wszystkie wtyczki',
     ctaPricing: 'Cennik StrefaAnkiet',
-    meta: ['Wtyczki: 0 zł, otwarty kod', `Sprawdzone na LimeSurvey ${SUITE.testedOn}`, `PHP ${SUITE.php}+`, 'Dane zostają w Twoim LimeSurvey'],
-    ids: { model: 'darmowe-i-platne', modes: 'tryby', plugins: 'wtyczki', strefa: 'strefaankiet', compare: 'porownanie', connect: 'limecontrol', start: 'start' },
-    modelEyebrow: 'Jak to działa',
-    modelH: 'Darmowe oprogramowanie, płatne usługi',
-    modelP: 'Oprogramowanie instalujesz u siebie za darmo. Płatne jest to, czego nie da się rozdać jako kodu: infrastruktura wysyłkowa, telefonia i konto zespołu na platformie.',
-    freeTag: 'Bezpłatnie',
-    freeH: 'Wtyczki i narzędzia',
-    freeP: 'Instalujesz je w swoim LimeSurvey i używasz bez ograniczeń czasowych.',
-    freeList: [
-      'Sześć wtyczek i narzędzi StrefaAnkiet oraz pięć wtyczek LimeControl dla LimeSurvey z kodem źródłowym',
-      'Wymiana kwestionariuszy, eksport odpowiedzi i konwertery działają bez konta',
-      `Aplikacja LimeControl (iOS, Android, web), <a href="${ROUTES.themes.pl}">motywy</a> i <a href="${ROUTES.templates.pl}">szablony ankiet</a>`,
-      `Zestawy wdrożeniowe Docker dla LimeSurvey i LimeControl`,
+    meta: ['Licencja GPL-2.0 lub nowsza', 'LimeSurvey CE 6 i 7 na własnym serwerze', `${FREE} z ${N} wtyczek bez konta`, 'Instalacja z pliku ZIP'],
+    ids: { list: 'lista', plugins: 'wtyczki', strefa: 'strefaankiet', faq: 'pytania', install: 'instalacja', modes: 'tryby', compare: 'porownanie', connect: 'limecontrol' },
+    ctaInstall: 'Jak zainstalować',
+    listName: 'Darmowe wtyczki dla LimeSurvey',
+    listEyebrow: 'Lista wtyczek',
+    listH: 'Wszystkie wtyczki w jednej tabeli',
+    listP: 'Wszystkie paczki są na licencji GPL-2.0 lub nowszej. Kolumna „Wymagany LimeSurvey” podaje najniższe wydanie linii 6 i 7 (w starszym instalacja zostanie odrzucona) oraz wydania Community Edition, na których testowaliśmy wtyczkę.',
+    listHead: ['Wtyczka', 'Do czego służy', 'Wersja', 'Wymagany LimeSurvey', 'Język panelu', 'Konto StrefaAnkiet', 'Pobierz'],
+    listYes: 'tak', listNo: 'nie', listPilot: 'pilotaż', listOutside: 'działa poza LimeSurvey',
+    listMin: (a, b) => `od ${a} lub od ${b}`, listTested: 'sprawdzona na', listNoUi: 'wiersz poleceń',
+    zipLabel: (name) => `Pobierz ${name} (ZIP)`,
+    brandingZip: 'Pobierz wtyczkę (ZIP)',
+    faqEyebrow: 'Pytania i odpowiedzi',
+    faqH: 'Pytania o wtyczki',
+    faq: [
+      ['Jak zainstalować wtyczkę w LimeSurvey?', 'Pobierz plik ZIP i nie rozpakowuj go. W LimeSurvey CE otwórz <em>Konfiguracja → Wtyczki</em>, kliknij <em>Prześlij i zainstaluj</em>, wskaż plik i potwierdź, a potem aktywuj wtyczkę na liście. Potrzebujesz globalnego uprawnienia „Ustawienia i wtyczki” z prawem aktualizacji. Jeśli nie widzisz przycisku, wgrywanie wtyczek mógł wyłączyć administrator serwera. Przy pytaniach zależnych JSON zaimportuj jeszcze motywy pytań.'],
+      ['Czy wtyczki działają w LimeSurvey Cloud?', 'W LimeSurvey Cloud nie wgrasz własnej wtyczki. Według <a href="https://www.limesurvey.org/manual/Plugin_manager" rel="noopener">instrukcji LimeSurvey</a> wtyczki innych autorów są tam możliwe tylko w planie Corporate. Nasze paczki sprawdzamy na LimeSurvey Community Edition na własnym serwerze.'],
+      ['Z którą wersją LimeSurvey działają?', 'Z LimeSurvey CE 6 i 7, ale od różnych wydań. Pakiet StrefaAnkiet działa od 6.0 i 7.10, opinie klientów, pytania zależne i CRM od 6.15.12 i 7.11, menu z zamówieniami od 6.15 i 7.10, a CATI, Elections i Campaigns od 6.17 i 7.11. Starsze wydania LimeSurvey odmówią instalacji. Wydania, na których testowaliśmy, podaje <a href="#lista">tabela</a>.'],
+      ['Czy wtyczki są naprawdę darmowe?', `Tak. Kod jest na licencji GPL-2.0 lub nowszej: możesz go używać także komercyjnie, zmieniać i przekazywać dalej na warunkach tej licencji. Płatne jest <a href="#strefaankiet">konto StrefaAnkiet</a>, którego potrzebują trzy wtyczki, a przy CATI połączenia rozlicza Twój operator.`],
+      ['Czy w LimeSurvey można prowadzić wywiady telefoniczne (CATI)?', 'Tak, z <a href="#LimeControlCati">wtyczką CATI</a>. Koordynator wybiera próbę z uczestników ankiety, a ankieter pobiera sprawę, dzwoni i zapisuje odpowiedzi w zwykłym kwestionariuszu. Rozmowy idą przez Twój softphone, Twilio albo DIDWW. To wydanie pilotażowe 0.1.0, więc przed badaniem wykonaj próbne połączenia u swojego operatora.'],
+      ['Czy LimeSurvey można połączyć z CRM?', '<a href="#LimeControlCrm">Wtyczka CRM</a> dodaje firmy, kontakty, szanse sprzedaży i sprawy do samego panelu LimeSurvey, a zapytanie z formularza trafia do wskazanego zespołu. Jeśli masz już inny CRM, odpowiedzi pobierzesz przez <a href="/blog/api-limesurvey-remotecontrol-2.html">API RemoteControl 2</a>.'],
+      ['Co wtyczki zmieniają w bazie LimeSurvey?', 'Wtyczki z pakietu StrefaAnkiet nie dodają własnych tabel. CRM z rozszerzeniem, CATI, opinie klientów, menu z zamówieniami, Elections i Campaigns zakładają własne tabele w tej samej bazie. Przed instalacją i aktualizacją zrób kopię zapasową bazy.'],
     ],
-    paidTag: 'Konto StrefaAnkiet',
-    paidH: 'Usługi platformy',
-    paidP: 'Abonament platformy oraz usługi dodatkowe rozliczane według użycia. Zakres dobierasz do badania.',
-    paidList: [
-      '<strong>Zarządzany Amazon SES</strong> — podajesz nadawcę i dodajesz trzy rekordy DNS; bez własnego konta AWS i bez kluczy',
-      '<strong>Telefonia VoIP do CATI</strong> — telefon w przeglądarce ankietera, serwer VoIP StrefyAnkiet, numer, połączenia i nagrania',
-      '<strong>Praca w terenie (CAPI)</strong> — przydziały i cele ankieterów, aplikacja ankietera do pracy bez sieci',
-      '<strong>Przestrzeń zespołu</strong> — projekty, role, kwoty między trybami, analizy w R i raporty PDF/DOCX',
-    ],
-    paidNote: 'Telefonia, masowe wysyłki, transkrypcja i AI wymagają osobnej konfiguracji i mają własne warunki rozliczenia.',
-    ctaTalk: 'Porozmawiajmy',
     modesEyebrow: 'Tryby realizacji',
     modesH: 'Jedna ankieta, trzy sposoby zbierania odpowiedzi',
     modesP: 'Kwestionariusz i odpowiedzi pozostają w LimeSurvey. Zmienia się tylko to, kto i jak prowadzi wywiad.',
@@ -341,35 +404,35 @@ const S = {
       ['Mixed-mode', 'Łączenie trybów', 'Jedno badanie realizowane kilkoma kanałami, ze wspólnymi kwotami, jednym zbiorem danych i analizą w R.', 'Konto StrefaAnkiet'],
     ],
     openEyebrow: 'Otwarte wtyczki',
-    openH: 'Otwarte wtyczki do własnej instalacji LimeSurvey',
-    openP: 'Instalujesz je w swoim LimeSurvey i używasz bez rejestracji i bez limitu czasu. Każdą instalujesz osobno — tylko te, których potrzebujesz. Pytania zależne JSON, CRM i opinie klientów sklepu to osobne wtyczki LimeControl z własnymi paczkami do pobrania.',
+    openH: 'Darmowe wtyczki dla LimeSurvey, które działają bez konta',
+    openP: 'Instalujesz je w swoim LimeSurvey i używasz bez rejestracji i bez limitu czasu. Każda wtyczka to osobna paczka ZIP, więc wybierasz tylko te, których potrzebujesz. Wyjątek: oferty, skrzynka i kalendarz wymagają aktywnej wtyczki CRM.',
     strefaEyebrow: 'Wtyczki StrefaAnkiet',
-    strefaH: 'Łączą LimeSurvey z usługami StrefyAnkiet',
+    strefaH: 'Wtyczki łączące LimeSurvey z platformą StrefaAnkiet',
     strefaP: 'Wtyczki są darmowe i mają otwarty kod, ale do działania potrzebują konta StrefaAnkiet. Respondent nadal wypełnia tę samą ankietę LimeSurvey — platforma dokłada wysyłkę, realizację wywiadów i analizy.',
     groupTag: { open: 'Bez konta', strefa: 'Konto StrefaAnkiet' },
-    kind: { plugin: 'Wtyczka LimeSurvey', cli: 'Narzędzie wiersza poleceń' },
-    whereLabel: { open: 'Działa w', strefa: 'Łączy z' },
+    kind: { plugin: 'Wtyczka dla LimeSurvey', cli: 'Narzędzie wiersza poleceń' },
+    whereLabel: { open: 'Środowisko', strefa: 'Integracja' },
     sharedNote: 'Wtyczki z pakietu nie dodają własnych tabel do bazy LimeSurvey.',
     releaseReady: () => `<strong>Pakiet StrefaAnkiet ${SUITE.version}.</strong> Stabilne wydanie sześciu wtyczek i narzędzi na licencji GPL-2.0 lub nowszej, sprawdzone na LimeSurvey CE ${SUITE.testedOn} (PHP ${SUITE.php}+). Pobierz pojedyncze wtyczki z kart powyżej albo wybierz z listy:`,
     suiteFiles: { guide: 'Instrukcja instalacji i konfiguracji', sums: 'Sumy kontrolne SHA256SUMS' },
     compareEyebrow: 'Co jest darmowe, a co płatne',
-    compareH: 'Od darmowych narzędzi do usług platformy',
-    compareP: 'Zacznij od tego, co darmowe. Konto StrefaAnkiet dołączasz, gdy badanie potrzebuje infrastruktury i zespołu.',
+    compareH: 'Co jest darmowe, a co wymaga konta StrefaAnkiet',
+    compareP: 'Zacznij od tego, co darmowe. Konto StrefaAnkiet dołączasz, gdy badanie potrzebuje infrastruktury i zespołu. Telefonia, masowe wysyłki, transkrypcja i AI na platformie wymagają osobnej konfiguracji i mają własne warunki rozliczenia.',
     compareHead: ['Potrzeba', 'Bezpłatnie — LimeControl i wtyczki', 'Płatnie — konto i usługi StrefaAnkiet'],
     compare: [
       ['Zarządzanie ankietami z telefonu', 'Aplikacja na iOS, Androida i web: aktywacja, harmonogram, uczestnicy, eksport', '—'],
-      ['Wygląd ankiety', 'Szesnaście motywów WCAG 2.2 AA (w tym CATI, CAPI i ciemny) i wtyczka z logotypami w nagłówku i stopce', '—'],
-      ['Gotowe kwestionariusze', '25 szablonów PL/EN, w tym szkielety CATI i CAPI oraz szablony branżowe', 'Biblioteka szablonów badań i raportów'],
+      ['Wygląd ankiety', `<a href="${ROUTES.themes.pl}">Szesnaście motywów WCAG 2.2 AA</a> (w tym CATI, CAPI i ciemny) i wtyczka z logotypami w nagłówku i stopce`, '—'],
+      ['Gotowe kwestionariusze', `<a href="${ROUTES.templates.pl}">25 szablonów PL/EN</a>, w tym szkielety CATI i CAPI oraz szablony branżowe`, 'Biblioteka szablonów badań i raportów'],
       ['Połączenie LimeSurvey z platformą', 'Wtyczki: instalacja, aktualizacje i kod źródłowy', 'Konto organizacji z rolami zespołu'],
       ['Wysyłka zaproszeń', 'Poczta LimeSurvey, harmonogram zaproszeń i przypomnień w LimeControl', 'Zarządzany Amazon SES: nadawca we własnej domenie, potwierdzenia doręczeń, odbicia i skargi'],
-      ['Wywiady telefoniczne', 'Motyw CATI, kwestionariusz i panel LimeControl CATI z kolejką oraz oddzwonieniami przez własną telefonię', 'Kolejka spraw, przydziały, oddzwonienia, telefon VoIP w przeglądarce, serwer VoIP, nagrania'],
+      ['Wywiady telefoniczne', `<a href="${ROUTES.themes.pl}#cati">Motyw CATI</a>, <a href="${ROUTES.templates.pl}#wywiad-cati">szkielet wywiadu</a> i <a href="#LimeControlCati">panel LimeControl CATI</a> z kolejką oraz oddzwonieniami przez własną telefonię`, 'Kolejka spraw, przydziały, oddzwonienia, telefon VoIP w przeglądarce, serwer VoIP, nagrania'],
       ['Wywiady terenowe', 'Motyw CAPI i pętla wywiadów na tablecie (online)', 'Przydziały i cele ankieterów, potwierdzanie wywiadów, aplikacja do pracy bez sieci'],
       ['Kwoty i kontrola jakości', 'Natywne kwoty LimeSurvey', 'Kwoty łączone między trybami, kontrola jakości wywiadów'],
       ['Analiza wyników', 'Podsumowania i wykresy, eksport CSV / Excel / JSON, konwertery', 'Wersjonowane zbiory, analizy w R, raporty PDF i DOCX'],
       ['Serwer ankiet', 'Zestawy Docker do samodzielnej instalacji', `<a href="${homeUrl('pl', 'hosting')}">Wdrożenie i utrzymanie serwera ankietowego</a> przez strefabadan.pl`],
     ],
     connectEyebrow: 'Połączenie z LimeControl',
-    connectH: 'Postęp realizacji w aplikacji',
+    connectH: 'Postęp wywiadów CATI i CAPI w aplikacji LimeControl',
     connectP: 'Jeśli ankieta jest powiązana z badaniem w StrefieAnkiet, LimeControl pokaże przy niej stan realizacji — bez otwierania panelu.',
     connectList: [
       '<strong>CAPI</strong> — ukończone wywiady, przydziały ankieterów i ich postęp względem celu.',
@@ -378,54 +441,44 @@ const S = {
       '<strong>Klucz zostaje u Ciebie</strong> — jest trzymany wyłącznie w pamięci otwartej karty, tak jak hasła do LimeSurvey.',
     ],
     connectCta: 'Jak połączyć konto',
-    startEyebrow: 'Jak zacząć',
-    startH: 'Cztery kroki — trzy pierwsze są darmowe',
-    start: [
-      ['Przygotuj serwer ankiet', `Użyj własnej instancji LimeSurvey, darmowego zestawu Docker albo zleć nam <a href="${homeUrl('pl', 'hosting')}">wdrożenie i utrzymanie serwera</a>.`],
-      ['Dodaj motyw i szablon', `Zainstaluj <a href="${ROUTES.themes.pl}#cati">motyw CATI lub CAPI</a> i zaimportuj <a href="${ROUTES.templates.pl}#wywiad-cati">szkielet wywiadu</a>.`],
-      ['Zainstaluj darmowe wtyczki', 'Wgraj paczki w menedżerze wtyczek LimeSurvey i wskaż, która ankieta odpowiada któremu badaniu.'],
-      ['Włącz usługi, gdy ich potrzebujesz', `Załóż konto StrefaAnkiet, skonfiguruj wysyłkę lub telefonię i śledź postęp w <a href="${APP_URL}">LimeControl</a>.`],
-    ],
     ctaH: 'Planujesz badanie CATI lub CAPI?',
     ctaP: 'Opisz badanie — liczbę wywiadów, tryby i terminy. Odpowiemy, co zrobisz darmowymi narzędziami, a gdzie przyda się konto StrefaAnkiet.',
-    mailSubject: 'Wtyczki StrefaAnkiet dla LimeSurvey',
+    mailSubject: 'Wtyczki dla LimeSurvey',
     footerNote: 'StrefaAnkiet i LimeControl są rozwijane przez <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a>.',
   },
   en: {
-    title: 'Free LimeSurvey plugins for CATI, CAPI and Amazon SES email',
-    description: 'Free, open-source StrefaAnkiet plugins for LimeSurvey: CATI phone interviews over VoIP, CAPI fieldwork and Amazon SES mailing. Only the platform account is paid.',
-    ogDescription: 'The StrefaAnkiet plugins for LimeSurvey are free and open source. They connect a survey to the StrefaAnkiet platform: managed mailing through Amazon SES, VoIP telephony for CATI interviews, CAPI fieldwork and response analysis. The platform account and services are paid.',
-    ogTitle: 'Free plugins that connect LimeSurvey with StrefaAnkiet',
+    title: 'Free plugins for LimeSurvey: download CATI, export, QR menu',
+    description: 'GPL plugins for LimeSurvey 6 and 7: CATI phone interviews, response export, dependent questions, QR menu ordering, shop feedback. Most need no account.',
+    ogDescription: 'CATI phone interviews, response export, dependent questions, QR menu ordering and shop feedback. Open source under the GPL, and most plugins work without an account.',
+    ogTitle: 'Free plugins for LimeSurvey 6 and 7 — download the ZIP',
     eyebrow: 'Free plugins for LimeSurvey',
     h1: 'Plugins for LimeSurvey. <span class="lime">Free and open source</span>.',
-    lead: 'Two groups to choose from. <strong>Open plugins</strong> run in your LimeSurvey with no account and no sign-up. <strong>StrefaAnkiet plugins</strong> connect the survey to the platform’s services: managed mailing through Amazon SES, VoIP telephony for CATI interviews, interviewers in the field and analysis of the results. The code of both groups is free — you pay only for the StrefaAnkiet account and the services you use.',
-    ctaDownload: 'Download the plugins',
+    lead: `${N} plugins and one command-line tool for LimeSurvey 6 and 7: CATI phone interviews, response export, questions built from earlier answers, QR menu ordering, shop feedback, survey branding and a CRM (Polish interface). Download a ZIP file and upload it in the plugin manager. <strong>${FREE} plugins work without an account or sign-up.</strong> ${linked('en')} connect a survey to the paid StrefaAnkiet platform for Amazon SES mailing, VoIP telephony and interviewer fieldwork.`,
+    ctaDownload: 'See all plugins',
     ctaPricing: 'StrefaAnkiet pricing',
-    meta: ['Plugins: free, open source', `Tested on LimeSurvey ${SUITE.testedOnEn}`, `PHP ${SUITE.php}+`, 'Data stays in your LimeSurvey'],
-    ids: { model: 'free-and-paid', modes: 'modes', plugins: 'plugins', strefa: 'strefaankiet', compare: 'compare', connect: 'limecontrol', start: 'start' },
-    modelEyebrow: 'How it works',
-    modelH: 'Free software, paid services',
-    modelP: 'You install the software on your own server for free. What is paid is what cannot be handed out as code: mailing infrastructure, telephony and a team account on the platform.',
-    freeTag: 'Free of charge',
-    freeH: 'Plugins and tools',
-    freeP: 'You install them in your LimeSurvey and use them with no time limit.',
-    freeList: [
-      'Six StrefaAnkiet plugins and tools plus five LimeControl plugins for LimeSurvey with source code',
-      'Questionnaire exchange, response export and the converters work without an account',
-      `The LimeControl app (iOS, Android, web), <a href="${ROUTES.themes.en}">themes</a> and <a href="${ROUTES.templates.en}">survey templates</a>`,
-      'Docker deployment kits for LimeSurvey and LimeControl',
+    meta: ['GPL-2.0-or-later licence', 'Self-hosted LimeSurvey CE 6 and 7', `${FREE} of ${N} plugins need no account`, 'Install from a ZIP file'],
+    ids: { list: 'list', plugins: 'plugins', strefa: 'strefaankiet', faq: 'questions', install: 'installation', modes: 'modes', compare: 'compare', connect: 'limecontrol' },
+    ctaInstall: 'How to install',
+    listName: 'Free plugins for LimeSurvey',
+    listEyebrow: 'Plugin list',
+    listH: 'All plugins at a glance',
+    listP: 'Every package is licensed under GPL-2.0-or-later. “Required LimeSurvey” gives the lowest release of the 6 and 7 lines — LimeSurvey refuses to install the plugin on an older one — and the Community Edition releases we tested it on.',
+    listHead: ['Plugin', 'What it does', 'Version', 'Required LimeSurvey', 'Interface language', 'StrefaAnkiet account', 'Download'],
+    listYes: 'yes', listNo: 'no', listPilot: 'pilot', listOutside: 'runs outside LimeSurvey',
+    listMin: (a, b) => `${a}+ or ${b}+`, listTested: 'tested on', listNoUi: 'command line',
+    zipLabel: (name) => `Download ${name} (ZIP)`,
+    brandingZip: 'Download plugin (ZIP)',
+    faqEyebrow: 'Questions and answers',
+    faqH: 'Plugin questions',
+    faq: [
+      ['How do I install a plugin in LimeSurvey?', 'Download the ZIP file and do not unpack it. In LimeSurvey CE open <em>Configuration → Plugins</em>, click <em>Upload &amp; install</em>, choose the file and confirm, then activate the plugin in the list. You need the global permission “Settings &amp; Plugins” with update rights. If the button is missing, the server administrator may have disabled plugin uploads. For the dependent JSON questions, also import the question themes.'],
+      ['Do the plugins work on LimeSurvey Cloud?', 'You cannot upload your own plugins to LimeSurvey Cloud. According to the <a href="https://www.limesurvey.org/manual/Plugin_manager" rel="noopener">LimeSurvey manual</a>, third-party plugins are only possible there with the Corporate plan. We test our packages on a self-hosted LimeSurvey Community Edition.'],
+      ['Which LimeSurvey versions are supported?', 'LimeSurvey CE 6 and 7, with different minimum releases. The StrefaAnkiet suite needs 6.0 or 7.10; shop feedback, dependent questions and the CRM 6.15.12 or 7.11; menu ordering 6.15 or 7.10; CATI, Elections and Campaigns 6.17 or 7.11. LimeSurvey refuses to install a plugin on an older release. The <a href="#list">table</a> shows the releases we tested.'],
+      ['Are the plugins really free?', 'Yes. The code is licensed under GPL-2.0-or-later: you may use it commercially, change it and pass it on under the terms of that licence. What costs money is the <a href="#strefaankiet">StrefaAnkiet account</a> that three plugins need, and with CATI your carrier bills the calls.'],
+      ['Can LimeSurvey run telephone interviews (CATI)?', 'Yes, with the <a href="#LimeControlCati">CATI plugin</a>. A coordinator draws the sample from the survey participants; the interviewer claims a case, calls and enters answers in the regular questionnaire. Calls go through your softphone, Twilio or DIDWW. This is pilot release 0.1.0, so make test calls with your carrier before the study starts.'],
+      ['Can I use LimeSurvey with a CRM?', 'The <a href="#LimeControlCrm">CRM plugin</a> adds companies, contacts, opportunities and cases to the LimeSurvey admin panel itself, and an inquiry form sends requests to the assigned team. The CRM panel itself is currently in Polish only. If you already have another CRM, you can fetch responses through the <a href="/en/blog/limesurvey-api-remotecontrol-2.html">RemoteControl 2 API</a>.'],
+      ['What do the plugins change in the LimeSurvey database?', 'The StrefaAnkiet suite adds no tables of its own. The CRM and its add-on, CATI, shop feedback, menu ordering, Elections and Campaigns create their own tables in the same database. Back up the database before you install or update a plugin.'],
     ],
-    paidTag: 'StrefaAnkiet account',
-    paidH: 'Platform services',
-    paidP: 'A platform subscription plus add-on services billed by usage. You match the scope to your study.',
-    paidList: [
-      '<strong>Managed Amazon SES</strong> — you enter the sender and add three DNS records; no AWS account of your own and no keys',
-      '<strong>VoIP telephony for CATI</strong> — a phone in the interviewer’s browser, the StrefaAnkiet VoIP server, a number, calls and recordings',
-      '<strong>Fieldwork (CAPI)</strong> — interviewer assignments and targets, an interviewer app that works offline',
-      '<strong>Team workspace</strong> — projects, roles, quotas across modes, analyses in R and PDF/DOCX reports',
-    ],
-    paidNote: 'Telephony, bulk mailing, transcription and AI need separate configuration and have their own billing terms.',
-    ctaTalk: 'Let’s talk',
     modesEyebrow: 'Fieldwork modes',
     modesH: 'One survey, three ways to collect responses',
     modesP: 'The questionnaire and the responses stay in LimeSurvey. Only who conducts the interview, and how, changes.',
@@ -436,35 +489,35 @@ const S = {
       ['Mixed-mode', 'Combining modes', 'One study run through several channels, with shared quotas, one dataset and analysis in R.', 'StrefaAnkiet account'],
     ],
     openEyebrow: 'Open plugins',
-    openH: 'Open plugins for your own LimeSurvey installation',
-    openP: 'You install them in your LimeSurvey and use them without signing up and with no time limit. Each one installs separately — only the ones you need. Dependent JSON questions, the CRM and shop customer feedback are separate LimeControl plugins with their own download packages.',
+    openH: 'Free plugins for LimeSurvey, no account needed',
+    openP: 'Install them in your own LimeSurvey and use them without signing up and with no time limit. Each plugin is a separate ZIP, so you take only what you need. One exception: quotes, inbox and calendar require the CRM plugin to be active.',
     strefaEyebrow: 'StrefaAnkiet plugins',
-    strefaH: 'They connect LimeSurvey to StrefaAnkiet services',
+    strefaH: 'Plugins that connect LimeSurvey to StrefaAnkiet',
     strefaP: 'The plugins are free and open source, but they need a StrefaAnkiet account to work. Respondents still complete the same LimeSurvey survey — the platform adds mailing, interview fieldwork and analysis.',
     groupTag: { open: 'No account', strefa: 'StrefaAnkiet account' },
-    kind: { plugin: 'LimeSurvey plugin', cli: 'Command-line tool' },
-    whereLabel: { open: 'Runs in', strefa: 'Connects to' },
+    kind: { plugin: 'Plugin for LimeSurvey', cli: 'Command-line tool' },
+    whereLabel: { open: 'Environment', strefa: 'Integration' },
     sharedNote: 'The suite’s plugins do not add their own tables to the LimeSurvey database.',
     releaseReady: () => `<strong>StrefaAnkiet suite ${SUITE.version}.</strong> A stable release of six plugins and tools under the GPL-2.0-or-later licence, tested on LimeSurvey CE ${SUITE.testedOnEn} (PHP ${SUITE.php}+). Download individual plugins from the cards above or pick from the list:`,
     suiteFiles: { guide: 'Installation and configuration guide', sums: 'SHA256SUMS checksums' },
     compareEyebrow: 'What is free and what is paid',
-    compareH: 'From free tools to platform services',
-    compareP: 'Start with what is free. Add a StrefaAnkiet account when a study needs infrastructure and a team.',
+    compareH: 'What is free and what needs a StrefaAnkiet account',
+    compareP: 'Start with what is free. Add a StrefaAnkiet account when a study needs infrastructure and a team. Telephony, bulk mailing, transcription and AI on the platform need separate configuration and have their own billing terms.',
     compareHead: ['Need', 'Free — LimeControl and the plugins', 'Paid — StrefaAnkiet account and services'],
     compare: [
       ['Managing surveys from a phone', 'The iOS, Android and web app: activation, scheduling, participants, export', '—'],
-      ['Survey look', 'Sixteen WCAG 2.2 AA themes (including CATI, CAPI and a dark one) and a plugin for header and footer logos', '—'],
-      ['Ready-made questionnaires', '25 EN/PL templates, including CATI and CAPI skeletons and industry templates', 'A library of study and report templates'],
+      ['Survey look', `<a href="${ROUTES.themes.en}">Sixteen WCAG 2.2 AA themes</a> (including CATI, CAPI and a dark one) and a plugin for header and footer logos`, '—'],
+      ['Ready-made questionnaires', `<a href="${ROUTES.templates.en}">25 EN/PL templates</a>, including CATI and CAPI skeletons and industry templates`, 'A library of study and report templates'],
       ['Connecting LimeSurvey to the platform', 'The plugins: installation, updates and source code', 'An organisation account with team roles'],
       ['Sending invitations', 'LimeSurvey mail, scheduled invitations and reminders in LimeControl', 'Managed Amazon SES: a sender on your own domain, delivery confirmations, bounces and complaints'],
-      ['Telephone interviews', 'CATI theme, questionnaire and LimeControl CATI panel with a queue and callbacks using your own phone account', 'Case queue, assignments, callbacks, in-browser VoIP phone, VoIP server, recordings'],
+      ['Telephone interviews', `The <a href="${ROUTES.themes.en}#cati">CATI theme</a>, an <a href="${ROUTES.templates.en}#wywiad-cati">interview skeleton</a> and the <a href="#LimeControlCati">LimeControl CATI panel</a> with a queue and callbacks through your own phone account`, 'Case queue, assignments, callbacks, in-browser VoIP phone, VoIP server, recordings'],
       ['Field interviews', 'The CAPI theme and the interview loop on a tablet (online)', 'Interviewer assignments and targets, interview confirmation, an offline app'],
       ['Quotas and quality control', 'Native LimeSurvey quotas', 'Quotas shared across modes, interview quality control'],
       ['Analysing results', 'Summaries and charts, CSV / Excel / JSON export, converters', 'Versioned datasets, analyses in R, PDF and DOCX reports'],
       ['Survey server', 'Docker kits for installing it yourself', `<a href="${homeUrl('en', 'hosting')}">Survey server deployment and maintenance</a> by strefabadan.pl`],
     ],
     connectEyebrow: 'Connecting with LimeControl',
-    connectH: 'Fieldwork progress in the app',
+    connectH: 'CATI and CAPI fieldwork progress in the LimeControl app',
     connectP: 'If a survey is linked to a study in StrefaAnkiet, LimeControl shows its fieldwork status — without opening the panel.',
     connectList: [
       '<strong>CAPI</strong> — completed interviews, interviewer assignments and their progress against the target.',
@@ -473,54 +526,44 @@ const S = {
       '<strong>The key stays with you</strong> — it is kept only in the memory of the open tab, just like LimeSurvey passwords.',
     ],
     connectCta: 'How to connect your account',
-    startEyebrow: 'Getting started',
-    startH: 'Four steps — the first three are free',
-    start: [
-      ['Set up a survey server', `Use your own LimeSurvey instance, the free Docker kit, or let us handle <a href="${homeUrl('en', 'hosting')}">deployment and maintenance</a>.`],
-      ['Add a theme and a template', `Install the <a href="${ROUTES.themes.en}#cati">CATI or CAPI theme</a> and import an <a href="${ROUTES.templates.en}#wywiad-cati">interview skeleton</a>.`],
-      ['Install the free plugins', 'Upload the packages in the LimeSurvey plugin manager and state which survey belongs to which study.'],
-      ['Switch services on when you need them', `Create a StrefaAnkiet account, set up mailing or telephony and follow the progress in <a href="${APP_URL}">LimeControl</a>.`],
-    ],
     ctaH: 'Planning a CATI or CAPI study?',
     ctaP: 'Describe the study — the number of interviews, the modes and the dates. We will tell you what the free tools can do and where a StrefaAnkiet account helps.',
-    mailSubject: 'StrefaAnkiet plugins for LimeSurvey',
+    mailSubject: 'Plugins for LimeSurvey',
     footerNote: 'StrefaAnkiet and LimeControl are developed by <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a>.',
   },
   de: {
-    title: 'StrefaAnkiet-Plugins für LimeSurvey — CATI, CAPI, Amazon SES',
-    description: 'Kostenlose Open-Source-Plugins von StrefaAnkiet für LimeSurvey: Amazon-SES-Versand, VoIP für CATI, CAPI-Feldarbeit und Analyse. Nur das Plattformkonto kostet.',
-    ogDescription: 'Die StrefaAnkiet-Plugins für LimeSurvey sind kostenlos und Open Source. Sie verbinden eine Umfrage mit der Plattform StrefaAnkiet: verwalteter Versand über Amazon SES, VoIP-Telefonie für CATI-Interviews, CAPI-Feldarbeit und Antwortanalyse. Kostenpflichtig sind das Plattformkonto und die Dienste.',
-    ogTitle: 'Kostenlose Plugins, die LimeSurvey mit StrefaAnkiet verbinden',
+    title: 'Plugins für LimeSurvey kostenlos herunterladen: CATI & mehr',
+    description: 'GPL-Plugins für LimeSurvey 6 und 7: CATI-Interviews, Antwortexport, abhängige Fragen, QR-Speisekarte und Shop-Feedback. ZIP-Download, meist ohne Konto.',
+    ogDescription: 'CATI-Telefoninterviews, Antwortexport, abhängige Fragen, QR-Speisekarte mit Bestellung und Shop-Feedback. Open Source unter der GPL, die meisten Plugins laufen ohne Konto.',
+    ogTitle: 'Kostenlose Plugins für LimeSurvey 6 und 7 — ZIP-Download',
     eyebrow: 'Kostenlose Plugins für LimeSurvey',
     h1: 'Plugins für LimeSurvey. <span class="lime">Kostenlos und Open Source</span>.',
-    lead: 'Zwei Gruppen zur Auswahl. <strong>Offene Plugins</strong> laufen in Ihrem LimeSurvey ohne Konto und ohne Registrierung. <strong>StrefaAnkiet-Plugins</strong> verbinden die Umfrage mit den Diensten der Plattform: verwalteter Versand über Amazon SES, VoIP-Telefonie für CATI-Interviews, Interviewer im Feld und die Analyse der Ergebnisse. Der Code beider Gruppen ist kostenlos — bezahlt werden nur das StrefaAnkiet-Konto und die Dienste, die Sie nutzen.',
-    ctaDownload: 'Plugins herunterladen',
+    lead: `${N} Plugins und ein Kommandozeilen-Werkzeug für LimeSurvey 6 und 7: CATI-Telefoninterviews, Antwortexport, Fragen auf Basis früherer Antworten, QR-Speisekarte mit Bestellung, Shop-Feedback, Logos in der Umfrage und ein CRM (Oberfläche auf Polnisch). Sie laden eine ZIP-Datei herunter und installieren sie im Plugin-Manager. <strong>${FREE} Plugins laufen ohne Konto und ohne Registrierung.</strong> ${linked('de')} verbinden die Umfrage mit der kostenpflichtigen Plattform StrefaAnkiet: Versand über Amazon SES, VoIP-Telefonie und Feldarbeit.`,
+    ctaDownload: 'Alle Plugins ansehen',
     ctaPricing: 'Preise von StrefaAnkiet',
-    meta: ['Plugins: kostenlos, Open Source', `Getestet mit LimeSurvey ${SUITE.testedOnDe}`, `PHP ${SUITE.php}+`, 'Daten bleiben in Ihrem LimeSurvey'],
-    ids: { model: 'kostenlos-und-kostenpflichtig', modes: 'modi', plugins: 'plugins', strefa: 'strefaankiet', compare: 'vergleich', connect: 'limecontrol', start: 'start' },
-    modelEyebrow: 'So funktioniert’s',
-    modelH: 'Kostenlose Software, kostenpflichtige Dienste',
-    modelP: 'Die Software installieren Sie kostenlos bei sich. Kostenpflichtig ist, was sich nicht als Code verschenken lässt: Versandinfrastruktur, Telefonie und ein Teamkonto auf der Plattform.',
-    freeTag: 'Kostenlos',
-    freeH: 'Plugins und Werkzeuge',
-    freeP: 'Sie installieren sie in Ihrem LimeSurvey und nutzen sie ohne zeitliche Begrenzung.',
-    freeList: [
-      'Sechs StrefaAnkiet-Plugins und -Werkzeuge sowie fünf LimeControl-Plugins für LimeSurvey mit Quellcode',
-      'Fragebogenaustausch, Antwortexport und Konverter funktionieren ohne Konto',
-      `Die App LimeControl (iOS, Android, Web), <a href="${ROUTES.themes.de}">Designs</a> und <a href="${ROUTES.templates.de}">Umfragevorlagen</a>`,
-      'Docker-Deployment-Kits für LimeSurvey und LimeControl',
+    meta: ['Lizenz GPL-2.0 oder neuer', 'LimeSurvey CE 6 und 7 auf eigenem Server', `${FREE} von ${N} Plugins ohne Konto`, 'Installation per ZIP-Datei'],
+    ids: { list: 'liste', plugins: 'plugins', strefa: 'strefaankiet', faq: 'fragen', install: 'installation', modes: 'modi', compare: 'vergleich', connect: 'limecontrol' },
+    ctaInstall: 'Installationsanleitung',
+    listName: 'Kostenlose Plugins für LimeSurvey',
+    listEyebrow: 'Plugin-Liste',
+    listH: 'Alle Plugins auf einen Blick',
+    listP: 'Alle Pakete stehen unter der Lizenz GPL-2.0 oder neuer. „Benötigtes LimeSurvey“ nennt die Mindestversion der Reihen 6 und 7 — ältere Versionen verweigern die Installation — und die Versionen der Community Edition, mit denen wir das Plugin getestet haben.',
+    listHead: ['Plugin', 'Zweck', 'Version', 'Benötigtes LimeSurvey', 'Sprache der Oberfläche', 'StrefaAnkiet-Konto', 'Download'],
+    listYes: 'ja', listNo: 'nein', listPilot: 'Pilot', listOutside: 'läuft außerhalb von LimeSurvey',
+    listMin: (a, b) => `ab ${a} oder ab ${b}`, listTested: 'getestet mit', listNoUi: 'Kommandozeile',
+    zipLabel: (name) => `${name} herunterladen (ZIP)`,
+    brandingZip: 'Plugin herunterladen (ZIP)',
+    faqEyebrow: 'Fragen und Antworten',
+    faqH: 'Fragen zu den Plugins',
+    faq: [
+      ['Wie installiere ich ein Plugin in LimeSurvey?', 'Laden Sie die ZIP-Datei herunter und entpacken Sie sie nicht. Öffnen Sie in LimeSurvey CE <em>Konfiguration → Plugins</em>, klicken Sie auf <em>Hochladen &amp; installieren</em>, wählen Sie die Datei und bestätigen Sie. Aktivieren Sie das Plugin anschließend in der Liste. Sie brauchen die globale Berechtigung „Einstellungen &amp; Plugins“ mit Aktualisierungsrecht. Fehlt die Schaltfläche, hat die Serveradministration das Hochladen von Plugins möglicherweise deaktiviert. Für die abhängigen JSON-Fragen importieren Sie zusätzlich die Fragendesigns.'],
+      ['Funktionieren die Plugins in der LimeSurvey Cloud?', 'In der LimeSurvey Cloud können Sie keine eigenen Plugins hochladen. Laut <a href="https://www.limesurvey.org/manual/Plugin_manager" rel="noopener">LimeSurvey-Handbuch</a> sind Plugins von Drittanbietern dort nur im Corporate-Tarif möglich. Wir testen unsere Pakete mit einer selbst gehosteten LimeSurvey Community Edition.'],
+      ['Welche LimeSurvey-Versionen werden unterstützt?', 'LimeSurvey CE 6 und 7, mit unterschiedlichen Mindestversionen. Das StrefaAnkiet-Paket benötigt 6.0 oder 7.10, Shop-Feedback, abhängige Fragen und CRM 6.15.12 oder 7.11, die Speisekarte 6.15 oder 7.10, CATI, Elections und Campaigns 6.17 oder 7.11. Ältere Versionen verweigern die Installation. Die getesteten Versionen stehen in der <a href="#liste">Tabelle</a>.'],
+      ['Sind die Plugins wirklich kostenlos?', 'Ja. Der Code steht unter der Lizenz GPL-2.0 oder neuer: Sie dürfen ihn auch kommerziell nutzen, ändern und zu den Bedingungen dieser Lizenz weitergeben. Kostenpflichtig ist das <a href="#strefaankiet">StrefaAnkiet-Konto</a>, das drei Plugins benötigen; bei CATI rechnet Ihr Telefonanbieter die Gespräche ab.'],
+      ['Sind mit LimeSurvey Telefoninterviews (CATI) möglich?', 'Ja, mit dem <a href="#LimeControlCati">CATI-Plugin</a>. Die Koordination stellt die Stichprobe aus den Umfrageteilnehmenden zusammen; Interviewer übernehmen einen Fall, rufen an und erfassen die Antworten im normalen Fragebogen. Telefoniert wird über Ihr Softphone, Twilio oder DIDWW. Es handelt sich um die Pilotversion 0.1.0: Führen Sie vor der Studie Testanrufe mit Ihrem Anbieter durch.'],
+      ['Lässt sich LimeSurvey mit einem CRM verbinden?', 'Das <a href="#LimeControlCrm">CRM-Plugin</a> ergänzt Firmen, Kontakte, Verkaufschancen und Fälle direkt im LimeSurvey-Admin-Panel; Anfragen aus einem Formular gehen an das zugewiesene Team. Die Oberfläche des CRM gibt es derzeit nur auf Polnisch. Nutzen Sie bereits ein anderes CRM, rufen Sie Antworten über die <a href="/de/blog/limesurvey-api-remotecontrol-2.html">RemoteControl-2-API</a> ab.'],
+      ['Was ändern die Plugins an der LimeSurvey-Datenbank?', 'Die Plugins des StrefaAnkiet-Pakets legen keine eigenen Tabellen an. CRM samt Erweiterung, CATI, Shop-Feedback, Speisekarte, Elections und Campaigns legen eigene Tabellen in derselben Datenbank an. Sichern Sie die Datenbank vor jeder Installation und jedem Update.'],
     ],
-    paidTag: 'StrefaAnkiet-Konto',
-    paidH: 'Dienste der Plattform',
-    paidP: 'Ein Plattform-Abonnement plus nutzungsabhängig abgerechnete Zusatzdienste. Den Umfang wählen Sie passend zur Studie.',
-    paidList: [
-      '<strong>Verwaltetes Amazon SES</strong> — Sie geben den Absender an und ergänzen drei DNS-Einträge; ohne eigenes AWS-Konto und ohne Schlüssel',
-      '<strong>VoIP-Telefonie für CATI</strong> — ein Telefon im Browser des Interviewers, der VoIP-Server von StrefaAnkiet, eine Rufnummer, Anrufe und Aufzeichnungen',
-      '<strong>Feldarbeit (CAPI)</strong> — Zuteilungen und Ziele für Interviewer, eine Interviewer-App, die offline funktioniert',
-      '<strong>Team-Arbeitsbereich</strong> — Projekte, Rollen, modusübergreifende Quoten, Analysen in R und Berichte als PDF/DOCX',
-    ],
-    paidNote: 'Telefonie, Massenversand, Transkription und KI erfordern eine eigene Konfiguration und haben eigene Abrechnungsbedingungen.',
-    ctaTalk: 'Sprechen wir darüber',
     modesEyebrow: 'Erhebungsmodi',
     modesH: 'Eine Umfrage, drei Wege zu Antworten',
     modesP: 'Fragebogen und Antworten bleiben in LimeSurvey. Es ändert sich nur, wer das Interview führt und wie.',
@@ -531,35 +574,35 @@ const S = {
       ['Mixed-Mode', 'Modi kombinieren', 'Eine Studie über mehrere Kanäle, mit gemeinsamen Quoten, einem Datensatz und Analyse in R.', 'StrefaAnkiet-Konto'],
     ],
     openEyebrow: 'Offene Plugins',
-    openH: 'Offene Plugins für Ihre eigene LimeSurvey-Installation',
-    openP: 'Sie installieren sie in Ihrem LimeSurvey und nutzen sie ohne Registrierung und ohne zeitliche Begrenzung. Jedes wird einzeln installiert — nur die, die Sie brauchen. Abhängige JSON-Fragen, das CRM und das Shop-Kundenfeedback sind separate LimeControl-Plugins mit eigenen Download-Paketen.',
+    openH: 'Kostenlose Plugins für LimeSurvey, die ohne Konto laufen',
+    openP: 'Sie installieren sie in Ihrem eigenen LimeSurvey und nutzen sie ohne Registrierung und ohne zeitliche Begrenzung. Jedes Plugin ist ein eigenes ZIP-Paket, Sie nehmen also nur, was Sie brauchen. Eine Ausnahme: Angebote, Postfach und Kalender setzen das aktive CRM-Plugin voraus.',
     strefaEyebrow: 'StrefaAnkiet-Plugins',
-    strefaH: 'Sie verbinden LimeSurvey mit den Diensten von StrefaAnkiet',
+    strefaH: 'Plugins, die LimeSurvey mit StrefaAnkiet verbinden',
     strefaP: 'Die Plugins sind kostenlos und Open Source, benötigen aber ein StrefaAnkiet-Konto. Befragte füllen weiterhin dieselbe LimeSurvey-Umfrage aus — die Plattform ergänzt Versand, Feldarbeit und Analysen.',
     groupTag: { open: 'Ohne Konto', strefa: 'StrefaAnkiet-Konto' },
-    kind: { plugin: 'LimeSurvey-Plugin', cli: 'Kommandozeilen-Werkzeug' },
-    whereLabel: { open: 'Läuft in', strefa: 'Verbindet mit' },
+    kind: { plugin: 'Plugin für LimeSurvey', cli: 'Kommandozeilen-Werkzeug' },
+    whereLabel: { open: 'Umgebung', strefa: 'Integration' },
     sharedNote: 'Die Plugins des Pakets legen keine eigenen Tabellen in der LimeSurvey-Datenbank an.',
     releaseReady: () => `<strong>StrefaAnkiet-Paket ${SUITE.version}.</strong> Eine stabile Version von sechs Plugins und Werkzeugen unter der Lizenz GPL-2.0 oder neuer, getestet mit LimeSurvey CE ${SUITE.testedOnDe} (PHP ${SUITE.php}+). Laden Sie einzelne Plugins über die Karten oben herunter oder wählen Sie aus der Liste:`,
     suiteFiles: { guide: 'Installations- und Konfigurationsanleitung (EN)', sums: 'Prüfsummen SHA256SUMS' },
     compareEyebrow: 'Was kostenlos ist und was nicht',
-    compareH: 'Von kostenlosen Werkzeugen zu Plattformdiensten',
-    compareP: 'Beginnen Sie mit dem, was kostenlos ist. Ein StrefaAnkiet-Konto kommt dazu, wenn eine Studie Infrastruktur und ein Team braucht.',
+    compareH: 'Was kostenlos ist und was ein StrefaAnkiet-Konto braucht',
+    compareP: 'Beginnen Sie mit dem, was kostenlos ist. Ein StrefaAnkiet-Konto kommt dazu, wenn eine Studie Infrastruktur und ein Team braucht. Telefonie, Massenversand, Transkription und KI auf der Plattform erfordern eine eigene Konfiguration und haben eigene Abrechnungsbedingungen.',
     compareHead: ['Bedarf', 'Kostenlos — LimeControl und die Plugins', 'Kostenpflichtig — StrefaAnkiet-Konto und Dienste'],
     compare: [
       ['Umfragen vom Smartphone verwalten', 'Die App für iOS, Android und Web: Aktivierung, Zeitplan, Teilnehmer, Export', '—'],
-      ['Aussehen der Umfrage', 'Sechzehn Designs nach WCAG 2.2 AA (darunter CATI, CAPI und ein dunkles) und ein Plugin für Logos in Kopf- und Fußzeile', '—'],
-      ['Fertige Fragebögen', '25 Vorlagen (EN/PL), darunter Gerüste für CATI und CAPI sowie Branchenvorlagen', 'Eine Bibliothek mit Studien- und Berichtsvorlagen'],
+      ['Aussehen der Umfrage', `<a href="${ROUTES.themes.de}">Sechzehn Designs nach WCAG 2.2 AA</a> (darunter CATI, CAPI und ein dunkles) und ein Plugin für Logos in Kopf- und Fußzeile`, '—'],
+      ['Fertige Fragebögen', `<a href="${ROUTES.templates.de}">25 Vorlagen (EN/PL)</a>, darunter Gerüste für CATI und CAPI sowie Branchenvorlagen`, 'Eine Bibliothek mit Studien- und Berichtsvorlagen'],
       ['LimeSurvey mit der Plattform verbinden', 'Die Plugins: Installation, Updates und Quellcode', 'Ein Organisationskonto mit Teamrollen'],
       ['Einladungen versenden', 'LimeSurvey-Mail, geplante Einladungen und Erinnerungen in LimeControl', 'Verwaltetes Amazon SES: Absender in der eigenen Domain, Zustellbestätigungen, Bounces und Beschwerden'],
-      ['Telefoninterviews', 'CATI-Design, Fragebogen und LimeControl-CATI-Panel mit Warteschlange und Rückrufen über die eigene Telefonie', 'Fallwarteschlange, Zuteilungen, Rückrufe, VoIP-Telefon im Browser, VoIP-Server, Aufzeichnungen'],
+      ['Telefoninterviews', `Das <a href="${ROUTES.themes.de}#cati">CATI-Design</a>, ein <a href="${ROUTES.templates.de}#wywiad-cati">Interviewgerüst</a> und das <a href="#LimeControlCati">LimeControl-CATI-Panel</a> mit Warteschlange und Rückrufen über die eigene Telefonie`, 'Fallwarteschlange, Zuteilungen, Rückrufe, VoIP-Telefon im Browser, VoIP-Server, Aufzeichnungen'],
       ['Feldinterviews', 'Das CAPI-Design und die Interview-Schleife auf dem Tablet (online)', 'Zuteilungen und Ziele für Interviewer, Bestätigung von Interviews, eine Offline-App'],
       ['Quoten und Qualitätskontrolle', 'Native LimeSurvey-Quoten', 'Modusübergreifende Quoten, Qualitätskontrolle der Interviews'],
       ['Ergebnisse analysieren', 'Übersichten und Diagramme, Export als CSV / Excel / JSON, Konverter', 'Versionierte Datensätze, Analysen in R, Berichte als PDF und DOCX'],
       ['Umfrageserver', 'Docker-Kits zur eigenen Installation', `<a href="${homeUrl('de', 'hosting')}">Einrichtung und Betreuung eines Umfrageservers</a> durch strefabadan.pl`],
     ],
     connectEyebrow: 'Verbindung mit LimeControl',
-    connectH: 'Feldfortschritt in der App',
+    connectH: 'CATI- und CAPI-Feldfortschritt in der LimeControl-App',
     connectP: 'Ist eine Umfrage mit einer Studie in StrefaAnkiet verknüpft, zeigt LimeControl deren Feldstatus — ohne das Panel zu öffnen.',
     connectList: [
       '<strong>CAPI</strong> — abgeschlossene Interviews, Interviewer-Zuteilungen und ihr Fortschritt gegenüber dem Ziel.',
@@ -568,39 +611,75 @@ const S = {
       '<strong>Der Schlüssel bleibt bei Ihnen</strong> — er liegt nur im Speicher des geöffneten Tabs, genau wie LimeSurvey-Passwörter.',
     ],
     connectCta: 'So verbinden Sie Ihr Konto',
-    startEyebrow: 'Erste Schritte',
-    startH: 'Vier Schritte — die ersten drei sind kostenlos',
-    start: [
-      ['Umfrageserver bereitstellen', `Nutzen Sie Ihre eigene LimeSurvey-Instanz, das kostenlose Docker-Kit oder überlassen Sie uns <a href="${homeUrl('de', 'hosting')}">Einrichtung und Betreuung</a>.`],
-      ['Design und Vorlage hinzufügen', `Installieren Sie das <a href="${ROUTES.themes.de}#cati">CATI- oder CAPI-Design</a> und importieren Sie ein <a href="${ROUTES.templates.de}#wywiad-cati">Interviewgerüst</a>.`],
-      ['Kostenlose Plugins installieren', 'Laden Sie die Pakete im Plugin-Manager von LimeSurvey hoch und legen Sie fest, welche Umfrage zu welcher Studie gehört.'],
-      ['Dienste bei Bedarf einschalten', `Legen Sie ein StrefaAnkiet-Konto an, richten Sie Versand oder Telefonie ein und verfolgen Sie den Fortschritt in <a href="${APP_URL}">LimeControl</a>.`],
-    ],
     ctaH: 'Sie planen eine CATI- oder CAPI-Studie?',
     ctaP: 'Beschreiben Sie die Studie — Zahl der Interviews, Modi und Termine. Wir sagen Ihnen, was die kostenlosen Werkzeuge leisten und wo ein StrefaAnkiet-Konto hilft.',
-    mailSubject: 'StrefaAnkiet-Plugins für LimeSurvey',
+    mailSubject: 'Plugins für LimeSurvey',
     footerNote: 'StrefaAnkiet und LimeControl werden von <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a> entwickelt.',
   },
 };
 
-const campaignsTile = {
-  pl: ['Wtyczka dla gmin i NGO', 'Prowadź kalendarz, zadania i budżet kampanii. Porównaj wyniki ankiet, korzystanie z usługi i koszty w kolejnych latach. Pobierz zestawienie w PDF lub CSV.', 'Pobierz wtyczkę i zobacz porównanie trzech edycji'],
-  en: ['Plugin for municipalities and NGOs', 'Manage the campaign calendar, tasks and budget. Compare survey results, service use and costs year by year and download the figures as PDF or CSV.', 'Get the plugin and compare three annual editions'],
-  de: ['Plugin für Kommunen und NGOs', 'Planen Sie Termine, Aufgaben und Kosten. Vergleichen Sie Befragungsergebnisse, Nutzung und Ausgaben über mehrere Jahre und laden Sie den Vergleich als PDF oder CSV herunter.', 'Plugin herunterladen und drei Kampagnenrunden vergleichen'],
-};
+/** Wtyczki z własną stroną linkujemy w tabeli do niej, pozostałe do karty na tej stronie. */
+const rowHref = (p, lang) => (p.page ? ROUTES[p.page][lang] : p.id === menuOrdersCard.id ? ROUTES.menuOrders[lang] : `#${p.id}`);
+const titleOf = (p, lang) => (typeof p.title === 'string' ? p.title : p.title[lang]);
+
+/**
+ * Dane strukturalne budowane z tego samego katalogu co widoczna tabela. SoftwareSourceCode zamiast
+ * SoftwareApplication: ten drugi typ wymaga w Google ocen lub recenzji, a takich danych nie mamy.
+ */
+function jsonLd(lang) {
+  const s = S[lang];
+  const page = absolute(ROUTES.plugins[lang]);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${page}#page`,
+    url: page,
+    name: s.ogTitle,
+    description: s.description,
+    inLanguage: lang,
+    dateModified: PAGE_DATES.plugins,
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'LimeControl', url: `${SITE_URL}/` },
+    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'LimeControl', url: `${SITE_URL}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      name: s.listName,
+      numberOfItems: PLUGINS.length,
+      itemListElement: PLUGINS.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'SoftwareSourceCode',
+          '@id': `${page}#${p.id}`,
+          name: titleOf(p, lang),
+          alternateName: p.id,
+          url: p.page || p.id === menuOrdersCard.id ? absolute(rowHref(p, lang)) : `${page}#${p.id}`,
+          description: p.lead[lang],
+          version: p.version,
+          programmingLanguage: 'PHP',
+          runtimePlatform: p.min ? `LimeSurvey Community Edition ${p.min.map((v) => `${v}+`).join(', ')}` : 'PHP 8.1+',
+          license: 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html',
+          isAccessibleForFree: true,
+          encoding: { '@type': 'MediaObject', contentUrl: p.zip.startsWith('/') ? absolute(p.zip) : p.zip, encodingFormat: 'application/zip' },
+          publisher: { '@id': `${SITE_URL}/#organization` },
+        },
+      })),
+    },
+  };
+}
 
 export function renderPluginsPage(lang) {
   const s = S[lang];
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(s.mailSubject)}`;
-  const primaryCta = `<a class="btn btn-primary" href="#${SUITE_DOWNLOAD_ID}">${s.ctaDownload}</a>`;
   const suiteList = PLUGINS.filter((p) => p.strefa).map((p) => `<li><a href="${strefaAssetUrl(p.strefa.key)}" download>${esc(p.title[lang])} — <code>${esc(strefaSuiteRelease.assets[p.strefa.key].file)}</code></a></li>`)
     .concat([`<li><a href="${strefaGuideUrl(lang)}">${s.suiteFiles.guide}</a></li>`, `<li><a href="${strefaSumsUrl()}">${s.suiteFiles.sums}</a></li>`]).join('');
   const panel = (p) => {
-    if (p === cati) return catiDownloads(lang);
+    if (p.id === cati.id) return catiDownloads(lang);
+    if (p.id === menuOrdersCard.id) return menuOrdersPanel(lang);
     if (p.strefa) return strefaPanel(p.strefa.key, lang, p.strefa);
     if (p.release) return downloadPanel(p.release, lang);
     return p.suite ? suitePanel(p.suite, lang) : '';
   };
+  const row = (p) => `<tr><th scope="row"><a href="${rowHref(p, lang)}">${esc(titleOf(p, lang))}</a><code class="pname">${p.id}</code></th><td>${esc(p.purpose[lang])}</td><td>${esc(p.version)}${p.pilot ? ` (${s.listPilot})` : ''}</td><td>${p.min ? `${s.listMin(...p.min)}<span class="plugin-tested">${s.listTested} ${p.testedOn.map(esc).join(', ')}</span>` : s.listOutside}</td><td>${p.ui ? p.ui.map((l) => l.toUpperCase()).join(', ') : s.listNoUi}</td><td>${p.group === 'strefa' ? s.listYes : s.listNo}</td><td><a href="${esc(p.zip)}"${p.zip.startsWith('/') ? ' download' : ''} aria-label="${esc(s.zipLabel(p.id))}">ZIP</a></td></tr>`;
   const card = (p) => {
     if (p.page) return `<a class="card pcard is-open pcard-product" id="${p.id}" href="${ROUTES[p.page][lang]}" aria-labelledby="${p.id}-title">
             <span class="status is-free">${s.kind[p.kind]}</span>
@@ -608,15 +687,17 @@ export function renderPluginsPage(lang) {
             <p>${esc(p.lead[lang])}</p>
             <strong class="pcard-foot">${esc(p.action[lang])} <b aria-hidden="true">→</b></strong>
           </a>`;
+    const branding = p.id === 'LimeControlBranding' ? `<div class="hero-cta"><a class="btn btn-primary" href="${p.zip}" download>${s.brandingZip}</a></div>\n            ` : '';
     return `<article class="card pcard is-${p.group}${panel(p) ? ' pcard-with-download' : ''}" id="${p.id}">${panel(p) ? '<div class="pcard-description">' : ''}
             <span class="status${p.group === 'open' ? ' is-free' : ''}">${s.kind[p.kind]}</span>
             <h3>${esc(p.title[lang])}</h3>
             <code class="pname">${p.id}</code>
-            <p>${esc(p.lead[lang])}</p>
+            <p>${esc(p.lead[lang])}</p>${p.shot ? `
+            <img class="pcard-shot" src="${typeof p.shot.src === 'string' ? p.shot.src : p.shot.src[lang]}" width="${p.shot.width}" height="${p.shot.height}" loading="lazy" decoding="async" alt="${esc(p.shot.alt[lang])}" />` : ''}
             <ul>
               ${p.points[lang].map((x) => `<li>${esc(x)}</li>`).join('\n              ')}
             </ul>
-            ${p.more ? `<p><a href="${p.more.href[lang]}">${esc(p.more.label[lang])}</a></p>\n            ` : ''}<p class="pcard-foot"><span>${s.whereLabel[p.group]}</span> ${esc(p.where[lang])}</p>${panel(p) ? `</div>\n            ${panel(p)}` : ''}
+            ${branding}${p.more ? `<p><a href="${p.more.href[lang]}">${esc(p.more.label[lang])}</a></p>\n            ` : ''}<p class="pcard-foot"><span>${s.whereLabel[p.group]}</span> ${esc(p.where[lang])}</p>${panel(p) ? `</div>\n            ${panel(p)}` : ''}
           </article>`;
   };
   const pluginGroup = (group, id, eyebrow, h, p, cls, after = '') => `<section id="${id}"${cls ? ` class="${cls}"` : ''} aria-labelledby="${id}-h">
@@ -641,9 +722,8 @@ export function renderPluginsPage(lang) {
           <h1>${s.h1}</h1>
           <p class="lead">${s.lead}</p>
           <div class="hero-cta">
-            ${primaryCta}
-            <a class="btn btn-ghost" href="#${jsonQuestions.id}">${esc(jsonQuestions.title[lang])}</a>
-            <a class="btn btn-ghost" href="${STREFAANKIET_PRICING_URL}" rel="noopener">${s.ctaPricing}</a>
+            <a class="btn btn-primary" href="#${s.ids.list}">${s.ctaDownload}</a>
+            <a class="btn btn-ghost" href="#${s.ids.install}">${s.ctaInstall}</a>
           </div>
           <ul class="hero-meta">
             ${s.meta.map((m) => `<li>${m}</li>`).join('\n            ')}
@@ -652,14 +732,25 @@ export function renderPluginsPage(lang) {
       </div>
     </section>
 
-    <aside class="container" aria-labelledby="campaigns-title">
-      <a class="card pcard pcard-product" href="${ROUTES.campaigns[lang]}" aria-labelledby="campaigns-title">
-        <span class="status">${campaignsTile[lang][0]}</span>
-        <h2 class="card-title" id="campaigns-title">LimeControl Campaigns</h2>
-        <p>${campaignsTile[lang][1]}</p>
-        <strong class="pcard-foot">${campaignsTile[lang][2]}</strong>
-      </a>
-    </aside>
+    <section id="${s.ids.list}" class="section-soft" aria-labelledby="${s.ids.list}-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">${s.listEyebrow}</span>
+          <h2 id="${s.ids.list}-h">${s.listH}</h2>
+          <p>${s.listP}</p>
+        </div>
+        <div class="table-scroll" role="region" aria-labelledby="${s.ids.list}-h" tabindex="0">
+          <table class="compare plugin-list">
+            <thead>
+              <tr>${s.listHead.map((h) => `<th scope="col">${h}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+              ${PLUGINS.map(row).join('\n              ')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     ${pluginGroup('open', s.ids.plugins, s.openEyebrow, s.openH, s.openP, '')}
 
@@ -667,40 +758,20 @@ export function renderPluginsPage(lang) {
           <p>${s.releaseReady()}</p>
           <ul>${suiteList}</ul>
           <p>${s.sharedNote}</p>
+          <div class="hero-cta"><a class="btn btn-ghost" href="${STREFAANKIET_PRICING_URL}" rel="noopener">${s.ctaPricing}</a></div>
         </div>`)}
 
-    <section id="${s.ids.model}" aria-labelledby="model-h">
+    <section id="${s.ids.faq}" aria-labelledby="${s.ids.faq}-h">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">${s.modelEyebrow}</span>
-          <h2 id="model-h">${s.modelH}</h2>
-          <p>${s.modelP}</p>
+          <span class="eyebrow">${s.faqEyebrow}</span>
+          <h2 id="${s.ids.faq}-h">${s.faqH}</h2>
         </div>
-        <div class="grid grid-2">
-          <article class="card host-card">
-            <span class="tag">${s.freeTag}</span>
-            <h3>${s.freeH}</h3>
-            <p>${s.freeP}</p>
-            <ul>
-              ${s.freeList.map((li) => `<li>${li}</li>`).join('\n              ')}
-            </ul>
-            <div class="actions">
-              ${primaryCta.replace('btn-primary', 'btn-ghost')}
-            </div>
-          </article>
-          <article class="card host-card featured">
-            <span class="tag">${s.paidTag}</span>
-            <h3>${s.paidH}</h3>
-            <p>${s.paidP}</p>
-            <ul>
-              ${s.paidList.map((li) => `<li>${li}</li>`).join('\n              ')}
-            </ul>
-            <p class="fineprint">${s.paidNote}</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="${STREFAANKIET_PRICING_URL}" rel="noopener">${s.ctaPricing}</a>
-              <a class="btn btn-ghost" href="${mailto}">${s.ctaTalk}</a>
-            </div>
-          </article>
+        <div class="faq">
+          ${s.faq.map(([q, a], i) => `<details${i === 0 ? ` id="${s.ids.install}" open` : ''}>
+            <summary>${q}</summary>
+            <p>${a}</p>
+          </details>`).join('\n          ')}
         </div>
       </div>
     </section>
@@ -730,7 +801,7 @@ export function renderPluginsPage(lang) {
           <h2 id="compare-h">${s.compareH}</h2>
           <p>${s.compareP}</p>
         </div>
-        <div class="table-scroll">
+        <div class="table-scroll" role="region" aria-labelledby="compare-h" tabindex="0">
           <table class="compare">
             <thead>
               <tr>${s.compareHead.map((h) => `<th scope="col">${h}</th>`).join('')}</tr>
@@ -757,22 +828,7 @@ export function renderPluginsPage(lang) {
       </div>
     </section>
 
-    <section id="${s.ids.start}" aria-labelledby="start-h">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">${s.startEyebrow}</span>
-          <h2 id="start-h">${s.startH}</h2>
-        </div>
-        <ol class="steps">
-          ${s.start.map(([h, p]) => `<li>
-            <h3>${h}</h3>
-            <p>${p}</p>
-          </li>`).join('\n          ')}
-        </ol>
-      </div>
-    </section>
-
-    <section style="padding-top:0">
+    <section>
       <div class="container">
         <div class="cta">
           <h2>${s.ctaH}</h2>
@@ -793,7 +849,8 @@ export function renderPluginsPage(lang) {
     description: s.description,
     ogTitle: s.ogTitle,
     ogDescription: s.ogDescription,
-    extraHead: '<link rel="stylesheet" href="/assets/plugin-catalog.css?v=1" />',
+    extraHead: '\n  <link rel="stylesheet" href="/assets/plugin-catalog.css?v=3" />',
+    jsonLd: jsonLd(lang),
     body,
     footerNote: s.footerNote,
   });

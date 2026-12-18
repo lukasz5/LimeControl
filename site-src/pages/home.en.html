@@ -187,7 +187,7 @@
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.7 0 2.5-1.2 2-2.5-.6-1.6.4-3 2-3H18a4 4 0 0 0 4-4c0-5.5-4.5-10.5-10-10.5z"/></svg></div>
             <h3>Survey themes</h3>
             <p>{{THEME_COUNT}} WCAG 2.2 AA themes for LimeSurvey 6 and 7 — from medical to minimalist, plus CATI and CAPI interviewer themes with keyboard shortcuts.</p>
-            <a class="card-link" href="{{themes}}">Download the themes →</a>
+            <a class="card-link" href="{{themes}}">See the survey themes for LimeSurvey →</a>
           </article>
 
           <article class="card">
@@ -199,9 +199,9 @@
 
           <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-            <h3>StrefaAnkiet plugins</h3>
-            <p>Free plugins that connect LimeSurvey to the StrefaAnkiet platform: mailing through Amazon SES, VoIP telephony for CATI, interviewer fieldwork and analysis. Only the platform account and services are paid.</p>
-            <a class="card-link" href="{{plugins}}">Discover the plugins →</a>
+            <h3>Plugins for LimeSurvey</h3>
+            <p>Free GPL plugins: CATI phone interviews, response export, <a href="{{menuOrders}}">QR code menu ordering</a>, shop feedback and survey branding. Most work without an account; three connect a survey to the StrefaAnkiet platform.</p>
+            <a class="card-link" href="{{plugins}}">See all plugins for LimeSurvey →</a>
           </article>
 
           <article class="card">
@@ -342,9 +342,9 @@
         <div>
           <span class="eyebrow">CATI and CAPI</span>
           <h2>Telephone and face-to-face interviews in LimeSurvey</h2>
-          <p class="muted">The free LimeControl tools get a survey ready for an interviewer: a comfortable theme, a ready-made interview skeleton and an “interview after interview” mode. When a study needs assignments, a call queue, telephony and quotas, you add the free plugins and a StrefaAnkiet platform account — and follow fieldwork progress in the app.</p>
+          <p class="muted">The free LimeControl tools get a survey ready for an interviewer: a comfortable theme, a ready-made interview skeleton and an “interview after interview” mode. The free CATI plugin (pilot release) adds a call queue and callbacks. When a study needs CAPI assignments, managed telephony and shared quotas, you add a StrefaAnkiet platform account — and follow fieldwork progress in the app.</p>
           <div class="hero-cta" style="margin-bottom:0">
-            <a class="btn btn-primary" href="{{plugins}}">Free StrefaAnkiet plugins</a>
+            <a class="btn btn-primary" href="{{plugins}}#LimeControlCati">CATI plugin for LimeSurvey</a>
             <a class="btn btn-ghost" href="{{docs}}#interviews">How to run interviews</a>
           </div>
         </div>
@@ -374,7 +374,7 @@
             <ul>
               <li>The LimeControl app: for iOS and Android, in the browser (PWA) and on your own server</li>
               <li>{{THEME_COUNT}} survey themes and {{TEMPLATE_COUNT}} survey templates</li>
-              <li>StrefaAnkiet plugins for LimeSurvey</li>
+              <li><a href="{{plugins}}">Plugins for LimeSurvey</a> under the GPL</li>
               <li>Docker kits for LimeSurvey and LimeControl</li>
             </ul>
             <div class="actions">
@@ -407,14 +407,14 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Hosting and deployment</span>
-          <h2>Your own LimeSurvey server in Docker — or leave it to us</h2>
+          <h2>Your own survey server in Docker — or leave it to us</h2>
           <p>You can run your own survey server and LimeControl yourself from open Docker kits. Or let us deploy and maintain a survey server for you — ready for work from day one.</p>
         </div>
 
         <div class="grid grid-3">
           <article class="card host-card">
             <span class="tag">Open source · survey server</span>
-            <h3>LimeSurvey server: a ready-made Docker stack on GitHub</h3>
+            <h3>Survey server running LimeSurvey: a ready-made Docker stack on GitHub</h3>
             <p>A kit for bringing up your own survey server (LimeSurvey 7) on Ubuntu with a single <code>install.sh</code> script.</p>
             <ul>
               <li>HTTPS with Let's Encrypt (Traefik), TLS 1.2+, HSTS</li>
@@ -501,7 +501,7 @@
           </details>
           <details>
             <summary>Is LimeControl open source?</summary>
-            <p>Yes. The code of the app, the survey themes and the deployment kits is on <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHub</a> under GPL-2.0-or-later, and the survey templates are released under CC0. The StrefaAnkiet plugins for LimeSurvey are open source too. Bug reports and pull requests are welcome. The content and design of this website are not part of the open-source code.</p>
+            <p>Yes. The code of the app, the survey themes and the deployment kits is on <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHub</a> under GPL-2.0-or-later, and the survey templates are released under CC0. Our <a href="{{plugins}}">plugins for LimeSurvey</a> are open source too. Bug reports and pull requests are welcome. The content and design of this website are not part of the open-source code.</p>
           </details>
           <details>
             <summary>Can I run LimeControl on my own server?</summary>
@@ -517,7 +517,7 @@
           </details>
           <details>
             <summary>Do I need to install a plugin in LimeSurvey?</summary>
-            <p>No. LimeControl uses the built-in RemoteControl 2 API — just enable the JSON-RPC interface in the global settings. The survey themes and the StrefaAnkiet plugins are optional.</p>
+            <p>No. LimeControl uses the built-in RemoteControl 2 API — just enable the JSON-RPC interface in the global settings. The survey themes and the plugins are optional.</p>
           </details>
           <details>
             <summary>Does it work with LimeSurvey Cloud and with a self-hosted server?</summary>
@@ -525,7 +525,7 @@
           </details>
           <details>
             <summary>Does LimeControl support CATI and CAPI studies?</summary>
-            <p>The free tools cover interviewer themes, interview skeletons, the CAPI interview loop in the app and the <a href="{{plugins}}">StrefaAnkiet plugins</a>. Interviewer assignments, a call queue, VoIP telephony and quotas across modes are provided by a paid StrefaAnkiet platform account.</p>
+            <p>The free tools cover interviewer themes, interview skeletons and the CAPI interview loop in the app. The free <a href="{{plugins}}#LimeControlCati">CATI plugin for LimeSurvey</a> (pilot release) adds a call queue and callbacks through your own phone service. CAPI interviewer assignments, managed VoIP telephony and quotas across modes come with a paid StrefaAnkiet account.</p>
           </details>
           <details>
             <summary>How do I import a survey template?</summary>

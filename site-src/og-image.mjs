@@ -2,8 +2,12 @@
 /**
  * Obrazki podglądu linku (Open Graph, 1200×630) dla podstron bez własnego obrazka:
  *   site/assets/og/<pl|en|de>.png
+ * oraz dla strony z motywami ankiet (trzy zrzuty motywów, liczba motywów z limesurvey-themes/themes.json):
+ *   site/assets/og/themes-<pl|en|de>.png
+ * i dla strony wtyczki Menu i zamówienia (zrzuty z site/menu-orders/img/):
+ *   site/assets/og/menu-<pl|en|de>.png
  *
- *   node site-src/og-image.mjs [--playwright /ścieżka/do/playwright/index.mjs]
+ *   node site-src/og-image.mjs [--only themes|menu] [--playwright /ścieżka/do/playwright/index.mjs]
  *
  * Składa logo, hasło strony i zrzut aplikacji (site/assets/screens/) w Chrome przez Playwright.
  * Krój „Plus Jakarta Sans” jest pobierany z Google Fonts, więc renderowanie wymaga dostępu do sieci.
@@ -32,6 +36,19 @@ const TEXT = {
   de: { title: 'LimeSurvey in der Hosentasche', sub: 'App für iOS, Android und Web · WCAG-2.2-Designs · Umfragevorlagen · CATI/CAPI-Plugins', tag: 'Kostenlos und Open Source', screen: 'en' },
 };
 
+const THEME_COUNT = JSON.parse(readFileSync(join(REPO, 'limesurvey-themes', 'themes.json'), 'utf8')).themes.length;
+const THEMES_TEXT = {
+  pl: { title: `${THEME_COUNT} darmowych motywów ankiet`, sub: 'Dla LimeSurvey 6 i 7 · kontrast WCAG 2.2 AA · ZIP do importu w panelu', tag: 'Licencja GPL' },
+  en: { title: `${THEME_COUNT} free survey themes`, sub: 'For LimeSurvey 6 and 7 · WCAG 2.2 AA contrast · ZIP files to import in the panel', tag: 'GPL licence' },
+  de: { title: `${THEME_COUNT} kostenlose Designvorlagen`, sub: 'Für LimeSurvey 6 und 7 · Kontrast nach WCAG 2.2 AA · ZIP zum Import im Panel', tag: 'GPL-Lizenz' },
+};
+const MENU_TEXT = {
+  pl: { title: 'Menu QR z zamawianiem do stolika', sub: 'Darmowa wtyczka dla LimeSurvey · bez abonamentu i prowizji', tag: 'Licencja GPL' },
+  en: { title: 'QR code menu with table ordering', sub: 'A free plugin for LimeSurvey · no subscription, no commission', tag: 'GPL licence' },
+  de: { title: 'QR-Speisekarte mit Bestellung am Tisch', sub: 'Kostenloses Plugin für LimeSurvey · ohne Abo, ohne Provision', tag: 'GPL-Lizenz' },
+};
+const THEME_SHOTS = ['hospitality', 'midnight', 'civic'];
+
 const dataUri = (path, type) => `data:${type};base64,${readFileSync(path).toString('base64')}`;
 const logo = dataUri(join(ASSETS, 'logo-dark.svg'), 'image/svg+xml');
 
@@ -59,17 +76,41 @@ const html = (t) => `<!doctype html><html><head>
   <div class="phone"><img src="${dataUri(join(ASSETS, 'screens', t.screen, 'surveys.webp'), 'image/webp')}" alt=""></div>
 </body></html>`;
 
+const themesHtml = (t) => html({ ...t, screen: 'pl' })
+  .replace(/<div class="phone">[\s\S]*?<\/div>/, `<div class="shots">${THEME_SHOTS.map((id) => `<img src="${dataUri(join(REPO, 'limesurvey-themes', 'previews', `${id}-desktop.jpg`), 'image/jpeg')}" alt="">`).join('')}</div>`)
+  .replace('</style>', `
+  h1 { max-width: 560px; font-size: 64px; } p { max-width: 520px; }
+  .shots img { position: absolute; width: 520px; height: 390px; object-fit: cover; object-position: top; border-radius: 18px; box-shadow: 0 0 0 2px #2a4a34, 0 30px 60px -20px rgba(0,0,0,.7); }
+  .shots img:nth-child(1) { right: -60px; top: 40px; transform: rotate(3deg); }
+  .shots img:nth-child(2) { right: 10px; top: 190px; transform: rotate(-2deg); }
+  .shots img:nth-child(3) { right: -90px; top: 350px; transform: rotate(2deg); }
+</style>`);
+
+const menuHtml = (t, lang) => html({ ...t, screen: 'pl' })
+  .replace(/<div class="phone">[\s\S]*?<\/div>/, ['dialog', 'menu'].map((shot) => `<div class="phone ${shot}"><img src="${dataUri(join(REPO, 'site', 'menu-orders', 'img', `${lang}-${shot}.webp`), 'image/webp')}" alt=""></div>`).join(''))
+  .replace('</style>', `
+  h1 { max-width: 530px; font-size: 58px; } p { max-width: 500px; }
+  .phone { width: 300px; height: 649px; } .phone img { object-fit: contain; }
+  .phone.menu { right: 250px; top: 70px; transform: rotate(-3deg); }
+  .phone.dialog { right: 10px; top: 130px; }
+</style>`);
+
 mkdirSync(join(ASSETS, 'og'), { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
-for (const [lang, t] of Object.entries(TEXT)) {
+const pages = [
+  ...Object.entries(TEXT).map(([lang, t]) => [lang, html(t)]),
+  ...Object.entries(THEMES_TEXT).map(([lang, t]) => [`themes-${lang}`, themesHtml(t)]),
+  ...Object.entries(MENU_TEXT).map(([lang, t]) => [`menu-${lang}`, menuHtml(t, lang)]),
+].filter(([name]) => !args.includes('--only') || name.startsWith(args[args.indexOf('--only') + 1]));
+for (const [name, content] of pages) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  await page.setContent(html(t), { waitUntil: 'networkidle' });
+  await page.setContent(content, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   if (!(await page.evaluate(() => document.fonts.check("800 20px 'Plus Jakarta Sans'")))) {
     throw new Error('Nie udało się wczytać kroju Plus Jakarta Sans (brak sieci?)');
   }
-  await page.screenshot({ path: join(ASSETS, 'og', `${lang}.png`), clip: { x: 0, y: 0, width: 1200, height: 630 } });
+  await page.screenshot({ path: join(ASSETS, 'og', `${name}.png`), clip: { x: 0, y: 0, width: 1200, height: 630 } });
   await page.close();
-  console.log(`✓ site/assets/og/${lang}.png`);
+  console.log(`✓ site/assets/og/${name}.png`);
 }
 await browser.close();

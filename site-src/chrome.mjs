@@ -37,9 +37,12 @@ export const GA_MEASUREMENT_ID = 'G-C03RCY4KMD';
  */
 export const GSC_VERIFICATION = 'CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0';
 /** Domyślny obrazek podglądu linku (1200×630) dla podstron bez własnego (generuje site-src/og-image.mjs). */
+/** Data ostatniej istotnej zmiany treści stron (dateModified i <lastmod> w sitemap.xml). Zmieniaj tylko razem z treścią. */
+export const PAGE_DATES = { themes: '2026-12-18', plugins: '2026-12-18', menuOrders: '2026-12-18' };
+
 export const defaultOgImage = (lang) => `/assets/og/${lang}.png?v=${ASSET_VERSION}`;
 /** Podbij po zmianie site/assets/style.css lub site.js (nagłówki cache: 7 dni). */
-export const ASSET_VERSION = '12';
+export const ASSET_VERSION = '13';
 
 export const LANGS = ['pl', 'en', 'de'];
 /** Nazwy języków w przełączniku (każdy we własnym języku). */
@@ -54,9 +57,12 @@ export const ROUTES = {
   campaigns: { pl: '/campaigns/', en: '/en/campaigns/', de: '/de/campaigns/' },
   election: { pl: '/elections/', en: '/en/elections/', de: '/de/elections/' },
   electionPoland: { pl: '/elections/poland/', en: '/en/elections/poland/', de: '/de/elections/poland/' },
+  menuOrders: { pl: '/menu-qr/', en: '/en/qr-code-ordering/', de: '/de/qr-bestellsystem/' },
   docs: { pl: '/docs.html', en: '/en/docs.html', de: '/de/docs.html' },
   privacy: { pl: '/prywatnosc.html', en: '/en/privacy.html', de: '/de/datenschutz.html' },
   blog: { pl: '/blog/', en: '/en/blog/', de: '/de/blog/' },
+  // Strona błędu 404 (noindex, poza sitemap.xml).
+  notFound: { pl: '/404.html', en: '/en/404.html', de: '/de/404.html' },
   // Artykuły bloga dopisuje do ROUTES site-src/blog.mjs (klucze „post:<id>”).
 };
 
@@ -98,7 +104,7 @@ const T = {
     github: 'Kod źródłowy LimeControl na GitHubie',
     openApp: 'Otwórz aplikację',
     switchLabel: 'Wersja polska',
-    footer: { features: 'Funkcje', themes: 'Motywy ankiet', templates: 'Szablony ankiet', plugins: 'Wtyczki StrefaAnkiet', docs: 'Dokumentacja', hosting: 'Hosting i wdrożenia', app: 'Aplikacja', privacy: 'Prywatność', blog: 'Blog i poradniki' },
+    footer: { features: 'Funkcje', themes: 'Motywy ankiet', templates: 'Szablony ankiet', plugins: 'Wtyczki dla LimeSurvey', docs: 'Dokumentacja', hosting: 'Hosting i wdrożenia', app: 'Aplikacja', privacy: 'Prywatność', blog: 'Blog i poradniki' },
     coffee: 'Postaw mi kawę',
     madeBy: 'Made with ♥ by',
     rights: 'Aplikacja, motywy, wtyczki i wdrożenia są otwartym oprogramowaniem; treść i wygląd tej strony — wszelkie prawa zastrzeżone.',
@@ -127,7 +133,7 @@ const T = {
     github: 'LimeControl source code on GitHub',
     openApp: 'Open the app',
     switchLabel: 'English version',
-    footer: { features: 'Features', themes: 'Survey themes', templates: 'Survey templates', plugins: 'StrefaAnkiet plugins', docs: 'Documentation', hosting: 'Hosting & deployment', app: 'App', privacy: 'Privacy', blog: 'Blog & guides' },
+    footer: { features: 'Features', themes: 'Survey themes', templates: 'Survey templates', plugins: 'Plugins for LimeSurvey', docs: 'Documentation', hosting: 'Hosting & deployment', app: 'App', privacy: 'Privacy', blog: 'Blog & guides' },
     coffee: 'Buy me a coffee',
     madeBy: 'Made with ♥ by',
     rights: 'The app, themes, plugins and deployment kits are open-source software; the content and design of this website — all rights reserved.',
@@ -156,8 +162,8 @@ const T = {
     github: 'Quellcode von LimeControl auf GitHub',
     openApp: 'App öffnen',
     switchLabel: 'Deutsche Version',
-    footer: { features: 'Funktionen', themes: 'Umfrage-Designs', templates: 'Umfragevorlagen', plugins: 'StrefaAnkiet-Plugins', docs: 'Dokumentation', hosting: 'Hosting & Betrieb', app: 'App', privacy: 'Datenschutz', blog: 'Blog & Ratgeber' },
-    coffee: 'Spendier mir einen Kaffee',
+    footer: { features: 'Funktionen', themes: 'Umfrage-Designs', templates: 'Umfragevorlagen', plugins: 'Plugins für LimeSurvey', docs: 'Dokumentation', hosting: 'Hosting & Betrieb', app: 'App', privacy: 'Datenschutz', blog: 'Blog & Ratgeber' },
+    coffee: 'Einen Kaffee spendieren',
     madeBy: 'Made with ♥ by',
     rights: 'App, Designs, Plugins und Deployment-Kits sind Open-Source-Software; Inhalt und Gestaltung dieser Website — alle Rechte vorbehalten.',
     trademark: 'LimeSurvey ist eine eingetragene Marke der LimeSurvey GmbH. LimeControl und die Dienste von strefabadan.pl sind unabhängige Projekte und stehen in keiner Verbindung zur LimeSurvey GmbH.',
@@ -180,17 +186,19 @@ const GITHUB_ICON =
 /**
  * <head> dokumentu.
  * @param {{ lang: 'pl'|'en'|'de', page: keyof typeof ROUTES, title: string, description: string,
- *           ogTitle?: string, ogDescription?: string, ogImage?: string, jsonLd?: object, extraHead?: string,
+ *           ogTitle?: string, ogDescription?: string, ogImage?: string, ogImageAlt?: string, jsonLd?: object, extraHead?: string,
  *           ogType?: string, crumbs?: { name: string, path: string }[] }} o
  *   `crumbs` zastępuje domyślne okruszki (Strona główna › podstrona), np. dla artykułów bloga.
  */
-export function head({ lang, page, title, description, ogTitle, ogDescription, ogImage, jsonLd, extraHead = '', ogType = 'website', crumbs }) {
+export function head({ lang, page, title, description, ogTitle, ogDescription, ogImage, ogImageAlt, jsonLd, extraHead = '', ogType = 'website', crumbs, robots = 'index, follow, max-image-preview:large, max-snippet:-1' }) {
   const t = T[lang];
   const canonical = absolute(ROUTES[page][lang]);
   const image = ogImage || defaultOgImage(lang);
-  const imageMeta = ogImage
-    ? ''
-    : `\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />\n  <meta property="og:image:alt" content="${esc(t.ogAlt)}" />`;
+  // Własny obrazek z opisem ma ten sam format co domyślny: 1200×630.
+  const imageAlt = ogImage ? ogImageAlt : t.ogAlt;
+  const imageMeta = imageAlt
+    ? `\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />\n  <meta property="og:image:alt" content="${esc(imageAlt)}" />`
+    : '';
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${absolute(ROUTES[page][l])}" />`).join('\n');
   return `<!doctype html>
 <html lang="${lang}"${GA_MEASUREMENT_ID ? ` data-ga="${esc(GA_MEASUREMENT_ID)}"` : ''}>
@@ -199,7 +207,7 @@ export function head({ lang, page, title, description, ogTitle, ogDescription, o
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />${GSC_VERIFICATION ? `\n  <meta name="google-site-verification" content="${esc(GSC_VERIFICATION)}" />` : ''}
+  <meta name="robots" content="${robots}" />${GSC_VERIFICATION ? `\n  <meta name="google-site-verification" content="${esc(GSC_VERIFICATION)}" />` : ''}
   <link rel="canonical" href="${canonical}" />
 ${alternates}
   <link rel="alternate" hreflang="x-default" href="${absolute(ROUTES[page].en)}" />
@@ -229,10 +237,11 @@ ${[jsonLd, breadcrumbs(lang, page, crumbs)].filter(Boolean).map((data) => `\n  <
 
 /** Okruszki (schema.org BreadcrumbList) dla podstron: Strona główna › podstrona. */
 function breadcrumbs(lang, page, crumbs) {
-  if (page === 'home') return null;
+  if (page === 'home' || page === 'notFound') return null;
   const poland = { pl: 'Moduł Polska', en: 'Poland module', de: 'Modul Polen' };
-  const names = { ...T[lang].footer, home: 'LimeControl', campaigns: 'LimeControl Campaigns', election: 'LimeControl Elections', electionPoland: poland[lang] };
-  const parents = { campaigns: ['home', 'plugins'], election: ['home', 'plugins'], electionPoland: ['home', 'plugins', 'election'] };
+  const menu = { pl: 'Menu QR i zamówienia', en: 'QR code ordering', de: 'QR-Bestellsystem' };
+  const names = { ...T[lang].footer, home: 'LimeControl', campaigns: 'LimeControl Campaigns', election: 'LimeControl Elections', electionPoland: poland[lang], menuOrders: menu[lang] };
+  const parents = { campaigns: ['home', 'plugins'], menuOrders: ['home', 'plugins'], election: ['home', 'plugins'], electionPoland: ['home', 'plugins', 'election'] };
   const items = crumbs || [...(parents[page] ?? ['home']), page].map((p) => ({ name: names[p], path: ROUTES[p][lang] }));
   return {
     '@context': 'https://schema.org',

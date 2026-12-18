@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="de" data-ga="G-C03RCY4KMD">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kostenloses QR-Code-Bestellsystem für Café und Restaurant</title>
+  <meta name="description" content="Open-Source-Plugin für LimeSurvey: digitale Speisekarte mit Bestellung per QR-Code am Tisch. Auf Ihrem eigenen Server, ohne Provision und ohne Abo." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
+  <link rel="canonical" href="https://limecontrol.eu/de/qr-bestellsystem/" />
+  <link rel="alternate" hreflang="pl" href="https://limecontrol.eu/menu-qr/" />
+  <link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/qr-code-ordering/" />
+  <link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/qr-bestellsystem/" />
+  <link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/qr-code-ordering/" />
+  <meta name="theme-color" content="#1b5e36" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LimeControl" />
+  <meta property="og:url" content="https://limecontrol.eu/de/qr-bestellsystem/" />
+  <meta property="og:title" content="Kostenloses QR-Code-Bestellsystem, Open Source" />
+  <meta property="og:description" content="Open-Source-Plugin für LimeSurvey: digitale Speisekarte mit Bestellung per QR-Code am Tisch. Auf Ihrem eigenen Server, ohne Provision und ohne Abo." />
+  <meta property="og:image" content="https://limecontrol.eu/assets/og/menu-de.png?v=13" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kostenloses QR-Code-Bestellsystem, Open Source" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css?v=13" />
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "@id": "https://limecontrol.eu/de/qr-bestellsystem/#LimeControlMenuOrders",
+    "name": "LimeControl Speisekarte & Bestellungen",
+    "description": "Open-Source-Plugin für LimeSurvey: digitale Speisekarte mit Bestellung per QR-Code am Tisch. Auf Ihrem eigenen Server, ohne Provision und ohne Abo.",
+    "url": "https://limecontrol.eu/de/qr-bestellsystem/",
+    "image": [
+      "https://limecontrol.eu/menu-orders/img/de-menu.webp",
+      "https://limecontrol.eu/menu-orders/img/de-dialog.webp",
+      "https://limecontrol.eu/menu-orders/img/de-cart.webp",
+      "https://limecontrol.eu/menu-orders/img/de-orders.webp"
+    ],
+    "version": "0.1.1",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "isAccessibleForFree": true,
+    "programmingLanguage": [
+      "PHP",
+      "JavaScript"
+    ],
+    "runtimePlatform": "LimeSurvey Community Edition 6.15+, 7.11+",
+    "inLanguage": [
+      "pl",
+      "en",
+      "de"
+    ],
+    "encoding": {
+      "@type": "MediaObject",
+      "name": "LimeControlMenuOrders-0.1.1.zip",
+      "contentUrl": "https://limecontrol.eu/menu-orders/LimeControlMenuOrders-0.1.1.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "107 kB"
+    },
+    "author": {
+      "@type": "Organization",
+      "@id": "https://limecontrol.eu/#organization",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "LimeControl",
+        "item": "https://limecontrol.eu/de/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Plugins für LimeSurvey",
+        "item": "https://limecontrol.eu/de/plugins.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "QR-Bestellsystem",
+        "item": "https://limecontrol.eu/de/qr-bestellsystem/"
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/menu-orders.css?v=1" />
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="nav">
+    <div class="container">
+      <a class="nav-logo" href="/de/" aria-label="LimeControl — Startseite">
+        <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="106" height="34" />
+        <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="106" height="34" />
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav-links" data-label-open="Menü" data-label-close="Menü schließen">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/de/#funktionen">Funktionen</a></li>
+        <li><a href="/de/designs.html">Designs</a></li>
+        <li><a href="/de/vorlagen.html">Vorlagen</a></li>
+        <li><a href="/de/plugins.html">Plugins</a></li>
+        <li><a href="/de/#hosting">Hosting & Betrieb</a></li>
+        <li><a href="/de/docs.html">Doku</a></li>
+        <li><a href="/de/blog/">Ratgeber</a></li>
+        <li><a class="nav-gh" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Quellcode von LimeControl auf GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+        <li class="lang-menu">
+          <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>DE</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="lang-list" id="lang-list" aria-label="Sprache">
+            <li><a href="/menu-qr/" hreflang="pl" lang="pl" aria-label="Wersja polska"><b>PL</b><span>Polski</span></a></li>
+            <li><a href="/en/qr-code-ordering/" hreflang="en" lang="en" aria-label="English version"><b>EN</b><span>English</span></a></li>
+            <li><a href="/de/qr-bestellsystem/" hreflang="de" lang="de" aria-current="true"><b>DE</b><span>Deutsch</span></a></li>
+          </ul>
+        </li>
+        <li><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">App öffnen</a></li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+<main id="main" class="mo">
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="eyebrow">LimeControl Speisekarte &amp; Bestellungen — ein Plugin für LimeSurvey</span>
+          <h1>Kostenloses <span class="lime">QR-Code-Bestellsystem</span> für Cafés, Bars und Restaurants</h1>
+          <p class="lead">Gäste scannen den QR-Code am Tisch, wählen auf dem Smartphone aus der Speisekarte und senden die Bestellung ab. Das Personal sieht sie in einer Übersicht im Browser. Das Plugin läuft auf Ihrem eigenen Server mit LimeSurvey: ohne Abo, ohne Provision und ohne App für die Gäste.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 10l6 6 6-6M5 20h14"/></svg>Plugin herunterladen</a>
+            <a class="btn btn-ghost" href="#so-funktioniert-es">So funktioniert es</a>
+          </div>
+          <ul class="hero-meta">
+            <li>GPL-Lizenz, vollständiger Quellcode im Paket</li>
+            <li>LimeSurvey CE 6.15+ und 7.11+</li>
+            <li>Deutsch, Englisch, Polnisch</li>
+            <li>Ohne Online-Zahlung und Kassensystem</li>
+          </ul>
+        </div>
+        <div class="mo-hero-shot">
+          <img class="mo-phone" src="/menu-orders/img/de-menu.webp" width="780" height="1688" fetchpriority="high" alt="Digitale Speisekarte eines Cafés auf dem Smartphone: Kategorien Kaffee, Frühstück, Kuchen und Getränke mit Preisen" />
+        </div>
+      </div>
+    </section>
+
+    <section id="so-funktioniert-es" class="section-soft" aria-labelledby="so-funktioniert-es-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">So funktioniert es</span>
+          <h2 id="so-funktioniert-es-h">Vom QR-Code am Tisch zur Bestellung</h2>
+          <p>Die Speisekarte ist eine Frage in einer LimeSurvey-Umfrage, die Bestellung eine gewöhnliche Antwort. So behalten Sie den vollständigen Verlauf, die Exporte und Ihre eigenen Daten.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Speisekarte anlegen</h3>
+            <p>Im Editor fügen Sie Kategorien, Gerichte, Preise, Fotos, Allergene und Extras hinzu. Zum Start gibt es eine Beispiel-Speisekarte für ein Café.</p>
+          </li>
+          <li>
+            <h3>QR-Codes drucken</h3>
+            <p>Sie geben Ihre Tische ein, zum Beispiel 1-12 und Bar. Das Plugin erzeugt für jeden Tisch einen Code, ohne externen Dienst.</p>
+          </li>
+          <li>
+            <h3>Gäste bestellen</h3>
+            <p>Code scannen, auswählen, Warenkorb absenden. Die Tischnummer ist bereits eingetragen. Kein Konto, keine Installation.</p>
+          </li>
+          <li>
+            <h3>Personal serviert</h3>
+            <p>Die Bestellung erscheint mit Tisch und Summe in der Übersicht. Sie ändern den Status und drucken bei Bedarf einen Bon.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="gaeste" aria-labelledby="gaeste-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ansicht der Gäste</span>
+          <h2 id="gaeste-h">Digitale Speisekarte mit Bestellfunktion auf dem Smartphone</h2>
+          <p>Die Screenshots zeigen ein Beispiel-Café mit dem Design <a href="/de/designs.html#hospitality">LimeControl Hospitality</a>. Getestet ist sie auch mit dem Standarddesign Fruity TwentyThree. Die Speisekarte erscheint in der Sprache der Umfrage.</p>
+        </div>
+        <div class="mo-phones">
+          <figure>
+            <img class="mo-phone" src="/menu-orders/img/de-menu.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Digitale Speisekarte eines Cafés auf dem Smartphone: Kategorien Kaffee, Frühstück, Kuchen und Getränke mit Preisen" />
+            <figcaption><strong>Speisekarte mit Kategorien</strong> Preise, Beschreibungen, Allergene und Kennzeichnungen für vegetarische oder vegane Gerichte.</figcaption>
+          </figure>
+          <figure>
+            <img class="mo-phone" src="/menu-orders/img/de-dialog.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Auswahldialog auf dem Smartphone: großer Cappuccino mit Hafermilch und extra Shot" />
+            <figcaption><strong>Größen und Extras</strong> Jede Variante hat ihren eigenen Preis, Extras ändern die Summe sofort.</figcaption>
+          </figure>
+          <figure>
+            <img class="mo-phone" src="/menu-orders/img/de-cart.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Warenkorb auf dem Smartphone: Positionen, Summe, Serviceart, Tisch 3 und Anmerkungen" />
+            <figcaption><strong>Warenkorb mit Summe</strong> Gäste wählen „vor Ort“ oder „zum Mitnehmen“ und können Anmerkungen ergänzen.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="personal" class="section-soft" aria-labelledby="personal-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ansicht des Personals</span>
+          <h2 id="personal-h">Bestellübersicht im Browser</h2>
+          <p>Ein Tablet oder Laptop hinter der Theke genügt. Neue Bestellungen erscheinen von selbst, ohne die Seite neu zu laden.</p>
+        </div>
+        <div class="mo-staff">
+          <figure>
+            <img class="mo-screen" src="/menu-orders/img/de-orders.webp" width="1600" height="1075" loading="lazy" decoding="async" alt="Bestellübersicht: Karten mit Tisch, Positionen, Summe und Status sowie Schalter für die Verfügbarkeit" />
+          </figure>
+          <ul class="checklist">
+            <li><span><strong>Status</strong> — neu, in Zubereitung, abholbereit, serviert und storniert. Die Liste aktualisiert sich alle 15&nbsp;Sekunden.</span></li>
+            <li><span><strong>Kein Käsekuchen mehr?</strong> Ein Schalter genügt. Gäste sehen „Derzeit nicht verfügbar“, und der Server nimmt eine solche Bestellung nicht an.</span></li>
+            <li><span><strong>Der Server berechnet die Preise</strong> — aus der in der Umfrage gespeicherten Speisekarte. Gäste können keinen Preis ändern, weder auf dem Smartphone noch in der Adresse.</span></li>
+            <li><span><strong>E-Mail und CSV</strong> — Benachrichtigungen an bis zu 5 Adressen und ein Export mit einer Zeile pro Position oder pro Bestellung.</span></li>
+            <li><span><strong>Berechtigungen von LimeSurvey</strong> — Servicekräfte erhalten auf Wunsch nur die Übersicht, ohne Zugriff auf den Editor.</span></li>
+          </ul>
+        </div>
+        <div class="mo-tools">
+          <figure>
+            <img class="mo-screen" src="/menu-orders/img/de-editor.webp" width="1600" height="1075" loading="lazy" decoding="async" alt="Speisekarten-Editor: Formular der Position Cappuccino mit Namen in drei Sprachen, Preis und Varianten" />
+            <figcaption>Der Editor: Namen, Preise, Varianten und Extras in jeder Umfragesprache.</figcaption>
+          </figure>
+          <figure>
+            <img class="mo-screen" src="/menu-orders/img/de-tables.webp" width="1600" height="1075" loading="lazy" decoding="async" alt="Seite mit QR-Codes für mehrere Tische und einer Schaltfläche zum Drucken" />
+            <figcaption>QR-Codes für die Tische, fertig zum Ausdrucken.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="grenzen" aria-labelledby="grenzen-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Bevor Sie beginnen</span>
+          <h2 id="grenzen-h">Was diese Version kann und was nicht</h2>
+        </div>
+        <div class="grid grid-2 mo-fit">
+          <div class="card"><h3>Gut geeignet, wenn Sie</h3>
+            <ul><li>ein Café, eine Bar, einen Foodtruck, eine Kantine oder ein kleines Restaurant führen und an der Theke oder am Tisch kassieren</li><li>einen Server mit LimeSurvey haben oder jemanden kennen, der ihn einrichtet</li><li>eine mehrsprachige Speisekarte möchten und Preise ändern wollen, ohne Codes neu zu drucken</li><li>eine Veranstaltung oder ein Buffet betreuen und Bestellungen einfach sammeln möchten</li></ul>
+          </div>
+          <div class="card"><h3>Wählen Sie ein anderes Werkzeug für</h3>
+            <ul><li>Online-Zahlung auf dem Smartphone der Gäste</li><li>eine Anbindung an Kassensystem, TSE oder Küchendrucker</li><li>Lieferungen, Tischreservierungen oder ein Treueprogramm</li><li>ein akustisches Signal bei neuen Bestellungen oder ein Limit pro Person</li><li>mehrere Betriebe oder Währungen in einer Speisekarte (eine Umfrage steht für einen Betrieb mit einer Währung)</li></ul>
+          </div>
+        </div>
+        <div class="callout warn mo-pilot"><p><strong>Version 0.1.1 ist die erste öffentliche Version.</strong> Sie hat die Tests auf einer frischen Installation von LimeSurvey 6.15.12 mit MariaDB und PostgreSQL bestanden. Mit LimeSurvey 7 (7.11.0) haben wir die frühere Version 0.1.0 getestet. In einem echten Betrieb war das Plugin noch nicht im Einsatz. Geben Sie einige Probebestellungen mit eigenen Smartphones auf, bevor Sie die Codes auf die Tische legen.</p></div>
+      </div>
+    </section>
+
+    <section id="download" class="section-soft" aria-labelledby="download-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Download und Installation</span>
+          <h2 id="download-h">Das Plugin in Ihrem LimeSurvey installieren</h2>
+          <p>Sie brauchen die LimeSurvey Community Edition 6.15+ oder 7.11+ und ein Administratorkonto. Noch kein Server? Sehen Sie sich das <a href="/de/#hosting">kostenlose Docker-Kit und die Einrichtung</a> an.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>ZIP herunterladen</h3>
+            <p>Bitte nicht entpacken. Die Datei enthält den vollständigen Quellcode und den Lizenztext.</p>
+          </li>
+          <li>
+            <h3>Plugin hochladen</h3>
+            <p><em>Konfiguration → Plugins → Hochladen &amp; installieren</em>, danach „LimeControlMenuOrders“ aktivieren.</p>
+          </li>
+          <li>
+            <h3>Speisekarte hinzufügen</h3>
+            <p>Beispielumfrage importieren oder eine eigene anlegen und <em>Werkzeuge → Speisekarte: Editor</em> öffnen.</p>
+          </li>
+          <li>
+            <h3>Aktivieren und drucken</h3>
+            <p>Umfrage aktivieren und die Codes unter <em>Speisekarte: Tische und QR-Codes</em> drucken.</p>
+          </li>
+        </ol>
+        <div class="card mo-download">
+            <h3>Version 0.1.1</h3>
+            <p>Veröffentlicht am 18. Dezember 2026 · Getestet mit LimeSurvey CE 6.15.12 (getestet mit PHP 8.3) · Lizenz GPL-2.0 oder neuer</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="/menu-orders/LimeControlMenuOrders-0.1.1.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 10l6 6 6-6M5 20h14"/></svg>Plugin herunterladen (ZIP, 107 kB)</a>
+              <a class="btn btn-ghost" href="/menu-orders/de.md">Anleitung (DE)</a>
+            </div>
+            <p><a href="/menu-orders/kawiarnia-zamowienia.lss" download>Beispielumfrage Café (.lss, DE/EN/PL)</a></p>
+            <details><summary>SHA-256-Prüfsumme</summary>
+              <p><code>LimeControlMenuOrders-0.1.1.zip</code></p>
+              <p><code class="mo-sum">0eeb4835310adb32fbbecf61ca53936717f6654c6c26a0064b845fac8f220fd2</code></p>
+              <p><a href="/menu-orders/SHA256SUMS">Datei SHA256SUMS</a></p>
+            </details>
+          </div>
+      </div>
+    </section>
+
+    <section id="fragen" aria-labelledby="fragen-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Fragen und Antworten</span>
+          <h2 id="fragen-h">Häufige Fragen zum QR-Code-Bestellsystem</h2>
+        </div>
+        <div class="faq mo-faq">
+          <details>
+            <summary>Was kostet das Bestellsystem, und fällt eine Provision an?</summary>
+            <p>Das Plugin ist kostenlos und steht unter der Lizenz GPL-2.0 oder neuer, ohne Bestelllimit, Abo oder Provision. Sie bezahlen nur Ihren eigenen Server, auf dem LimeSurvey läuft.</p>
+          </details>
+          <details>
+            <summary>Müssen Gäste eine App installieren?</summary>
+            <p>Nein. Der QR-Code öffnet eine Seite im Browser des Smartphones. Gäste legen kein Konto an und müssen keine personenbezogenen Daten angeben.</p>
+          </details>
+          <details>
+            <summary>Müssen die QR-Codes neu gedruckt werden, wenn sich Speisekarte oder Preise ändern?</summary>
+            <p>Nein. Der Code führt zur Umfrage und zur Tischnummer, die Speisekarte wird aktuell geladen. Neue Codes brauchen Sie nur, wenn sich die Adresse der Website, die Umfrage oder die Tischnamen ändern.</p>
+          </details>
+          <details>
+            <summary>Wie bezahlen die Gäste?</summary>
+            <p>Wie bisher: an der Theke oder beim Service. Diese Version bietet keine Online-Zahlung und ersetzt kein Kassensystem.</p>
+          </details>
+          <details>
+            <summary>Lassen sich Allergene angeben?</summary>
+            <p>Ja. Jede Position kann mit den 14 Allergenen der EU-Verordnung 1169/2011 gekennzeichnet werden, dazu mit vegetarisch, vegan, glutenfrei, laktosefrei, Alkohol und Schärfegrad. Für die Richtigkeit der Angaben ist der Betrieb verantwortlich.</p>
+          </details>
+          <details>
+            <summary>Kann jemand für einen fremden Tisch bestellen?</summary>
+            <p>Sie können Tischnummern nur aus signierten QR-Codes annehmen. Dann lässt sich die Nummer in der Adresse nicht ändern. Verlangen Sie zusätzlich eine Tischnummer, sind Bestellungen vor Ort nur nach dem Scannen eines Codes möglich. Die Signatur läuft nicht ab und hilft nicht gegen jemanden, der ein Foto des Codes hat. Ungewöhnliche Bestellungen sollte das Personal deshalb bestätigen.</p>
+          </details>
+          <details>
+            <summary>Welche Daten speichert das Plugin?</summary>
+            <p>Positionen, Tisch und die Anmerkungen der Gäste. Sie stehen in der Umfrageantwort und in einer zusätzlichen Tabelle mit der Liste für das Personal, die das Plugin nach einer einstellbaren Zahl von Tagen leert (Standard: 90). Verschlüsseln Sie die Frage, sind Positionen und Anmerkungen an beiden Stellen verschlüsselt. An externe Dienste geht nichts, außer den E-Mail-Benachrichtigungen, wenn Sie diese einrichten.</p>
+          </details>
+          <details>
+            <summary>Ist die Speisekarte barrierefrei?</summary>
+            <p>Die Gästeansicht ist nach WCAG 2.2 AA gestaltet und besteht unsere automatischen Tests, auch bei Bedienung mit der Tastatur. Manuelle Tests mit Screenreadern stehen noch aus.</p>
+          </details>
+          <details>
+            <summary>Darf ich das Plugin ändern und gewerblich nutzen?</summary>
+            <p>Ja, die GPL erlaubt das. Der Quellcode liegt im ZIP-Paket.</p>
+          </details>
+          <details>
+            <summary>Was passiert mit den Bestellungen, wenn ich das Plugin deaktiviere?</summary>
+            <p>Die Antworten bleiben in LimeSurvey. Trennen Sie vorher im Editor die Speisekarte von der Frage; das Plugin weist Sie darauf hin und lässt sich nicht früher deaktivieren.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft" aria-labelledby="related-h">
+      <div class="container">
+        <h2 id="related-h">Ebenfalls nützlich</h2>
+        <div class="grid grid-3 mo-related">
+          <a class="card" href="/de/designs.html#hospitality"><h3>Ein Umfrage-Design für die Gastronomie</h3><p>LimeControl Hospitality: Burgunderrot, Creme und elegante Überschriften.</p></a>
+          <a class="card" href="/de/plugins.html"><h3>Weitere Plugins für LimeSurvey</h3><p>CATI, Shop-Kundenfeedback, CRM, Logos in Umfragen und Antwortexport.</p></a>
+          <a class="card" href="/de/#hosting"><h3>Ein Umfrageserver</h3><p>Kostenloses Docker-Kit oder Einrichtung von LimeSurvey durch strefabadan.pl.</p></a>
+        </div>
+        <div class="cta">
+          <h2>Sie führen einen Betrieb und möchten QR-Bestellungen testen?</h2>
+          <p>Wir suchen Cafés und Restaurants für die ersten Praxistests. Schreiben Sie uns, wie Sie heute Bestellungen aufnehmen und was dieser Version fehlt.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:info@strefabadan.pl?subject=QR-Speisekarte%20und%20Bestellungen%20%E2%80%94%20Plugin">info@strefabadan.pl</a>
+            <a class="btn btn-ghost" href="#download">Plugin herunterladen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/de/" aria-label="LimeControl — Startseite">
+          <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
+        </a>
+        <p>Open-Source-App zur Verwaltung von LimeSurvey-Umfragen — im Browser und auf Mobilgeräten.</p>
+        <div class="footer-actions">
+          <a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">App öffnen</a>
+          <a class="footer-icon" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Quellcode von LimeControl auf GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        </div>
+      </div>
+        <nav class="footer-col" aria-label="Produkt">
+          <h2>Produkt</h2>
+          <ul>
+            <li><a href="/de/#funktionen">Funktionen</a></li>
+            <li><a href="https://app.limecontrol.eu">App</a></li>
+            <li><a href="/de/#hosting">Hosting & Betrieb</a></li>
+            <li><a href="/de/docs.html">Dokumentation</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Ressourcen">
+          <h2>Ressourcen</h2>
+          <ul>
+            <li><a href="/de/designs.html">Umfrage-Designs</a></li>
+            <li><a href="/de/vorlagen.html">Umfragevorlagen</a></li>
+            <li><a href="/de/plugins.html">Plugins für LimeSurvey</a></li>
+            <li><a href="/de/blog/">Blog & Ratgeber</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Projekt">
+          <h2>Projekt</h2>
+          <ul>
+            <li><a href="https://github.com/lukasz5/LimeControl" rel="noopener">GitHub</a></li>
+            <li><a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a></li>
+            <li><a href="https://www.paypal.com/biz/profile/strefabadan" target="_blank" rel="noopener noreferrer">Spendier mir einen Kaffee</a></li>
+            <li><a href="/de/datenschutz.html">Datenschutz</a></li>
+            <li><button type="button" class="link-btn" data-cookie-settings>Cookie-Einstellungen</button></li>
+          </ul>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> LimeControl · LimeControl Speisekarte &amp; Bestellungen ist ein unabhängiges Plugin unter der Lizenz GPL-2.0-or-later. „QR Code“ ist eine eingetragene Marke von DENSO WAVE INCORPORATED.</p>
+      <ul class="footer-langs" aria-label="Sprache">
+        <li><a href="/menu-qr/" hreflang="pl" lang="pl">Polski</a></li>
+        <li><a href="/en/qr-code-ordering/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/de/qr-bestellsystem/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+      </ul>
+    </div>
+    <div class="container footer-legal">
+      <p>App, Designs, Plugins und Deployment-Kits sind Open-Source-Software; Inhalt und Gestaltung dieser Website — alle Rechte vorbehalten. LimeSurvey ist eine eingetragene Marke der LimeSurvey GmbH. LimeControl und die Dienste von strefabadan.pl sind unabhängige Projekte und stehen in keiner Verbindung zur LimeSurvey GmbH.</p>
+    </div>
+  </footer>
+
+
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie-Einwilligung" hidden>
+    <p>Wir möchten Cookies von Google Analytics verwenden, um zu erfahren, welche Inhalte nützlich sind. Sie werden nur mit Ihrer Einwilligung gesetzt — widerrufen können Sie sie jederzeit in der Fußzeile. <a href="/de/datenschutz.html#cookies">Datenschutzerklärung</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">Ablehnen</button>
+      <button type="button" class="btn btn-primary btn-sm" data-consent="granted">Akzeptieren</button>
+    </div>
+  </div>
+
+  <a class="to-top" href="#main" aria-label="Nach oben"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <script src="/assets/site.js?v=13" defer></script>
+</body>
+</html>

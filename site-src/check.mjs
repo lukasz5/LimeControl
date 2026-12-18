@@ -6,7 +6,8 @@
  *  - każdy link wewnętrzny (href, src) wskazuje istniejący plik,
  *  - każda kotwica (#id) istnieje na stronie docelowej,
  *  - każda podstrona ma odpowiedniki we wszystkich językach (hreflang) i dokładnie jeden nagłówek <h1>,
- *  - w treści nie został żaden nierozwinięty znacznik {{…}}.
+ *  - w treści nie został żaden nierozwinięty znacznik {{…}},
+ *  - tytuł (≤ 60) i opis (≤ 155 znaków) stron z PAGE_DATES mieszczą się w wynikach wyszukiwania.
  *
  * Kończy się kodem 1, gdy znajdzie błąd — używane w CI (npm run check:site).
  */
@@ -14,7 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPosts, registerRoutes } from './blog.mjs';
-import { LANGS, ROUTES, SITE_URL, outputPath } from './chrome.mjs';
+import { LANGS, PAGE_DATES, ROUTES, SITE_URL, outputPath } from './chrome.mjs';
 import { campaignsInstaller, campaignsVersion } from './pages/campaigns.mjs';
 import { electionRelease } from './pages/election-research.mjs';
 
@@ -98,6 +99,19 @@ for (const page of Object.keys(ROUTES)) {
       if (!entry.html.includes(expected)) report(file, `brak <link rel="alternate" ${expected}>`);
     }
     if (!new RegExp(`<html lang="${lang}"[ >]`).test(entry.html)) report(file, `oczekiwano lang="${lang}"`);
+  }
+}
+
+// Długość tytułu i opisu (zasada z SEO.md, rozdz. 5) na stronach, które mają przynosić ruch z wyszukiwarki.
+const decode = (text) => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+for (const page of Object.keys(PAGE_DATES)) {
+  for (const lang of LANGS) {
+    const file = join(SITE, outputPath(page, lang));
+    const html = pages.get(file)?.html ?? '';
+    const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+    const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+    if ([...title].length > 60) report(file, `tytuł ma ${[...title].length} znaków (limit 60)`);
+    if (!description || [...description].length > 155) report(file, `opis ma ${[...description].length} znaków (limit 155)`);
   }
 }
 

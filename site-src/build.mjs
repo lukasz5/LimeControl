@@ -11,6 +11,7 @@
  *        pages/privacy.<lang>.html      → site/prywatnosc.html, site/en/privacy.html,   site/de/datenschutz.html
  *        pages/plugins.mjs              → site/wtyczki.html,    site/en/plugins.html,   site/de/plugins.html
  *        pages/themes.mjs               → site/szablony.html,   site/en/themes.html,    site/de/designs.html
+ *        pages/not-found.mjs            → site/404.html,        site/en/404.html,       site/de/404.html
  *        pages/templates.mjs            → site/ankiety.html,    site/en/templates.html, site/de/vorlagen.html
  *   4. blog/<RRRR-MM-DD>-<id>/<lang>.html → site/blog/, site/en/blog/, site/de/blog/ (site-src/blog.mjs)
  *      oraz site/sitemap.xml ze wszystkimi podstronami i ich wersjami językowymi
@@ -40,6 +41,8 @@ import {
 import { buildBlog } from './blog.mjs';
 import { renderPluginsPage } from './pages/plugins.mjs';
 import { renderCampaigns } from './pages/campaigns.mjs';
+import { renderMenuOrders } from './pages/menu-orders.mjs';
+import { renderNotFound } from './pages/not-found.mjs';
 import { renderElections } from './pages/elections.mjs';
 import { renderElectionPoland } from './pages/election-research.mjs';
 import { renderTemplatesPage } from './pages/templates.mjs';
@@ -238,10 +241,12 @@ for (const lang of LANGS) {
   for (const rendered of [
     renderPluginsPage(lang),
     renderCampaigns(lang),
+    renderMenuOrders(lang),
     renderElections(lang),
     renderElectionPoland(lang),
-    renderThemesPage({ ...themes, lang }),
+    renderThemesPage({ ...themes, templates: templates.catalog.templates, lang }),
     renderTemplatesPage({ ...templates, lang }),
+    renderNotFound(lang),
   ]) write(rendered.path, rendered.html);
 }
 

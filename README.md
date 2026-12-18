@@ -117,12 +117,17 @@ Tryb wybiera serwer: `AUTH_MODE=local|firebase`, a bez tej zmiennej — `firebas
   Pobieranie: [limecontrol.eu/ankiety.html](https://limecontrol.eu/ankiety.html), format źródeł:
   [survey-templates/README.md](./survey-templates/README.md).
 
+- **Wtyczki dla LimeSurvey** — m.in. CATI, eksport odpowiedzi, logo w ankiecie oraz
+  [menu QR i zamówienia do stolika](https://limecontrol.eu/menu-qr/) dla kawiarni i restauracji. Wszystkie na
+  licencji GPL: [limecontrol.eu/wtyczki.html](https://limecontrol.eu/wtyczki.html).
+
 ## CATI, CAPI i StrefaAnkiet
 
 Darmowe narzędzia przygotowują ankietę do pracy ankietera: motywy CATI (skróty klawiszowe) i CAPI (duże pola
-dotykowe), szkielety wywiadów oraz pętla wywiadów w aplikacji. Przydziały ankieterów, kolejkę rozmów, telefonię
-VoIP i kwoty między trybami zapewnia platforma [StrefaAnkiet](https://strefaankiet.pl). Z LimeSurvey łączą ją
-**darmowe wtyczki StrefaAnkiet** w wersji 1.0.0 na licencji GPL-2.0 lub nowszej (opis i paczki do pobrania: [limecontrol.eu/wtyczki.html](https://limecontrol.eu/wtyczki.html#pobierz-strefaankiet));
+dotykowe), szkielety wywiadów oraz pętla wywiadów w aplikacji. Kolejkę rozmów i oddzwonienia przez własną
+telefonię daje darmowa [wtyczka CATI dla LimeSurvey](https://limecontrol.eu/wtyczki.html#LimeControlCati) (wydanie
+pilotażowe). Przydziały ankieterów CAPI, zarządzaną telefonię VoIP i kwoty między trybami zapewnia platforma
+[StrefaAnkiet](https://strefaankiet.pl). Z LimeSurvey łączą ją **darmowe wtyczki StrefaAnkiet** w wersji 1.0.1 na licencji GPL-2.0 lub nowszej (opis i paczki do pobrania: [limecontrol.eu/wtyczki.html](https://limecontrol.eu/wtyczki.html#pobierz-strefaankiet));
 płatne jest konto i usługi platformy. Wtyczki są rozwijane poza tym repozytorium, a LimeControl łączy się
 z platformą wyłącznie do odczytu stanu realizacji.
 
