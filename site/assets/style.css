@@ -267,7 +267,7 @@ code, pre, kbd { font-family: var(--font-mono); font-size: .88em; }
   pointer-events: none;
 }
 .hero .container { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-.hero h1 .lime { color: var(--green); }
+.hero h1 .lime { color: var(--green-600); }
 @media (prefers-color-scheme: dark) { .hero h1 .lime { color: var(--lime); } }
 .hero .lead { font-size: 1.2rem; color: var(--text-muted); max-width: 34em; margin-bottom: 30px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }

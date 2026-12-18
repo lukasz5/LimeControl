@@ -56,7 +56,9 @@ for (const [file, { html, ids }] of pages) {
   if (!/<html lang="(pl|en|de)"[ >]/.test(html)) report(file, 'brak atrybutu lang w <html>');
   if (!/<title>[^<]{10,}<\/title>/.test(html)) report(file, 'brak tytułu strony');
 
-  for (const [, attr, raw] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
+  // Także <source srcset>: przy błędzie 404 przeglądarka nie wraca do <img>.
+  const sources = [...html.matchAll(/\ssrcset="([^"]*)"/g)].flatMap((m) => m[1].split(',').map((item) => [null, 'src', item.trim().split(/\s+/)[0]]));
+  for (const [, attr, raw] of [...html.matchAll(/\s(href|src)="([^"]*)"/g), ...sources]) {
     const value = raw.replace(/&amp;/g, '&');
     if (!value || /^(mailto:|tel:|data:|javascript:)/i.test(value)) continue;
     let target = value;
