@@ -133,6 +133,20 @@ Następny przegląd danych: **24.12.2026**.
   linkują do odpowiednich poradników; wątki na forum LimeSurvey i w społecznościach, gdzie poradnik
   odpowiada na zadane pytanie; strona strefabadan.pl → blog.
 
+### Zmiany z 18.12.2026
+
+- **Kanały Atom** `/blog/feed.xml`, `/en/blog/feed.xml`, `/de/blog/feed.xml` (generuje `blog.mjs`, wskazane
+  w `robots.txt` i w `<head>` bloga). Po wdrożeniu zgłosić je w Search Console jako mapy witryn — obejście
+  stanu „Nie udało się pobrać” przy `sitemap.xml` (test na żywo 18.12: Googlebot pobiera plik bez błędu).
+- **Poradniki na stronach-filarach** (strona główna, motywy, szablony, dokumentacja): blok „Poradniki krok po
+  kroku” z maks. 3 opublikowanymi artykułami. Przypisanie artykułu do filaru: `PILLAR_POSTS` w `blog.mjs` —
+  **każdy nowy artykuł dopisz tam do pasującego filaru**. Codzienny przebieg publikacji odświeża te bloki.
+- **Tytuły i opisy EN** stron z wyświetleniami bez kliknięć (`/en/`, `/en/docs.html`, `/en/plugins.html`) —
+  porównać CTR na przeglądzie 24.12 i 7.01; jeśli rośnie, przenieść podejście na PL i DE.
+- **`noindex`** (`X-Robots-Tag`) dla `SHA256SUMS`, `LICENSE` i `*.example.json` w całej witrynie.
+- Do czasu, aż mapa witryny zacznie działać: w dniu publikacji każdego artykułu *Sprawdzenie adresu URL →
+  Poproś o zindeksowanie* (przynajmniej wersja EN).
+
 ## 8. Rozpoznawalność marki (plan od 11.12.2026)
 
 ### Stan 11.12.2026 (Search Console, 28 dni do 9.12)

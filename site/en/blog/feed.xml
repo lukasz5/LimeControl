@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>LimeControl blog — LimeSurvey guides</title>
+  <subtitle>Practical guides: the RemoteControl 2 API, LimeSurvey in Docker, the mobile app, survey themes and templates, CATI/CAPI interviews and exporting results.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://limecontrol.eu/en/blog/feed.xml" />
+  <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/" />
+  <id>https://limecontrol.eu/en/blog/</id>
+  <updated>2026-12-16T00:00:00Z</updated>
+  <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
+  <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
+  <entry>
+    <title>How to import a ready-made survey template into LimeSurvey (.lss)</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
+    <id>https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Three ways to import an .lss file into LimeSurvey: the admin panel, the LimeControl app and the API. Plus free NPS, CSAT, HR and CATI survey templates.</summary>
+    <category term="Survey templates" />
+    <category term="Import" />
+    <category term="LSS" />
+  </entry>
+  <entry>
+    <title>LimeSurvey survey themes: how to install one and change the look</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html" />
+    <id>https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Install a survey theme in LimeSurvey 6 and 7 step by step: the ZIP file, assigning it to a survey, adding a logo, the default theme, updates and common issues.</summary>
+    <category term="Survey themes" />
+    <category term="Design" />
+    <category term="Accessibility" />
+  </entry>
+  <entry>
+    <title>LimeSurvey API (RemoteControl 2): enable, test and examples</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html" />
+    <id>https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>How to enable the LimeSurvey RemoteControl 2 API, test it with curl, export survey responses with Python and fix the most common JSON-RPC errors.</summary>
+    <category term="API" />
+    <category term="JSON-RPC" />
+    <category term="Python" />
+  </entry>
+</feed>

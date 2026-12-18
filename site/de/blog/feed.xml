@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <title>LimeControl-Blog — LimeSurvey-Anleitungen</title>
+  <subtitle>Praxisnahe Anleitungen: RemoteControl-2-API, LimeSurvey mit Docker, die mobile App, Umfrage-Designs und -Vorlagen, CATI/CAPI-Interviews und Datenexport.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://limecontrol.eu/de/blog/feed.xml" />
+  <link rel="alternate" type="text/html" href="https://limecontrol.eu/de/blog/" />
+  <id>https://limecontrol.eu/de/blog/</id>
+  <updated>2026-12-16T00:00:00Z</updated>
+  <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
+  <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
+  <entry>
+    <title>Fertige Umfragevorlage in LimeSurvey importieren (.lss)</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html" />
+    <id>https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html</id>
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>Drei Wege, eine .lss-Datei in LimeSurvey zu importieren: im Admin-Panel, in der App LimeControl und per API. Dazu kostenlose Vorlagen für NPS, CSAT, HR und CATI.</summary>
+    <category term="Umfragevorlagen" />
+    <category term="Import" />
+    <category term="LSS" />
+  </entry>
+  <entry>
+    <title>Umfrage-Design in LimeSurvey installieren und das Aussehen ändern</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/de/blog/limesurvey-design-installieren.html" />
+    <id>https://limecontrol.eu/de/blog/limesurvey-design-installieren.html</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Ein Umfrage-Design in LimeSurvey 6 und 7 installieren: ZIP-Datei, Zuweisung zur Umfrage, Logo, Standarddesign, Updates und typische Probleme — Schritt für Schritt.</summary>
+    <category term="Umfrage-Designs" />
+    <category term="Gestaltung" />
+    <category term="Barrierefreiheit" />
+  </entry>
+  <entry>
+    <title>LimeSurvey-API (RemoteControl 2): aktivieren, testen, Beispiele</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/de/blog/limesurvey-api-remotecontrol-2.html" />
+    <id>https://limecontrol.eu/de/blog/limesurvey-api-remotecontrol-2.html</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>So aktivieren Sie die RemoteControl-2-API in LimeSurvey, testen sie mit curl, exportieren Antworten mit Python und beheben typische JSON-RPC-Fehler.</summary>
+    <category term="API" />
+    <category term="JSON-RPC" />
+    <category term="Python" />
+  </entry>
+</feed>

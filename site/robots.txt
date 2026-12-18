@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://limecontrol.eu/sitemap.xml
+Sitemap: https://limecontrol.eu/blog/feed.xml
+Sitemap: https://limecontrol.eu/en/blog/feed.xml
+Sitemap: https://limecontrol.eu/de/blog/feed.xml

@@ -392,8 +392,8 @@ const S = {
     footerNote: 'StrefaAnkiet i LimeControl są rozwijane przez <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a>.',
   },
   en: {
-    title: 'Free StrefaAnkiet plugins for LimeSurvey — CATI, CAPI, Amazon SES',
-    description: 'Free, open-source StrefaAnkiet plugins for LimeSurvey: Amazon SES mailing, VoIP for CATI, CAPI fieldwork and analysis. Only the platform account is paid.',
+    title: 'Free LimeSurvey plugins for CATI, CAPI and Amazon SES email',
+    description: 'Free, open-source StrefaAnkiet plugins for LimeSurvey: CATI phone interviews over VoIP, CAPI fieldwork and Amazon SES mailing. Only the platform account is paid.',
     ogDescription: 'The StrefaAnkiet plugins for LimeSurvey are free and open source. They connect a survey to the StrefaAnkiet platform: managed mailing through Amazon SES, VoIP telephony for CATI interviews, CAPI fieldwork and response analysis. The platform account and services are paid.',
     ogTitle: 'Free plugins that connect LimeSurvey with StrefaAnkiet',
     eyebrow: 'Free plugins for LimeSurvey',

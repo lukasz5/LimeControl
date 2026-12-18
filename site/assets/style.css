@@ -805,6 +805,9 @@ kbd { display: inline-block; min-width: 1.6em; padding: .05em .4em; border: 1px 
 .post-cta { margin-top: 8px; }
 .post-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px !important; }
 .post-related { margin-top: 56px; }
+.pillar-guides { padding: 64px 0; }
+.pillar-guides-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+.pillar-guides-head h2 { margin: 0; }
 .post-related h2 { font-size: 1.4rem; }
 .post figure { margin: 0 0 1.4em; }
 .post figcaption { font-size: .88rem; color: var(--text-muted); margin-top: 6px; }
