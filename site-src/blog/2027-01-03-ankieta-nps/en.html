@@ -1,0 +1,88 @@
+<!--meta
+{
+  "slug": "limesurvey-nps-survey",
+  "title": "NPS survey in LimeSurvey: the 0–10 question and the score",
+  "description": "Build an NPS survey in LimeSurvey 6 and 7: the 0–10 scale, a computed customer segment, follow-up questions and the NPS formula for Excel and Google Sheets.",
+  "lead": "Net Promoter Score is one question and one number that is easy to track over time. Here is how to build the 0–10 scale in LimeSurvey, store the customer segment automatically, ask detractors and promoters different follow-ups and calculate the score — margin of error included.",
+  "tags": ["NPS", "Survey templates", "Analysis"]
+}
+-->
+<section id="what">
+  <h2>What NPS is</h2>
+  <p>Respondents answer “How likely are you to recommend [company, product] to a friend?” on a scale from 0 to 10. The answers fall into three groups:</p>
+  <table>
+    <thead><tr><th>Rating</th><th>Group</th></tr></thead>
+    <tbody>
+      <tr><td>9–10</td><td>promoters</td></tr>
+      <tr><td>7–8</td><td>passives</td></tr>
+      <tr><td>0–6</td><td>detractors</td></tr>
+    </tbody>
+  </table>
+  <p><strong>NPS = % promoters − % detractors.</strong> The score ranges from −100 to +100. Passives are not in the formula, but they count towards the total number of responses.</p>
+</section>
+
+<section id="question">
+  <h2>Step 1: the 0–10 question</h2>
+  <p>LimeSurvey has no dedicated NPS question type, but the scale takes a few minutes to build:</p>
+  <ol>
+    <li>Add an <strong>Array</strong> question with the code <code>NPS</code> and one subquestion <code>SQ001</code>, e.g. “How likely are you to recommend us to a friend?”.</li>
+    <li>Add 11 answer options with the codes <strong>0, 1, 2 … 10</strong>. You can label the ends, e.g. “0 — not at all likely” and “10 — extremely likely”.</li>
+    <li>Make the question <strong>mandatory</strong>. An empty answer would break the conditions in step 3.</li>
+  </ol>
+  <p>The array shows 11 buttons in one row on a desktop and works well on phones in responsive themes. Numeric answer codes matter: conditions and exports then work with numbers, not text.</p>
+</section>
+
+<section id="segment">
+  <h2>Step 2: the customer segment as a computed field</h2>
+  <p>Add an <strong>Equation</strong> question with the code <code>NPSSEG</code> and this text:</p>
+  <pre><code>{if(NPS_SQ001.NAOK &gt;= 9, "promoter", if(NPS_SQ001.NAOK &gt;= 7, "passive", "detractor"))}</code></pre>
+  <p>In the question options, set <strong>Always hide this question</strong>. Respondents won't see it, but the segment is stored with each response — your export gets a ready column for filters and pivot tables.</p>
+</section>
+
+<section id="follow-ups">
+  <h2>Step 3: different follow-ups for detractors and promoters</h2>
+  <p>NPS tells you “how much”, not “why”. Add three open questions, each with a <strong>relevance equation</strong>:</p>
+  <table>
+    <thead><tr><th>Question</th><th>Condition</th></tr></thead>
+    <tbody>
+      <tr><td>What should we improve first?</td><td><code>NPS_SQ001.NAOK &lt;= 6</code></td></tr>
+      <tr><td>What kept you from giving a higher score?</td><td><code>NPS_SQ001.NAOK &gt;= 7 and NPS_SQ001.NAOK &lt;= 8</code></td></tr>
+      <tr><td>What do you value most about us?</td><td><code>NPS_SQ001.NAOK &gt;= 9</code></td></tr>
+    </tbody>
+  </table>
+  <p>Put the follow-ups on a page <em>after</em> the NPS question — in another group, or use question-by-question mode. They also work on the same page, because LimeSurvey evaluates conditions live, but respondents will see the field pop up after they click a score.</p>
+  <p>A closed question about the main reason (price, service, quality, delivery) is a good addition — those answers are easier to count than free text.</p>
+</section>
+
+<section id="score">
+  <h2>Step 4: calculating the score</h2>
+  <p>Quickest: <em>Responses → Statistics</em>, select the NPS question and generate the report. You will see how many people chose each score; add up 9–10 and 0–6.</p>
+  <p>Handier in a spreadsheet: export the responses with <strong>answer codes</strong>, not full answer texts (see our <a href="{{post:eksport-wynikow}}">export guide</a>). With the scores in column B, Excel and Google Sheets calculate NPS like this:</p>
+  <pre><code>=(COUNTIF(B2:B1000,"&gt;=9")-COUNTIF(B2:B1000,"&lt;=6"))/COUNT(B2:B1000)*100</code></pre>
+  <p><strong>Example:</strong> 200 responses, 110 promoters (55%), 50 passives and 40 detractors (20%). NPS = 55 − 20 = <strong>35</strong>.</p>
+</section>
+
+<section id="sample-size">
+  <h2>How many responses you need</h2>
+  <p>NPS from a small sample swings a lot. The 95% margin of error is:</p>
+  <pre><code>1.96 × √((P + D − (P − D)²) / n) × 100</code></pre>
+  <p>where P and D are the shares of promoters and detractors (e.g. 0.55 and 0.20) and n is the number of responses. In the example above that is about <strong>±11 points</strong>. So with 200 responses, a move from 35 to 40 may be chance. With 800 responses the margin roughly halves.</p>
+</section>
+
+<section id="good-practice">
+  <h2>Good practice</h2>
+  <ul>
+    <li><strong>Ask after a specific touchpoint</strong> — a purchase, a delivery, a closed support ticket — and always at the same moment, so month-to-month results compare.</li>
+    <li><strong>Don't reward high scores</strong> or hint at them in the invitation.</li>
+    <li><strong>Keep it short:</strong> NPS, one open question and maybe the reason. Every extra question lowers the response rate.</li>
+    <li><strong>Close the loop with detractors</strong> — if you collect consent to contact, pass their feedback to the support team within days.</li>
+    <li><strong>Track the trend</strong>, not a single score, and compare it with the margin of error.</li>
+  </ul>
+  <p>Personal invitation links and reminders for people who haven't answered are covered in our <a href="{{post:zaproszenia-email}}">email invitations guide</a>.</p>
+</section>
+
+<section id="template">
+  <h2>A ready NPS template</h2>
+  <p>Everything above — the 0–10 scale, the hidden customer segment, three follow-ups, the reason for the score and contact consent — comes in a ready <a href="{{templates}}#nps-klienta">NPS survey template</a> in English and Polish. Download the <code>.lss</code> file and import it as shown in our <a href="{{post:import-szablonu}}">template import guide</a>; then just change the company name in the question.</p>
+  <p class="muted">Net Promoter®, NPS® and Net Promoter Score℠ are trademarks of Bain &amp; Company, Inc., NICE Systems, Inc. and Fred Reichheld.</p>
+</section>

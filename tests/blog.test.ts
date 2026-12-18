@@ -47,5 +47,5 @@ test('pillar pages get their guides once, only for known posts', () => {
   assert.match(once, /<!--pillar-guides-->[\s\S]*<\/section>\n    <!--\/pillar-guides-->\n  <\/main>/);
   assert.equal(injectPillarGuides(once, 'themes', 'en', posts), once, 'injection must be idempotent');
   assert.equal(injectPillarGuides(once, 'themes', 'en', []), page, 'no published guides → block removed');
-  assert.equal(injectPillarGuides(page, 'plugins', 'en', posts), page);
+  assert.equal(injectPillarGuides(page, 'plugins', 'en', posts.filter((p: { id: string }) => !PILLAR_POSTS.plugins.includes(p.id))), page, 'no matching guides → page unchanged');
 });

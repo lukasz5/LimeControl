@@ -1,0 +1,88 @@
+<!--meta
+{
+  "slug": "nps-umfrage-limesurvey",
+  "title": "NPS-Umfrage in LimeSurvey: Frage 0–10 und Score berechnen",
+  "description": "NPS-Umfrage in LimeSurvey 6 und 7 bauen: Skala 0–10, Kundensegment als berechnetes Feld, Nachfragen für Kritiker und Promotoren und die NPS-Formel für Excel.",
+  "lead": "Der Net Promoter Score ist eine Frage und eine Zahl, die sich leicht über die Zeit verfolgen lässt. So bauen Sie in LimeSurvey die Skala 0–10, speichern das Kundensegment automatisch, stellen Kritikern und Promotoren unterschiedliche Nachfragen und berechnen den Score – samt Fehlermarge.",
+  "tags": ["NPS", "Umfragevorlagen", "Auswertung"]
+}
+-->
+<section id="was">
+  <h2>Was NPS ist</h2>
+  <p>Befragte beantworten „Wie wahrscheinlich ist es, dass Sie [Firma, Produkt] einem Freund empfehlen?“ auf einer Skala von 0 bis 10. Die Antworten fallen in drei Gruppen:</p>
+  <table>
+    <thead><tr><th>Bewertung</th><th>Gruppe</th></tr></thead>
+    <tbody>
+      <tr><td>9–10</td><td>Promotoren</td></tr>
+      <tr><td>7–8</td><td>Passive</td></tr>
+      <tr><td>0–6</td><td>Kritiker</td></tr>
+    </tbody>
+  </table>
+  <p><strong>NPS = % Promotoren − % Kritiker.</strong> Der Wert liegt zwischen −100 und +100. Passive stehen nicht in der Formel, zählen aber zur Gesamtzahl der Antworten.</p>
+</section>
+
+<section id="frage">
+  <h2>Schritt 1: die Frage mit der Skala 0–10</h2>
+  <p>LimeSurvey hat keinen eigenen NPS-Fragetyp, aber die Skala ist in wenigen Minuten gebaut:</p>
+  <ol>
+    <li>Legen Sie eine Frage vom Typ <strong>Matrix</strong> (<em>Array</em>) mit dem Code <code>NPS</code> und einer Teilfrage <code>SQ001</code> an, z. B. „Wie wahrscheinlich ist es, dass Sie uns weiterempfehlen?“.</li>
+    <li>Fügen Sie 11 Antwortoptionen mit den Codes <strong>0, 1, 2 … 10</strong> hinzu. Die Enden können Sie beschriften, z. B. „0 – sehr unwahrscheinlich“ und „10 – sehr wahrscheinlich“.</li>
+    <li>Machen Sie die Frage zur <strong>Pflichtfrage</strong>. Eine leere Antwort würde die Bedingungen aus Schritt 3 stören.</li>
+  </ol>
+  <p>Die Matrix zeigt am Computer 11 Schaltflächen in einer Reihe und funktioniert in responsiven Themes auch auf dem Handy. Numerische Antwortcodes sind wichtig: Bedingungen und Export arbeiten dann mit Zahlen statt Texten.</p>
+</section>
+
+<section id="segment">
+  <h2>Schritt 2: das Kundensegment als berechnetes Feld</h2>
+  <p>Fügen Sie eine Frage vom Typ <strong>Gleichung</strong> (<em>Equation</em>) mit dem Code <code>NPSSEG</code> und diesem Text hinzu:</p>
+  <pre><code>{if(NPS_SQ001.NAOK &gt;= 9, "Promotor", if(NPS_SQ001.NAOK &gt;= 7, "Passiv", "Kritiker"))}</code></pre>
+  <p>Stellen Sie in den Frageoptionen <strong>Diese Frage immer verstecken</strong> ein. Befragte sehen sie nicht, aber das Segment wird mit jeder Antwort gespeichert – der Export enthält eine fertige Spalte für Filter und Pivot-Tabellen.</p>
+</section>
+
+<section id="nachfragen">
+  <h2>Schritt 3: andere Nachfragen für Kritiker und Promotoren</h2>
+  <p>Der NPS sagt „wie viel“, nicht „warum“. Fügen Sie drei offene Fragen mit je einer <strong>Relevanzgleichung</strong> hinzu:</p>
+  <table>
+    <thead><tr><th>Frage</th><th>Bedingung</th></tr></thead>
+    <tbody>
+      <tr><td>Was sollten wir zuerst verbessern?</td><td><code>NPS_SQ001.NAOK &lt;= 6</code></td></tr>
+      <tr><td>Was hat zur Höchstbewertung gefehlt?</td><td><code>NPS_SQ001.NAOK &gt;= 7 and NPS_SQ001.NAOK &lt;= 8</code></td></tr>
+      <tr><td>Was schätzen Sie an uns am meisten?</td><td><code>NPS_SQ001.NAOK &gt;= 9</code></td></tr>
+    </tbody>
+  </table>
+  <p>Setzen Sie die Nachfragen auf eine Seite <em>nach</em> der NPS-Frage – in eine andere Gruppe oder im Modus „Frage für Frage“. Auf derselben Seite funktionieren sie auch, weil LimeSurvey Bedingungen sofort auswertet, nur taucht das Feld dann nach dem Klick auf eine Bewertung plötzlich auf.</p>
+  <p>Eine geschlossene Frage nach dem Hauptgrund (Preis, Service, Qualität, Lieferung) ergänzt das gut – solche Antworten lassen sich leichter zählen als Freitext.</p>
+</section>
+
+<section id="score">
+  <h2>Schritt 4: den Score berechnen</h2>
+  <p>Am schnellsten: <em>Antworten → Statistiken</em>, NPS-Frage auswählen und Auswertung erzeugen. Sie sehen, wie viele Personen jede Bewertung gewählt haben; addieren Sie 9–10 und 0–6.</p>
+  <p>Bequemer in der Tabelle: Exportieren Sie die Antworten mit <strong>Antwortcodes</strong>, nicht mit vollen Antworttexten (Details in der <a href="{{post:eksport-wynikow}}">Export-Anleitung</a>). Stehen die Bewertungen in Spalte B, rechnet das deutsche Excel so:</p>
+  <pre><code>=(ZÄHLENWENN(B2:B1000;"&gt;=9")-ZÄHLENWENN(B2:B1000;"&lt;=6"))/ANZAHL(B2:B1000)*100</code></pre>
+  <p><strong>Beispiel:</strong> 200 Antworten, 110 Promotoren (55 %), 50 Passive und 40 Kritiker (20 %). NPS = 55 − 20 = <strong>35</strong>.</p>
+</section>
+
+<section id="stichprobe">
+  <h2>Wie viele Antworten Sie brauchen</h2>
+  <p>Ein NPS aus einer kleinen Stichprobe schwankt stark. Die Fehlermarge (95 %) ergibt sich aus:</p>
+  <pre><code>1,96 × √((P + K − (P − K)²) / n) × 100</code></pre>
+  <p>P und K sind die Anteile der Promotoren und Kritiker (z. B. 0,55 und 0,20), n ist die Zahl der Antworten. Im Beispiel oben sind das etwa <strong>±11 Punkte</strong>. Bei 200 Antworten kann ein Sprung von 35 auf 40 also Zufall sein. Bei 800 Antworten halbiert sich die Marge ungefähr.</p>
+</section>
+
+<section id="praxis">
+  <h2>Gute Praxis</h2>
+  <ul>
+    <li><strong>Fragen Sie nach einem konkreten Kontakt</strong> – Kauf, Lieferung, abgeschlossenes Ticket – und immer zum selben Zeitpunkt, damit die Monate vergleichbar bleiben.</li>
+    <li><strong>Belohnen Sie keine hohen Bewertungen</strong> und legen Sie sie in der Einladung nicht nahe.</li>
+    <li><strong>Kurz halten:</strong> NPS, eine offene Frage und eventuell der Grund. Jede weitere Frage senkt die Rücklaufquote.</li>
+    <li><strong>Melden Sie sich bei Kritikern</strong> – wenn Sie eine Kontakterlaubnis einholen, geben Sie das Feedback binnen weniger Tage an den Kundenservice.</li>
+    <li><strong>Verfolgen Sie den Trend</strong>, nicht einen einzelnen Wert, und vergleichen Sie ihn mit der Fehlermarge.</li>
+  </ul>
+  <p>Persönliche Einladungslinks und Erinnerungen an alle, die noch nicht geantwortet haben, beschreibt unsere <a href="{{post:zaproszenia-email}}">Anleitung zu E-Mail-Einladungen</a>.</p>
+</section>
+
+<section id="vorlage">
+  <h2>Eine fertige NPS-Vorlage</h2>
+  <p>Alles oben – Skala 0–10, verstecktes Kundensegment, drei Nachfragen, Grund der Bewertung und Kontakterlaubnis – gibt es als fertige <a href="{{templates}}#nps-klienta">NPS-Umfragevorlage</a> auf Englisch und Polnisch. Laden Sie die <code>.lss</code>-Datei herunter und importieren Sie sie nach unserer <a href="{{post:import-szablonu}}">Import-Anleitung</a>; danach ändern Sie nur noch den Firmennamen in der Frage.</p>
+  <p class="muted">Net Promoter®, NPS® und Net Promoter Score℠ sind Marken von Bain &amp; Company, Inc., NICE Systems, Inc. und Fred Reichheld.</p>
+</section>
