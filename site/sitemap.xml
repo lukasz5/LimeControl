@@ -249,7 +249,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -259,7 +259,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -269,9 +269,69 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-design-installieren.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-design-installieren.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/blog/limesurvey-design-installieren.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-design-installieren.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html</loc>

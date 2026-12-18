@@ -54,6 +54,8 @@ const S = {
     ctaApp: 'Otwórz aplikację',
     ctaDocs: 'Dokumentacja',
     empty: 'Pierwszy poradnik pojawi się wkrótce.',
+    feedTitle: 'Blog LimeControl — poradniki LimeSurvey',
+    guidesH: 'Poradniki krok po kroku',
     dateLocale: 'pl-PL',
   },
   en: {
@@ -74,6 +76,8 @@ const S = {
     ctaApp: 'Open the app',
     ctaDocs: 'Documentation',
     empty: 'The first guide is coming soon.',
+    feedTitle: 'LimeControl blog — LimeSurvey guides',
+    guidesH: 'Step-by-step guides',
     dateLocale: 'en-GB',
   },
   de: {
@@ -94,6 +98,8 @@ const S = {
     ctaApp: 'App öffnen',
     ctaDocs: 'Dokumentation',
     empty: 'Die erste Anleitung erscheint in Kürze.',
+    feedTitle: 'LimeControl-Blog — LimeSurvey-Anleitungen',
+    guidesH: 'Anleitungen Schritt für Schritt',
     dateLocale: 'de-DE',
   },
 };
@@ -182,6 +188,11 @@ function applyTokens(text, lang, post, all) {
   });
 }
 
+/** Adres kanału Atom bloga w danym języku (np. /en/blog/feed.xml). */
+export const feedPath = (lang) => `${ROUTES.blog[lang]}feed.xml`;
+
+const feedLink = (lang) => `\n  <link rel="alternate" type="application/atom+xml" title="${esc(S[lang].feedTitle)}" href="${feedPath(lang)}" />`;
+
 const ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 function card(p, lang, headingTag = 'h2') {
@@ -232,7 +243,7 @@ ${posts.length ? `        <div class="grid grid-3">\n${posts.map((p) => card(p, 
   };
   return {
     path: outputPath('blog', lang),
-    html: layout({ lang, page: 'blog', title: s.indexTitle, description: s.indexDescription, jsonLd, body }),
+    html: layout({ lang, page: 'blog', title: s.indexTitle, description: s.indexDescription, jsonLd, body, extraHead: feedLink(lang) }),
   };
 }
 
@@ -306,7 +317,7 @@ ${related.slice(0, 2).map((p) => card(p, lang, 'h3')).join('\n')}
     html: layout({
       lang, page, title: m.title, description: m.description, jsonLd,
       ogType: 'article',
-      extraHead: `\n  <meta property="article:published_time" content="${post.date}" />${updated ? `\n  <meta property="article:modified_time" content="${updated}" />` : ''}`,
+      extraHead: `\n  <meta property="article:published_time" content="${post.date}" />${updated ? `\n  <meta property="article:modified_time" content="${updated}" />` : ''}${feedLink(lang)}`,
       crumbs: [
         { name: 'LimeControl', path: ROUTES.home[lang] },
         { name: names.blog, path: ROUTES.blog[lang] },
@@ -359,7 +370,111 @@ ${urls.join('\n')}
 `;
 }
 
-/** Buduje blog i sitemap.xml do katalogu site/. Zwraca listę opublikowanych artykułów. */
+/** Kanał Atom bloga w jednym języku (Google przyjmuje go też jako mapę witryny). */
+export function atomFeed(posts, lang) {
+  const s = S[lang];
+  const stamp = (d) => `${d}T00:00:00Z`;
+  const changed = (p) => (p.langs[lang].updated && p.langs[lang].updated > p.date ? p.langs[lang].updated : p.date);
+  const updated = posts.length ? posts.map(changed).sort().at(-1) : today();
+  const entries = posts.slice(0, 50).map((p) => {
+    const m = p.langs[lang];
+    const url = absolute(postRoute(p)[lang]);
+    return `  <entry>
+    <title>${esc(m.title)}</title>
+    <link rel="alternate" type="text/html" href="${url}" />
+    <id>${url}</id>
+    <published>${stamp(p.date)}</published>
+    <updated>${stamp(changed(p))}</updated>
+    <summary>${esc(m.description)}</summary>
+${(m.tags || []).map((t) => `    <category term="${esc(t)}" />`).join('\n')}
+  </entry>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">
+  <title>${esc(s.feedTitle)}</title>
+  <subtitle>${esc(s.indexDescription)}</subtitle>
+  <link rel="self" type="application/atom+xml" href="${absolute(feedPath(lang))}" />
+  <link rel="alternate" type="text/html" href="${absolute(ROUTES.blog[lang])}" />
+  <id>${absolute(ROUTES.blog[lang])}</id>
+  <updated>${stamp(updated)}</updated>
+  <author><name>LimeControl</name><uri>${SITE_URL}/</uri></author>
+  <icon>${absolute('/apple-touch-icon.png')}</icon>
+${entries.join('\n')}
+</feed>
+`;
+}
+
+/**
+ * Poradniki pokazywane na stronach produktowych (filarach). Kolejność bez znaczenia — strona pokazuje
+ * do trzech najnowszych opublikowanych. `null` = najnowsze artykuły z całego bloga.
+ * Nowy artykuł dopisz tu do filaru, którego dotyczy (patrz site-src/SEO.md, „Klastry tematów”).
+ */
+export const PILLAR_POSTS = {
+  home: null,
+  themes: ['motyw-ankiety', 'logo-kolory-marki'],
+  templates: ['import-szablonu', 'eksport-wynikow'],
+  docs: ['api-remotecontrol', 'limesurvey-docker', 'eksport-wynikow', 'aplikacja-mobilna'],
+  plugins: [],
+};
+
+const PILLAR_START = '<!--pillar-guides-->';
+const PILLAR_END = '<!--/pillar-guides-->';
+
+/** Usuwa poprzedni blok poradników i wstawia aktualny przed ostatnim </main> strony-filaru. */
+export function injectPillarGuides(html, page, lang, posts) {
+  const clean = html.replace(new RegExp(`\\n?[ \\t]*${PILLAR_START}[\\s\\S]*?${PILLAR_END}`), '');
+  const ids = PILLAR_POSTS[page];
+  const picked = (ids === null ? posts : posts.filter((p) => ids.includes(p.id))).slice(0, 3);
+  if (!picked.length) return clean;
+  const at = clean.lastIndexOf('</main>');
+  if (at < 0) return clean;
+  const s = S[lang];
+  const all = `<a class="post-back" href="${ROUTES.blog[lang]}">${s.allPosts} →</a>`;
+  const block = page === 'docs'
+    ? `    ${PILLAR_START}
+      <section class="post-related pillar-guides-prose" aria-labelledby="pillar-guides-h">
+        <h2 id="pillar-guides-h">${s.guidesH}</h2>
+        <div class="grid grid-2">
+${picked.slice(0, 2).map((p) => card(p, lang, 'h3')).join('\n')}
+        </div>
+        <p>${all}</p>
+      </section>
+    ${PILLAR_END}
+`
+    : `    ${PILLAR_START}
+    <section class="section-soft pillar-guides" aria-labelledby="pillar-guides-h">
+      <div class="container">
+        <div class="pillar-guides-head">
+          <h2 id="pillar-guides-h">${s.guidesH}</h2>
+          ${all}
+        </div>
+        <div class="grid grid-3">
+${picked.map((p) => card(p, lang, 'h3')).join('\n')}
+        </div>
+      </div>
+    </section>
+    ${PILLAR_END}
+`;
+  const lineStart = clean.lastIndexOf('\n', at) + 1;
+  return clean.slice(0, lineStart) + block + clean.slice(lineStart);
+}
+
+function updatePillars(posts, log) {
+  for (const page of Object.keys(PILLAR_POSTS)) {
+    for (const lang of LANGS) {
+      const file = join(SITE, outputPath(page, lang));
+      if (!existsSync(file)) continue;
+      const before = readFileSync(file, 'utf8');
+      const after = injectPillarGuides(before, page, lang, posts);
+      if (after !== before) {
+        writeFileSync(file, after);
+        log(`✓ site/${outputPath(page, lang)} (poradniki)`);
+      }
+    }
+  }
+}
+
+/** Buduje blog, kanały Atom, poradniki na stronach-filarach i sitemap.xml w katalogu site/. Zwraca listę opublikowanych artykułów. */
 export function buildBlog({ drafts = false, log = console.log } = {}) {
   const posts = loadPosts({ drafts });
   // Katalogi bloga są w całości generowane — czyścimy je, żeby nie zostały strony szkiców ani usuniętych artykułów.
@@ -369,6 +484,11 @@ export function buildBlog({ drafts = false, log = console.log } = {}) {
     writeFileSync(join(SITE, path), html);
     log(`✓ site/${path}`);
   }
+  for (const lang of LANGS) {
+    writeFileSync(join(SITE, feedPath(lang).slice(1)), atomFeed(posts, lang));
+    log(`✓ site${feedPath(lang)}`);
+  }
+  updatePillars(posts, log);
   writeFileSync(join(SITE, 'sitemap.xml'), sitemap(posts));
   log(`✓ site/sitemap.xml (artykuły: ${posts.length}, stan na ${drafts ? 'wszystkie szkice' : today()})`);
   return posts;
