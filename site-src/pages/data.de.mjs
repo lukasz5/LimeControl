@@ -84,6 +84,21 @@ export const THEMES_DE = {
     description: 'Ein dunkles Design: marineblauer Hintergrund, heller Text, ein himmelblauer Akzent und ein gelber Fokusrahmen, native dunkle Formularelemente und die Schrift Inter. Der Kontrast wird genauso geprüft wie bei den hellen Designs — konform mit WCAG 2.2 AA.',
     useCases: ['Events, Konzerte und Festivals', 'Spiele und Gaming-Communitys', 'Umfragen in Apps mit Dark Mode'],
   },
+  gaming: {
+    summary: 'Ein dunkles Design mit Neon-Limette und der kantigen Chakra Petch — für Spielerinnen und Spieler, E-Sport, Spielestudios und Discord-Communitys.',
+    description: 'Ein Design für Gaming: fast schwarzer Hintergrund mit violettem Stich, Neon-Limette, Überschriften in Chakra Petch in Großbuchstaben, Fließtext in Exo 2 und native dunkle Formularelemente. Der Kontrast wird genauso geprüft wie bei den hellen Designs — konform mit WCAG 2.2 AA.',
+    useCases: ['Playtests und Feedback zum Spiel', 'Turniere und Team-Anmeldungen', 'Umfragen in Gaming-Communitys'],
+  },
+  school: {
+    summary: 'Freundliche Fredoka, Schulblau und ein Akzent in Textmarker-Gelb — für Schulen, Kitas, Eltern sowie Schülerinnen und Schüler.',
+    description: 'Ein Design für Schulen: runde Überschriften in Fredoka, gut lesbarer Fließtext in Nunito mit 18 px, ein blauer Kopfbereich mit gelbem Streifen und eine Auswahl im Textmarker-Stil. Konform mit WCAG 2.2 AA.',
+    useCases: ['Evaluation von Unterricht und Lehrkräften', 'Umfragen für Eltern und Schüler', 'Anmeldungen für AGs und Ausflüge'],
+  },
+  beauty: {
+    summary: 'Elegante Cormorant Garamond, Salbeigrün und Puderrosa — für Kosmetikstudios, Spas, Drogerien, Fitness und Wellness.',
+    description: 'Ein Design für Gesundheit und Schönheit: Titel in Cormorant Garamond, Fließtext in Jost, Salbeigrün auf puderrosa Hintergrund, weiche Eckenradien und Pillen-Buttons. Konform mit WCAG 2.2 AA.',
+    useCases: ['Feedback nach dem Besuch im Studio oder Spa', 'Kosmetik- und Pflegetests', 'Fitness- und Wellness-Umfragen'],
+  },
 };
 
 export const TEMPLATES_DE = {

@@ -40,6 +40,12 @@ The survey themes and the survey templates carry their own version numbers, note
   Version 1.6: background checks for new responses. Version 1.7: the limecontrol.eu server connection and
   device key. Version 1.8: the home screen widget.
 
+**Survey themes 1.3.0**
+- Three industry themes, each with its own self-hosted typefaces: Gaming (dark, neon lime, Chakra Petch and
+  Exo 2), School (Fredoka and Nunito, a blue header with a yellow stripe, 18 px text) and Health & Beauty
+  (`lc_beauty`: Cormorant Garamond and Jost, sage green on blush) — nineteen themes in total, all checked
+  against WCAG 2.2 AA and with German texts on the site.
+
 **Survey themes 1.2.0**
 - Eight themes with their own typefaces: Editorial (Literata), Civic (Brygada 1918 and Noto Sans), Product
   (Geist), Studio (Bricolage Grotesque and DM Sans), Logistics (Barlow Condensed and Barlow), Finance
