@@ -154,6 +154,18 @@
     {
       "id": "lc_midnight",
       "label": "Midnight"
+    },
+    {
+      "id": "lc_gaming",
+      "label": "Gaming"
+    },
+    {
+      "id": "lc_school",
+      "label": "School"
+    },
+    {
+      "id": "lc_beauty",
+      "label": "Health & Beauty"
     }
   ],
   "templates": [

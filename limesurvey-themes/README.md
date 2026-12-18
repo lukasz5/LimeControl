@@ -1,17 +1,18 @@
 # Motywy ankiet LimeControl dla LimeSurvey / LimeControl survey themes
 
-🇬🇧 Sixteen survey themes for LimeSurvey 6.x and 7.x built on one WCAG 2.2 AA pattern: Medical, Professional,
-Social, Marketing, Eco, Minimalist, two interviewer themes (CATI and CAPI), and eight themes with their own
-self-hosted typefaces — Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality and the dark
-Midnight. The **LimeControlBranding** plugin adds header and footer logos and a brand colour
+🇬🇧 Nineteen survey themes for LimeSurvey 6.x and 7.x built on one WCAG 2.2 AA pattern: Medical, Professional,
+Social, Marketing, Eco, Minimalist, two interviewer themes (CATI and CAPI), and eleven themes with their own
+self-hosted typefaces — Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality, the dark
+Midnight and, since 1.3, the dark Gaming, School and Health & Beauty. The **LimeControlBranding** plugin adds header and footer logos and a brand colour
 ([plugin/LimeControlBranding/README.md](plugin/LimeControlBranding/README.md)). Download and installation
 guide: <https://limecontrol.eu/en/themes.html>. The notes below are in Polish.
 
-Szesnaście motywów ankiet zbudowanych na jednym wzorcu zgodnym z WCAG 2.2 AA:
+Dziewiętnaście motywów ankiet zbudowanych na jednym wzorcu zgodnym z WCAG 2.2 AA:
 
 - **1.0–1.1:** Medical, Professional, Social, Marketing, Eco, Minimalist, CATI, CAPI — fonty systemowe;
 - **1.2:** Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality, Midnight (ciemny) — własna
-  typografia (fonty SIL OFL w paczce motywu, bez CDN).
+  typografia (fonty SIL OFL w paczce motywu, bez CDN);
+- **1.3:** Gaming (ciemny), School, Health & Beauty (`lc_beauty`) — motywy branżowe, także z własną typografią.
 
 Każdy motyw jest motywem potomnym wbudowanego `fruity_twentythree` i ma dwa warianty: **LimeSurvey 7.x**
 i **LimeSurvey 6.x**. Logotypy w nagłówku i stopce oraz kolor marki dodaje wtyczka
@@ -54,7 +55,7 @@ Wymaga polecenia `zip`.
 
 ## Typografia
 
-Motywy 1.2 mają własne kroje pisma, dobrane do zastosowania. Fonty są w paczce motywu (`fonts/`) i ładują się
+Motywy 1.2 i 1.3 mają własne kroje pisma, dobrane do zastosowania. Fonty są w paczce motywu (`fonts/`) i ładują się
 z serwera LimeSurvey — bez Google Fonts i innych CDN, więc ankieta nie wysyła adresu IP respondenta do
 podmiotów trzecich. Każdy krój ma zestawy znaków: łaciński, łaciński rozszerzony (polski, niemiecki,
 francuski, hiszpański) i cyrylicę, jeśli font ją ma; przeglądarka pobiera tylko te, których strona używa
@@ -70,6 +71,9 @@ francuski, hiszpański) i cyrylicę, jeśli font ją ma; przeglądarka pobiera t
 | Finance | IBM Plex Sans | IBM Plex Sans | finanse, cyfry o stałej szerokości w tabelach |
 | Hospitality | Newsreader (kursywa) | Instrument Sans | hotele, restauracje, turystyka |
 | Midnight | Inter | Inter | ciemny motyw (`color-scheme: dark`) |
+| Gaming | Chakra Petch (wersaliki) | Exo 2 | ciemny motyw dla graczy i e-sportu, neonowa limonka, pasek akcentu |
+| School | Fredoka | Nunito | szkoły i przedszkola, tekst 18 px, zaznaczenie w kolorze zakreślacza |
+| Health & Beauty | Cormorant Garamond | Jost | salony, spa, kosmetyki i wellness, przyciski „pigułki” |
 
 Nowy font: dopisz go do listy `FONTS` w `fonts/vendor.mjs` (tylko licencja OFL-1.1) i uruchom
 `node limesurvey-themes/fonts/vendor.mjs <katalog node_modules z pakietami @fontsource>`, a potem w
@@ -136,12 +140,14 @@ Motyw może zmienić układ wspólnego arkusza bez własnego CSS — build zamie
 
 Zrzuty w `previews/` zrobiono Playwrightem na testowej instalacji LimeSurvey 6.15.12 z ankietą
 demonstracyjną (pytania: jednokrotny i wielokrotny wybór, skala 1–5, tak/nie, lista, przesyłanie plików,
-tekst krótki i długi), z zaznaczoną odpowiedzią „Dobrze” i wyłączoną wtyczką LimeControlBranding:
+tekst krótki i długi), z zaznaczoną odpowiedzią „Dobrze” i wyłączoną wtyczką LimeControlBranding (ankieta nieanonimowa, z włączonym
+zapisem — stąd menu „…” w nagłówku — i wszystkimi pytaniami na jednej stronie):
 
 - `<id>-desktop.jpg` 960×720 — środkowy kadr okna 1280×900 (zrzut w 2×, pomniejszony),
 - `<id>.png` 800×600 — ten sam kadr, miniatura motywu w LimeSurvey,
 - `<id>-mobile.jpg` 390×750 — okno 390×844 (iPhone 13), górna część strony,
-- `<id>-errors.jpg` 960×720 — po wysłaniu strony z pustym pytaniem obowiązkowym, pytanie z błędem na środku.
+- `<id>-errors.jpg` 960×720 — po wysłaniu strony z pustym pytaniem obowiązkowym („Co możemy poprawić?”), dolna
+  krawędź pytania z błędem 664 px od góry okna.
 
 Po zmianie wyglądu zrób zrzuty wszystkich motywów od nowa, żeby strona pozostała spójna.
 

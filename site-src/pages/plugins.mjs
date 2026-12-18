@@ -358,7 +358,7 @@ const S = {
     compareHead: ['Potrzeba', 'Bezpłatnie — LimeControl i wtyczki', 'Płatnie — konto i usługi StrefaAnkiet'],
     compare: [
       ['Zarządzanie ankietami z telefonu', 'Aplikacja na iOS, Androida i web: aktywacja, harmonogram, uczestnicy, eksport', '—'],
-      ['Wygląd ankiety', 'Szesnaście motywów WCAG 2.2 AA (w tym CATI, CAPI i ciemny) i wtyczka z logotypami w nagłówku i stopce', '—'],
+      ['Wygląd ankiety', 'Dziewiętnaście motywów WCAG 2.2 AA (w tym CATI, CAPI i dwa ciemne) i wtyczka z logotypami w nagłówku i stopce', '—'],
       ['Gotowe kwestionariusze', '25 szablonów PL/EN, w tym szkielety CATI i CAPI oraz szablony branżowe', 'Biblioteka szablonów badań i raportów'],
       ['Połączenie LimeSurvey z platformą', 'Wtyczki: instalacja, aktualizacje i kod źródłowy', 'Konto organizacji z rolami zespołu'],
       ['Wysyłka zaproszeń', 'Poczta LimeSurvey, harmonogram zaproszeń i przypomnień w LimeControl', 'Zarządzany Amazon SES: nadawca we własnej domenie, potwierdzenia doręczeń, odbicia i skargi'],
@@ -453,7 +453,7 @@ const S = {
     compareHead: ['Need', 'Free — LimeControl and the plugins', 'Paid — StrefaAnkiet account and services'],
     compare: [
       ['Managing surveys from a phone', 'The iOS, Android and web app: activation, scheduling, participants, export', '—'],
-      ['Survey look', 'Sixteen WCAG 2.2 AA themes (including CATI, CAPI and a dark one) and a plugin for header and footer logos', '—'],
+      ['Survey look', 'Nineteen WCAG 2.2 AA themes (including CATI, CAPI and two dark ones) and a plugin for header and footer logos', '—'],
       ['Ready-made questionnaires', '25 EN/PL templates, including CATI and CAPI skeletons and industry templates', 'A library of study and report templates'],
       ['Connecting LimeSurvey to the platform', 'The plugins: installation, updates and source code', 'An organisation account with team roles'],
       ['Sending invitations', 'LimeSurvey mail, scheduled invitations and reminders in LimeControl', 'Managed Amazon SES: a sender on your own domain, delivery confirmations, bounces and complaints'],
@@ -548,7 +548,7 @@ const S = {
     compareHead: ['Bedarf', 'Kostenlos — LimeControl und die Plugins', 'Kostenpflichtig — StrefaAnkiet-Konto und Dienste'],
     compare: [
       ['Umfragen vom Smartphone verwalten', 'Die App für iOS, Android und Web: Aktivierung, Zeitplan, Teilnehmer, Export', '—'],
-      ['Aussehen der Umfrage', 'Sechzehn Designs nach WCAG 2.2 AA (darunter CATI, CAPI und ein dunkles) und ein Plugin für Logos in Kopf- und Fußzeile', '—'],
+      ['Aussehen der Umfrage', 'Neunzehn Designs nach WCAG 2.2 AA (darunter CATI, CAPI und zwei dunkle) und ein Plugin für Logos in Kopf- und Fußzeile', '—'],
       ['Fertige Fragebögen', '25 Vorlagen (EN/PL), darunter Gerüste für CATI und CAPI sowie Branchenvorlagen', 'Eine Bibliothek mit Studien- und Berichtsvorlagen'],
       ['LimeSurvey mit der Plattform verbinden', 'Die Plugins: Installation, Updates und Quellcode', 'Ein Organisationskonto mit Teamrollen'],
       ['Einladungen versenden', 'LimeSurvey-Mail, geplante Einladungen und Erinnerungen in LimeControl', 'Verwaltetes Amazon SES: Absender in der eigenen Domain, Zustellbestätigungen, Bounces und Beschwerden'],

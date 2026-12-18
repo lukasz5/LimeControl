@@ -11,7 +11,7 @@ szablony ankiet i gotowe wdrożenia.
 | Element | Co zawiera | Katalog |
 | --- | --- | --- |
 | **Aplikacja** | PWA (React + Express) dla API RemoteControl 2: ankiety, harmonogram, uczestnicy, statystyki, eksport | `src/`, `server.ts`, `server/` |
-| **Motywy ankiet** | 16 motywów WCAG 2.2 AA dla LimeSurvey 6 i 7, w tym motywy ankietera CATI i CAPI, oraz wtyczka LimeControlBranding (logotypy w nagłówku i stopce) | [`limesurvey-themes/`](./limesurvey-themes/) |
+| **Motywy ankiet** | 19 motywów WCAG 2.2 AA dla LimeSurvey 6 i 7, w tym motywy ankietera CATI i CAPI, oraz wtyczka LimeControlBranding (logotypy w nagłówku i stopce) | [`limesurvey-themes/`](./limesurvey-themes/) |
 | **Szablony ankiet** | 12 kwestionariuszy PL/EN w formacie `.lss`, w tym szkielety wywiadów CATI i CAPI | [`survey-templates/`](./survey-templates/) |
 | **CRM i e-commerce** | CRM dla zespołów, oferty PDF, opinie klientów, raporty jakości i konektory WooCommerce, PrestaShop, Shopify, Shoper i OpenCart 4 | [Pakiety i instalacja](./limesurvey-plugins/suite/README.md) |
 | **Wdrożenia** | LimeControl we własnym kontenerze Docker (bez Firebase) i wdrożenie usługi produkcyjnej | [`deploy/`](./deploy/) |
@@ -105,7 +105,7 @@ Tryb wybiera serwer: `AUTH_MODE=local|firebase`, a bez tej zmiennej — `firebas
 ## Motywy i szablony ankiet
 
 - **Motywy** — Medical, Professional, Social, Marketing, Eco, Minimalist, CATI i CAPI oraz motywy z własną
-  typografią: Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality i ciemny Midnight. Motywy potomne
+  typografią: Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality, ciemny Midnight, ciemny Gaming, School i Health & Beauty. Motywy potomne
   `fruity_twentythree`, kontrast sprawdzany przy budowaniu, osobne paczki dla LimeSurvey 6.x i 7.x. Wtyczka
   [LimeControlBranding](./limesurvey-themes/plugin/LimeControlBranding/README.md) dodaje logotypy w nagłówku
   i stopce oraz kolor marki.
