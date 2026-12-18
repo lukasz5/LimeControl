@@ -412,9 +412,9 @@ ${entries.join('\n')}
 export const PILLAR_POSTS = {
   home: null,
   themes: ['motyw-ankiety', 'logo-kolory-marki'],
-  templates: ['import-szablonu', 'eksport-wynikow'],
-  docs: ['api-remotecontrol', 'limesurvey-docker', 'eksport-wynikow', 'aplikacja-mobilna'],
-  plugins: [],
+  templates: ['import-szablonu', 'eksport-wynikow', 'ankieta-nps'],
+  docs: ['api-remotecontrol', 'limesurvey-docker', 'eksport-wynikow', 'aplikacja-mobilna', 'zaproszenia-email', 'czy-limesurvey-darmowy'],
+  plugins: ['zaproszenia-email'],
 };
 
 const PILLAR_START = '<!--pillar-guides-->';

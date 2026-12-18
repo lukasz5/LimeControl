@@ -82,9 +82,9 @@ wyświetlenia i pozycje 4–26), Docker na koniec pierwszej serii (pozycje 31–
 | 2026-12-22 | `2026-12-22-limesurvey-docker` | Serwer LimeSurvey w Dockerze |
 | 2026-12-25 | `2026-12-25-eksport-wynikow` | Eksport wyników LimeSurvey do CSV, Excela i SPSS |
 | 2026-12-28 | `2026-12-28-logo-kolory-marki` | Logo i kolory marki w ankiecie (wtyczka LimeControlBranding) |
-| 2026-12-31 | — | Zaproszenia i przypomnienia e-mail w LimeSurvey (SMTP, tokeny) |
-| 2027-01-03 | — | Ankieta NPS w LimeSurvey: budowa i liczenie wyniku |
-| 2027-01-06 | — | Czy LimeSurvey jest darmowy? CE, Cloud i własny serwer („kostenlos”, „free”) |
+| 2026-12-31 | `2026-12-31-zaproszenia-email` | Zaproszenia i przypomnienia e-mail w LimeSurvey (SMTP, tokeny) |
+| 2027-01-03 | `2027-01-03-ankieta-nps` | Ankieta NPS w LimeSurvey: budowa i liczenie wyniku |
+| 2027-01-06 | `2027-01-06-czy-limesurvey-darmowy` | Czy LimeSurvey jest darmowy? CE, Cloud i własny serwer („kostenlos”, „free”) |
 | 2027-01-09 | — | Harmonogram: aktywacja i zamknięcie ankiety o zadanej godzinie |
 | 2027-01-12 | — | Wywiady telefoniczne CATI w LimeSurvey |
 | 2027-01-15 | — | Dostępność ankiety: WCAG 2.2 w LimeSurvey |

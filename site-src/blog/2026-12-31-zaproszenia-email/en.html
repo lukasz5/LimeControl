@@ -1,0 +1,103 @@
+<!--meta
+{
+  "slug": "limesurvey-email-invitations-reminders",
+  "title": "LimeSurvey email invitations and reminders: SMTP and tokens",
+  "description": "Send invitations and reminders from LimeSurvey 6 and 7: SMTP setup, the participant table, email templates, batch sending and keeping mail out of spam.",
+  "lead": "A survey with personal invitations usually gets a higher response rate than a link dropped into a newsletter — as long as the messages land in the inbox, not in spam. Here is how to set up SMTP in LimeSurvey 6 and 7, add participants, write the invitation and send reminders only to people who have not answered yet.",
+  "tags": ["Invitations", "Email", "Participants"]
+}
+-->
+<section id="when">
+  <h2>Open link or invitations with tokens</h2>
+  <p>LimeSurvey has two access modes:</p>
+  <ul>
+    <li><strong>Open survey</strong> — one shared link. Anyone who has it can answer, but you don't know who already did, and you cannot send reminders.</li>
+    <li><strong>Survey with participants</strong> — every respondent gets a personal link with a <em>token</em> (access code). The token works once, so nobody answers twice, and LimeSurvey knows whom to remind.</li>
+  </ul>
+  <p>Email invitations and reminders need the second mode. First, though, set up outgoing mail.</p>
+</section>
+
+<section id="smtp">
+  <h2>Step 1: SMTP settings</h2>
+  <p>By default LimeSurvey sends mail with PHP's <code>mail()</code> function. On most servers those messages carry no domain signature and end up in spam. Use a mailbox or a mail service with SMTP instead.</p>
+  <ol>
+    <li>Open <em>Configuration → Global settings → Email settings</em>.</li>
+    <li>Fill in the <strong>default site admin email</strong> and <strong>administrator name</strong> — the default sender of invitations.</li>
+    <li>Set the <strong>email method</strong> to <em>SMTP</em>.</li>
+    <li>Enter the <strong>SMTP host</strong> with its port, e.g. <code>smtp.example.com:587</code>, plus the username and password.</li>
+    <li>Set <strong>SMTP encryption</strong>: <em>TLS</em> for port 587 or <em>SSL</em> for port 465.</li>
+  </ol>
+  <p>While testing, turn on <strong>SMTP debug mode</strong> — sending then shows the conversation with the mail server, so you see the cause of an error (wrong password, blocked port) straight away. Turn it off again afterwards.</p>
+  <div class="callout"><p>Google Workspace and Microsoft 365 accounts increasingly refuse password-only sign-in. LimeSurvey 6 has plugins with OAuth sign-in for them — you pick one as the email method instead of plain SMTP.</p></div>
+  <p>On a server set up with our <a href="{{post:limesurvey-docker}}">LimeSurvey Docker guide</a>, you configure mail the same way — in the admin panel after the first sign-in.</p>
+</section>
+
+<section id="participants">
+  <h2>Step 2: the participant table</h2>
+  <ol>
+    <li>In the survey, open <em>Survey participants</em> and confirm <strong>initialising the participant table</strong>. From then on the survey requires a token.</li>
+    <li>Add people by hand or via <strong>Import → CSV file</strong>. A minimal file looks like this:</li>
+  </ol>
+  <pre><code>firstname,lastname,email,attribute_1
+Anna,Smith,anna@example.com,Sales
+John,Brown,john@example.com,IT</code></pre>
+  <p>The <code>attribute_1</code>, <code>attribute_2</code> … columns are extra attributes such as department, region or customer number. You can use them in the message text and in the survey logic.</p>
+  <p>When importing, turn on <strong>duplicate filtering</strong> by email address and check the file encoding — LimeSurvey expects UTF-8.</p>
+</section>
+
+<section id="templates">
+  <h2>Step 3: invitation and reminder text</h2>
+  <p>Edit the texts in <em>Survey settings → Email templates</em>. There are separate tabs for the invitation, reminder, confirmation, registration and admin notifications — each in every survey language.</p>
+  <p>The key placeholders:</p>
+  <table>
+    <thead><tr><th>Placeholder</th><th>What it inserts</th></tr></thead>
+    <tbody>
+      <tr><td><code>{FIRSTNAME}</code>, <code>{LASTNAME}</code></td><td>the participant's first and last name</td></tr>
+      <tr><td><code>{SURVEYURL}</code></td><td>the personal survey link with the token</td></tr>
+      <tr><td><code>{OPTOUTURL}</code></td><td>a link to opt out of further messages</td></tr>
+      <tr><td><code>{EXPIRY}</code></td><td>the survey's closing date</td></tr>
+      <tr><td><code>{ATTRIBUTE_1}</code></td><td>the value of an extra attribute, e.g. department</td></tr>
+      <tr><td><code>{ADMINNAME}</code>, <code>{ADMINEMAIL}</code></td><td>the sender and contact address</td></tr>
+    </tbody>
+  </table>
+  <p>A good invitation is short: who runs the study, how many minutes it takes, until when it is open, how the data is protected — and one clear link. Always keep <code>{OPTOUTURL}</code>: it is good sending practice and means fewer spam complaints.</p>
+  <p>The surveys in our <a href="{{templates}}">template library</a> come with ready invitation and reminder texts in English and Polish.</p>
+</section>
+
+<section id="sending">
+  <h2>Step 4: sending the invitations</h2>
+  <ol>
+    <li><strong>Activate the survey</strong> — invitation links don't work before activation.</li>
+    <li>In <em>Survey participants</em>, choose <em>Invitations &amp; reminders → Send email invitation</em>.</li>
+    <li>Check the preview and click <strong>Send</strong>.</li>
+  </ol>
+  <p>LimeSurvey sends mail <strong>in batches</strong>; set the size in global settings (<em>email batch size</em>). With a longer list you click <em>Continue</em> after each batch. The invitation only goes to people who have not received one yet, so running the send again does not duplicate messages.</p>
+  <p>After sending, the participant table shows the invitation date, and once someone completes the survey, the completion date.</p>
+</section>
+
+<section id="reminders">
+  <h2>Step 5: reminders</h2>
+  <p>In the same menu, choose <em>Send email reminder</em>. A reminder only goes to people who got the invitation, have not completed the survey and have not opted out. Two useful fields:</p>
+  <ul>
+    <li><strong>Minimum days between reminders</strong> — e.g. 3, so no reminder goes out the day after the invitation.</li>
+    <li><strong>Maximum reminders</strong> — 1 or 2 is usually enough. More tend to annoy rather than help.</li>
+  </ul>
+  <p>A reminder sent 3–5 days after the invitation, at a different time of day than the first message, works best.</p>
+</section>
+
+<section id="automation">
+  <h2>Automatic sending: API and app</h2>
+  <p>In the LimeSurvey admin panel you start sending by hand. To automate it, use the RemoteControl 2 API — <code>invite_participants</code> and <code>remind_participants</code> send invitations and reminders from any script. Our <a href="{{post:api-remotecontrol}}">API guide</a> shows how to enable the API and call a method.</p>
+  <p>Without code, use the <a href="{{home}}">LimeControl app</a>: send invitations right away or from the <strong>server-side scheduler</strong>, including recurring reminders. The job runs even when your phone is off.</p>
+</section>
+
+<section id="deliverability">
+  <h2>Keeping invitations out of spam</h2>
+  <ul>
+    <li><strong>SPF, DKIM and DMARC</strong> — the sender's domain needs these DNS records and must allow your SMTP server to send on its behalf. Without them, large mailbox providers reject bulk mail.</li>
+    <li><strong>A sender on the same domain</strong> as the SMTP server — an address on another domain fails the DMARC check.</li>
+    <li><strong>Smaller batches</strong> for the first large send from a new domain — e.g. 100–200 messages every few minutes.</li>
+    <li><strong>Bounce handling</strong> — in <em>Survey participants → Bounce settings</em> you can set a mailbox for returned messages. LimeSurvey then marks invalid addresses and skips them in reminders.</li>
+    <li><strong>Ordinary mailboxes have limits</strong> — hosting mail accounts often allow a few hundred messages an hour. For thousands of invitations, use a bulk mail service such as Amazon SES. The <a href="{{plugins}}#strefaankiet">StrefaAnkiet platform</a> offers managed sending through Amazon SES.</li>
+  </ul>
+</section>

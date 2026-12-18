@@ -1,0 +1,103 @@
+<!--meta
+{
+  "slug": "zaproszenia-i-przypomnienia-email-limesurvey",
+  "title": "Zaproszenia i przypomnienia e-mail z LimeSurvey przez SMTP",
+  "description": "Jak wysłać zaproszenia i przypomnienia z LimeSurvey 6 i 7: konfiguracja SMTP, tabela uczestników, szablony wiadomości, wysyłka partiami i dostarczalność.",
+  "lead": "Ankieta z imiennymi zaproszeniami ma zwykle wyższy odsetek odpowiedzi niż link wrzucony do newslettera — pod warunkiem, że wiadomości docierają do skrzynki, a nie do spamu. Pokażemy, jak w LimeSurvey 6 i 7 skonfigurować SMTP, dodać uczestników, przygotować treść zaproszenia i wysłać przypomnienia tylko do osób, które jeszcze nie odpowiedziały.",
+  "tags": ["Zaproszenia", "E-mail", "Uczestnicy"]
+}
+-->
+<section id="kiedy">
+  <h2>Link otwarty czy zaproszenia z tokenami</h2>
+  <p>LimeSurvey działa w dwóch trybach dostępu:</p>
+  <ul>
+    <li><strong>Ankieta otwarta</strong> — jeden wspólny link. Każdy, kto go ma, może odpowiedzieć, ale nie wiesz, kto już to zrobił, i nie wyślesz przypomnień.</li>
+    <li><strong>Ankieta z uczestnikami</strong> — każdy respondent dostaje własny link z <em>tokenem</em> (kodem dostępu). Token działa raz, więc nikt nie odpowie dwa razy, a LimeSurvey wie, komu wysłać przypomnienie.</li>
+  </ul>
+  <p>Zaproszenia i przypomnienia e-mail wymagają drugiego trybu. Najpierw jednak trzeba ustawić wysyłkę poczty.</p>
+</section>
+
+<section id="smtp">
+  <h2>Krok 1: konfiguracja SMTP</h2>
+  <p>Domyślnie LimeSurvey wysyła pocztę funkcją PHP <code>mail()</code>. Na większości serwerów takie wiadomości nie mają podpisu domeny i trafiają do spamu. Lepiej użyć skrzynki lub usługi z SMTP.</p>
+  <ol>
+    <li>Otwórz <em>Konfiguracja → Ustawienia globalne → E-mail</em>.</li>
+    <li>Uzupełnij <strong>adres e-mail administratora</strong> i <strong>nazwę administratora</strong> — to domyślny nadawca zaproszeń.</li>
+    <li>Jako <strong>metodę wysyłki</strong> wybierz <em>SMTP</em>.</li>
+    <li>Wpisz <strong>serwer SMTP</strong> razem z portem, np. <code>smtp.example.com:587</code>, a także login i hasło.</li>
+    <li>Ustaw <strong>szyfrowanie</strong>: <em>TLS</em> dla portu 587 albo <em>SSL</em> dla portu 465.</li>
+  </ol>
+  <p>Do testów włącz <strong>tryb debugowania SMTP</strong> — przy wysyłce zobaczysz zapis rozmowy z serwerem poczty i od razu poznasz przyczynę błędu (złe hasło, zablokowany port). Po testach wyłącz go z powrotem.</p>
+  <div class="callout"><p>Konta Google Workspace i Microsoft 365 coraz częściej nie przyjmują logowania samym hasłem. LimeSurvey 6 ma do tego wtyczki z logowaniem OAuth — wybierasz je jako metodę wysyłki zamiast zwykłego SMTP.</p></div>
+  <p>Na serwerze postawionym według <a href="{{post:limesurvey-docker}}">poradnika o LimeSurvey w Dockerze</a> pocztę konfigurujesz tak samo — w panelu, po pierwszym logowaniu.</p>
+</section>
+
+<section id="uczestnicy">
+  <h2>Krok 2: tabela uczestników</h2>
+  <ol>
+    <li>W ankiecie otwórz <em>Uczestnicy ankiety</em> i potwierdź <strong>utworzenie tabeli uczestników</strong>. Od tej chwili ankieta wymaga tokenu.</li>
+    <li>Dodaj osoby ręcznie albo przez <strong>Import → plik CSV</strong>. Minimalny plik wygląda tak:</li>
+  </ol>
+  <pre><code>firstname,lastname,email,attribute_1
+Anna,Kowalska,anna@example.com,Dział sprzedaży
+Jan,Nowak,jan@example.com,Dział IT</code></pre>
+  <p>Kolumny <code>attribute_1</code>, <code>attribute_2</code> itd. to dodatkowe atrybuty — np. dział, region albo numer klienta. Możesz ich potem użyć w treści wiadomości i w logice ankiety.</p>
+  <p>Przy imporcie zaznacz <strong>filtrowanie duplikatów</strong> po adresie e-mail i sprawdź kodowanie pliku: CSV z Excela często jest w Windows-1250, a LimeSurvey oczekuje UTF-8.</p>
+</section>
+
+<section id="szablony">
+  <h2>Krok 3: treść zaproszenia i przypomnienia</h2>
+  <p>Treści edytujesz w <em>Ustawienia ankiety → Szablony wiadomości e-mail</em>. Osobne zakładki mają: zaproszenie, przypomnienie, potwierdzenie, rejestracja i powiadomienia dla administratora — każda w każdym języku ankiety.</p>
+  <p>Najważniejsze znaczniki:</p>
+  <table>
+    <thead><tr><th>Znacznik</th><th>Co wstawia</th></tr></thead>
+    <tbody>
+      <tr><td><code>{FIRSTNAME}</code>, <code>{LASTNAME}</code></td><td>imię i nazwisko uczestnika</td></tr>
+      <tr><td><code>{SURVEYURL}</code></td><td>osobisty link do ankiety z tokenem</td></tr>
+      <tr><td><code>{OPTOUTURL}</code></td><td>link do rezygnacji z kolejnych wiadomości</td></tr>
+      <tr><td><code>{EXPIRY}</code></td><td>data zamknięcia ankiety</td></tr>
+      <tr><td><code>{ATTRIBUTE_1}</code></td><td>wartość dodatkowego atrybutu, np. działu</td></tr>
+      <tr><td><code>{ADMINNAME}</code>, <code>{ADMINEMAIL}</code></td><td>nadawca i adres kontaktowy</td></tr>
+    </tbody>
+  </table>
+  <p>Dobre zaproszenie jest krótkie: kto prowadzi badanie, ile minut zajmie, do kiedy trwa, jak chronione są dane — i jeden wyraźny link. Zawsze zostaw <code>{OPTOUTURL}</code>: to wymóg dobrych praktyk wysyłki i mniej zgłoszeń spamu.</p>
+  <p>Szablony ankiet z naszej <a href="{{templates}}">biblioteki</a> mają gotowe treści zaproszeń i przypomnień po polsku i angielsku.</p>
+</section>
+
+<section id="wysylka">
+  <h2>Krok 4: wysyłka zaproszeń</h2>
+  <ol>
+    <li><strong>Aktywuj ankietę</strong> — linki z zaproszeń przed aktywacją nie działają.</li>
+    <li>W <em>Uczestnicy ankiety</em> wybierz <em>Zaproszenia i przypomnienia → Wyślij zaproszenia e-mail</em>.</li>
+    <li>Sprawdź podgląd treści i kliknij <strong>Wyślij</strong>.</li>
+  </ol>
+  <p>LimeSurvey wysyła pocztę <strong>partiami</strong> — rozmiar partii ustawisz w ustawieniach globalnych (<em>rozmiar partii e-maili</em>). Przy większej liście po każdej partii klikasz <em>Kontynuuj</em>. Zaproszenie trafia tylko do osób, które jeszcze go nie dostały, więc ponowne uruchomienie wysyłki nie zdubluje wiadomości.</p>
+  <p>Po wysyłce w tabeli uczestników zobaczysz datę zaproszenia, a po wypełnieniu ankiety — datę ukończenia.</p>
+</section>
+
+<section id="przypomnienia">
+  <h2>Krok 5: przypomnienia</h2>
+  <p>W tym samym menu wybierz <em>Wyślij przypomnienia e-mail</em>. Przypomnienie dostaną tylko osoby, które otrzymały zaproszenie, nie ukończyły ankiety i nie zrezygnowały z wiadomości. Dwa przydatne pola:</p>
+  <ul>
+    <li><strong>Minimalna liczba dni od ostatniej wiadomości</strong> — np. 3, żeby nie wysłać przypomnienia dzień po zaproszeniu.</li>
+    <li><strong>Maksymalna liczba przypomnień</strong> — zwykle wystarczą 1–2. Kolejne częściej irytują, niż pomagają.</li>
+  </ul>
+  <p>Najlepiej działa przypomnienie wysłane 3–5 dni po zaproszeniu, o innej porze dnia niż pierwsza wiadomość.</p>
+</section>
+
+<section id="automatyzacja">
+  <h2>Automatyczna wysyłka: API i aplikacja</h2>
+  <p>W panelu LimeSurvey wysyłkę uruchamiasz ręcznie. Do automatyzacji służy API RemoteControl 2 — metody <code>invite_participants</code> i <code>remind_participants</code> wysyłają zaproszenia i przypomnienia z dowolnego skryptu. Jak włączyć API i wywołać metodę, pokazaliśmy w <a href="{{post:api-remotecontrol}}">poradniku o API</a>.</p>
+  <p>Bez programowania zrobisz to w <a href="{{home}}">aplikacji LimeControl</a>: wysyłka zaproszeń od ręki albo z <strong>harmonogramu po stronie serwera</strong>, także cykliczne przypomnienia. Zadanie wykona się nawet przy wyłączonym telefonie.</p>
+</section>
+
+<section id="dostarczalnosc">
+  <h2>Żeby zaproszenia nie trafiały do spamu</h2>
+  <ul>
+    <li><strong>SPF, DKIM i DMARC</strong> — domena nadawcy musi mieć te rekordy DNS i pozwalać serwerowi SMTP na wysyłkę w jej imieniu. Bez nich duzi dostawcy poczty odrzucają masowe wiadomości.</li>
+    <li><strong>Nadawca z tej samej domeny</strong> co serwer SMTP — adres z innej domeny nie przejdzie kontroli DMARC.</li>
+    <li><strong>Mniejsze partie</strong> przy pierwszej dużej wysyłce z nowej domeny — np. 100–200 wiadomości co kilka minut.</li>
+    <li><strong>Obsługa zwrotów</strong> — w <em>Uczestnicy ankiety → Ustawienia zwrotów</em> możesz podać skrzynkę na zwrócone wiadomości. LimeSurvey oznaczy wtedy błędne adresy i pominie je przy przypomnieniach.</li>
+    <li><strong>Zwykła skrzynka ma limity</strong> — konta pocztowe w hostingu często pozwalają na kilkaset wiadomości na godzinę. Przy tysiącach zaproszeń użyj usługi do wysyłek masowych, np. Amazon SES. Zarządzaną wysyłkę przez Amazon SES oferuje <a href="{{plugins}}#strefaankiet">platforma StrefaAnkiet</a>.</li>
+  </ul>
+</section>

@@ -1,0 +1,103 @@
+<!--meta
+{
+  "slug": "limesurvey-einladungen-erinnerungen-email",
+  "title": "LimeSurvey: E-Mail-Einladungen und Erinnerungen per SMTP",
+  "description": "Einladungen und Erinnerungen aus LimeSurvey 6 und 7 versenden: SMTP einrichten, Teilnehmertabelle, E-Mail-Vorlagen, Versand in Paketen und Zustellbarkeit.",
+  "lead": "Eine Umfrage mit persönlichen Einladungen erreicht meist eine höhere Rücklaufquote als ein Link im Newsletter – sofern die Nachrichten im Posteingang landen und nicht im Spam. So richten Sie in LimeSurvey 6 und 7 SMTP ein, fügen Teilnehmer hinzu, schreiben die Einladung und erinnern nur diejenigen, die noch nicht geantwortet haben.",
+  "tags": ["Einladungen", "E-Mail", "Teilnehmer"]
+}
+-->
+<section id="wann">
+  <h2>Offener Link oder Einladungen mit Zugangsschlüssel</h2>
+  <p>LimeSurvey kennt zwei Zugangsarten:</p>
+  <ul>
+    <li><strong>Offene Umfrage</strong> – ein gemeinsamer Link. Wer ihn hat, kann antworten, aber Sie wissen nicht, wer schon teilgenommen hat, und können nicht erinnern.</li>
+    <li><strong>Umfrage mit Teilnehmern</strong> – jede Person erhält einen eigenen Link mit <em>Zugangsschlüssel</em> (Token). Er gilt nur einmal, niemand antwortet doppelt, und LimeSurvey weiß, wen es erinnern muss.</li>
+  </ul>
+  <p>E-Mail-Einladungen und Erinnerungen brauchen die zweite Variante. Zuerst muss aber der Mailversand stehen.</p>
+</section>
+
+<section id="smtp">
+  <h2>Schritt 1: SMTP einrichten</h2>
+  <p>Standardmäßig versendet LimeSurvey Mails mit der PHP-Funktion <code>mail()</code>. Auf den meisten Servern fehlt solchen Nachrichten die Domain-Signatur, und sie landen im Spam. Verwenden Sie besser ein Postfach oder einen Maildienst mit SMTP.</p>
+  <ol>
+    <li>Öffnen Sie <em>Konfiguration → Globale Einstellungen → E-Mail</em>.</li>
+    <li>Tragen Sie die <strong>E-Mail-Adresse</strong> und den <strong>Namen des Administrators</strong> ein – das ist der Standardabsender der Einladungen.</li>
+    <li>Wählen Sie als <strong>E-Mail-Methode</strong> <em>SMTP</em>.</li>
+    <li>Geben Sie den <strong>SMTP-Server</strong> mit Port an, z. B. <code>smtp.example.com:587</code>, sowie Benutzername und Passwort.</li>
+    <li>Stellen Sie die <strong>Verschlüsselung</strong> ein: <em>TLS</em> für Port 587 oder <em>SSL</em> für Port 465.</li>
+  </ol>
+  <p>Zum Testen schalten Sie den <strong>SMTP-Debug-Modus</strong> ein – beim Versand sehen Sie dann den Dialog mit dem Mailserver und erkennen die Fehlerursache sofort (falsches Passwort, gesperrter Port). Danach wieder ausschalten.</p>
+  <div class="callout"><p>Konten bei Google Workspace und Microsoft 365 lehnen die Anmeldung nur mit Passwort immer öfter ab. LimeSurvey 6 bringt dafür Plugins mit OAuth-Anmeldung mit – Sie wählen sie statt des einfachen SMTP als E-Mail-Methode.</p></div>
+  <p>Auf einem Server nach unserer <a href="{{post:limesurvey-docker}}">Docker-Anleitung</a> richten Sie den Mailversand genauso ein – im Admin-Bereich nach der ersten Anmeldung.</p>
+</section>
+
+<section id="teilnehmer">
+  <h2>Schritt 2: die Teilnehmertabelle</h2>
+  <ol>
+    <li>Öffnen Sie in der Umfrage <em>Umfrageteilnehmer</em> und bestätigen Sie das <strong>Anlegen der Teilnehmertabelle</strong>. Ab jetzt verlangt die Umfrage einen Zugangsschlüssel.</li>
+    <li>Fügen Sie Personen von Hand oder per <strong>Import → CSV-Datei</strong> hinzu. Eine minimale Datei:</li>
+  </ol>
+  <pre><code>firstname,lastname,email,attribute_1
+Anna,Schmidt,anna@example.com,Vertrieb
+Jan,Müller,jan@example.com,IT</code></pre>
+  <p>Die Spalten <code>attribute_1</code>, <code>attribute_2</code> … sind Zusatzattribute wie Abteilung, Region oder Kundennummer. Sie lassen sich im Mailtext und in der Umfragelogik verwenden.</p>
+  <p>Aktivieren Sie beim Import das <strong>Filtern von Duplikaten</strong> nach E-Mail-Adresse und prüfen Sie die Kodierung: LimeSurvey erwartet UTF-8, sonst werden Umlaute zu Zeichensalat.</p>
+</section>
+
+<section id="vorlagen">
+  <h2>Schritt 3: Text von Einladung und Erinnerung</h2>
+  <p>Die Texte bearbeiten Sie unter <em>Umfrageeinstellungen → E-Mail-Vorlagen</em>. Es gibt eigene Reiter für Einladung, Erinnerung, Bestätigung, Registrierung und Admin-Benachrichtigungen – jeweils in jeder Umfragesprache.</p>
+  <p>Die wichtigsten Platzhalter:</p>
+  <table>
+    <thead><tr><th>Platzhalter</th><th>Was er einfügt</th></tr></thead>
+    <tbody>
+      <tr><td><code>{FIRSTNAME}</code>, <code>{LASTNAME}</code></td><td>Vor- und Nachname</td></tr>
+      <tr><td><code>{SURVEYURL}</code></td><td>der persönliche Umfragelink mit Zugangsschlüssel</td></tr>
+      <tr><td><code>{OPTOUTURL}</code></td><td>Link zum Abmelden von weiteren Nachrichten</td></tr>
+      <tr><td><code>{EXPIRY}</code></td><td>Enddatum der Umfrage</td></tr>
+      <tr><td><code>{ATTRIBUTE_1}</code></td><td>Wert eines Zusatzattributs, z. B. Abteilung</td></tr>
+      <tr><td><code>{ADMINNAME}</code>, <code>{ADMINEMAIL}</code></td><td>Absender und Kontaktadresse</td></tr>
+    </tbody>
+  </table>
+  <p>Eine gute Einladung ist kurz: wer die Studie durchführt, wie viele Minuten sie dauert, bis wann sie läuft, wie die Daten geschützt sind – und ein deutlicher Link. Lassen Sie <code>{OPTOUTURL}</code> immer drin: Das gehört zur guten Versandpraxis und senkt die Spam-Beschwerden.</p>
+  <p>Die Umfragen aus unserer <a href="{{templates}}">Vorlagenbibliothek</a> enthalten fertige Einladungs- und Erinnerungstexte auf Englisch und Polnisch.</p>
+</section>
+
+<section id="versand">
+  <h2>Schritt 4: Einladungen versenden</h2>
+  <ol>
+    <li><strong>Aktivieren Sie die Umfrage</strong> – vorher funktionieren die Links in den Einladungen nicht.</li>
+    <li>Wählen Sie unter <em>Umfrageteilnehmer</em> den Punkt <em>Einladungen &amp; Erinnerungen → E-Mail-Einladung senden</em>.</li>
+    <li>Prüfen Sie die Vorschau und klicken Sie auf <strong>Senden</strong>.</li>
+  </ol>
+  <p>LimeSurvey versendet <strong>in Paketen</strong>; die Größe legen Sie in den globalen Einstellungen fest. Bei längeren Listen klicken Sie nach jedem Paket auf <em>Weiter</em>. Eine Einladung geht nur an Personen, die noch keine erhalten haben – ein erneuter Start verschickt also nichts doppelt.</p>
+  <p>Danach zeigt die Teilnehmertabelle das Einladungsdatum und nach dem Ausfüllen das Abschlussdatum.</p>
+</section>
+
+<section id="erinnerungen">
+  <h2>Schritt 5: Erinnerungen</h2>
+  <p>Im selben Menü wählen Sie <em>E-Mail-Erinnerung senden</em>. Erinnert werden nur Personen, die eingeladen wurden, die Umfrage nicht abgeschlossen und sich nicht abgemeldet haben. Zwei nützliche Felder:</p>
+  <ul>
+    <li><strong>Mindestabstand in Tagen</strong> – z. B. 3, damit die Erinnerung nicht schon am Tag nach der Einladung kommt.</li>
+    <li><strong>Maximale Anzahl Erinnerungen</strong> – 1 bis 2 reichen meist. Mehr nerven eher, als dass sie helfen.</li>
+  </ul>
+  <p>Am besten wirkt eine Erinnerung 3–5 Tage nach der Einladung, zu einer anderen Tageszeit als die erste Nachricht.</p>
+</section>
+
+<section id="automatisierung">
+  <h2>Automatischer Versand: API und App</h2>
+  <p>Im LimeSurvey-Admin-Bereich starten Sie den Versand von Hand. Automatisieren lässt er sich über die RemoteControl-2-API – <code>invite_participants</code> und <code>remind_participants</code> versenden Einladungen und Erinnerungen aus jedem Skript. Wie Sie die API einschalten und eine Methode aufrufen, zeigt unsere <a href="{{post:api-remotecontrol}}">API-Anleitung</a>.</p>
+  <p>Ohne Code geht es mit der <a href="{{home}}">LimeControl-App</a>: Einladungen sofort oder über den <strong>serverseitigen Zeitplan</strong> versenden, auch wiederkehrende Erinnerungen. Der Auftrag läuft auch bei ausgeschaltetem Handy.</p>
+</section>
+
+<section id="zustellbarkeit">
+  <h2>Damit Einladungen nicht im Spam landen</h2>
+  <ul>
+    <li><strong>SPF, DKIM und DMARC</strong> – die Absenderdomain braucht diese DNS-Einträge und muss Ihrem SMTP-Server den Versand erlauben. Ohne sie lehnen große Mailanbieter Massenmails ab.</li>
+    <li><strong>Absender aus derselben Domain</strong> wie der SMTP-Server – eine fremde Domain fällt bei DMARC durch.</li>
+    <li><strong>Kleinere Pakete</strong> beim ersten großen Versand von einer neuen Domain – z. B. 100–200 Nachrichten alle paar Minuten.</li>
+    <li><strong>Rückläufer</strong> – unter <em>Umfrageteilnehmer → Einstellungen für Rückläufer</em> können Sie ein Postfach für unzustellbare Mails angeben. LimeSurvey markiert dann ungültige Adressen und überspringt sie bei Erinnerungen.</li>
+    <li><strong>Normale Postfächer haben Limits</strong> – Hosting-Postfächer erlauben oft nur einige hundert Mails pro Stunde. Für Tausende Einladungen nehmen Sie einen Dienst für Massenversand wie Amazon SES. Verwalteten Versand über Amazon SES bietet die <a href="{{plugins}}#strefaankiet">Plattform StrefaAnkiet</a>.</li>
+  </ul>
+</section>

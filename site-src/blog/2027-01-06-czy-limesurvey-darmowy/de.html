@@ -1,0 +1,65 @@
+<!--meta
+{
+  "slug": "ist-limesurvey-kostenlos",
+  "title": "Ist LimeSurvey kostenlos? Community Edition, Cloud, Kosten",
+  "description": "LimeSurvey Community Edition ist kostenlos und Open Source, LimeSurvey Cloud hat einen Gratis- und bezahlte Tarife. Was ein eigener Server wirklich kostet.",
+  "lead": "Kurz: ja – die Software selbst ist kostenlos und quelloffen. Die ganze Antwort hängt davon ab, ob Sie sie auf einem eigenen Server installieren oder das Hosting des Herstellers nutzen. Wir vergleichen beide Wege, rechnen die echten Kosten eines eigenen Servers durch und zeigen, was Sie gratis ergänzen können.",
+  "tags": ["LimeSurvey", "Hosting", "Kosten"]
+}
+-->
+<section id="kurz">
+  <h2>Zwei Ausgaben von LimeSurvey</h2>
+  <ul>
+    <li><strong>LimeSurvey Community Edition (CE)</strong> – die vollständige Software zum Herunterladen von limesurvey.org oder GitHub, unter der <strong>GNU GPL v2</strong> (oder neuer). Für die Software selbst zahlen Sie nichts, ohne Grenzen bei Umfragen, Fragen oder Antworten.</li>
+    <li><strong>LimeSurvey Cloud</strong> – dieselbe Software als Dienst, gehostet vom Hersteller LimeSurvey GmbH. Es gibt einen Gratis-Tarif mit kleinem monatlichem Antwortlimit und bezahlte Tarife mit höheren Limits, eigener Domain und Support.</li>
+  </ul>
+  <p>Preise und Limits der Cloud-Tarife ändern sich immer wieder – prüfen Sie die aktuelle Preisliste beim Hersteller. Diese Anleitung konzentriert sich auf das, was gleich bleibt.</p>
+</section>
+
+<section id="vergleich">
+  <h2>Community Edition oder Cloud</h2>
+  <table>
+    <thead><tr><th></th><th>Community Edition (eigener Server)</th><th>LimeSurvey Cloud</th></tr></thead>
+    <tbody>
+      <tr><td>Lizenz / Gebühr</td><td>kostenlos, GPL</td><td>Gratis-Tarif oder Abo</td></tr>
+      <tr><td>Antwortlimit</td><td>keins – nur die Serverleistung</td><td>je nach Tarif</td></tr>
+      <tr><td>Installation und Updates</td><td>Ihre Aufgabe</td><td>übernimmt der Hersteller</td></tr>
+      <tr><td>Backups</td><td>Ihre Aufgabe</td><td>übernimmt der Hersteller</td></tr>
+      <tr><td>Wo die Daten liegen</td><td>auf Ihrem Server, im Land Ihrer Wahl</td><td>in den Rechenzentren des Herstellers</td></tr>
+      <tr><td>Plugins und eigener Code</td><td>beliebig</td><td>je nach Tarif</td></tr>
+      <tr><td>Support</td><td>Community-Forum</td><td>in bezahlten Tarifen</td></tr>
+    </tbody>
+  </table>
+  <p>Die Cloud lohnt sich bei wenigen Studien im Jahr, wenn Sie sich nicht um einen Server kümmern wollen. Die Community Edition gewinnt bei vielen Antworten, bei Vorgaben zum Speicherort der Daten (DSGVO, Kundenverträge) und wenn Sie eigene Plugins brauchen.</p>
+</section>
+
+<section id="kosten">
+  <h2>Was ein eigener Server wirklich kostet</h2>
+  <p>Die Software ist gratis, aber irgendetwas muss sie ausführen. Typische Kosten einer kleinen Installation:</p>
+  <ul>
+    <li><strong>Ein VPS</strong> – für ein Dutzend paralleler Studien reichen 2 GB RAM und 1–2 vCPUs. Bei europäischen Anbietern sind das meist ein paar Euro im Monat.</li>
+    <li><strong>Eine Domain</strong> – etwa zehn Euro im Jahr. Ein SSL-Zertifikat von Let's Encrypt ist kostenlos.</li>
+    <li><strong>E-Mail-Versand</strong> – ein Postfach unter Ihrer Domain oder ein Dienst für Massenversand bei Tausenden Einladungen (siehe <a href="{{post:zaproszenia-email}}">Anleitung zu E-Mail-Einladungen</a>).</li>
+    <li><strong>Zeit</strong> – Updates, Backups, Überwachung. Meist der größte versteckte Kostenpunkt.</li>
+  </ul>
+  <p>Voraussetzungen: ein Webserver, PHP 8 und eine Datenbank MySQL, MariaDB oder PostgreSQL. Am einfachsten geht es mit Containern – unsere <a href="{{post:limesurvey-docker}}">Docker-Anleitung</a> richtet alles mit HTTPS und automatischen Backups ein.</p>
+</section>
+
+<section id="kommerziell">
+  <h2>Darf ich es kostenlos kommerziell nutzen</h2>
+  <p>Ja. Die GPL erlaubt den Einsatz der Community Edition im Unternehmen, Studien für Kunden und kostenpflichtiges Hosting von Umfragen. Pflichten entstehen erst, wenn Sie geänderten Code <em>weitergeben</em> – dann muss er unter derselben Lizenz veröffentlicht werden.</p>
+  <p>Der Name ist eine andere Frage: „LimeSurvey“ ist eine Marke des Herstellers. Nennen Sie Ihren eigenen Dienst oder Ihr Produkt nicht „… LimeSurvey“ – „für LimeSurvey“ oder „basierend auf LimeSurvey“ ist die sichere Formulierung.</p>
+</section>
+
+<section id="gratis">
+  <h2>Was Sie LimeSurvey gratis hinzufügen können</h2>
+  <p>LimeControl entwickelt kostenlose Werkzeuge für LimeSurvey – sie funktionieren mit der Community Edition auf Ihrem Server:</p>
+  <ul>
+    <li><strong>Die <a href="{{home}}">LimeControl-App</a></strong> für iOS, Android und den Browser – Umfragen aktivieren, Antworten ansehen, Einladungen versenden und Aufträge planen, vom Handy aus. Wie Sie sie mit Ihrem Server verbinden, zeigt die <a href="{{post:aplikacja-mobilna}}">App-Anleitung</a>.</li>
+    <li><strong><a href="{{themes}}">Umfrage-Themes</a></strong> nach WCAG 2.2 und ein Plugin für Logo und Markenfarbe.</li>
+    <li><strong><a href="{{templates}}">Umfragevorlagen</a></strong> auf Englisch und Polnisch: NPS, CSAT, Mitarbeiterbefragungen, CATI- und CAPI-Interviews.</li>
+    <li><strong>Ein Docker-Paket</strong> mit HTTPS, Backups und Firewall – ein Server mit einem Befehl.</li>
+    <li><strong><a href="{{plugins}}">StrefaAnkiet-Plugins</a></strong> – für CATI, Interviewer im Feld und Mailversand; kostenpflichtig sind nur das Plattformkonto und seine Dienste.</li>
+  </ul>
+  <p>Zur Automatisierung gibt es außerdem die eingebaute RemoteControl-2-API von LimeSurvey – <a href="{{post:api-remotecontrol}}">so schalten Sie sie ein</a>.</p>
+</section>
