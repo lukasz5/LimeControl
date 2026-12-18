@@ -285,7 +285,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -295,7 +295,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -305,9 +305,39 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html</loc>

@@ -36,6 +36,12 @@ export const FONTS = [
   { slug: 'newsreader', family: 'Newsreader', pkg: '@fontsource-variable/newsreader', faces: [['wght.css'], ['wght-italic.css']] },
   { slug: 'instrument-sans', family: 'Instrument Sans', pkg: '@fontsource/instrument-sans', faces: [['400.css'], ['400-italic.css'], ['600.css'], ['700.css']] },
   { slug: 'inter', family: 'Inter', pkg: '@fontsource-variable/inter', faces: [['wght.css'], ['wght-italic.css']] },
+  { slug: 'chakra-petch', family: 'Chakra Petch', pkg: '@fontsource/chakra-petch', faces: [['600.css'], ['700.css']] },
+  { slug: 'exo-2', family: 'Exo 2', pkg: '@fontsource-variable/exo-2', faces: [['wght.css'], ['wght-italic.css']] },
+  { slug: 'fredoka', family: 'Fredoka', pkg: '@fontsource-variable/fredoka', faces: [['wght.css']] },
+  { slug: 'nunito', family: 'Nunito', pkg: '@fontsource-variable/nunito', faces: [['wght.css'], ['wght-italic.css']] },
+  { slug: 'cormorant-garamond', family: 'Cormorant Garamond', pkg: '@fontsource/cormorant-garamond', faces: [['600.css'], ['700.css']] },
+  { slug: 'jost', family: 'Jost', pkg: '@fontsource-variable/jost', faces: [['wght.css'], ['wght-italic.css']] },
 ];
 
 /** Odczytuje bloki @font-face z arkusza fontsource. */

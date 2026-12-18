@@ -9,6 +9,17 @@
   <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
   <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
   <entry>
+    <title>QR-Code-Speisekarte kostenlos erstellen: Anleitung</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html" />
+    <id>https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html</id>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>QR-Code-Speisekarte mit Bestellung am Tisch erstellen: Server mit kostenlosem Docker-Kit, Plugin für LimeSurvey, Tischcodes drucken und Probelauf.</summary>
+    <category term="Gastronomie" />
+    <category term="QR-Code-Speisekarte" />
+    <category term="Docker" />
+  </entry>
+  <entry>
     <title>Fertige Umfragevorlage in LimeSurvey importieren (.lss)</title>
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html" />
     <id>https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html</id>

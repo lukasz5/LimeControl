@@ -34,7 +34,7 @@ Das Plugin legt eine Tabelle `{{limecontrolmenuorders_orders}}` an (Bestellliste
 
 ## Schnellstart
 
-1. Eine Umfrage anlegen (z. B. „Bestellung — Café“) und eine Frage vom Typ **Ausführlicher Freitext** hinzufügen, z. B. mit dem Code `ORDER`. Weitere Fragen sind möglich, etwa ein Name für die Abholung.
+1. Eine Umfrage anlegen (z. B. „Bestellung — Café“) und eine Frage vom Typ **Ausführlicher Freitext** hinzufügen, z. B. mit dem Code `ORDER`. Machen Sie sie zur Pflichtfrage, sonst können Gäste die Umfrage ohne Bestellung absenden. Weitere Fragen sind möglich, etwa ein Name für die Abholung.
 2. In der Umfrage **Werkzeuge → Speisekarte: Editor** öffnen. Die Frage auswählen, **Beispiel-Café-Speisekarte einfügen** anklicken oder eigene Kategorien und Positionen anlegen, dann **Speisekarte speichern**. Das Plugin speichert die Speisekarte in einem Attribut der Frage und ergänzt deren Validierung um `lcmoValid(this.NAOK)`.
 3. Die Umfrage aktivieren. Das Plugin blockiert die Aktivierung, wenn die Speisekarte beschädigt ist oder die Validierung entfernt wurde.
 4. **Werkzeuge → Speisekarte: Tische und QR-Codes** öffnen, Tische eingeben (z. B. `1-12, Bar`), Codes erzeugen und drucken.
@@ -66,7 +66,7 @@ Die Berechtigung „Antworten: Anzeigen“ öffnet auch die normale Antwortliste
  "count":3,"total":4900,"sig":"9f2c…"}
 ```
 
-Beträge stehen in der kleinsten Währungseinheit (Zahl der Nachkommastellen in `decimals`). `tableSource` ist `signed` (signierter QR-Code), `link` (Link ohne Signatur) oder `guest` (von Hand eingegeben). `rev` bezeichnet die Version der Speisekarte, aus der die Preise berechnet wurden. `sig` ist die Signatur des Servers. Bestellungen ohne gültige Signatur erscheinen weder in der Übersicht noch in Benachrichtigungen. Bearbeiten Sie diese Antwort deshalb nicht von Hand.
+Beträge stehen in der kleinsten Währungseinheit (Zahl der Nachkommastellen in `decimals`). `tableSource` ist `signed` (signierter QR-Code), `link` (Link ohne Signatur) oder `guest` (von Hand eingegeben). `rev` bezeichnet die Version der Speisekarte, aus der die Preise berechnet wurden. `sig` ist die Signatur des Servers. Bestellungen ohne gültige Signatur nimmt das Plugin nicht an. Bearbeiten Sie diese Antwort nicht von Hand: Die Übersicht zeigt weiterhin die ursprüngliche Bestellung, der CSV-Export dagegen die geänderte Antwort.
 
 ## Datenschutz
 

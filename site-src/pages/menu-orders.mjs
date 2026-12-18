@@ -91,7 +91,7 @@ const S = {
     guestShots: [
       ['menu', 'Menu z kategoriami', 'Ceny, opisy, alergeny i oznaczenia dań wegetariańskich lub wegańskich.', 'Menu QR kawiarni na telefonie: kategorie Kawa, Śniadania, Ciasta i Napoje oraz pozycje z cenami'],
       ['dialog', 'Rozmiar i dodatki', 'Warianty mają własne ceny, a płatne dodatki od razu zmieniają sumę.', 'Okno wyboru na telefonie: duże cappuccino z mlekiem owsianym i dodatkowym espresso'],
-      ['cart', 'Koszyk z sumą', 'Gość wybiera „na miejscu” lub „na wynos” i może dopisać uwagi.', 'Koszyk zamówienia na telefonie: espresso i dwa duże cappuccino z dodatkami, suma 49,00 zł i wybór sposobu podania'],
+      ['cart', 'Koszyk z sumą', 'Gość wybiera „na miejscu” lub „na wynos” i może dopisać uwagi.', 'Koszyk zamówienia na telefonie: espresso i dwa duże cappuccino z dodatkami, suma 49,00 zł i zaznaczona opcja „Na miejscu”'],
     ],
     staffEyebrow: 'Widok obsługi',
     staffH: 'Tablica zamówień w przeglądarce',
@@ -192,7 +192,7 @@ const S = {
     guestShots: [
       ['menu', 'A menu with categories', 'Prices, descriptions, allergens and labels for vegetarian or vegan dishes.', 'A café’s QR code menu on a phone: the categories Coffee, Breakfast, Cakes and Drinks with priced items'],
       ['dialog', 'Sizes and extras', 'Each size has its own price, and paid extras update the total at once.', 'An options dialog on a phone: a large cappuccino with oat milk and an extra shot'],
-      ['cart', 'A cart with the total', 'Guests choose eat in or takeaway and can add a note.', 'The order cart on a phone: an espresso and two large cappuccinos with extras, a total of PLN 49.00 and the choice of eat in or takeaway'],
+      ['cart', 'A cart with the total', 'Guests choose eat in or takeaway and can add a note.', 'The order cart on a phone: an espresso and two large cappuccinos with extras, a total of PLN 49.00 and the “Eat in” option selected'],
     ],
     staffEyebrow: 'Staff view',
     staffH: 'An order board in the browser',
@@ -246,7 +246,7 @@ const S = {
     faq: [
       ['Is it really free, or are there order limits and commissions?', 'The plugin is free under the GPL-2.0-or-later licence, with no order limit, subscription or commission. You only pay for your own server running LimeSurvey.'],
       ['Do guests need to install an app?', 'No. The QR code opens a page in the phone’s browser. Guests do not create an account and do not have to give personal data.'],
-      ['Do I have to reprint the QR codes when the menu or prices change?', 'No. The code opens the survey with the table number, and guests see the current menu each time they scan it. You need new codes only if you change the site address, the survey or the table names. If you accept only signed codes, print them again after uninstalling and reinstalling the plugin too.'],
+      ['Do I have to reprint the QR codes when the menu or prices change?', 'No. The code opens the survey with the table number, and guests see the current menu each time they scan it. You need new codes only if you change the site address, the survey or the table names. If you accept only signed codes, you also need to reprint them after uninstalling and reinstalling the plugin.'],
       ['How do guests pay?', 'The same way as now: at the bar or to the waiter. This version has no online payments and does not replace a cash register or POS.'],
       ['Can the menu show allergens?', 'Yes. Each item can be marked with the 14 allergens listed in EU Regulation 1169/2011, plus labels for vegetarian, vegan, gluten-free, lactose-free and alcohol, and a spiciness level. The venue is responsible for the accuracy of this information.'],
       ['Can someone order for another table?', 'You can accept table numbers only from signed QR codes. Then nobody can change the number in the address. If you also require a table number, eat-in orders work only after scanning a code. A signature does not expire and does not stop someone who has a photo of the code, so staff should confirm unusual orders.'],
@@ -293,7 +293,7 @@ const S = {
     guestShots: [
       ['menu', 'Speisekarte mit Kategorien', 'Preise, Beschreibungen, Allergene und Kennzeichnungen für vegetarische oder vegane Gerichte.', 'Digitale Speisekarte eines Cafés auf dem Smartphone: Kategorien Kaffee, Frühstück, Kuchen und Getränke mit Preisen'],
       ['dialog', 'Größen und Extras', 'Jede Variante hat ihren eigenen Preis, Extras ändern die Summe sofort.', 'Auswahldialog auf dem Smartphone: großer Cappuccino mit Hafermilch und extra Shot'],
-      ['cart', 'Warenkorb mit Summe', 'Gäste wählen „vor Ort“ oder „zum Mitnehmen“ und können Anmerkungen ergänzen.', 'Warenkorb auf dem Smartphone: ein Espresso und zwei große Cappuccino mit Extras, Summe 49,00 PLN und Auswahl der Serviceart'],
+      ['cart', 'Warenkorb mit Summe', 'Gäste wählen „vor Ort“ oder „zum Mitnehmen“ und können Anmerkungen ergänzen.', 'Warenkorb auf dem Smartphone: ein Espresso und zwei große Cappuccino mit Extras, Summe 49,00 PLN und ausgewählte Option „Vor Ort“'],
     ],
     staffEyebrow: 'Ansicht des Personals',
     staffH: 'Bestellübersicht im Browser',

@@ -60,7 +60,7 @@
       "PHP",
       "JavaScript"
     ],
-    "runtimePlatform": "LimeSurvey Community Edition 6.15+, 7.11+",
+    "runtimePlatform": "LimeSurvey Community Edition 6.15+, 7.10+",
     "inLanguage": [
       "pl",
       "en",
@@ -71,7 +71,7 @@
       "name": "LimeControlMenuOrders-0.1.1.zip",
       "contentUrl": "https://limecontrol.eu/menu-orders/LimeControlMenuOrders-0.1.1.zip",
       "encodingFormat": "application/zip",
-      "contentSize": "107 kB"
+      "contentSize": "108 kB"
     },
     "author": {
       "@type": "Organization",
@@ -157,7 +157,7 @@
           </div>
           <ul class="hero-meta">
             <li>GPL licence, full source in the package</li>
-            <li>LimeSurvey CE 6.15+ and 7.11+</li>
+            <li>LimeSurvey CE 6.15+ and 7.10+</li>
             <li>English, German, Polish</li>
             <li>No online payments or POS</li>
           </ul>
@@ -173,7 +173,7 @@
         <div class="section-head">
           <span class="eyebrow">How it works</span>
           <h2 id="how-it-works-h">From the QR code on the table to the order</h2>
-          <p>The menu is a question in a LimeSurvey survey and an order is an ordinary response. You keep the full history, the exports and your own data.</p>
+          <p>The menu is a question in a LimeSurvey survey and an order is an ordinary response. You get the full order history, you can export it, and the data is stored on your own server.</p>
         </div>
         <ol class="steps">
           <li>
@@ -182,7 +182,7 @@
           </li>
           <li>
             <h3>Print the QR codes</h3>
-            <p>Enter your tables, for example 1-12 and Bar. The plugin creates a code for each one without any external service.</p>
+            <p>Enter your tables, for example <span class="nowrap">1-12</span> and Bar. The plugin creates a code for each one without any external service.</p>
           </li>
           <li>
             <h3>The guest orders</h3>
@@ -201,7 +201,7 @@
         <div class="section-head">
           <span class="eyebrow">Guest view</span>
           <h2 id="guest-h">QR code table ordering on the guest’s phone</h2>
-          <p>The screenshots show a sample café with the <a href="/en/themes.html#hospitality">LimeControl Hospitality</a> theme. We also test it with the default Fruity TwentyThree theme. Guests see the menu in the language of the survey.</p>
+          <p>The screenshots show a sample café with the <a href="/en/themes.html#hospitality">LimeControl Hospitality</a> theme. We also tested the menu with the default Fruity TwentyThree theme. Guests see the menu in the language of the survey.</p>
         </div>
         <div class="mo-phones">
           <figure>
@@ -213,7 +213,7 @@
             <figcaption><strong>Sizes and extras</strong> Each size has its own price, and paid extras update the total at once.</figcaption>
           </figure>
           <figure>
-            <img class="mo-phone" src="/menu-orders/img/en-cart.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The order cart on a phone: items, total, eat in or takeaway, table 3 and notes" />
+            <img class="mo-phone" src="/menu-orders/img/en-cart.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The order cart on a phone: an espresso and two large cappuccinos with extras, a total of PLN 49.00 and the “Eat in” option selected" />
             <figcaption><strong>A cart with the total</strong> Guests choose eat in or takeaway and can add a note.</figcaption>
           </figure>
         </div>
@@ -236,12 +236,12 @@
             <li><span><strong>Out of cheesecake?</strong> Switch it off with one toggle. Guests see “Currently unavailable” and the server refuses such an order.</span></li>
             <li><span><strong>The server sets the prices</strong> — from the menu stored in the survey. A guest cannot change a price on the phone or in the page address.</span></li>
             <li><span><strong>E-mail and CSV</strong> — notifications to up to 5 addresses and an export with one row per item or per order.</span></li>
-            <li><span><strong>LimeSurvey permissions</strong> — a waiter can have the board only, without access to the menu editor.</span></li>
+            <li><span><strong>LimeSurvey permissions</strong> — a waiter can use the board without access to the menu editor. The permission for responses also shows them all responses of this survey in LimeSurvey.</span></li>
           </ul>
         </div>
         <div class="mo-tools">
           <figure>
-            <img class="mo-screen" src="/menu-orders/img/en-editor.webp" width="1600" height="1075" loading="lazy" decoding="async" alt="The menu editor: the Cappuccino item form with names in three languages, a price and sizes" />
+            <img class="mo-screen" src="/menu-orders/img/en-editor.webp" width="1600" height="1075" loading="lazy" decoding="async" alt="The menu editor: the Cappuccino item form with a price, names and descriptions in three languages, allergens and labels" />
             <figcaption>The menu editor: names, prices, sizes and extras in every survey language.</figcaption>
           </figure>
           <figure>
@@ -266,7 +266,7 @@
             <ul><li>online payments on the guest’s phone</li><li>a connection to a POS, fiscal register or kitchen printer</li><li>delivery, table reservations or a loyalty programme</li><li>a sound for new orders or a limit on orders per person</li><li>several venues or currencies in one menu (one survey is one venue with one currency)</li></ul>
           </div>
         </div>
-        <div class="callout warn mo-pilot"><p><strong>Version 0.1.1 is the first public release.</strong> It passed tests on a clean installation of LimeSurvey 6.15.12 with MariaDB and PostgreSQL. On LimeSurvey 7 (7.11.0) we tested the earlier version 0.1.0. The plugin has not yet been used in a real venue. Place a few trial orders from your own phones before you put the codes on the tables.</p></div>
+        <div class="callout warn mo-pilot"><p><strong>Version 0.1.1 is the first public release.</strong> It passed tests on clean installations of LimeSurvey 6.15.12 and 7.10.0 with MariaDB and PostgreSQL. The plugin has not yet been used in a real venue. Place a few trial orders from your own phones before you put the codes on the tables.</p></div>
       </div>
     </section>
 
@@ -275,7 +275,7 @@
         <div class="section-head">
           <span class="eyebrow">Download and installation</span>
           <h2 id="download-h">Install the plugin on your LimeSurvey</h2>
-          <p>You need LimeSurvey Community Edition 6.15+ or 7.11+ and an administrator account. No server yet? See the <a href="/en/#hosting">free Docker kit and deployment</a>.</p>
+          <p>You need LimeSurvey Community Edition 6.15+ or 7.10+ and an administrator account. No server yet? See the <a href="/en/#hosting">free Docker kit and deployment</a>.</p>
         </div>
         <ol class="steps">
           <li>
@@ -297,15 +297,15 @@
         </ol>
         <div class="card mo-download">
             <h3>Version 0.1.1</h3>
-            <p>Released December 18, 2026 · Tested on LimeSurvey CE 6.15.12 (tested on PHP 8.3) · GPL-2.0-or-later licence</p>
+            <p>Released 18 December 2026 · Tested on LimeSurvey CE 6.15.12, 7.10.0 (with PHP 8.3) · GPL-2.0-or-later licence</p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="/menu-orders/LimeControlMenuOrders-0.1.1.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 10l6 6 6-6M5 20h14"/></svg>Download the plugin (ZIP, 107 kB)</a>
+              <a class="btn btn-primary" href="/menu-orders/LimeControlMenuOrders-0.1.1.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6 10l6 6 6-6M5 20h14"/></svg>Download the plugin (ZIP, 108 kB)</a>
               <a class="btn btn-ghost" href="/menu-orders/en.md">Guide (EN)</a>
             </div>
             <p><a href="/menu-orders/kawiarnia-zamowienia.lss" download>Sample café survey (.lss, EN/DE/PL)</a></p>
             <details><summary>SHA-256 checksum</summary>
               <p><code>LimeControlMenuOrders-0.1.1.zip</code></p>
-              <p><code class="mo-sum">0eeb4835310adb32fbbecf61ca53936717f6654c6c26a0064b845fac8f220fd2</code></p>
+              <p><code class="mo-sum">09442376f9f5d471a7ca66afb8617ff6d26d1e233e887b819bf875f3276f4aee</code></p>
               <p><a href="/menu-orders/SHA256SUMS">SHA256SUMS file</a></p>
             </details>
           </div>
@@ -329,7 +329,7 @@
           </details>
           <details>
             <summary>Do I have to reprint the QR codes when the menu or prices change?</summary>
-            <p>No. The code leads to the survey and the table number, and the menu loads live. You need new codes only if you change the site address, the survey or the table names.</p>
+            <p>No. The code opens the survey with the table number, and guests see the current menu each time they scan it. You need new codes only if you change the site address, the survey or the table names. If you accept only signed codes, you also need to reprint them after uninstalling and reinstalling the plugin.</p>
           </details>
           <details>
             <summary>How do guests pay?</summary>
@@ -341,11 +341,11 @@
           </details>
           <details>
             <summary>Can someone order for another table?</summary>
-            <p>You can accept table numbers only from signed QR codes. The number in the address can then not be changed. If you also require a table number, eat-in orders work only after scanning a code. A signature does not expire and does not stop someone who has a photo of the code, so staff should confirm unusual orders.</p>
+            <p>You can accept table numbers only from signed QR codes. Then nobody can change the number in the address. If you also require a table number, eat-in orders work only after scanning a code. A signature does not expire and does not stop someone who has a photo of the code, so staff should confirm unusual orders.</p>
           </details>
           <details>
             <summary>What data does the plugin store?</summary>
-            <p>The items, the table and the notes typed by the guest. They are in the survey response and in one extra table with the staff list, which the plugin clears after a set number of days (90 by default). If you encrypt the question, the items and notes are encrypted in both places. Nothing goes to external services except the notification e-mails, if you set them up.</p>
+            <p>The items, the table and the notes typed by the guest. They are in the survey response and in one extra table with the staff list. The plugin removes entries older than a set number of days (90 by default) from that list when you open the board and when the next order arrives. If you encrypt the question, the items and notes are encrypted in both places. Nothing goes to external services except the notification e-mails, if you set them up.</p>
           </details>
           <details>
             <summary>Is the menu accessible to people with disabilities?</summary>
@@ -381,6 +381,25 @@
         </div>
       </div>
     </section>
+    <!--pillar-guides-->
+    <section class="section-soft pillar-guides" aria-labelledby="pillar-guides-h">
+      <div class="container">
+        <div class="pillar-guides-head">
+          <h2 id="pillar-guides-h">Step-by-step guides</h2>
+          <a class="post-back" href="/en/blog/">All guides →</a>
+        </div>
+        <div class="grid grid-3">
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-18">18 December 2026</time> · 6 min read</p>
+          <h3><a href="/en/blog/how-to-create-qr-code-menu-restaurant.html">How to create a free QR code menu for your restaurant</a></h3>
+          <p>How to create a QR code menu with table ordering: a server from a free Docker kit, a plugin for LimeSurvey, printed table codes and a trial run.</p>
+          <ul class="post-tags"><li>Hospitality</li><li>QR code menu</li><li>Docker</li></ul>
+          <a class="post-more" href="/en/blog/how-to-create-qr-code-menu-restaurant.html" aria-hidden="true" tabindex="-1">Read more <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        </div>
+      </div>
+    </section>
+    <!--/pillar-guides-->
   </main>
 
   <footer class="footer">

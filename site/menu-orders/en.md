@@ -35,7 +35,7 @@ The plugin creates one table, `{{limecontrolmenuorders_orders}}` (the staff orde
 
 ## Quick start
 
-1. Create a survey (e.g. "Order — Café") and add a **Huge free text** question, e.g. with the code `ORDER`. You can add other questions, such as a name for collection.
+1. Create a survey (e.g. "Order — Café") and add a **Huge free text** question, e.g. with the code `ORDER`. Make it mandatory, otherwise a guest can send the survey without an order. You can add other questions, such as a name for collection.
 2. In the survey, open **Tools → Menu: editor**. Choose the question, click **Insert sample café menu** or add your own categories and items, then **Save menu**. The plugin stores the menu in a question attribute and adds `lcmoValid(this.NAOK)` to its validation.
 3. Activate the survey. The plugin blocks activation if the menu is damaged or the validation was removed.
 4. Open **Tools → Menu: tables and QR codes**, enter the tables (e.g. `1-12, Bar`), generate and print the codes.
@@ -69,7 +69,7 @@ Every POST request checks the LimeSurvey CSRF token. Panel pages send `Content-S
  "count":3,"total":4900,"sig":"9f2c…"}
 ```
 
-Amounts are in minor currency units (the number of decimals is in `decimals`). `tableSource` is `signed` (signed QR code), `link` (unsigned link) or `guest` (typed in). `rev` identifies the menu version used for pricing. `sig` is the server signature. The plugin leaves an order without a valid signature off the board and out of notifications, so do not edit this answer by hand.
+Amounts are in minor currency units (the number of decimals is in `decimals`). `tableSource` is `signed` (signed QR code), `link` (unsigned link) or `guest` (typed in). `rev` identifies the menu version used for pricing. `sig` is the server signature. The plugin does not accept an order without a valid signature. Do not edit this answer by hand: the board keeps showing the original order, while the CSV export uses the edited answer.
 
 ## Privacy
 

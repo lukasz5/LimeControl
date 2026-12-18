@@ -64,7 +64,7 @@ szybka statyczna strona i otwarte narzędzia, do których można linkować (apli
 | Strona główna → aplikacja | limesurvey app, limesurvey mobile, zarządzanie ankietami | aplikacja mobilna ✔, harmonogram ankiet (aktywacja/zamknięcie o godzinie), kod QR do ankiety, wiele serwerów LimeSurvey w jednym miejscu |
 | Szablony ankiet | limesurvey templates, przykładowa ankieta, ankieta NPS/CSAT, lss | import .lss ✔, ankieta NPS (jak ją zbudować i liczyć wynik), ankieta satysfakcji pracowników, ewaluacja szkolenia, SUS — kwestionariusz użyteczności |
 | Motywy ankiet (**najsilniejszy klaster**) | limesurvey themes (download), wygląd ankiety, wcag ankieta | instalacja motywu ✔, logo i kolory marki w ankiecie ✔, dostępność ankiet WCAG 2.2, motyw ciemny / dla dzieci / dla urzędów |
-| Menu QR dla gastronomii (`/menu-qr/`) | menu qr dla restauracji, qr code ordering open source, qr code bestellsystem | — |
+| Menu QR dla gastronomii (`/menu-qr/`) | menu qr dla restauracji, qr code ordering open source, qr code bestellsystem | jak zrobić menu QR w restauracji krok po kroku ✔ |
 | Wtyczki / CATI | ankieta telefoniczna, cati limesurvey, capi | wywiady CATI w LimeSurvey, CAPI na tablecie, zaproszenia i przypomnienia e-mail (SMTP) |
 
 ✔ = napisane (patrz kalendarz).
@@ -79,6 +79,7 @@ wyświetlenia i pozycje 4–26), Docker na koniec pierwszej serii (pozycje 31–
 | 2026-12-10 | `2026-12-10-api-remotecontrol` | API LimeSurvey (RemoteControl 2): włączenie, test, Python |
 | 2026-12-13 | `2026-12-13-motyw-ankiety` | Instalacja motywu ankiety |
 | 2026-12-16 | `2026-12-16-import-szablonu` | Import szablonu ankiety (.lss) |
+| 2026-12-18 | `2026-12-18-menu-qr-restauracja` | Jak zrobić menu QR w restauracji (wtyczka menu + nasz Docker); intencja „jak zrobić”, strona `/menu-qr/` zostaje na „menu qr dla restauracji” |
 | 2026-12-19 | `2026-12-19-aplikacja-mobilna` | Aplikacja mobilna dla LimeSurvey |
 | 2026-12-22 | `2026-12-22-limesurvey-docker` | Serwer LimeSurvey w Dockerze |
 | 2026-12-25 | `2026-12-25-eksport-wynikow` | Eksport wyników LimeSurvey do CSV, Excela i SPSS |

@@ -9,6 +9,17 @@
   <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
   <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
   <entry>
+    <title>How to create a free QR code menu for your restaurant</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+    <id>https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html</id>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>How to create a QR code menu with table ordering: a server from a free Docker kit, a plugin for LimeSurvey, printed table codes and a trial run.</summary>
+    <category term="Hospitality" />
+    <category term="QR code menu" />
+    <category term="Docker" />
+  </entry>
+  <entry>
     <title>How to import a ready-made survey template into LimeSurvey (.lss)</title>
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html" />
     <id>https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html</id>

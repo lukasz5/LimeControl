@@ -35,7 +35,7 @@ Wtyczka tworzy jedną tabelę `{{limecontrolmenuorders_orders}}` (lista zamówie
 
 ## Szybki start
 
-1. Utwórz ankietę (np. „Zamówienie — Kawiarnia”) i dodaj pytanie typu **Bardzo długi dowolny tekst** (*Huge free text*), np. o kodzie `ORDER`. Możesz dodać inne pytania, np. imię do odbioru.
+1. Utwórz ankietę (np. „Zamówienie — Kawiarnia”) i dodaj pytanie typu **Bardzo długi dowolny tekst** (*Huge free text*), np. o kodzie `ORDER`. Ustaw je jako obowiązkowe, inaczej gość może wysłać ankietę bez zamówienia. Możesz dodać inne pytania, np. imię do odbioru.
 2. W ankiecie otwórz **Narzędzia → Menu: edytor**. Wybierz pytanie, kliknij **Wstaw przykładowe menu kawiarni** albo dodaj własne kategorie i pozycje, a potem **Zapisz menu**. Wtyczka zapisuje menu w atrybucie pytania i dopisuje do jego walidacji `lcmoValid(this.NAOK)`.
 3. Aktywuj ankietę. Wtyczka zablokuje aktywację, jeśli menu jest uszkodzone albo usunięto walidację.
 4. Otwórz **Narzędzia → Menu: stoliki i kody QR**, podaj stoliki (np. `1-12, Bar`), wygeneruj i wydrukuj kody.
@@ -69,7 +69,7 @@ Każde żądanie POST sprawdza token CSRF LimeSurvey. Strony panelu mają nagł�
  "count":3,"total":4900,"sig":"9f2c…"}
 ```
 
-Kwoty są w groszach (najmniejszych jednostkach waluty, liczba miejsc po przecinku w `decimals`). `tableSource` to `signed` (podpisany kod QR), `link` (niepodpisany link) albo `guest` (wpisany ręcznie). `rev` wskazuje wersję menu, z której liczono ceny. `sig` to podpis serwera. Wtyczka pomija na tablicy i w powiadomieniach zamówienie bez ważnego podpisu, więc nie edytuj tej odpowiedzi ręcznie.
+Kwoty są w groszach (najmniejszych jednostkach waluty, liczba miejsc po przecinku w `decimals`). `tableSource` to `signed` (podpisany kod QR), `link` (niepodpisany link) albo `guest` (wpisany ręcznie). `rev` wskazuje wersję menu, z której liczono ceny. `sig` to podpis serwera. Wtyczka nie przyjmuje zamówienia bez ważnego podpisu. Nie edytuj tej odpowiedzi ręcznie: tablica nadal pokaże pierwotne zamówienie, a eksport CSV zmienioną odpowiedź.
 
 ## Prywatność
 

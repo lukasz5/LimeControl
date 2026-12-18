@@ -417,7 +417,8 @@ export const PILLAR_POSTS = {
   themes: ['motyw-ankiety', 'logo-kolory-marki'],
   templates: ['import-szablonu', 'eksport-wynikow', 'ankieta-nps'],
   docs: ['api-remotecontrol', 'limesurvey-docker', 'eksport-wynikow', 'aplikacja-mobilna', 'zaproszenia-email', 'czy-limesurvey-darmowy'],
-  plugins: ['logo-kolory-marki', 'zaproszenia-email', 'api-remotecontrol'],
+  plugins: ['menu-qr-restauracja', 'logo-kolory-marki', 'zaproszenia-email', 'api-remotecontrol'],
+  menuOrders: ['menu-qr-restauracja'],
 };
 
 const PILLAR_START = '<!--pillar-guides-->';
