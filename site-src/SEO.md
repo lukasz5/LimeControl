@@ -64,6 +64,7 @@ szybka statyczna strona i otwarte narzędzia, do których można linkować (apli
 | Strona główna → aplikacja | limesurvey app, limesurvey mobile, zarządzanie ankietami | aplikacja mobilna ✔, harmonogram ankiet (aktywacja/zamknięcie o godzinie), kod QR do ankiety, wiele serwerów LimeSurvey w jednym miejscu |
 | Szablony ankiet | limesurvey templates, przykładowa ankieta, ankieta NPS/CSAT, lss | import .lss ✔, ankieta NPS (jak ją zbudować i liczyć wynik), ankieta satysfakcji pracowników, ewaluacja szkolenia, SUS — kwestionariusz użyteczności |
 | Motywy ankiet (**najsilniejszy klaster**) | limesurvey themes (download), wygląd ankiety, wcag ankieta | instalacja motywu ✔, logo i kolory marki w ankiecie ✔, dostępność ankiet WCAG 2.2, motyw ciemny / dla dzieci / dla urzędów |
+| Menu QR dla gastronomii (`/menu-qr/`) | menu qr dla restauracji, qr code ordering open source, qr code bestellsystem | jak zrobić menu QR w restauracji krok po kroku ✔ |
 | Wtyczki / CATI | ankieta telefoniczna, cati limesurvey, capi | wywiady CATI w LimeSurvey, CAPI na tablecie, zaproszenia i przypomnienia e-mail (SMTP) |
 
 ✔ = napisane (patrz kalendarz).
@@ -78,6 +79,7 @@ wyświetlenia i pozycje 4–26), Docker na koniec pierwszej serii (pozycje 31–
 | 2026-12-10 | `2026-12-10-api-remotecontrol` | API LimeSurvey (RemoteControl 2): włączenie, test, Python |
 | 2026-12-13 | `2026-12-13-motyw-ankiety` | Instalacja motywu ankiety |
 | 2026-12-16 | `2026-12-16-import-szablonu` | Import szablonu ankiety (.lss) |
+| 2026-12-18 | `2026-12-18-menu-qr-restauracja` | Jak zrobić menu QR w restauracji (wtyczka menu + nasz Docker); intencja „jak zrobić”, strona `/menu-qr/` zostaje na „menu qr dla restauracji” |
 | 2026-12-19 | `2026-12-19-aplikacja-mobilna` | Aplikacja mobilna dla LimeSurvey |
 | 2026-12-22 | `2026-12-22-limesurvey-docker` | Serwer LimeSurvey w Dockerze |
 | 2026-12-25 | `2026-12-25-eksport-wynikow` | Eksport wyników LimeSurvey do CSV, Excela i SPSS |
@@ -88,7 +90,7 @@ wyświetlenia i pozycje 4–26), Docker na koniec pierwszej serii (pozycje 31–
 | 2027-01-09 | — | Harmonogram: aktywacja i zamknięcie ankiety o zadanej godzinie |
 | 2027-01-12 | — | Wywiady telefoniczne CATI w LimeSurvey |
 | 2027-01-15 | — | Dostępność ankiety: WCAG 2.2 w LimeSurvey |
-| 2027-01-18 | — | Kod QR do ankiety: plakaty, ulotki, wydarzenia |
+| 2027-01-18 | — | Kod QR do ankiety: plakaty, ulotki, wydarzenia (link do `/menu-qr/`) |
 | 2027-01-21 | — | Backup i aktualizacja LimeSurvey 6 → 7 |
 
 Poradnik może linkować (`{{post:<id>}}`) tylko do artykułów o tej samej lub wcześniejszej dacie —
@@ -121,7 +123,7 @@ Następny przegląd danych: **24.12.2026**.
 
 ## 7. Poza treścią
 
-- Mapa witryny `https://limecontrol.eu/sitemap.xml` ma `lastmod` dla artykułów. W Search Console ma stan
+- Mapa witryny `https://limecontrol.eu/sitemap.xml` ma `lastmod` dla artykułów i stron z `PAGE_DATES`. W Search Console ma stan
   „Nie udało się pobrać” (zgłoszona 28.11) — zgłosić ponownie i sprawdzić, czy pokazuje wykryte strony.
 - Demo `/pytania-json/` (źródło: `limesurvey-plugins/limecontrol-plugin-json-questions/demo/`) potrzebuje
   `<link rel="canonical">` wskazującego adres bez `?example=…`, a pliki `LICENSE` i `SHA256SUMS` nie muszą być
@@ -144,6 +146,23 @@ Następny przegląd danych: **24.12.2026**.
 - **Tytuły i opisy EN** stron z wyświetleniami bez kliknięć (`/en/`, `/en/docs.html`, `/en/plugins.html`) —
   porównać CTR na przeglądzie 24.12 i 7.01; jeśli rośnie, przenieść podejście na PL i DE.
 - **`noindex`** (`X-Robots-Tag`) dla `SHA256SUMS`, `LICENSE` i `*.example.json` w całej witrynie.
+- **Nowa strona `/menu-qr/`, `/en/qr-code-ordering/`, `/de/qr-bestellsystem/`** dla wtyczki Menu i zamówienia.
+  Frazy: „menu qr dla restauracji”, „open source qr code ordering system”, „qr code bestellsystem kostenlos”.
+  To inna grupa odbiorców (gastronomia) niż reszta serwisu, dlatego ma własną stronę, a nie tylko kartę w katalogu.
+- **Motywy i wtyczki (PL/EN/DE)**: nowe tytuły i opisy. DE używa „Designvorlagen”, czyli nazwy z panelu LimeSurvey.
+  Każda karta motywu ma opis zastosowania i linki do pasujących szablonów ankiet; podglądy w WebP, próbki pisma
+  wczytywane dopiero przy galerii. Tabela wtyczek podaje minimalną i sprawdzoną wersję LimeSurvey oraz język panelu.
+  **Pomiar CTR tych stron zaczyna się od nowa 18.12** — przegląd 24.12 (indeksacja) i 7.01 (pozycje, CTR).
+- **`PAGE_DATES`** w `chrome.mjs`: data zmiany treści stron motywów, wtyczek i menu → `dateModified` i `<lastmod>`.
+  Zmieniaj ją razem z treścią. `check.mjs` pilnuje długości tytułu i opisu tych stron.
+- Dane strukturalne wtyczek i motywów: `SoftwareSourceCode`. `SoftwareApplication` wymaga w Google ocen, których nie mamy.
+- **Jeden adres na stronę** (`deploy/nginx-site.conf`): `/wtyczki`, `/wtyczki/`, `/index.html` itd. przekierowują 301 na adres
+  kanoniczny; wcześniej każda strona odpowiadała kodem 200 pod dwoma adresami.
+- **Strona 404 w języku adresu** (`pages/not-found.mjs`, `noindex`, poza mapą witryny). Foldery bez strony (np. `/szablony/img/`)
+  zwracają 404 zamiast 403. Ten błąd 403 w Search Console brał się najpewniej ze ścieżki zapisanej w skrypcie strony motywów.
+- **`noindex`** także dla instrukcji `.md` przy wtyczkach: w wynikach ma być strona produktu, a nie surowy plik.
+- Do zrobienia: osobna strona `/cati/`, strona CRM po przetłumaczeniu panelu na EN i DE, wpisy w katalogach
+  wtyczek i motywów w instrukcji LimeSurvey (decyzja właściciela).
 - Do czasu, aż mapa witryny zacznie działać: w dniu publikacji każdego artykułu *Sprawdzenie adresu URL →
   Poproś o zindeksowanie* (przynajmniej wersja EN).
 

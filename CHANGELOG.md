@@ -40,6 +40,13 @@ The survey themes and the survey templates carry their own version numbers, note
   Version 1.6: background checks for new responses. Version 1.7: the limecontrol.eu server connection and
   device key. Version 1.8: the home screen widget.
 
+**Website: free QR menu and ordering plugin**
+- LimeControl Menu & Orders 0.1.1 (GPL-2.0-or-later), a free plugin for LimeSurvey: pages `/menu-qr/`,
+  `/en/qr-code-ordering/` and `/de/qr-bestellsystem/` with the ZIP, its SHA-256, an example survey and guides,
+  plus a blog article on setting up a restaurant menu with our Docker kit.
+- SEO for the plugins and themes pages in Polish, English and German: titles and descriptions, per-item
+  anchors, comparison table, WebP previews, structured data, one address per page, localized 404 pages.
+
 **Survey themes 1.3.0**
 - Three industry themes, each with its own self-hosted typefaces: Gaming (dark, neon lime, Chakra Petch and
   Exo 2), School (Fredoka and Nunito, a blue header with a yellow stripe, 18 px text) and Health & Beauty

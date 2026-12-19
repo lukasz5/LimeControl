@@ -9,8 +9,8 @@ const release = `${repository}/releases/tag/v${campaignsVersion}`;
 const copy = {
   pl: {
     folder: 'elektroodpady', report: 'raport', sample: 'porownanie-edycji', register2027: 'rejestr-2027.csv', archive: 'elektroodpady-cwiczenie.zip',
-    title: 'LimeControl Campaigns – ankiety, działania i koszty kampanii społecznej',
-    description: 'Pobierz LimeControl Campaigns 0.4.0 do LimeSurvey. Zobacz w PDF i CSV, jak zmieniały się wyniki ankiet, liczba przyjęć i koszty trzech zbiórek elektroodpadów.',
+    title: 'LimeControl Campaigns – ankiety i koszty kampanii',
+    description: 'Darmowa wtyczka GPL dla gmin i NGO: kalendarz, zadania i budżet kampanii społecznej oraz wyniki ankiet z LimeSurvey. Zobacz przykład w PDF i CSV.',
     audience: 'Dla gmin i organizacji pozarządowych',
     heading: 'Zaplanuj kampanię społeczną i sprawdź, co się zmieniło',
     lead: 'Wtyczka dodaje do LimeSurvey kalendarz, zadania i budżet. Kampanię możesz rozpocząć bez ankiety. W kolejnych latach wykorzystasz ten sam plan i porównasz, jak zmieniły się wyniki, korzystanie z usługi i koszty.',
@@ -39,8 +39,8 @@ const copy = {
   },
   en: {
     folder: 'e-waste', report: 'report', sample: 'edition-comparison', register2027: 'log-2027.csv', archive: 'e-waste-practice-kit.zip',
-    title: 'LimeControl Campaigns – surveys, activities and community campaign costs',
-    description: 'Download LimeControl Campaigns 0.4.0 for LimeSurvey. Explore three years of e-waste collection results, service use and costs in a sample PDF and CSV.',
+    title: 'LimeControl Campaigns – surveys and campaign costs',
+    description: 'Free GPL plugin for municipalities and NGOs: campaign calendar, tasks and budget next to your LimeSurvey results. See a sample report in PDF and CSV.',
     audience: 'For municipalities and NGOs',
     heading: 'Plan a community campaign and see what changed',
     lead: 'The plugin adds a calendar, tasks and a budget to LimeSurvey. Start planning before you have a survey. When you run the campaign again, reuse the plan and compare survey results, service use and costs year by year.',
@@ -69,8 +69,8 @@ const copy = {
   },
   de: {
     folder: 'elektroaltgeraete', report: 'bericht', sample: 'jahresvergleich', register2027: 'register-2027.csv', archive: 'uebungspaket-elektroaltgeraete.zip',
-    title: 'LimeControl Campaigns – Befragungen, Maßnahmen und Kampagnenkosten',
-    description: 'LimeControl Campaigns 0.4.0 für LimeSurvey herunterladen. Drei Altgerätesammlungen zeigen im PDF- und CSV-Beispiel, wie sich Ergebnisse, Nutzung und Kosten über die Jahre verändern.',
+    title: 'LimeControl Campaigns – Befragungen und Kampagnenkosten',
+    description: 'Kostenloses GPL-Plugin für Kommunen und NGOs: Termine, Aufgaben und Budget einer Kampagne, dazu Umfrageergebnisse aus LimeSurvey. Mit PDF-Beispiel.',
     audience: 'Für Kommunen und NGOs',
     heading: 'Eine Kampagne planen und sehen, was sich verändert',
     lead: 'Das Plugin ergänzt LimeSurvey um Kalender, Aufgaben und Budget. Sie können schon vor der ersten Befragung mit der Planung beginnen. Bei der nächsten Runde übernehmen Sie den Plan und vergleichen Befragungsergebnisse, Nutzung und Kosten von Jahr zu Jahr.',

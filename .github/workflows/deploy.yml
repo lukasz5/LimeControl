@@ -158,6 +158,26 @@ jobs:
             curl -fsS "$site/pytania-json/examples/$example.lss" -o "$RUNNER_TEMP/example.lss"
             grep -Fq '<LimeSurveyDocType>Survey</LimeSurveyDocType>' "$RUNNER_TEMP/example.lss"
           done
+          # One address per page, error pages in the visitor's language, and the plugin download.
+          for pair in '/wtyczki /wtyczki.html' '/szablony/ /szablony.html' '/en/plugins /en/plugins.html' '/index.html /' '/de/index.html /de/'; do
+            read -r from to <<< "$pair"
+            curl -sS -D "$RUNNER_TEMP/page.headers" "$site$from?ref=site" -o /dev/null
+            grep -Eq '^HTTP/1\.1 301 ' "$RUNNER_TEMP/page.headers"
+            tr -d '\r' < "$RUNNER_TEMP/page.headers" | grep -Fxi "Location: $to?ref=site"
+          done
+          for pair in '/nope pl' '/en/nope.html en' '/de/nope/ de' '/szablony/img/ pl'; do
+            read -r path language <<< "$pair"
+            status=$(curl -sS -o "$RUNNER_TEMP/404.html" -w '%{http_code}' "$site$path")
+            test "$status" = 404
+            grep -Fq "<html lang=\"$language\"" "$RUNNER_TEMP/404.html"
+            grep -Fq 'content="noindex"' "$RUNNER_TEMP/404.html"
+          done
+          grep -oE '<loc>[^<]+' "$RUNNER_TEMP/sitemap.xml" | sed 's#<loc>https://limecontrol.eu##' | while read -r path; do
+            status=$(curl -sS -o /dev/null -w '%{http_code}' "$site$path")
+            if [ "$status" != 200 ]; then echo "::error::$path returned $status"; exit 1; fi
+          done
+          (cd "$RUNNER_TEMP" && curl -fsS "$site/menu-orders/SHA256SUMS" -o SHA256SUMS \
+            && curl -fsSO "$site/menu-orders/$(cut -d' ' -f3 SHA256SUMS)" && sha256sum -c SHA256SUMS)
           docker rm -f app site
 
       - name: Configure SSH

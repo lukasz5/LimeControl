@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://limecontrol.eu/en/docs.html" />
   <meta property="og:title" content="LimeControl documentation" />
   <meta property="og:description" content="LimeSurvey setup, app features, CATI/CAPI interviews and running LimeControl on your own server." />
-  <meta property="og:image" content="https://limecontrol.eu/assets/og/en.png?v=12" />
+  <meta property="og:image" content="https://limecontrol.eu/assets/og/en.png?v=13" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LimeControl — an app for managing LimeSurvey surveys" />
@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=12" />
+  <link rel="stylesheet" href="/assets/style.css?v=13" />
   <script>document.documentElement.classList.add('js')</script>
 
   <script type="application/ld+json">
@@ -64,8 +64,8 @@
   <header class="nav">
     <div class="container">
       <a class="nav-logo" href="/en/" aria-label="LimeControl — home page">
-        <img class="logo-light" src="/assets/logo.svg?v=12" alt="LimeControl" width="106" height="34" />
-        <img class="logo-dark" src="/assets/logo-dark.svg?v=12" alt="LimeControl" width="106" height="34" />
+        <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="106" height="34" />
+        <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="106" height="34" />
       </a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-label-open="Menu" data-label-close="Close menu">
         <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -347,7 +347,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
           <li><strong>CATI interview</strong> — an opening script, the call outcome (interview, callback, refusal), consent, a question block, demographics and interviewer notes. It includes participant fields (phone, contact status, callback time, note), which the app creates together with the participant table (<a href="#participants">Participants</a>).</li>
           <li><strong>CAPI interview</strong> — interview details (interviewer, sampling point, place), consent and screening, a question block with a ranking, demographics and the interviewer's post-interview observations.</li>
         </ul>
-        <p>Interviewer assignments, a call queue, VoIP telephony, callbacks and quotas across modes are provided by the StrefaAnkiet platform. The <a href="/en/plugins.html">free plugins</a> connect it to LimeSurvey, and the fieldwork status shows up in the <a href="#strefaankiet">CATI / CAPI fieldwork</a> card.</p>
+        <p>The free <a href="/en/plugins.html#LimeControlCati">CATI plugin for LimeSurvey</a> (pilot release) adds a call queue and callbacks through your own phone service. CAPI interviewer assignments, managed VoIP telephony and quotas across modes come with a paid StrefaAnkiet account. <a href="/en/plugins.html#strefaankiet">Free plugins</a> connect the StrefaAnkiet platform to LimeSurvey, and the fieldwork status shows up in the <a href="#strefaankiet">CATI / CAPI fieldwork</a> card.</p>
       </section>
 
       <section id="statistics">
@@ -568,7 +568,7 @@ sudo ./install.sh</pre>
 
       <section id="open-source">
         <h2>Open source</h2>
-        <p>What is open source: the LimeControl app with its server, the survey themes, the deployment kits and the StrefaAnkiet plugins for LimeSurvey. The app, the themes and the survey templates live in the <a href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener">lukasz5/LimeControl</a> repository, and the hardened LimeSurvey on Docker in the <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener">limesurvey-stack</a> repository.</p>
+        <p>What is open source: the LimeControl app with its server, the survey themes, the deployment kits and the <a href="/en/plugins.html">plugins for LimeSurvey</a>. The app, the themes and the survey templates live in the <a href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener">lukasz5/LimeControl</a> repository, and the hardened LimeSurvey on Docker in the <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener">limesurvey-stack</a> repository.</p>
         <ul>
           <li><strong>Licences:</strong> the app, the themes and the deployment kits — GPL-2.0-or-later (the themes inherit from Fruity TwentyThree © LimeSurvey GmbH); the survey templates — CC0 1.0.</li>
           <li><strong>What is not open source:</strong> the content and design of this website, and the LimeControl name and logo. The services are paid too — the StrefaAnkiet account and hosting (<a href="/en/#free-and-paid">free and paid</a>).</li>
@@ -606,8 +606,8 @@ sudo ./install.sh</pre>
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="/en/" aria-label="LimeControl — home page">
-          <img class="logo-light" src="/assets/logo.svg?v=12" alt="LimeControl" width="88" height="28" loading="lazy" />
-          <img class="logo-dark" src="/assets/logo-dark.svg?v=12" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
         </a>
         <p>Open-source app for managing LimeSurvey surveys — in the browser and on mobile devices.</p>
         <div class="footer-actions">
@@ -629,7 +629,7 @@ sudo ./install.sh</pre>
           <ul>
             <li><a href="/en/themes.html">Survey themes</a></li>
             <li><a href="/en/templates.html">Survey templates</a></li>
-            <li><a href="/en/plugins.html">StrefaAnkiet plugins</a></li>
+            <li><a href="/en/plugins.html">Plugins for LimeSurvey</a></li>
             <li><a href="/en/blog/">Blog & guides</a></li>
           </ul>
         </nav>
@@ -667,6 +667,6 @@ sudo ./install.sh</pre>
   </div>
 
   <a class="to-top" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-  <script src="/assets/site.js?v=12" defer></script>
+  <script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>

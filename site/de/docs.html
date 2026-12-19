@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://limecontrol.eu/de/docs.html" />
   <meta property="og:title" content="LimeControl-Dokumentation" />
   <meta property="og:description" content="LimeSurvey-Einrichtung, App-Funktionen, CATI/CAPI-Interviews und LimeControl auf dem eigenen Server." />
-  <meta property="og:image" content="https://limecontrol.eu/assets/og/de.png?v=12" />
+  <meta property="og:image" content="https://limecontrol.eu/assets/og/de.png?v=13" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LimeControl — eine App zur Verwaltung von LimeSurvey-Umfragen" />
@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=12" />
+  <link rel="stylesheet" href="/assets/style.css?v=13" />
   <script>document.documentElement.classList.add('js')</script>
 
   <script type="application/ld+json">
@@ -64,8 +64,8 @@
   <header class="nav">
     <div class="container">
       <a class="nav-logo" href="/de/" aria-label="LimeControl — Startseite">
-        <img class="logo-light" src="/assets/logo.svg?v=12" alt="LimeControl" width="106" height="34" />
-        <img class="logo-dark" src="/assets/logo-dark.svg?v=12" alt="LimeControl" width="106" height="34" />
+        <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="106" height="34" />
+        <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="106" height="34" />
       </a>
       <button class="nav-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav-links" data-label-open="Menü" data-label-close="Menü schließen">
         <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -326,7 +326,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
         </ul>
         <h3>Design der Umfrage</h3>
         <p>Wählen Sie eines der <a href="/de/designs.html">LimeControl-Designs</a> und klicken Sie auf <strong>Save theme</strong>. Die App setzt die Eigenschaft <code>template</code> und liest sie sofort zurück — ist das Design auf dem Server nicht installiert, nennt eine Meldung das Design, das die Umfrage tatsächlich nutzt.</p>
-        <p>Die Designs müssen zuerst in LimeSurvey installiert sein: <em>Konfiguration → Designs</em>, Schaltfläche <strong>Hochladen &amp; installieren</strong> (<a href="/de/designs.html#install">Anleitung</a>).</p>
+        <p>Die Designs müssen zuerst in LimeSurvey installiert sein: <em>Konfiguration → Designvorlagen</em>, Schaltfläche <strong>Hochladen &amp; installieren</strong> (<a href="/de/designs.html#install">Anleitung</a>).</p>
       </section>
 
       <section id="interviews">
@@ -351,7 +351,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
           <li><strong>CATI-Interview</strong> — Einleitungsskript, Kontaktergebnis (Interview, Rückruf, Verweigerung), Einwilligung, ein Frageblock, Demografie und Interviewernotizen. Mit Teilnehmerfeldern (Telefon, Kontaktstatus, Rückrufzeit, Notiz), die die App zusammen mit der Teilnehmertabelle anlegt (<a href="#participants">Teilnehmer</a>).</li>
           <li><strong>CAPI-Interview</strong> — Interviewdaten (Interviewer, Sampling Point, Ort), Einwilligung und Screening, ein Frageblock mit Ranking, Demografie und die Beobachtungen des Interviewers nach dem Gespräch.</li>
         </ul>
-        <p>Interviewer-Zuteilungen, Anrufwarteschlange, VoIP-Telefonie, Rückrufe und modusübergreifende Quoten bietet die Plattform StrefaAnkiet. Die <a href="/de/plugins.html">kostenlosen Plugins</a> verbinden sie mit LimeSurvey, und der Feldstatus erscheint in der Karte <a href="#strefaankiet">CATI-/CAPI-Feldarbeit</a>.</p>
+        <p>Das kostenlose <a href="/de/plugins.html#LimeControlCati">CATI-Plugin für LimeSurvey</a> (Pilotversion) ergänzt eine Anrufwarteschlange und Rückrufe über Ihre eigene Telefonie. CAPI-Zuteilungen, verwaltete VoIP-Telefonie und modusübergreifende Quoten bietet ein kostenpflichtiges StrefaAnkiet-Konto. <a href="/de/plugins.html#strefaankiet">Kostenlose Plugins</a> verbinden die Plattform StrefaAnkiet mit LimeSurvey, und der Feldstatus erscheint in der Karte <a href="#strefaankiet">CATI-/CAPI-Feldarbeit</a>.</p>
       </section>
 
       <section id="statistics">
@@ -573,7 +573,7 @@ sudo ./install.sh</pre>
 
       <section id="open-source">
         <h2>Open Source</h2>
-        <p>Open Source sind: die App LimeControl samt Server, die Umfrage-Designs, die Deployment-Kits und die StrefaAnkiet-Plugins für LimeSurvey. App, Designs und Umfragevorlagen liegen im Repository <a href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener">lukasz5/LimeControl</a>, das gehärtete LimeSurvey auf Docker im Repository <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener">limesurvey-stack</a>.</p>
+        <p>Open Source sind: die App LimeControl samt Server, die Umfrage-Designs, die Deployment-Kits und die <a href="/de/plugins.html">Plugins für LimeSurvey</a>. App, Designs und Umfragevorlagen liegen im Repository <a href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener">lukasz5/LimeControl</a>, das gehärtete LimeSurvey auf Docker im Repository <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener">limesurvey-stack</a>.</p>
         <ul>
           <li><strong>Lizenzen:</strong> App, Designs und Deployment-Kits — GPL-2.0-or-later (die Designs erben von Fruity TwentyThree © LimeSurvey GmbH); die Umfragevorlagen — CC0 1.0.</li>
           <li><strong>Nicht Open Source:</strong> Inhalt und Gestaltung dieser Website sowie Name und Logo von LimeControl. Kostenpflichtig sind außerdem die Dienste — das StrefaAnkiet-Konto und Hosting (<a href="/de/#kostenlos-und-kostenpflichtig">kostenlos und kostenpflichtig</a>).</li>
@@ -611,8 +611,8 @@ sudo ./install.sh</pre>
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="/de/" aria-label="LimeControl — Startseite">
-          <img class="logo-light" src="/assets/logo.svg?v=12" alt="LimeControl" width="88" height="28" loading="lazy" />
-          <img class="logo-dark" src="/assets/logo-dark.svg?v=12" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
         </a>
         <p>Open-Source-App zur Verwaltung von LimeSurvey-Umfragen — im Browser und auf Mobilgeräten.</p>
         <div class="footer-actions">
@@ -634,7 +634,7 @@ sudo ./install.sh</pre>
           <ul>
             <li><a href="/de/designs.html">Umfrage-Designs</a></li>
             <li><a href="/de/vorlagen.html">Umfragevorlagen</a></li>
-            <li><a href="/de/plugins.html">StrefaAnkiet-Plugins</a></li>
+            <li><a href="/de/plugins.html">Plugins für LimeSurvey</a></li>
             <li><a href="/de/blog/">Blog & Ratgeber</a></li>
           </ul>
         </nav>
@@ -643,7 +643,7 @@ sudo ./install.sh</pre>
           <ul>
             <li><a href="https://github.com/lukasz5/LimeControl" rel="noopener">GitHub</a></li>
             <li><a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a></li>
-            <li><a href="https://www.paypal.com/biz/profile/strefabadan" target="_blank" rel="noopener noreferrer">Spendier mir einen Kaffee</a></li>
+            <li><a href="https://www.paypal.com/biz/profile/strefabadan" target="_blank" rel="noopener noreferrer">Einen Kaffee spendieren</a></li>
             <li><a href="/de/datenschutz.html">Datenschutz</a></li>
             <li><button type="button" class="link-btn" data-cookie-settings>Cookie-Einstellungen</button></li>
           </ul>
@@ -672,6 +672,6 @@ sudo ./install.sh</pre>
   </div>
 
   <a class="to-top" href="#main" aria-label="Nach oben"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-  <script src="/assets/site.js?v=12" defer></script>
+  <script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>

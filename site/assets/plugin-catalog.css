@@ -13,3 +13,27 @@
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+.pcard-version {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+.plugin-list { min-width: 1000px; }
+.plugin-tested { display: block; margin-top: 4px; color: var(--text-muted); font-size: .84rem; }
+.pcard-shot { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+.plugin-list th .pname {
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font: 500 .78rem/1.3 var(--font-mono);
+}
+.plugin-list th { white-space: normal; }
+.plugin-list tbody th { width: 25%; min-width: 220px; }
+.plugin-list td:nth-child(2) { width: 27%; }
+.plugin-list td:last-child, .plugin-list th:last-child { min-width: 96px; }
+.plugin-list td:last-child { white-space: nowrap; font-weight: 600; }
+.table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

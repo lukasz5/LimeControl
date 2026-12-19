@@ -23,7 +23,11 @@ test('every post renders in PL, EN and DE with article metadata and sitemap entr
     assert.doesNotMatch(page.html, /\{\{[^}]+\}\}/, page.path);
   }
   const xml = sitemap(posts);
-  for (const p of posts) assert.ok(xml.includes(`<lastmod>${p.date}</lastmod>`));
+  // An updated post carries the date of its last change, not the publication date.
+  for (const p of posts as { id: string; date: string; langs: { pl: { updated?: string } } }[]) {
+    const { updated } = p.langs.pl;
+    assert.ok(xml.includes(`<lastmod>${updated && updated > p.date ? updated : p.date}</lastmod>`), p.id);
+  }
 });
 
 test('Atom feeds list published posts with absolute links in every language', () => {

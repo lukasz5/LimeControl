@@ -1,9 +1,11 @@
 // Podstrony z motywami ankiet: site/szablony.html (PL), site/en/themes.html (EN) i site/de/designs.html (DE).
 // Dane (palety, rozmiary paczek, kontrasty) pochodzą z limesurvey-themes/build.mjs.
-import { APP_URL, ROUTES, absolute, esc, homeUrl, layout, outputPath } from '../chrome.mjs';
-import { THEMES_DE, localized } from './data.de.mjs';
+import { APP_URL, ASSET_VERSION, PAGE_DATES, ROUTES, SITE_URL, absolute, esc, homeUrl, layout, outputPath } from '../chrome.mjs';
+import { TEMPLATES_DE, THEMES_DE, localized } from './data.de.mjs';
 
 const themeText = (t, field, lang) => localized(t, field, lang, THEMES_DE, 'Motiv');
+
+const templateTitle = (t, lang) => localized(t, 'title', lang, TEMPLATES_DE, 'Szablon');
 
 const kb = (n) => `${Math.max(1, Math.round(n / 1024))} kB`;
 const NUMBER_WORDS = {
@@ -12,19 +14,45 @@ const NUMBER_WORDS = {
   de: { 6: 'Sechs', 7: 'Sieben', 8: 'Acht', 9: 'Neun', 10: 'Zehn', 11: 'Elf', 12: 'Zwölf', 13: 'Dreizehn', 14: 'Vierzehn', 15: 'Fünfzehn', 16: 'Sechzehn', 17: 'Siebzehn', 18: 'Achtzehn', 19: 'Neunzehn', 20: 'Zwanzig' },
 };
 
+/**
+ * Krótki opis zastosowania przy nazwie motywu (nagłówek karty i teksty alternatywne podglądów).
+ * Trzymamy go tutaj, a nie w themes.json, żeby nie zmieniać zawartości wydanych paczek ZIP.
+ */
+const USE = {
+  medical: { pl: 'motyw do ankiet medycznych', en: 'healthcare survey theme', de: 'Design für das Gesundheitswesen' },
+  professional: { pl: 'motyw do ankiet B2B i pracowniczych', en: 'B2B and employee survey theme', de: 'Design für B2B- und Mitarbeiterbefragungen' },
+  social: { pl: 'motyw dla NGO i do badań opinii', en: 'theme for NGOs and opinion research', de: 'Design für NGOs und Meinungsforschung' },
+  marketing: { pl: 'motyw do badań satysfakcji i NPS', en: 'customer satisfaction and NPS theme', de: 'Design für Kundenzufriedenheit und NPS' },
+  eco: { pl: 'motyw do badań środowiskowych i ESG', en: 'environmental and ESG survey theme', de: 'Design für Umwelt- und ESG-Umfragen' },
+  minimalist: { pl: 'czarno-biały motyw do ankiet akademickich', en: 'black-and-white theme for academic surveys', de: 'Schwarz-Weiß-Design für die Forschung' },
+  cati: { pl: 'motyw do wywiadów telefonicznych', en: 'telephone interview theme', de: 'Design für Telefoninterviews' },
+  capi: { pl: 'motyw na tablet i kiosk', en: 'tablet and kiosk interview theme', de: 'Design für Interviews am Tablet und Kiosk' },
+  editorial: { pl: 'szeryfowy motyw do długich kwestionariuszy', en: 'serif theme for long questionnaires', de: 'Serifen-Design für lange Fragebögen' },
+  civic: { pl: 'motyw dla urzędów i konsultacji społecznych', en: 'public sector and consultation theme', de: 'Design für Behörden und Bürgerbeteiligung' },
+  product: { pl: 'motyw do badań UX i opinii o produkcie', en: 'UX and product feedback theme', de: 'Design für UX-Forschung und Produktfeedback' },
+  studio: { pl: 'motyw do ankiet po wydarzeniach', en: 'event and workshop theme', de: 'Design für Events und Agenturen' },
+  logistics: { pl: 'motyw dla firm kurierskich i transportu', en: 'courier and delivery feedback theme', de: 'Design für Kurierdienste und Transport' },
+  finance: { pl: 'motyw dla banków i ubezpieczycieli', en: 'bank and insurance survey theme', de: 'Design für Banken und Versicherungen' },
+  hospitality: { pl: 'motyw dla hoteli i restauracji', en: 'hotel and restaurant feedback theme', de: 'Design für Hotels und Restaurants' },
+  gaming: { pl: 'ciemny motyw dla graczy i e-sportu', en: 'dark gaming and esports survey theme', de: 'dunkles Design für Gaming und E-Sport' },
+  school: { pl: 'motyw dla szkół i przedszkoli', en: 'school and parent survey theme', de: 'Design für Schulen und Kitas' },
+  beauty: { pl: 'motyw dla salonów urody i wellness', en: 'beauty salon and wellness survey theme', de: 'Design für Kosmetik und Wellness' },
+  midnight: { pl: 'ciemny motyw dla LimeSurvey', en: 'dark theme for LimeSurvey', de: 'dunkles Design für LimeSurvey' },
+};
+
 const S = {
   pl: {
     ratio: (r) => `${r.toFixed(1).replace('.', ',')}:1`,
-    title: 'Motywy ankiet dla LimeSurvey zgodne z WCAG 2.2 — LimeControl',
-    description: (n, _names) => `${n} darmowych motywów ankiet dla LimeSurvey 6 i 7 zgodnych z WCAG 2.2 AA, z trybem ankietera CATI/CAPI. Pobierz ZIP i zainstaluj w swojej instancji.`,
-    ogTitle: 'Darmowe motywy ankiet dla LimeSurvey — WCAG 2.2 AA',
-    ogDescription: (names) => `${names}. Responsywne, czytelne, gotowe do importu.`,
+    title: (n) => `${n} darmowych motywów ankiet dla LimeSurvey 6 i 7 do pobrania`,
+    description: (n) => `${n} darmowych motywów, czyli szablonów wyglądu ankiety, dla LimeSurvey 6 i 7: medyczny, dla urzędów, ciemny, CATI/CAPI. Kontrast WCAG 2.2 AA, pliki ZIP.`,
+    ogTitle: (n) => `${n} darmowych motywów ankiet dla LimeSurvey 6 i 7`,
+    ogDescription: 'Od ankiet medycznych i urzędowych po ciemny motyw i ekrany ankietera CATI/CAPI. Kontrast WCAG 2.2 AA, bez zewnętrznych fontów, licencja GPL.',
     listName: 'Motywy ankiet dla LimeSurvey od LimeControl',
     views: { desktop: 'Komputer', mobile: 'Telefon', errors: 'Błąd' },
     alts: {
-      desktop: (l) => `Motyw ${l} na komputerze: pytanie jednokrotnego wyboru z zaznaczoną odpowiedzią`,
-      mobile: (l) => `Motyw ${l} na telefonie (szerokość 390 px)`,
-      errors: (l) => `Motyw ${l}: pytanie obowiązkowe bez odpowiedzi — czerwone obramowanie, ikona i komunikat`,
+      desktop: (l, u) => `${l} — ${u}, widok na komputerze: pytanie jednokrotnego wyboru z zaznaczoną odpowiedzią`,
+      mobile: (l, u) => `${l} — ${u}, widok na telefonie o szerokości 390 px`,
+      errors: (l, u) => `${l} — ${u}: pytanie obowiązkowe bez odpowiedzi z czerwoną ramką, ikoną i komunikatem`,
     },
     previewOf: (l) => `Podgląd motywu ${l}`,
     useCases: 'Zastosowania',
@@ -33,20 +61,24 @@ const S = {
     contrast: (rep, r) => `<strong>Kontrast:</strong> tekst ${r(rep.body)} · przycisk ${r(rep.btn)} · minimum ${r(rep.minText)}`,
     downloadAria: (l, v, id, size) => `Pobierz ${l} dla LimeSurvey ${v} (lc_${id}.zip, ${size})`,
     eyebrow: 'Motywy ankiet dla LimeSurvey',
-    h1: 'Ankiety, które <span class="lime">każdy przeczyta</span> — na telefonie i&nbsp;komputerze.',
-    lead: (n, install) => `${n} darmowych motywów dla LimeSurvey&nbsp;6 i&nbsp;7 zbudowanych na jednym, przetestowanym wzorcu: duże pola odpowiedzi, wyraźny fokus, czytelne błędy i&nbsp;kontrast zgodny z&nbsp;WCAG&nbsp;2.2&nbsp;AA. Pobierz ZIP dla swojej wersji, zaimportuj w&nbsp;panelu i&nbsp;gotowe. <a href="#${install}">Instrukcja instalacji</a>.`,
+    h1: 'Darmowe motywy dla LimeSurvey: ankiety, które <span class="lime">każdy przeczyta</span>',
+    lead: (n, install, templates) => `${n} darmowych motywów dla LimeSurvey&nbsp;6 i&nbsp;7 — w&nbsp;starszych wersjach nazywanych szablonami — zmienia wygląd ankiety, a&nbsp;nie jej pytania. Duże pola odpowiedzi, wyraźny fokus, czytelne błędy i&nbsp;kontrast zgodny z&nbsp;WCAG&nbsp;2.2&nbsp;AA, na telefonie i&nbsp;komputerze. Pobierz ZIP dla swojej wersji, zaimportuj go w&nbsp;panelu i&nbsp;wybierz motyw w&nbsp;ankiecie. <a href="#${install}">Instrukcja instalacji</a>. Szukasz gotowych pytań? Zobacz <a href="${templates}">szablony ankiet</a>.`,
     allFor: (v, size) => `Wszystkie dla LimeSurvey ${v} (${size})`,
-    meta: (versions) => ['WCAG 2.2 AA', `LimeSurvey ${versions}`, 'Responsywne od 320 px', 'Tryb ankietera CATI/CAPI', 'Bez zewnętrznych fontów i skryptów', 'Licencja GPL'],
+    meta: (v, date, tested) => [`Wersja ${v} z ${date}`, `Sprawdzone na LimeSurvey ${tested}`, 'WCAG 2.2 AA', 'Responsywne od 320 px', 'Tryb ankietera CATI/CAPI', 'Bez zewnętrznych fontów i skryptów', 'Licencja GPL'],
     and: ' i ',
-    ids: { gallery: 'motywy', a11y: 'dostepnosc', interviewer: 'tryb-ankietera', install: 'instalacja' },
+    ids: { gallery: 'motywy', a11y: 'dostepnosc', interviewer: 'tryb-ankietera', install: 'instalacja', faq: 'pytania' },
     galleryEyebrow: 'Galeria',
-    galleryH: 'Wybierz motyw',
+    quickLabel: 'Szybki wybór:',
+    quick: [['midnight', 'ciemny motyw'], ['medical', 'ankiety pacjentów'], ['civic', 'urzędy i samorządy'], ['professional', 'badania pracownicze'], ['hospitality', 'hotele i restauracje'], ['cati', 'wywiady telefoniczne CATI'], ['capi', 'tablet w terenie CAPI']],
+    matching: 'Pasujące szablony ankiet:',
+    galleryH: (n) => `Galeria: ${n} motywów ankiet do pobrania`,
     galleryP: (tested) => `Zrzuty pochodzą z prawdziwej instalacji LimeSurvey. Każdy motyw sprawdziliśmy na LimeSurvey ${tested}. Przełącz podgląd, żeby zobaczyć widok na telefonie i komunikat o&nbsp;błędzie.`,
     a11yEyebrow: 'Dostępność',
-    a11yH: 'Wspólny, sprawdzony wzorzec',
+    a11yH: 'Dostępność WCAG 2.2 AA w każdym motywie',
     a11yP: [
       'Wszystkie motywy dzielą jeden arkusz bazowy (<code>lc-base.css</code>) i skrypt <code>lc-a11y.js</code>. Różnią się tylko kolorami, typografią, zaokrągleniami i układem — dlatego zachowują się tak samo i są tak samo dostępne.',
       'Kontrast każdej palety jest sprawdzany automatycznie przy budowaniu paczek — motyw, który nie spełnia progów, nie zostanie wydany.',
+      'Motyw odpowiada za kontrast, fokus, komunikaty o błędach i wielkość pól. Jasna treść pytań, teksty alternatywne obrazów i własny JavaScript zależą od autora ankiety — motyw nie zastępuje audytu dostępności.',
     ],
     a11yList: [
       '<strong>Kontrast</strong> tekstu min. 4,5:1, obramowań pól i&nbsp;fokusu min. 3:1 (WCAG 1.4.3, 1.4.11).',
@@ -61,21 +93,21 @@ const S = {
       '<strong>RODO-friendly</strong> — fonty systemowe albo fonty w&nbsp;paczce motywu, ładowane z&nbsp;Twojego serwera; żadnych CDN ani skryptów śledzących.',
     ],
     ivEyebrow: 'CATI i CAPI',
-    ivH: 'Tryb ankietera w każdym motywie',
-    ivP: (templates, plugins) => `Motywy <strong>CATI</strong> i <strong>CAPI</strong> są zaprojektowane dla ankieterów, ale ich mechanizmy działają we wszystkich motywach LimeControl. Gotowe kwestionariusze znajdziesz w <a href="${templates}">szablonach ankiet</a>, a kolejkę rozmów, telefonię, przydziały i kwoty daje platforma StrefaAnkiet, którą łączą z LimeSurvey <a href="${plugins}">darmowe wtyczki</a>.`,
+    ivH: 'Tryb ankietera CATI i CAPI w każdym motywie',
+    ivP: (templates, plugins) => `Motywy <strong>CATI</strong> i <strong>CAPI</strong> są zaprojektowane dla ankieterów, ale ich mechanizmy działają we wszystkich motywach LimeControl. Gotowe kwestionariusze znajdziesz w <a href="${templates}">szablonach ankiet</a>. Kolejkę rozmów i oddzwonienia przez własną telefonię daje darmowa <a href="${plugins}#LimeControlCati">wtyczka CATI dla LimeSurvey</a> (wydanie pilotażowe). Przydziały ankieterów CAPI, zarządzaną telefonię VoIP i kwoty między trybami zapewnia płatne konto StrefaAnkiet.`,
     ivCards: [
-      ['Skrypty i pola ankietera', 'Nadaj pytaniu klasę CSS <code>lc-interviewer</code> (<em>Ustawienia pytania → Wyświetlanie → Klasa CSS</em>), a motyw wyróżni je przerywaną ramką jako tekst do odczytania lub pole wypełniane przez ankietera.'],
+      ['Skrypty i pola ankietera', 'Nadaj pytaniu klasę CSS <code>lc-interviewer</code> (<em>Ustawienia pytania → Widok → Klasy CSS</em>), a motyw wyróżni je przerywaną ramką jako tekst do odczytania lub pole wypełniane przez ankietera.'],
       ['Przyklejona nawigacja', 'W motywach CATI i CAPI przyciski <em>Wstecz</em> i <em>Dalej</em> zostają przy dolnej krawędzi ekranu — także na telefonie, gdzie mieszczą się w jednym rzędzie.'],
       ['Skróty klawiszowe (CATI)', 'Klawisze <kbd>1</kbd>–<kbd>9</kbd> wybierają odpowiedź, w tablicach fokus sam przechodzi do następnego wiersza. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to „Dalej”, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> — „Wstecz”. Skróty można wyłączyć w pasku nawigacji.'],
       ['Tablet w terenie (CAPI)', 'Tekst 20&nbsp;px, pola dotykowe 56&nbsp;px i czarno-biała paleta z jednym mocnym akcentem — czytelna także w ostrym słońcu.'],
     ],
     installEyebrow: 'Instalacja',
-    installH: 'Zainstaluj motyw w swoim LimeSurvey',
+    installH: 'Instalacja motywu w czterech krokach',
     installP: 'Potrzebujesz konta superadministratora (lub uprawnienia do importu motywów) i&nbsp;LimeSurvey 6.x albo 7.x z&nbsp;wbudowanym motywem <em>Fruity TwentyThree</em>.',
     steps: [
       ['Pobierz ZIP dla swojej wersji', 'Wersję LimeSurvey widać w&nbsp;stopce panelu administracyjnego. Pobierz wariant <strong>7.x</strong> albo <strong>6.x</strong> i&nbsp;<strong>nie zmieniaj nazwy pliku</strong> — LimeSurvey nazywa katalog motywu tak jak plik (np. <code>lc_medical</code>).'],
       ['Prześlij do LimeSurvey', '<em>Konfiguracja → Motywy</em>, zakładka <em>Motywy ankiet</em>, przycisk <strong>Prześlij i&nbsp;zainstaluj</strong>. Wskaż plik ZIP i&nbsp;potwierdź.'],
-      ['Wybierz w ankiecie', 'W&nbsp;ankiecie: <em>Ustawienia ankiety → Ogólne → Motyw</em>, wybierz np. „LimeControl Medical” i&nbsp;zapisz. W&nbsp;aplikacji LimeControl zrobisz to jednym dotknięciem.'],
+      ['Wybierz w ankiecie', 'W&nbsp;ankiecie: <em>Ustawienia ankiety → Ogólne → Motyw</em>, wybierz np. „LimeControl Medical” i&nbsp;zapisz. W&nbsp;nowym edytorze LimeSurvey&nbsp;7 motyw jest pod ikoną koła zębatego, w&nbsp;sekcji <em>Ogólne</em>. W&nbsp;aplikacji LimeControl zrobisz to jednym dotknięciem.'],
       ['Dodaj logo', 'Najprościej wtyczką <a href="#branding">LimeControlBranding</a>: logo w&nbsp;nagłówku, logotypy partnerów w&nbsp;stopce i&nbsp;kolor marki. Bez wtyczki: <em>Opcje motywu → Obrazy</em>, ustaw <em>Logo: Tak</em> i&nbsp;wgraj plik PNG lub JPG.'],
     ],
     callout: '<strong>Dlaczego dwa warianty?</strong> LimeSurvey&nbsp;7 dodał do motywu bazowego nowe opcje (kolory, zaokrąglenia, ikony, zawijanie tabel), a&nbsp;formularz <em>Opcje motywu</em> pokazuje tylko opcje opisane w&nbsp;paczce. Wygląd i&nbsp;dostępność są w&nbsp;obu wariantach identyczne — różni się tylko lista opcji w&nbsp;panelu. Wariant 6.x nie jest oznaczony jako zgodny z&nbsp;LimeSurvey&nbsp;7 i&nbsp;odwrotnie.',
@@ -84,21 +116,25 @@ const S = {
             <pre><code><span class="c"># na serwerze, w katalogu głównym LimeSurvey</span>
 mkdir -p upload/themes/survey/lc_medical
 unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
-            <p>Plik <code>config.xml</code> musi leżeć bezpośrednio w&nbsp;<code>upload/themes/survey/lc_medical/</code>. Następnie w&nbsp;<em>Konfiguracja → Motywy</em> znajdź motyw na liście dostępnych i&nbsp;kliknij <strong>Zainstaluj</strong>.</p>`],
-      ['Motyw domyślny dla nowych ankiet', `<p><em>Konfiguracja → Globalne → Ogólne → Domyślny motyw</em>. Istniejące ankiety zachowują swój motyw — zmień go w&nbsp;ustawieniach każdej z&nbsp;nich.</p>
+            <p>Plik <code>config.xml</code> musi leżeć bezpośrednio w&nbsp;<code>upload/themes/survey/lc_medical/</code>. Następnie w&nbsp;<em>Konfiguracja → Motywy</em> znajdź motyw na liście dostępnych i&nbsp;kliknij <strong>Instaluj</strong>.</p>`],
+      ['Motyw domyślny dla nowych ankiet', `<p><em>Konfiguracja → Globalne ankiet → Ogólne → Motyw</em>. Istniejące ankiety zachowują swój motyw — zmień go w&nbsp;ustawieniach każdej z&nbsp;nich. Pole <em>Domyślny motyw</em> w&nbsp;ustawieniach globalnych dotyczy tylko listy ankiet, stron błędów i&nbsp;ankiet bez dostępnego motywu.</p>
             <h3>Własne kolory i fonty</h3>
             <p>Otwórz <em>Konfiguracja → Motywy → Edytor motywów</em> przy wybranym motywie i&nbsp;edytuj <code>css/lc-theme.css</code> — wszystkie kolory to zmienne <code>--lc-*</code> na początku pliku. Po zmianie sprawdź kontrast (tekst ≥&nbsp;4,5:1, obramowania ≥&nbsp;3:1).</p>`],
-      ['Aktualizacja do nowej wersji', `<p>LimeSurvey nie nadpisze istniejącego motywu przy imporcie. Najprościej podmienić pliki przez FTP w&nbsp;katalogu <code>upload/themes/survey/lc_…</code>, a&nbsp;potem w&nbsp;<em>Konfiguracja → Globalne → Ogólne</em> kliknąć <strong>Wyczyść pamięć podręczną zasobów</strong>.</p>
+      ['Aktualizacja do nowej wersji', `<p>LimeSurvey nie nadpisze istniejącego motywu przy imporcie. Najprościej podmienić pliki przez FTP w&nbsp;katalogu <code>upload/themes/survey/lc_…</code>, a&nbsp;potem w&nbsp;<em>Konfiguracja → Globalne → Ogólne</em> przy „Wyczyść pamięć podręczną zasobów” kliknąć <strong>Wyczyść teraz</strong>.</p>
             <p>Alternatywnie: <em>Odinstaluj</em> motyw, usuń jego katalog z&nbsp;serwera i&nbsp;zaimportuj nowy ZIP (ankiety trzeba potem ponownie przypisać do motywu).</p>`],
     ],
-    faqTitle: 'Rozwiązywanie problemów',
-    faq: (names) => [
-      ['„Nie można zaimportować motywu, który już istnieje”', 'Motyw o&nbsp;tej nazwie jest już na serwerze (także po odinstalowaniu katalog zostaje). Usuń katalog <code>upload/themes/survey/lc_…</code> albo zaktualizuj pliki ręcznie — patrz „Aktualizacja do nowej wersji”.'],
+    faqEyebrow: 'Pytania i odpowiedzi',
+    faqTitle: 'Motywy ankiet: pytania i rozwiązywanie problemów',
+    faq: (names, version, tested) => [
+      ['Czym różni się motyw od szablonu ankiety w&nbsp;LimeSurvey?', `Motyw odpowiada za wygląd: kolory, fonty, przyciski i&nbsp;odstępy. W&nbsp;starszych wersjach LimeSurvey nazywał się szablonem i&nbsp;wiele osób nadal tak go szuka. Szablon ankiety to gotowy kwestionariusz z&nbsp;pytaniami i&nbsp;logiką w&nbsp;pliku .lss. Na tej stronie są motywy, a&nbsp;kwestionariusze znajdziesz w&nbsp;<a href="${ROUTES.templates.pl}">szablonach ankiet</a>.`],
+      ['Czy jest ciemny motyw dla LimeSurvey?', 'Tak, dwa: <a href="#midnight">Midnight</a> (granatowe tło, błękitny akcent i&nbsp;żółty fokus) oraz <a href="#gaming">Gaming</a> (prawie czarne tło i&nbsp;neonowa limonka). Natywne pola formularza też są w&nbsp;nich ciemne, a&nbsp;kontrast sprawdzamy według tych samych progów WCAG&nbsp;2.2&nbsp;AA co w&nbsp;jasnych motywach. Oba są zawsze ciemne — nie przełączają się według ustawień urządzenia respondenta.'],
+      ['Z&nbsp;którymi wersjami LimeSurvey działają motywy?', `Z&nbsp;LimeSurvey 6.x i&nbsp;7.x — każda wersja ma osobny plik ZIP. Wersję ${version} sprawdziliśmy na LimeSurvey ${tested}. Potrzebny jest wbudowany motyw Fruity TwentyThree, po którym dziedziczą nasze motywy. LimeSurvey 5.x i&nbsp;starsze nie są obsługiwane.`],
+      ['LimeSurvey zgłasza: „Nie można zaimportować motywu, który już istnieje!”', 'Motyw o&nbsp;tej nazwie jest już na serwerze (także po odinstalowaniu katalog zostaje). Usuń katalog <code>upload/themes/survey/lc_…</code> albo zaktualizuj pliki ręcznie — patrz „Aktualizacja do nowej wersji”.'],
       ['Motyw ma dziwną nazwę, np. <code>lc_medical_1</code>, albo nie działa po imporcie', `Przeglądarka dopisała do pobranego pliku „(1)”. Usuń taki motyw, zmień nazwę pliku z&nbsp;powrotem na <code>lc_medical.zip</code> i&nbsp;zaimportuj ponownie. Nazwa pliku musi być zgodna z&nbsp;nazwą w&nbsp;<code>config.xml</code> (${names}).`],
       ['Zaktualizowałem LimeSurvey z&nbsp;6 do 7 — co z&nbsp;motywem?', 'Podmień pliki motywu na wariant 7.x (przez FTP w&nbsp;<code>upload/themes/survey/lc_…</code>), a&nbsp;potem w&nbsp;<em>Konfiguracja → Motywy</em> użyj <strong>Resetuj</strong> przy motywie, żeby wczytać nową listę opcji, i&nbsp;wyczyść pamięć podręczną zasobów. Ustawienia logo trzeba wtedy wybrać ponownie.'],
-      ['Błędy pokazują się w&nbsp;okienku zamiast przy pytaniu', 'Motywy domyślnie wyświetlają komunikaty na stronie. Jeśli w&nbsp;Twojej ankiecie jest inaczej, ustaw w&nbsp;<em>Opcje motywu → Opcje podstawowe</em> pole <em>Pokaż okna wyskakujące</em> na <strong>Na stronie</strong>.'],
-      ['„Nie można zaimportować motywu, ponieważ fruity_twentythree nie jest zainstalowany”', 'Motywy dziedziczą po wbudowanym motywie <em>Fruity TwentyThree</em>, dostępnym w&nbsp;LimeSurvey 6 i&nbsp;7. Zainstaluj go w&nbsp;<em>Konfiguracja → Motywy</em> albo zaktualizuj LimeSurvey. Wersje 5.x i&nbsp;starsze nie są obsługiwane.'],
-      ['Po zmianach w&nbsp;CSS ankieta wygląda tak samo', 'LimeSurvey buforuje pliki motywów. Kliknij <strong>Wyczyść pamięć podręczną zasobów</strong> w&nbsp;<em>Konfiguracja → Globalne → Ogólne</em> i&nbsp;odśwież stronę ankiety z&nbsp;pominięciem cache przeglądarki.'],
+      ['Błędy pokazują się w&nbsp;okienku zamiast przy pytaniu', 'Motywy domyślnie wyświetlają komunikaty na stronie. Jeśli w&nbsp;Twojej ankiecie jest inaczej, ustaw w&nbsp;<em>Opcje motywu → Opcje podstawowe</em> pole <em>Pokaż wyskakujące okienka</em> na <strong>Na stronie</strong>.'],
+      ['LimeSurvey zgłasza: „Nie można importować motywu &#39;lc_medical&#39;, ponieważ nie zainstalowano &#39;fruity_twentythree&#39;.”', 'Motywy dziedziczą po wbudowanym motywie <em>Fruity TwentyThree</em>, dostępnym w&nbsp;LimeSurvey 6 i&nbsp;7. Zainstaluj go w&nbsp;<em>Konfiguracja → Motywy</em> albo zaktualizuj LimeSurvey. Wersje 5.x i&nbsp;starsze nie są obsługiwane.'],
+      ['Po zmianach w&nbsp;CSS ankieta wygląda tak samo', 'LimeSurvey buforuje pliki motywów. W&nbsp;<em>Konfiguracja → Globalne → Ogólne</em>, przy „Wyczyść pamięć podręczną zasobów”, kliknij <strong>Wyczyść teraz</strong> i&nbsp;odśwież stronę ankiety z&nbsp;pominięciem cache przeglądarki.'],
       ['Jak wyłączyć skróty klawiszowe w&nbsp;motywie CATI?', 'Ankieter wyłącza je przyciskiem „Skróty” w&nbsp;pasku nawigacji (wybór jest pamiętany w&nbsp;przeglądarce). Aby wyłączyć je na stałe, usuń linię <code>--lc-hotkeys: 1;</code> z&nbsp;<code>css/lc-theme.css</code>.'],
       ['Czy motywy pobierają fonty z&nbsp;Google Fonts?', 'Nie. Motywy z&nbsp;własną typografią mają pliki fontów w&nbsp;paczce — przeglądarka pobiera je z&nbsp;Twojego serwera LimeSurvey, więc adres IP respondenta nie trafia do podmiotów trzecich. Pozostałe motywy używają fontów systemowych. Fonty są na licencji SIL Open Font License 1.1 (pliki <code>fonts/OFL-*.txt</code> w&nbsp;paczce).'],
       ['Czy mogę używać motywów komercyjnie i&nbsp;je modyfikować?', 'Tak. Motywy są na licencji GPL-2.0-or-later (jak LimeSurvey) — możesz je zmieniać, rebrandować i&nbsp;używać w&nbsp;projektach komercyjnych.'],
@@ -112,16 +148,16 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
   },
   en: {
     ratio: (r) => `${r.toFixed(1)}:1`,
-    title: 'Free WCAG 2.2 survey themes for LimeSurvey — LimeControl',
-    description: (n, _names) => `${n} free WCAG 2.2 AA survey themes for LimeSurvey 6 and 7, with a CATI/CAPI interviewer mode. Download the ZIP and install it on your instance.`,
-    ogTitle: 'Free survey themes for LimeSurvey — WCAG 2.2 AA',
-    ogDescription: (names) => `${names}. Responsive, readable, ready to import.`,
+    title: (n) => `Free themes for LimeSurvey to download: ${n} WCAG 2.2 designs`,
+    description: (n) => `${n} free survey themes for LimeSurvey 6 and 7: healthcare, HR, public sector, dark, CATI/CAPI. WCAG 2.2 AA contrast, ready-made ZIP files, GPL licence.`,
+    ogTitle: (n) => `${n} free survey themes for LimeSurvey 6 and 7`,
+    ogDescription: 'From healthcare and public sector to a dark theme and CATI/CAPI interviewer screens. WCAG 2.2 AA contrast, no external fonts, GPL licence.',
     listName: 'Survey themes for LimeSurvey by LimeControl',
     views: { desktop: 'Desktop', mobile: 'Phone', errors: 'Error' },
     alts: {
-      desktop: (l) => `The ${l} theme on a desktop: a single-choice question with a selected answer`,
-      mobile: (l) => `The ${l} theme on a phone (390 px wide)`,
-      errors: (l) => `The ${l} theme: an unanswered mandatory question — red border, icon and message`,
+      desktop: (l, u) => `${l} — ${u}, desktop view: a single-choice question with one answer selected`,
+      mobile: (l, u) => `${l} — ${u}, on a phone 390 px wide`,
+      errors: (l, u) => `${l} — ${u}: an unanswered mandatory question with a red border, an icon and a message`,
     },
     previewOf: (l) => `${l} theme preview`,
     useCases: 'Use cases',
@@ -130,20 +166,24 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
     contrast: (rep, r) => `<strong>Contrast:</strong> text ${r(rep.body)} · button ${r(rep.btn)} · minimum ${r(rep.minText)}`,
     downloadAria: (l, v, id, size) => `Download ${l} for LimeSurvey ${v} (lc_${id}.zip, ${size})`,
     eyebrow: 'Survey themes for LimeSurvey',
-    h1: 'Surveys that <span class="lime">everyone can read</span> — on a phone and on a desktop.',
-    lead: (n, install) => `${n} free themes for LimeSurvey&nbsp;6 and&nbsp;7 built on one tested pattern: large answer fields, a clear focus ring, readable errors and WCAG&nbsp;2.2&nbsp;AA contrast. Download the ZIP for your version, import it in the admin panel and you are done. <a href="#${install}">Installation guide</a>.`,
+    h1: 'Free themes for LimeSurvey: surveys <span class="lime">everyone can read</span>',
+    lead: (n, install, templates) => `${n} free themes for LimeSurvey&nbsp;6 and&nbsp;7 — older versions called them templates — change how your survey looks, not its questions. Large answer fields, a clear focus ring, readable errors and WCAG&nbsp;2.2&nbsp;AA contrast, on phones and desktops. Download the ZIP for your version, import it in the admin panel and select the theme in your survey. <a href="#${install}">Installation guide</a>. Looking for ready-made questions? See the <a href="${templates}">survey templates</a>.`,
     allFor: (v, size) => `All themes for LimeSurvey ${v} (${size})`,
-    meta: (versions) => ['WCAG 2.2 AA', `LimeSurvey ${versions}`, 'Responsive from 320 px', 'CATI/CAPI interviewer mode', 'No external fonts or scripts', 'GPL licence'],
+    meta: (v, date, tested) => [`Version ${v}, ${date}`, `Tested on LimeSurvey ${tested}`, 'WCAG 2.2 AA', 'Responsive from 320 px', 'CATI/CAPI interviewer mode', 'No external fonts or scripts', 'GPL licence'],
     and: ' and ',
-    ids: { gallery: 'themes', a11y: 'accessibility', interviewer: 'interviewer-mode', install: 'install' },
+    ids: { gallery: 'themes', a11y: 'accessibility', interviewer: 'interviewer-mode', install: 'install', faq: 'questions' },
     galleryEyebrow: 'Gallery',
-    galleryH: 'Choose a theme',
-    galleryP: (tested) => `The screenshots come from a real LimeSurvey installation. Every theme was tested on LimeSurvey ${tested}. Switch the preview to see the phone view and an error message.`,
+    quickLabel: 'Quick picks:',
+    quick: [['midnight', 'dark theme'], ['medical', 'patient surveys'], ['civic', 'public sector'], ['professional', 'employee surveys'], ['hospitality', 'hotels and restaurants'], ['cati', 'CATI phone interviews'], ['capi', 'CAPI tablet interviews']],
+    matching: 'Matching survey templates:',
+    galleryH: (n) => `${n} survey themes to choose from`,
+    galleryP: (tested) => `The screenshots come from a real LimeSurvey installation. Every theme was tested on LimeSurvey ${tested}. Switch the preview to see the phone view and an error message. The demo survey in the screenshots is in Polish; the themes’ own interface texts are available in English, German, French, Spanish, Ukrainian and Polish.`,
     a11yEyebrow: 'Accessibility',
-    a11yH: 'One shared, tested pattern',
+    a11yH: 'WCAG 2.2 AA accessibility in every theme',
     a11yP: [
       'All themes share one base stylesheet (<code>lc-base.css</code>) and the <code>lc-a11y.js</code> script. They differ only in colours, typography, corner radii and layout — so they behave the same and are equally accessible.',
       'The contrast of every palette is checked automatically when the packages are built — a theme that misses the thresholds is not released.',
+      'A theme takes care of contrast, focus, error messages and field size. Clear question wording, alternative text for images and your own JavaScript stay with you — a theme does not replace an accessibility audit.',
     ],
     a11yList: [
       '<strong>Contrast</strong> of at least 4.5:1 for text and 3:1 for field borders and focus (WCAG 1.4.3, 1.4.11).',
@@ -158,21 +198,21 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
       '<strong>GDPR-friendly</strong> — system fonts or fonts shipped inside the theme and served from your own server; no CDNs and no tracking scripts.',
     ],
     ivEyebrow: 'CATI and CAPI',
-    ivH: 'Interviewer mode in every theme',
-    ivP: (templates, plugins) => `The <strong>CATI</strong> and <strong>CAPI</strong> themes are designed for interviewers, but their mechanisms work in every LimeControl theme. Ready-made questionnaires are in the <a href="${templates}">survey templates</a>; call queues, telephony, assignments and quotas are provided by the StrefaAnkiet platform, which the <a href="${plugins}">free plugins</a> connect to LimeSurvey.`,
+    ivH: 'CATI and CAPI interviewer mode in every theme',
+    ivP: (templates, plugins) => `The <strong>CATI</strong> and <strong>CAPI</strong> themes are designed for interviewers, but their mechanisms work in every LimeControl theme. Ready-made questionnaires are in the <a href="${templates}">survey templates</a>. The free <a href="${plugins}#LimeControlCati">CATI plugin for LimeSurvey</a> (pilot release) adds a call queue and callbacks through your own phone service. CAPI interviewer assignments, managed VoIP telephony and quotas across modes come with a paid StrefaAnkiet account.`,
     ivCards: [
-      ['Scripts and interviewer fields', 'Give a question the CSS class <code>lc-interviewer</code> (<em>Question settings → Display → CSS class</em>) and the theme marks it with a dashed frame as text to read out or a field completed by the interviewer.'],
+      ['Scripts and interviewer fields', 'Give a question the CSS class <code>lc-interviewer</code> (<em>Question settings → Display → CSS class(es)</em>) and the theme marks it with a dashed frame as text to read out or a field completed by the interviewer.'],
       ['Sticky navigation', 'In the CATI and CAPI themes the <em>Back</em> and <em>Next</em> buttons stay at the bottom edge of the screen — also on a phone, where they fit in one row.'],
       ['Keyboard shortcuts (CATI)', 'Keys <kbd>1</kbd>–<kbd>9</kbd> select an answer; in arrays the focus moves to the next row by itself. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> is “Next”, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> is “Back”. Shortcuts can be switched off in the navigation bar.'],
       ['A tablet in the field (CAPI)', '20&nbsp;px text, 56&nbsp;px touch targets and a black-and-white palette with one strong accent — readable even in bright sunlight.'],
     ],
     installEyebrow: 'Installation',
-    installH: 'Install a theme on your LimeSurvey',
+    installH: 'Install a theme in four steps',
     installP: 'You need a superadministrator account (or the permission to import themes) and LimeSurvey 6.x or 7.x with the built-in <em>Fruity TwentyThree</em> theme.',
     steps: [
       ['Download the ZIP for your version', 'The LimeSurvey version is shown in the footer of the admin panel. Download the <strong>7.x</strong> or <strong>6.x</strong> variant and <strong>do not rename the file</strong> — LimeSurvey names the theme directory after the file (e.g. <code>lc_medical</code>).'],
       ['Upload it to LimeSurvey', '<em>Configuration → Themes</em>, the <em>Survey themes</em> tab, the <strong>Upload &amp; install</strong> button. Choose the ZIP file and confirm.'],
-      ['Select it in a survey', 'In the survey: <em>Survey settings → General → Theme</em>, choose e.g. “LimeControl Medical” and save. In the LimeControl app it takes a single tap.'],
+      ['Select it in a survey', 'In the survey: <em>Survey settings → General → Theme</em>, choose e.g. “LimeControl Medical” and save. In the new LimeSurvey&nbsp;7 editor the theme is under the gear icon, in the <em>General</em> section. In the LimeControl app it takes a single tap.'],
       ['Add your logo', 'The easiest way is the <a href="#branding">LimeControlBranding</a> plugin: a header logo, partner logos in the footer and a brand colour. Without the plugin: <em>Theme options → Images</em>, set <em>Logo: Yes</em> and upload a PNG or JPG file.'],
     ],
     callout: '<strong>Why two variants?</strong> LimeSurvey&nbsp;7 added new options to the parent theme (colours, corner radii, icons, table wrapping), and the <em>Theme options</em> form only shows the options described in the package. Look and accessibility are identical in both variants — only the list of options in the panel differs. The 6.x variant is not marked as compatible with LimeSurvey&nbsp;7 and vice versa.',
@@ -182,20 +222,24 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
 mkdir -p upload/themes/survey/lc_medical
 unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
             <p>The <code>config.xml</code> file must sit directly in <code>upload/themes/survey/lc_medical/</code>. Then find the theme in the list of available themes in <em>Configuration → Themes</em> and click <strong>Install</strong>.</p>`],
-      ['Default theme for new surveys', `<p><em>Configuration → Global → General → Default theme</em>. Existing surveys keep their theme — change it in the settings of each survey.</p>
+      ['Default theme for new surveys', `<p><em>Configuration → Global survey → General → Theme</em>. Existing surveys keep their theme — change it in the settings of each survey. The <em>Default theme</em> field in the global settings only covers the survey list, error pages and surveys whose theme is missing.</p>
             <h3>Your own colours and fonts</h3>
             <p>Open <em>Configuration → Themes → Theme editor</em> for the theme and edit <code>css/lc-theme.css</code> — all colours are <code>--lc-*</code> variables at the top of the file. After changing them, check the contrast (text ≥&nbsp;4.5:1, borders ≥&nbsp;3:1).</p>`],
-      ['Updating to a new version', `<p>LimeSurvey will not overwrite an existing theme on import. The simplest way is to replace the files over FTP in <code>upload/themes/survey/lc_…</code> and then click <strong>Clear assets cache</strong> in <em>Configuration → Global → General</em>.</p>
+      ['Updating to a new version', `<p>LimeSurvey will not overwrite an existing theme on import. The simplest way is to replace the files over FTP in <code>upload/themes/survey/lc_…</code> and then click <strong>Clear now</strong> next to “Clear assets cache” in <em>Configuration → Global → General</em>.</p>
             <p>Alternatively: <em>Uninstall</em> the theme, delete its directory from the server and import the new ZIP (surveys then have to be assigned to the theme again).</p>`],
     ],
-    faqTitle: 'Troubleshooting',
-    faq: (names) => [
-      ['“Cannot import a theme that already exists”', 'A theme with this name is already on the server (the directory stays even after uninstalling). Delete the <code>upload/themes/survey/lc_…</code> directory or update the files manually — see “Updating to a new version”.'],
+    faqEyebrow: 'Questions and answers',
+    faqTitle: 'Survey themes: questions and troubleshooting',
+    faq: (names, version, tested) => [
+      ['What is the difference between a theme and a survey template in LimeSurvey?', `A theme controls how a survey looks: colours, fonts, buttons and spacing. Older LimeSurvey versions called it a template, and many people still search for it under that name. A survey template is a ready-made questionnaire with questions and logic in an .lss file. This page has the themes; the questionnaires are in the <a href="${ROUTES.templates.en}">survey templates</a>.`],
+      ['Is there a dark theme for LimeSurvey?', 'Yes, two: <a href="#midnight">Midnight</a> (a navy background, a sky-blue accent and a yellow focus ring) and <a href="#gaming">Gaming</a> (a near-black background with neon lime). Both have dark native form controls, and their contrast is checked against the same WCAG&nbsp;2.2&nbsp;AA thresholds as the light themes. They are always dark and do not follow the respondent’s device setting.'],
+      ['Which LimeSurvey versions do the themes work with?', `LimeSurvey 6.x and 7.x, each with its own ZIP file. Version ${version} was tested on LimeSurvey ${tested}. You need the built-in Fruity TwentyThree theme, which our themes extend. LimeSurvey 5.x and older are not supported.`],
+      ['LimeSurvey says “Can not import a theme that already exists!”', 'A theme with this name is already on the server (the directory stays even after uninstalling). Delete the <code>upload/themes/survey/lc_…</code> directory or update the files manually — see “Updating to a new version”.'],
       ['The theme has an odd name such as <code>lc_medical_1</code>, or does not work after import', `Your browser added “(1)” to the downloaded file. Remove that theme, rename the file back to <code>lc_medical.zip</code> and import it again. The file name must match the name in <code>config.xml</code> (${names}).`],
       ['I upgraded LimeSurvey from 6 to 7 — what about the theme?', 'Replace the theme files with the 7.x variant (over FTP in <code>upload/themes/survey/lc_…</code>), then use <strong>Reset</strong> next to the theme in <em>Configuration → Themes</em> to load the new list of options, and clear the assets cache. The logo settings then have to be chosen again.'],
       ['Errors appear in a popup instead of next to the question', 'The themes show messages on the page by default. If your survey behaves differently, set <em>Theme options → Simple options → Show popups</em> to <strong>On page</strong>.'],
-      ['“Cannot import the theme because fruity_twentythree is not installed”', 'The themes extend the built-in <em>Fruity TwentyThree</em> theme available in LimeSurvey 6 and 7. Install it in <em>Configuration → Themes</em> or update LimeSurvey. Versions 5.x and older are not supported.'],
-      ['The survey looks the same after CSS changes', 'LimeSurvey caches theme files. Click <strong>Clear assets cache</strong> in <em>Configuration → Global → General</em> and reload the survey page bypassing the browser cache.'],
+      ['LimeSurvey says “You can’t import the theme &#39;lc_medical&#39; because &#39;fruity_twentythree&#39; is not installed.”', 'The themes extend the built-in <em>Fruity TwentyThree</em> theme available in LimeSurvey 6 and 7. Install it in <em>Configuration → Themes</em> or update LimeSurvey. Versions 5.x and older are not supported.'],
+      ['The survey looks the same after CSS changes', 'LimeSurvey caches theme files. Click <strong>Clear now</strong> next to “Clear assets cache” in <em>Configuration → Global → General</em> and reload the survey page bypassing the browser cache.'],
       ['How do I switch off keyboard shortcuts in the CATI theme?', 'Interviewers switch them off with the “Shortcuts” button in the navigation bar (the choice is remembered in the browser). To disable them permanently, remove the line <code>--lc-hotkeys: 1;</code> from <code>css/lc-theme.css</code>.'],
       ['Do the themes load fonts from Google Fonts?', 'No. Themes with their own typography carry the font files inside the package — the browser loads them from your LimeSurvey server, so respondents\' IP addresses are not sent to third parties. The other themes use system fonts. The fonts are licensed under the SIL Open Font License 1.1 (<code>fonts/OFL-*.txt</code> in the package).'],
       ['May I use the themes commercially and modify them?', 'Yes. The themes are licensed under GPL-2.0-or-later (like LimeSurvey) — you may change them, rebrand them and use them in commercial projects.'],
@@ -209,16 +253,16 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
   },
   de: {
     ratio: (r) => `${r.toFixed(1).replace('.', ',')}:1`,
-    title: 'Umfrage-Designs für LimeSurvey nach WCAG 2.2 — LimeControl',
-    description: (n, _names) => `${n} kostenlose Umfrage-Designs für LimeSurvey 6 und 7, konform mit WCAG 2.2 AA, mit CATI/CAPI-Interviewer-Modus. ZIP laden und installieren.`,
-    ogTitle: 'Kostenlose Umfrage-Designs für LimeSurvey — WCAG 2.2 AA',
-    ogDescription: (names) => `${names}. Responsiv, gut lesbar, bereit zum Import.`,
-    listName: 'Umfrage-Designs für LimeSurvey von LimeControl',
+    title: (n) => `Designvorlagen für LimeSurvey: ${n} kostenlose Umfrage-Designs`,
+    description: (n) => `${n} kostenlose Designvorlagen (Themes) für LimeSurvey 6 und 7: Gesundheit, Behörden, dunkles Design, CATI/CAPI. Kontraste nach WCAG 2.2 AA, ZIP-Download.`,
+    ogTitle: (n) => `${n} kostenlose Designvorlagen für LimeSurvey 6 und 7`,
+    ogDescription: 'Für Praxen, Behörden und Events, für CATI/CAPI-Interviews oder ganz in Dunkel. Kontraste nach WCAG 2.2 AA, keine externen Schriften, GPL-Lizenz.',
+    listName: 'Designvorlagen für LimeSurvey von LimeControl',
     views: { desktop: 'Desktop', mobile: 'Smartphone', errors: 'Fehler' },
     alts: {
-      desktop: (l) => `Das Design ${l} am Desktop: eine Einfachauswahl-Frage mit gewählter Antwort`,
-      mobile: (l) => `Das Design ${l} auf dem Smartphone (390 px breit)`,
-      errors: (l) => `Das Design ${l}: eine unbeantwortete Pflichtfrage — roter Rahmen, Symbol und Meldung`,
+      desktop: (l, u) => `${l} — ${u}, Ansicht am Desktop: Einfachauswahl mit einer gewählten Antwort`,
+      mobile: (l, u) => `${l} — ${u}, Ansicht auf dem Smartphone (390 px breit)`,
+      errors: (l, u) => `${l} — ${u}: unbeantwortete Pflichtfrage mit rotem Rahmen, Symbol und Meldung`,
     },
     previewOf: (l) => `Vorschau des Designs ${l}`,
     useCases: 'Einsatzbereiche',
@@ -226,25 +270,29 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
     swatch: { primary: 'Akzent', text: 'Text', bg: 'Hintergrund' },
     contrast: (rep, r) => `<strong>Kontrast:</strong> Text ${r(rep.body)} · Button ${r(rep.btn)} · Minimum ${r(rep.minText)}`,
     downloadAria: (l, v, id, size) => `${l} für LimeSurvey ${v} herunterladen (lc_${id}.zip, ${size})`,
-    eyebrow: 'Umfrage-Designs für LimeSurvey',
-    h1: 'Umfragen, die <span class="lime">alle lesen können</span> — auf Smartphone und Desktop.',
-    lead: (n, install) => `${n} kostenlose Designs für LimeSurvey&nbsp;6 und&nbsp;7 nach einem getesteten Muster: große Antwortfelder, ein deutlicher Fokusrahmen, verständliche Fehler und Kontraste nach WCAG&nbsp;2.2&nbsp;AA. Die Texte für Befragte gibt es auch auf Deutsch. ZIP für Ihre Version herunterladen, im Admin-Panel importieren, fertig. <a href="#${install}">Installationsanleitung</a>.`,
+    eyebrow: 'Designvorlagen für LimeSurvey',
+    h1: 'Kostenlose Designvorlagen für LimeSurvey: Umfragen, die <span class="lime">alle lesen können</span>',
+    lead: (n, install, templates) => `${n} kostenlose Designvorlagen (Themes) für LimeSurvey&nbsp;6 und&nbsp;7 ändern das Aussehen Ihrer Umfrage, nicht die Fragen. Sie bringen große Antwortfelder, einen deutlichen Fokusrahmen, verständliche Fehlermeldungen und Kontraste nach WCAG&nbsp;2.2&nbsp;AA mit, auf Smartphone und Desktop. Die Texte für Befragte gibt es auch auf Deutsch. Laden Sie das ZIP für Ihre Version herunter, importieren Sie es im Admin-Panel und wählen Sie die Designvorlage in der Umfrage aus. <a href="#${install}">Installationsanleitung</a>. Sie suchen fertige Fragebögen? Hier finden Sie <a href="${templates}">Umfragevorlagen</a>.`,
     allFor: (v, size) => `Alle Designs für LimeSurvey ${v} (${size})`,
-    meta: (versions) => ['WCAG 2.2 AA', `LimeSurvey ${versions}`, 'Responsiv ab 320 px', 'Interviewer-Modus CATI/CAPI', 'Keine externen Schriften oder Skripte', 'GPL-Lizenz'],
+    meta: (v, date, tested) => [`Version ${v} vom ${date}`, `Getestet mit LimeSurvey ${tested}`, 'WCAG 2.2 AA', 'Responsiv ab 320 px', 'Interviewer-Modus CATI/CAPI', 'Keine externen Schriften oder Skripte', 'GPL-Lizenz'],
     and: ' und ',
-    ids: { gallery: 'designs', a11y: 'barrierefreiheit', interviewer: 'interviewer-mode', install: 'install' },
+    ids: { gallery: 'designs', a11y: 'barrierefreiheit', interviewer: 'interviewer-mode', install: 'install', faq: 'fragen' },
     galleryEyebrow: 'Galerie',
-    galleryH: 'Wählen Sie ein Design',
-    galleryP: (tested) => `Die Screenshots stammen aus einer echten LimeSurvey-Installation. Jedes Design wurde mit LimeSurvey ${tested} getestet. Schalten Sie die Vorschau um, um die Smartphone-Ansicht und eine Fehlermeldung zu sehen.`,
+    quickLabel: 'Schnellauswahl:',
+    quick: [['midnight', 'dunkles Design'], ['medical', 'Patientenbefragungen'], ['civic', 'Behörden und Kommunen'], ['professional', 'Mitarbeiterbefragungen'], ['hospitality', 'Hotels und Restaurants'], ['cati', 'CATI-Telefoninterviews'], ['capi', 'CAPI-Interviews am Tablet']],
+    matching: 'Passende Umfragevorlagen:',
+    galleryH: (n) => `${n} Designvorlagen zur Auswahl`,
+    galleryP: (tested) => `Die Screenshots stammen aus einer echten LimeSurvey-Installation. Jedes Design wurde mit LimeSurvey ${tested} getestet. Schalten Sie die Vorschau um, um die Smartphone-Ansicht und eine Fehlermeldung zu sehen. Die Beispielumfrage in den Screenshots ist auf Polnisch; die Oberflächentexte der Designs gibt es auf Deutsch, Englisch, Französisch, Spanisch, Ukrainisch und Polnisch.`,
     a11yEyebrow: 'Barrierefreiheit',
-    a11yH: 'Ein gemeinsames, getestetes Muster',
+    a11yH: 'Barrierefreiheit nach WCAG 2.2 AA in jedem Design',
     a11yP: [
       'Alle Designs teilen ein Basis-Stylesheet (<code>lc-base.css</code>) und das Skript <code>lc-a11y.js</code>. Sie unterscheiden sich nur in Farben, Typografie, Eckenradien und Layout — und verhalten sich daher gleich und sind gleich barrierearm.',
       'Der Kontrast jeder Palette wird beim Bauen der Pakete automatisch geprüft — ein Design, das die Schwellen verfehlt, wird nicht veröffentlicht.',
+      'Eine Designvorlage sorgt für Kontrast, Fokus, Fehlermeldungen und ausreichend große Felder. Verständliche Fragen, Alternativtexte für Bilder und eigenes JavaScript bleiben Ihre Aufgabe — eine Prüfung der Barrierefreiheit ersetzt sie nicht.',
     ],
     a11yList: [
       '<strong>Kontrast</strong> von mindestens 4,5:1 für Text und 3:1 für Feldrahmen und Fokus (WCAG 1.4.3, 1.4.11).',
-      '<strong>Sichtbarer Fokus</strong> — eine 3&nbsp;px-Umrandung mit Abstand für die Tastaturnavigation (2.4.7, 2.4.13).',
+      '<strong>Sichtbarer Fokus</strong> — eine 3&#8209;px&#8209;Umrandung mit Abstand für die Tastaturnavigation (2.4.7, 2.4.13).',
       '<strong>Touch-Flächen ≥&nbsp;44&nbsp;px</strong>; die ganze Antwortkachel ist klickbar (2.5.8).',
       '<strong>Fehler nicht nur über Farbe</strong> — Rahmen, Symbol und Text; der Fokus springt zur ersten fehlerhaften Frage und das Feld erhält <code>aria-invalid</code> (1.4.1, 3.3.1).',
       '<strong>Native Formularelemente</strong> — sie funktionieren im Windows-Kontrastmodus und mit Screenreadern.',
@@ -255,45 +303,49 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
       '<strong>DSGVO-freundlich</strong> — Systemschriften oder Schriften im Designpaket, ausgeliefert von Ihrem eigenen Server; keine CDNs und keine Tracking-Skripte.',
     ],
     ivEyebrow: 'CATI und CAPI',
-    ivH: 'Interviewer-Modus in jedem Design',
-    ivP: (templates, plugins) => `Die Designs <strong>CATI</strong> und <strong>CAPI</strong> sind für Interviewer gemacht, ihre Mechanismen funktionieren aber in jedem LimeControl-Design. Fertige Fragebögen finden Sie bei den <a href="${templates}">Umfragevorlagen</a>; Anrufwarteschlangen, Telefonie, Zuteilungen und Quoten bietet die Plattform StrefaAnkiet, die die <a href="${plugins}">kostenlosen Plugins</a> mit LimeSurvey verbinden.`,
+    ivH: 'Interviewer-Modus für CATI und CAPI in jedem Design',
+    ivP: (templates, plugins) => `Die Designs <strong>CATI</strong> und <strong>CAPI</strong> sind für Interviewer gemacht, ihre Mechanismen funktionieren aber in jedem LimeControl-Design. Fertige Fragebögen finden Sie bei den <a href="${templates}">Umfragevorlagen</a>. Das kostenlose <a href="${plugins}#LimeControlCati">CATI-Plugin für LimeSurvey</a> (Pilotversion) ergänzt eine Anrufwarteschlange und Rückrufe über Ihre eigene Telefonie. CAPI-Zuteilungen, verwaltete VoIP-Telefonie und modusübergreifende Quoten bietet ein kostenpflichtiges StrefaAnkiet-Konto.`,
     ivCards: [
-      ['Skripte und Interviewer-Felder', 'Geben Sie einer Frage die CSS-Klasse <code>lc-interviewer</code> (<em>Frageeinstellungen → Darstellung → CSS-Klasse</em>), und das Design markiert sie mit gestricheltem Rahmen als vorzulesenden Text oder vom Interviewer auszufüllendes Feld.'],
+      ['Skripte und Interviewer-Felder', 'Geben Sie einer Frage die CSS-Klasse <code>lc-interviewer</code> (<em>Frageeinstellungen → Anzeige → CSS-Klasse(n)</em>), und das Design markiert sie mit gestricheltem Rahmen als vorzulesenden Text oder vom Interviewer auszufüllendes Feld.'],
       ['Feste Navigation', 'In den Designs CATI und CAPI bleiben die Buttons <em>Zurück</em> und <em>Weiter</em> am unteren Bildschirmrand — auch auf dem Smartphone, wo sie in eine Zeile passen.'],
       ['Tastenkürzel (CATI)', 'Die Tasten <kbd>1</kbd>–<kbd>9</kbd> wählen eine Antwort; in Matrizen springt der Fokus von selbst in die nächste Zeile. <kbd>Strg</kbd>+<kbd>Enter</kbd> ist „Weiter“, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Enter</kbd> ist „Zurück“. Die Kürzel lassen sich in der Navigationsleiste abschalten.'],
       ['Ein Tablet im Feld (CAPI)', '20&nbsp;px Text, 56&nbsp;px Touch-Flächen und eine Schwarz-Weiß-Palette mit einem kräftigen Akzent — auch bei grellem Sonnenlicht lesbar.'],
     ],
     installEyebrow: 'Installation',
-    installH: 'Ein Design in Ihrem LimeSurvey installieren',
-    installP: 'Sie brauchen ein Superadministrator-Konto (oder die Berechtigung, Designs zu importieren) und LimeSurvey 6.x oder 7.x mit dem eingebauten Design <em>Fruity TwentyThree</em>.',
+    installH: 'Designvorlage in vier Schritten installieren',
+    installP: 'Sie brauchen ein Superadministrator-Konto (oder die Berechtigung, Designvorlagen zu importieren) und LimeSurvey 6.x oder 7.x mit der mitgelieferten Designvorlage <em>Fruity TwentyThree</em>.',
     steps: [
       ['ZIP für Ihre Version herunterladen', 'Die LimeSurvey-Version steht in der Fußzeile des Admin-Panels. Laden Sie die Variante <strong>7.x</strong> oder <strong>6.x</strong> herunter und <strong>benennen Sie die Datei nicht um</strong> — LimeSurvey benennt das Designverzeichnis nach der Datei (z.&nbsp;B. <code>lc_medical</code>).'],
-      ['In LimeSurvey hochladen', '<em>Konfiguration → Designs</em>, Tab <em>Umfrage-Designs</em>, Schaltfläche <strong>Hochladen &amp; installieren</strong>. ZIP-Datei wählen und bestätigen.'],
-      ['In einer Umfrage auswählen', 'In der Umfrage: <em>Umfrageeinstellungen → Allgemein → Design</em>, z.&nbsp;B. „LimeControl Medical“ wählen und speichern. In der App LimeControl genügt ein Tippen.'],
-      ['Logo hinzufügen', 'Am einfachsten mit dem Plugin <a href="#branding">LimeControlBranding</a>: Logo in der Kopfzeile, Partnerlogos in der Fußzeile und eine Markenfarbe. Ohne Plugin: unter <em>Designoptionen → Bilder</em> <em>Logo: Ja</em> setzen und eine PNG- oder JPG-Datei hochladen.'],
+      ['In LimeSurvey hochladen', '<em>Konfiguration → Designvorlagen</em>, Tab <em>Umfragedesignvorlagen</em>, Schaltfläche <strong>Hochladen &amp; installieren</strong>. ZIP-Datei wählen und bestätigen.'],
+      ['In einer Umfrage auswählen', 'In der Umfrage: <em>Umfrage-Einstellungen → Generell → Designvorlage</em>, z.&nbsp;B. „LimeControl Medical“ wählen und speichern. Im neuen Editor von LimeSurvey&nbsp;7 finden Sie die Designvorlage hinter dem Zahnrad-Symbol im Abschnitt <em>Generell</em>. In der App LimeControl genügt ein Tippen.'],
+      ['Logo hinzufügen', 'Am einfachsten mit dem Plugin <a href="#branding">LimeControlBranding</a>: Logo in der Kopfzeile, Partnerlogos in der Fußzeile und eine Markenfarbe. Ohne Plugin: unter <em>Designvorlage-Optionen → Bilder</em> <em>Logo: Ja</em> setzen und eine PNG- oder JPG-Datei hochladen.'],
     ],
-    callout: '<strong>Warum zwei Varianten?</strong> LimeSurvey&nbsp;7 hat dem Eltern-Design neue Optionen hinzugefügt (Farben, Eckenradien, Symbole, Tabellenumbruch), und das Formular <em>Designoptionen</em> zeigt nur die im Paket beschriebenen Optionen. Aussehen und Barrierefreiheit sind in beiden Varianten identisch — nur die Optionsliste im Panel unterscheidet sich. Die Variante 6.x ist nicht als kompatibel mit LimeSurvey&nbsp;7 markiert und umgekehrt.',
+    callout: '<strong>Warum zwei Varianten?</strong> LimeSurvey&nbsp;7 hat dem Eltern-Design neue Optionen hinzugefügt (Farben, Eckenradien, Symbole, Tabellenumbruch), und das Formular <em>Designvorlage-Optionen</em> zeigt nur die im Paket beschriebenen Optionen. Aussehen und Barrierefreiheit sind in beiden Varianten identisch — nur die Optionsliste im Panel unterscheidet sich. Die Variante 6.x ist nicht als kompatibel mit LimeSurvey&nbsp;7 markiert und umgekehrt.',
     more: [
       ['Manuelle Installation (FTP / SSH)', `<p>Wenn das Hochladen über das Panel blockiert ist (z.&nbsp;B. durch das Limit <code>upload_max_filesize</code> oder Verzeichnisrechte):</p>
             <pre><code><span class="c"># auf dem Server, im Stammverzeichnis von LimeSurvey</span>
 mkdir -p upload/themes/survey/lc_medical
 unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
-            <p>Die Datei <code>config.xml</code> muss direkt in <code>upload/themes/survey/lc_medical/</code> liegen. Suchen Sie das Design dann in der Liste verfügbarer Designs unter <em>Konfiguration → Designs</em> und klicken Sie auf <strong>Installieren</strong>.</p>`],
-      ['Standarddesign für neue Umfragen', `<p><em>Konfiguration → Global → Allgemein → Standarddesign</em>. Bestehende Umfragen behalten ihr Design — ändern Sie es in den Einstellungen jeder Umfrage.</p>
+            <p>Die Datei <code>config.xml</code> muss direkt in <code>upload/themes/survey/lc_medical/</code> liegen. Suchen Sie das Design dann in der Liste verfügbarer Designs unter <em>Konfiguration → Designvorlagen</em> und klicken Sie auf <strong>Installieren</strong>.</p>`],
+      ['Standarddesign für neue Umfragen', `<p><em>Konfiguration → Globale Umfrage → Generell → Designvorlage</em>. Bestehende Umfragen behalten ihr Design — ändern Sie es in den Einstellungen jeder Umfrage. Das Feld <em>Standard Designvorlage</em> in den globalen Einstellungen gilt nur für die Umfrageliste, Fehlerseiten und Umfragen, deren Designvorlage fehlt.</p>
             <h3>Eigene Farben und Schriften</h3>
-            <p>Öffnen Sie <em>Konfiguration → Designs → Design-Editor</em> für das Design und bearbeiten Sie <code>css/lc-theme.css</code> — alle Farben sind <code>--lc-*</code>-Variablen am Anfang der Datei. Prüfen Sie nach Änderungen den Kontrast (Text ≥&nbsp;4,5:1, Rahmen ≥&nbsp;3:1).</p>`],
-      ['Auf eine neue Version aktualisieren', `<p>LimeSurvey überschreibt beim Import kein vorhandenes Design. Am einfachsten ersetzen Sie die Dateien per FTP in <code>upload/themes/survey/lc_…</code> und klicken dann unter <em>Konfiguration → Global → Allgemein</em> auf <strong>Asset-Cache leeren</strong>.</p>
+            <p>Öffnen Sie <em>Konfiguration → Designvorlagen → Designvorlage-Editor</em> für das Design und bearbeiten Sie <code>css/lc-theme.css</code> — alle Farben sind <code>--lc-*</code>-Variablen am Anfang der Datei. Prüfen Sie nach Änderungen den Kontrast (Text ≥&nbsp;4,5:1, Rahmen ≥&nbsp;3:1).</p>`],
+      ['Auf eine neue Version aktualisieren', `<p>LimeSurvey überschreibt beim Import kein vorhandenes Design. Am einfachsten ersetzen Sie die Dateien per FTP in <code>upload/themes/survey/lc_…</code> und klicken dann unter <em>Konfiguration → Global → Generell</em> neben „Asset-Cache leeren“ auf <strong>Jetzt leeren</strong>.</p>
             <p>Alternativ: Design <em>deinstallieren</em>, sein Verzeichnis vom Server löschen und das neue ZIP importieren (Umfragen müssen dem Design dann neu zugewiesen werden).</p>`],
     ],
-    faqTitle: 'Fehlerbehebung',
-    faq: (names) => [
-      ['„Ein bereits vorhandenes Design kann nicht importiert werden“', 'Ein Design mit diesem Namen liegt bereits auf dem Server (das Verzeichnis bleibt auch nach der Deinstallation). Löschen Sie das Verzeichnis <code>upload/themes/survey/lc_…</code> oder aktualisieren Sie die Dateien manuell — siehe „Auf eine neue Version aktualisieren“.'],
+    faqEyebrow: 'Fragen und Antworten',
+    faqTitle: 'Designvorlagen: Fragen und Fehlerbehebung',
+    faq: (names, version, tested) => [
+      ['Was ist der Unterschied zwischen einer Designvorlage und einer Umfragevorlage?', `Eine Designvorlage (Theme) bestimmt das Aussehen: Farben, Schriften, Buttons und Abstände. Eine Umfragevorlage ist ein fertiger Fragebogen mit Fragen und Logik in einer .lss-Datei. Auf dieser Seite finden Sie Designvorlagen, die Fragebögen stehen bei den <a href="${ROUTES.templates.de}">Umfragevorlagen</a>.`],
+      ['Gibt es ein dunkles Design für LimeSurvey?', 'Ja, zwei: <a href="#midnight">Midnight</a> (marineblauer Hintergrund, himmelblauer Akzent und gelber Fokusrahmen) und <a href="#gaming">Gaming</a> (fast schwarzer Hintergrund mit Neon-Limette). Beide haben dunkle native Formularelemente, und ihr Kontrast wird nach denselben Schwellen der WCAG&nbsp;2.2&nbsp;AA geprüft wie bei den hellen Designs. Sie sind immer dunkel und richten sich nicht nach der Geräteeinstellung der Befragten.'],
+      ['Mit welchen LimeSurvey-Versionen funktionieren die Designvorlagen?', `Mit LimeSurvey 6.x und 7.x; für jede Version gibt es ein eigenes ZIP. Version ${version} wurde mit LimeSurvey ${tested} getestet. Voraussetzung ist die mitgelieferte Designvorlage Fruity TwentyThree, auf der unsere Designs aufbauen. LimeSurvey 5.x und älter werden nicht unterstützt.`],
+      ['LimeSurvey meldet: „Ein bereits vorhandene Theme kann nicht importiert werden!“', 'Ein Design mit diesem Namen liegt bereits auf dem Server (das Verzeichnis bleibt auch nach der Deinstallation). Löschen Sie das Verzeichnis <code>upload/themes/survey/lc_…</code> oder aktualisieren Sie die Dateien manuell — siehe „Auf eine neue Version aktualisieren“.'],
       ['Das Design hat einen seltsamen Namen wie <code>lc_medical_1</code> oder funktioniert nach dem Import nicht', `Ihr Browser hat der heruntergeladenen Datei „(1)“ angehängt. Entfernen Sie dieses Design, benennen Sie die Datei zurück in <code>lc_medical.zip</code> um und importieren Sie sie erneut. Der Dateiname muss dem Namen in <code>config.xml</code> entsprechen (${names}).`],
-      ['Ich habe LimeSurvey von 6 auf 7 aktualisiert — was ist mit dem Design?', 'Ersetzen Sie die Designdateien durch die Variante 7.x (per FTP in <code>upload/themes/survey/lc_…</code>), nutzen Sie dann <strong>Zurücksetzen</strong> neben dem Design unter <em>Konfiguration → Designs</em>, um die neue Optionsliste zu laden, und leeren Sie den Asset-Cache. Die Logo-Einstellungen müssen danach neu gewählt werden.'],
-      ['Fehler erscheinen in einem Pop-up statt neben der Frage', 'Die Designs zeigen Meldungen standardmäßig auf der Seite. Verhält sich Ihre Umfrage anders, setzen Sie <em>Designoptionen → Einfache Optionen → Pop-ups anzeigen</em> auf <strong>Auf der Seite</strong>.'],
-      ['„Das Design kann nicht importiert werden, weil fruity_twentythree nicht installiert ist“', 'Die Designs erweitern das eingebaute Design <em>Fruity TwentyThree</em> aus LimeSurvey 6 und 7. Installieren Sie es unter <em>Konfiguration → Designs</em> oder aktualisieren Sie LimeSurvey. Versionen 5.x und älter werden nicht unterstützt.'],
-      ['Die Umfrage sieht nach CSS-Änderungen gleich aus', 'LimeSurvey cacht Designdateien. Klicken Sie unter <em>Konfiguration → Global → Allgemein</em> auf <strong>Asset-Cache leeren</strong> und laden Sie die Umfrageseite ohne Browser-Cache neu.'],
-      ['Wie schalte ich die Tastenkürzel im CATI-Design ab?', 'Interviewer schalten sie mit der Schaltfläche „Kürzel“ in der Navigationsleiste ab (die Wahl merkt sich der Browser). Um sie dauerhaft zu deaktivieren, entfernen Sie die Zeile <code>--lc-hotkeys: 1;</code> aus <code>css/lc-theme.css</code>.'],
+      ['Ich habe LimeSurvey von 6 auf 7 aktualisiert — was ist mit dem Design?', 'Ersetzen Sie die Designdateien durch die Variante 7.x (per FTP in <code>upload/themes/survey/lc_…</code>), nutzen Sie dann <strong>Zurücksetzen</strong> neben dem Design unter <em>Konfiguration → Designvorlagen</em>, um die neue Optionsliste zu laden, und leeren Sie den Asset-Cache. Die Logo-Einstellungen müssen danach neu gewählt werden.'],
+      ['Fehler erscheinen in einem Pop-up statt neben der Frage', 'Die Designs zeigen Meldungen standardmäßig auf der Seite. Verhält sich Ihre Umfrage anders, setzen Sie <em>Designvorlage-Optionen → Einfache Optionen → Zeige Popups</em> auf <strong>Auf Seite</strong>.'],
+      ['LimeSurvey meldet: „Sie können die Designvorlage &#39;lc_medical&#39; nicht importieren, weil &#39;fruity_twentythree&#39; nicht installiert ist.“', 'Die Designs erweitern das eingebaute Design <em>Fruity TwentyThree</em> aus LimeSurvey 6 und 7. Installieren Sie es unter <em>Konfiguration → Designvorlagen</em> oder aktualisieren Sie LimeSurvey. Versionen 5.x und älter werden nicht unterstützt.'],
+      ['Die Umfrage sieht nach CSS-Änderungen gleich aus', 'LimeSurvey cacht Designdateien. Klicken Sie unter <em>Konfiguration → Global → Generell</em> neben „Asset-Cache leeren“ auf <strong>Jetzt leeren</strong> und laden Sie die Umfrageseite ohne Browser-Cache neu.'],
+      ['Wie schalte ich die Tastenkürzel im CATI-Design ab?', 'Interviewer schalten sie mit der Schaltfläche „Tastenkürzel“ in der Navigationsleiste ab (die Wahl merkt sich der Browser). Um sie dauerhaft zu deaktivieren, entfernen Sie die Zeile <code>--lc-hotkeys: 1;</code> aus <code>css/lc-theme.css</code>.'],
       ['Laden die Designs Schriften von Google Fonts?', 'Nein. Designs mit eigener Typografie enthalten die Schriftdateien im Paket — der Browser lädt sie von Ihrem LimeSurvey-Server, die IP-Adressen der Befragten gehen also nicht an Dritte. Die übrigen Designs nutzen Systemschriften. Die Schriften stehen unter der SIL Open Font License 1.1 (<code>fonts/OFL-*.txt</code> im Paket).'],
       ['Darf ich die Designs kommerziell nutzen und verändern?', 'Ja. Die Designs stehen unter GPL-2.0-or-later (wie LimeSurvey) — Sie dürfen sie ändern, umbranden und in kommerziellen Projekten einsetzen.'],
       ['Funktionieren die Designs mit LimeControl?', `Ja — das Design ist eine Umfrageeinstellung auf der LimeSurvey-Seite. In der App <a href="${APP_URL}">LimeControl</a> können Sie einer Umfrage ein installiertes Design zuweisen.`],
@@ -317,7 +369,7 @@ const TYPE = {
 const BRAND = {
   pl: {
     eyebrow: 'Wtyczka LimeControlBranding',
-    h: 'Logo w&nbsp;nagłówku i&nbsp;stopce — bez edycji kodu',
+    h: 'Logo w&nbsp;nagłówku i&nbsp;stopce oraz kolor marki — bez edycji kodu',
     p: 'Darmowa wtyczka dla LimeSurvey&nbsp;6 i&nbsp;7, przygotowana do motywów LimeControl. Logotypy wgrywasz prosto z&nbsp;formularza ustawień — raz dla wszystkich ankiet albo osobno w&nbsp;każdej z&nbsp;nich.',
     list: [
       '<strong>Nagłówek:</strong> logo organizacji i&nbsp;drugie logo (klient, partner), trzy wysokości i&nbsp;układy, biała podkładka na ciemnym nagłówku.',
@@ -343,7 +395,7 @@ const BRAND = {
   },
   en: {
     eyebrow: 'LimeControlBranding plugin',
-    h: 'Your logo in the header and footer — no code editing',
+    h: 'Your logo in the header and footer, plus your brand colour — no code editing',
     p: 'A free plugin for LimeSurvey&nbsp;6 and&nbsp;7, made for the LimeControl themes. Upload logos straight from the settings form — once for all surveys or separately in each one.',
     list: [
       '<strong>Header:</strong> your organisation\'s logo and a second logo (client, partner), three heights and layouts, a white plate on a dark header.',
@@ -362,14 +414,14 @@ const BRAND = {
     ],
     note: 'The plugin\'s logo replaces the logo from the theme options, so nothing appears twice. Instructions (Polish and English) are in <code>README.md</code> inside the package; licensed under GPL-2.0-or-later.',
     shots: {
-      header: ['Survey header', 'A survey in the Civic theme: the institute logo on the left and a partner logo on the right of the header'],
+      header: ['Survey header', 'A survey in the Civic theme (a Polish example): the institute logo on the left and a partner logo on the right of the header'],
       footer: ['Survey footer', 'The survey footer (a Polish example): a partners heading, three logos, data controller details and a privacy policy link'],
-      admin: ['Plugin settings', 'The plugin settings form: footer logos with previews, alternative text, links and reorder buttons'],
+      admin: ['Plugin settings', 'The plugin settings form (a Polish example): footer logos with previews, alternative text, links and reorder buttons'],
     },
   },
   de: {
     eyebrow: 'Plugin LimeControlBranding',
-    h: 'Ihr Logo in Kopf- und Fußzeile — ohne Code',
+    h: 'Logo in Kopf- und Fußzeile, dazu Ihre Markenfarbe — ohne Code',
     p: 'Ein kostenloses Plugin für LimeSurvey&nbsp;6 und&nbsp;7, gemacht für die LimeControl-Designs. Logos laden Sie direkt im Einstellungsformular hoch — einmal für alle Umfragen oder für jede Umfrage einzeln.',
     list: [
       '<strong>Kopfzeile:</strong> Logo Ihrer Organisation und ein zweites Logo (Kunde, Partner), drei Höhen und Anordnungen, ein weißer Hintergrund auf dunkler Kopfzeile.',
@@ -384,13 +436,13 @@ const BRAND = {
     steps: [
       '<em>Konfiguration → Plugins</em> → <strong>Hochladen &amp; installieren</strong>, Datei <code>LimeControlBranding.zip</code> wählen.',
       'Plugin <strong>aktivieren</strong> und in der Plugin-Liste auf seinen Namen klicken: im Tab <em>Einstellungen</em> Logos hochladen und die Fußzeile für alle Umfragen einrichten.',
-      'In einer Umfrage unter <em>Umfrageeinstellungen → Einfache Plugins → LimeControlBranding</em>: eigene Logos oder Branding aus.',
+      'In einer Umfrage unter <em>Umfrage-Einstellungen → Einfache Plugins → LimeControlBranding</em>: eigene Logos oder Branding aus.',
     ],
-    note: 'Das Logo des Plugins ersetzt das Logo aus den Designoptionen, es erscheint also nichts doppelt. Die Anleitung (Polnisch und Englisch) liegt als <code>README.md</code> im Paket; die Admin-Oberfläche gibt es auch auf Deutsch. Lizenz GPL-2.0-or-later.',
+    note: 'Das Logo des Plugins ersetzt das Logo aus den Designvorlage-Optionen, es erscheint also nichts doppelt. Die Anleitung (Polnisch und Englisch) liegt als <code>README.md</code> im Paket; die Admin-Oberfläche gibt es auch auf Deutsch. Lizenz GPL-2.0-or-later.',
     shots: {
-      header: ['Kopfzeile der Umfrage', 'Eine Umfrage im Design Civic: das Logo des Instituts links und ein Partnerlogo rechts in der Kopfzeile'],
+      header: ['Kopfzeile der Umfrage', 'Eine Umfrage im Design Civic (Beispiel auf Polnisch): das Logo des Instituts links und ein Partnerlogo rechts in der Kopfzeile'],
       footer: ['Fußzeile der Umfrage', 'Die Fußzeile der Umfrage (Beispiel auf Polnisch): eine Überschrift zu den Partnern, drei Logos, Angaben zum Verantwortlichen und ein Link zur Datenschutzerklärung'],
-      admin: ['Plugin-Einstellungen', 'Das Einstellungsformular des Plugins: Logos der Fußzeile mit Vorschau, Alternativtext, Link und Schaltflächen zum Umsortieren'],
+      admin: ['Plugin-Einstellungen', 'Das Einstellungsformular des Plugins (Beispiel auf Polnisch): Logos der Fußzeile mit Vorschau, Alternativtext, Link und Schaltflächen zum Umsortieren'],
     },
   },
 };
@@ -465,25 +517,35 @@ const swatch = (hex, label) =>
 
 const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 
-function themeCard(t, rep, variants, lang) {
+/** Szerokość podglądu w siatce .tgrid: jedna kolumna do 723 px, dwie do 1077 px, dalej trzy. */
+const PREVIEW_SIZES = '(max-width: 723px) calc(100vw - 42px), (max-width: 1077px) calc(50vw - 33px), 342px';
+
+function themeCard(t, rep, variants, lang, templates) {
   const s = S[lang];
   const k = t.tokens;
   const views = ['desktop', 'mobile', 'errors'];
-  const alts = Object.fromEntries(views.map((v) => [v, s.alts[v](t.label)]));
+  const use = USE[t.id]?.[lang];
+  if (!use) throw new Error(`Motyw ${t.id}: brak opisu w USE (site-src/pages/themes.mjs)`);
+  const alts = Object.fromEntries(views.map((v) => [v, s.alts[v](t.label, use)]));
+  const matching = templates.filter((x) => x.theme === `lc_${t.id}`).slice(0, 3);
   return `
           <article class="tcard" id="${t.id}" aria-labelledby="${t.id}-title">
             <div class="tshot" data-theme="${t.id}">
-              <img src="/szablony/img/${t.id}-desktop.jpg" width="960" height="720" loading="lazy" decoding="async"
-                   alt="${esc(alts.desktop)}" data-alts='${esc(JSON.stringify(alts))}' />
+              <picture>
+                <source type="image/webp" srcset="/szablony/img/${t.id}-desktop-720.webp 720w, /szablony/img/${t.id}-desktop.webp 960w" sizes="${PREVIEW_SIZES}" />
+                <img src="/szablony/img/${t.id}-desktop.jpg" width="960" height="720" loading="lazy" decoding="async"
+                     alt="${esc(alts.desktop)}" data-alts='${esc(JSON.stringify(alts))}' />
+              </picture>
             </div>
             <div class="tview" role="group" aria-label="${esc(s.previewOf(t.label))}">
               ${views.map((v, i) => `<button type="button" data-view="${v}" aria-pressed="${i === 0}">${s.views[v]}</button>`).join('')}
             </div>
             <div class="tbody">
-              <h3 id="${t.id}-title">${esc(t.label)}</h3>
+              <h3 id="${t.id}-title">${esc(t.label)} <span class="tcard-dash">—</span> <span class="tcard-use">${esc(use)}</span></h3>
               <p>${esc(themeText(t, 'summary', lang))}</p>
               <ul class="tags" aria-label="${s.useCases}">${themeText(t, 'useCases', lang).map((u) => `<li>${esc(u)}</li>`).join('')}</ul>
-              ${typeLine(t, rep, lang)}
+              ${typeLine(t, rep, lang)}${matching.length ? `
+              <p class="tcard-templates">${s.matching} ${matching.map((x) => `<a href="${ROUTES.templates[lang]}#${x.id}">${esc(templateTitle(x, lang))}</a>`).join(', ')}</p>` : ''}
               <ul class="swatches" aria-label="${s.palette}">
                 ${swatch(k.primary, s.swatch.primary)}${swatch(k.text, s.swatch.text)}${swatch(k.bg, s.swatch.bg)}
               </ul>
@@ -502,13 +564,13 @@ function themeCard(t, rep, variants, lang) {
  * @param {{ cfg: object, report: object[], bundles: Record<string, number>, plugin: object|null, lang: 'pl'|'en'|'de' }} o
  * @returns {{ path: string, html: string }} ścieżka względem site/ i gotowy HTML
  */
-export function renderPage({ cfg, report, bundles, plugin, lang }) {
+export function renderPage({ cfg, report, bundles, plugin, lang, templates = [] }) {
   const s = S[lang];
   const variants = cfg.variants;
   const tested = variants.map((v) => v.testedOn).join(s.and);
-  const cards = cfg.themes.map((t) => themeCard(t, report.find((r) => r.id === t.id), variants, lang)).join('\n');
+  const cards = cfg.themes.map((t) => themeCard(t, report.find((r) => r.id === t.id), variants, lang, templates)).join('\n');
   const names = cfg.themes.map((t) => `<code>lc_${t.id}</code>`).join(', ');
-  const labels = cfg.themes.map((t) => t.label).join(', ');
+  const released = `<time datetime="${cfg.released}">${new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${cfg.released}T00:00:00Z`))}</time>`;
   const count = NUMBER_WORDS[lang][cfg.themes.length] || String(cfg.themes.length);
 
   const body = `
@@ -518,7 +580,7 @@ export function renderPage({ cfg, report, bundles, plugin, lang }) {
         <div>
           <span class="eyebrow">${s.eyebrow}</span>
           <h1>${s.h1}</h1>
-          <p class="lead">${s.lead(count, s.ids.install)}</p>
+          <p class="lead">${s.lead(count, s.ids.install, ROUTES.templates[lang])}</p>
           <div class="hero-cta">
             ${variants.map((v, i) => `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}" href="/szablony/pobierz/${v.id}/limecontrol-motywy-ankiet-${v.id}.zip" download>
               ${s.allFor(v.label, kb(bundles[v.id]))}
@@ -526,7 +588,7 @@ export function renderPage({ cfg, report, bundles, plugin, lang }) {
             </a>`).join('\n            ')}
           </div>
           <ul class="hero-meta">
-            ${s.meta(variants.map((v) => v.label).reverse().join(s.and)).map((m) => `<li>${m}</li>`).join('\n            ')}
+            ${s.meta(cfg.version, released, tested).map((m) => `<li><span>${m}</span></li>`).join('\n            ')}
           </ul>
         </div>
       </div>
@@ -536,8 +598,9 @@ export function renderPage({ cfg, report, bundles, plugin, lang }) {
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">${s.galleryEyebrow}</span>
-          <h2 id="gallery-h">${s.galleryH}</h2>
+          <h2 id="gallery-h">${s.galleryH(cfg.themes.length)}</h2>
           <p>${s.galleryP(tested)}</p>
+          <p class="quick-picks"><strong>${s.quickLabel}</strong> ${s.quick.map(([id, label]) => `<a href="#${id}">${label}</a>`).join(' · ')}</p>
         </div>
         <div class="tgrid">
 ${cards}
@@ -599,10 +662,17 @@ ${brandSection(plugin, lang)}
             ${html}
           </div>`).join('\n          ')}
         </div>
+      </div>
+    </section>
 
-        <h3 class="faq-title">${s.faqTitle}</h3>
+    <section id="${s.ids.faq}"${cls(!plugin && 'section-soft')} aria-labelledby="faq-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">${s.faqEyebrow}</span>
+          <h2 id="faq-h">${s.faqTitle}</h2>
+        </div>
         <div class="faq">
-          ${s.faq(names).map(([q, a]) => `<details>
+          ${s.faq(names, cfg.version, tested).map(([q, a]) => `<details>
             <summary>${q}</summary>
             <p>${a}</p>
           </details>`).join('\n          ')}
@@ -624,48 +694,101 @@ ${brandSection(plugin, lang)}
     </section>
   </main>`;
 
+  const n = cfg.themes.length;
+  const url = absolute(ROUTES.themes[lang]);
+  const organization = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'LimeControl', url: `${SITE_URL}/` };
   const html = layout({
     lang,
     page: 'themes',
-    title: s.title,
-    description: s.description(cfg.themes.length, labels),
-    ogTitle: s.ogTitle,
-    ogDescription: s.ogDescription(labels),
-    ogImage: '/szablony/img/medical-desktop.jpg',
-    extraHead: cfg.themes.some((t) => t.fonts) ? '\n  <link rel="stylesheet" href="/szablony/fonts/specimens.css" />' : '',
+    title: s.title(n),
+    description: s.description(n),
+    ogTitle: s.ogTitle(n),
+    ogDescription: s.ogDescription,
+    ogImage: `/assets/og/themes-${lang}.png?v=${ASSET_VERSION}`,
+    ogImageAlt: s.ogTitle(n),
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: s.listName,
-      itemListElement: cfg.themes.map((t, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'SoftwareSourceCode',
-          name: t.title,
-          description: themeText(t, 'description', lang),
-          license: 'https://www.gnu.org/licenses/gpl-2.0.html',
-          downloadUrl: absolute(`/szablony/pobierz/${variants[0].id}/lc_${t.id}.zip`),
-          programmingLanguage: 'CSS',
-          version: cfg.version,
-        },
-      })),
+      '@type': 'CollectionPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: s.title(n),
+      description: s.description(n),
+      inLanguage: lang,
+      dateModified: PAGE_DATES.themes,
+      isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'LimeControl', url: `${SITE_URL}/` },
+      publisher: organization,
+      mainEntity: {
+        '@type': 'ItemList',
+        name: s.listName,
+        numberOfItems: n,
+        itemListElement: cfg.themes.map((t, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            '@id': `${url}#${t.id}`,
+            url: `${url}#${t.id}`,
+            name: t.title,
+            description: themeText(t, 'summary', lang),
+            version: cfg.version,
+            dateModified: cfg.released,
+            license: 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html',
+            isAccessibleForFree: true,
+            programmingLanguage: 'CSS',
+            runtimePlatform: variants.map((v) => `LimeSurvey ${v.label}`),
+            author: { '@id': organization['@id'] },
+            image: {
+              '@type': 'ImageObject',
+              contentUrl: absolute(`/szablony/img/${t.id}-desktop.jpg`),
+              width: 960,
+              height: 720,
+              caption: s.alts.desktop(t.label, USE[t.id][lang]),
+            },
+            encoding: variants.map((v) => ({
+              '@type': 'MediaObject',
+              name: `LimeSurvey ${v.label}`,
+              contentUrl: absolute(`/szablony/pobierz/${v.id}/lc_${t.id}.zip`),
+              encodingFormat: 'application/zip',
+            })),
+          },
+        })),
+      },
     },
     body,
     footerNote: s.footerNote(cfg.version),
     scripts: `
   <script>
+    // Próbki krojów pisma (12 plików) wczytują się dopiero, gdy galeria jest blisko ekranu
+    (function () {
+      var gallery = document.querySelector('.tgrid');
+      var load = function () {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/szablony/fonts/specimens.css';
+        document.head.appendChild(link);
+      };
+      if (!${cfg.themes.some((t) => t.fonts)}) return;
+      if (!('IntersectionObserver' in window)) return load();
+      var watcher = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { watcher.disconnect(); load(); }
+      }, { rootMargin: '200px' });
+      watcher.observe(gallery);
+    })();
     // Przełącznik podglądu: komputer / telefon / błąd
     document.querySelectorAll('.tcard').forEach(function (card) {
       var img = card.querySelector('.tshot img');
+      var source = card.querySelector('.tshot source');
+      var desktopSet = source.srcset;
       var alts = JSON.parse(img.getAttribute('data-alts'));
-      var id = card.id;
+      // Początek adresu podglądów bierzemy z obrazka: goła ścieżka katalogu w skrypcie trafiała do Google jako osobny adres.
+      var base = img.getAttribute('src').replace(/desktop\.jpg$/, '');
       card.querySelectorAll('.tview button').forEach(function (b) {
         b.addEventListener('click', function () {
           var v = b.getAttribute('data-view');
           card.querySelectorAll('.tview button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
           card.querySelector('.tshot').classList.toggle('is-mobile', v === 'mobile');
-          img.src = '/szablony/img/' + id + '-' + v + '.jpg';
+          source.srcset = v === 'desktop' ? desktopSet : base + v + '.webp';
+          img.src = base + v + '.jpg';
           img.alt = alts[v];
           img.width = v === 'mobile' ? 390 : 960;
           img.height = v === 'mobile' ? 750 : 720;

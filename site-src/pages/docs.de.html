@@ -239,7 +239,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
         </ul>
         <h3>Design der Umfrage</h3>
         <p>Wählen Sie eines der <a href="{{themes}}">LimeControl-Designs</a> und klicken Sie auf <strong>Save theme</strong>. Die App setzt die Eigenschaft <code>template</code> und liest sie sofort zurück — ist das Design auf dem Server nicht installiert, nennt eine Meldung das Design, das die Umfrage tatsächlich nutzt.</p>
-        <p>Die Designs müssen zuerst in LimeSurvey installiert sein: <em>Konfiguration → Designs</em>, Schaltfläche <strong>Hochladen &amp; installieren</strong> (<a href="{{themes}}#install">Anleitung</a>).</p>
+        <p>Die Designs müssen zuerst in LimeSurvey installiert sein: <em>Konfiguration → Designvorlagen</em>, Schaltfläche <strong>Hochladen &amp; installieren</strong> (<a href="{{themes}}#install">Anleitung</a>).</p>
       </section>
 
       <section id="interviews">
@@ -264,7 +264,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
           <li><strong>CATI-Interview</strong> — Einleitungsskript, Kontaktergebnis (Interview, Rückruf, Verweigerung), Einwilligung, ein Frageblock, Demografie und Interviewernotizen. Mit Teilnehmerfeldern (Telefon, Kontaktstatus, Rückrufzeit, Notiz), die die App zusammen mit der Teilnehmertabelle anlegt (<a href="#participants">Teilnehmer</a>).</li>
           <li><strong>CAPI-Interview</strong> — Interviewdaten (Interviewer, Sampling Point, Ort), Einwilligung und Screening, ein Frageblock mit Ranking, Demografie und die Beobachtungen des Interviewers nach dem Gespräch.</li>
         </ul>
-        <p>Interviewer-Zuteilungen, Anrufwarteschlange, VoIP-Telefonie, Rückrufe und modusübergreifende Quoten bietet die Plattform StrefaAnkiet. Die <a href="{{plugins}}">kostenlosen Plugins</a> verbinden sie mit LimeSurvey, und der Feldstatus erscheint in der Karte <a href="#strefaankiet">CATI-/CAPI-Feldarbeit</a>.</p>
+        <p>Das kostenlose <a href="{{plugins}}#LimeControlCati">CATI-Plugin für LimeSurvey</a> (Pilotversion) ergänzt eine Anrufwarteschlange und Rückrufe über Ihre eigene Telefonie. CAPI-Zuteilungen, verwaltete VoIP-Telefonie und modusübergreifende Quoten bietet ein kostenpflichtiges StrefaAnkiet-Konto. <a href="{{plugins}}#strefaankiet">Kostenlose Plugins</a> verbinden die Plattform StrefaAnkiet mit LimeSurvey, und der Feldstatus erscheint in der Karte <a href="#strefaankiet">CATI-/CAPI-Feldarbeit</a>.</p>
       </section>
 
       <section id="statistics">
@@ -486,7 +486,7 @@ sudo ./install.sh</pre>
 
       <section id="open-source">
         <h2>Open Source</h2>
-        <p>Open Source sind: die App LimeControl samt Server, die Umfrage-Designs, die Deployment-Kits und die StrefaAnkiet-Plugins für LimeSurvey. App, Designs und Umfragevorlagen liegen im Repository <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">lukasz5/LimeControl</a>, das gehärtete LimeSurvey auf Docker im Repository <a href="{{STACK_URL}}" target="_blank" rel="noopener">limesurvey-stack</a>.</p>
+        <p>Open Source sind: die App LimeControl samt Server, die Umfrage-Designs, die Deployment-Kits und die <a href="{{plugins}}">Plugins für LimeSurvey</a>. App, Designs und Umfragevorlagen liegen im Repository <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">lukasz5/LimeControl</a>, das gehärtete LimeSurvey auf Docker im Repository <a href="{{STACK_URL}}" target="_blank" rel="noopener">limesurvey-stack</a>.</p>
         <ul>
           <li><strong>Lizenzen:</strong> App, Designs und Deployment-Kits — GPL-2.0-or-later (die Designs erben von Fruity TwentyThree © LimeSurvey GmbH); die Umfragevorlagen — CC0 1.0.</li>
           <li><strong>Nicht Open Source:</strong> Inhalt und Gestaltung dieser Website sowie Name und Logo von LimeControl. Kostenpflichtig sind außerdem die Dienste — das StrefaAnkiet-Konto und Hosting (<a href="{{home}}#kostenlos-und-kostenpflichtig">kostenlos und kostenpflichtig</a>).</li>

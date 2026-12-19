@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pl" data-ga="G-C03RCY4KMD">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jak zrobić menu QR w restauracji za darmo, krok po kroku</title>
+  <meta name="description" content="Jak zrobić menu QR z zamawianiem do stolika: serwer z darmowego zestawu Docker, wtyczka dla LimeSurvey, kody QR na stoliki i próba przed otwarciem." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
+  <link rel="canonical" href="https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html" />
+  <link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html" />
+  <link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+  <link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html" />
+  <link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
+  <meta name="theme-color" content="#1b5e36" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LimeControl" />
+  <meta property="og:url" content="https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html" />
+  <meta property="og:title" content="Jak zrobić menu QR w restauracji za darmo, krok po kroku" />
+  <meta property="og:description" content="Jak zrobić menu QR z zamawianiem do stolika: serwer z darmowego zestawu Docker, wtyczka dla LimeSurvey, kody QR na stoliki i próba przed otwarciem." />
+  <meta property="og:image" content="https://limecontrol.eu/assets/og/pl.png?v=13" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LimeControl — aplikacja do zarządzania ankietami LimeSurvey" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css?v=13" />
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Jak zrobić menu QR w restauracji za darmo, krok po kroku",
+    "description": "Jak zrobić menu QR z zamawianiem do stolika: serwer z darmowego zestawu Docker, wtyczka dla LimeSurvey, kody QR na stoliki i próba przed otwarciem.",
+    "inLanguage": "pl",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html"
+    },
+    "url": "https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html",
+    "image": "https://limecontrol.eu/assets/og/pl.png?v=13",
+    "keywords": "Gastronomia, Menu QR, Docker",
+    "author": {
+      "@type": "Organization",
+      "name": "strefabadan.pl",
+      "url": "https://strefabadan.pl"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://limecontrol.eu/#organization",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://limecontrol.eu/apple-touch-icon.png"
+      }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "LimeControl",
+        "item": "https://limecontrol.eu/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog i poradniki",
+        "item": "https://limecontrol.eu/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Jak zrobić menu QR w restauracji za darmo, krok po kroku",
+        "item": "https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html"
+      }
+    ]
+  }
+  </script>
+  <meta property="article:published_time" content="2026-12-18" />
+  <link rel="alternate" type="application/atom+xml" title="Blog LimeControl — poradniki LimeSurvey" href="/blog/feed.xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+
+  <header class="nav">
+    <div class="container">
+      <a class="nav-logo" href="/" aria-label="LimeControl — strona główna">
+        <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="106" height="34" />
+        <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="106" height="34" />
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-label-open="Menu" data-label-close="Zamknij menu">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#funkcje">Funkcje</a></li>
+        <li><a href="/szablony.html">Motywy</a></li>
+        <li><a href="/ankiety.html">Szablony</a></li>
+        <li><a href="/wtyczki.html">Wtyczki</a></li>
+        <li><a href="/#hosting">Hosting i wdrożenia</a></li>
+        <li><a href="/docs.html">Dokumentacja</a></li>
+        <li><a href="/blog/" aria-current="page">Poradniki</a></li>
+        <li><a class="nav-gh" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Kod źródłowy LimeControl na GitHubie"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+        <li class="lang-menu">
+          <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list" aria-label="Język: Polski"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>PL</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="lang-list" id="lang-list" aria-label="Język">
+            <li><a href="/blog/jak-zrobic-menu-qr-w-restauracji.html" hreflang="pl" lang="pl" aria-current="true"><b>PL</b><span>Polski</span></a></li>
+            <li><a href="/en/blog/how-to-create-qr-code-menu-restaurant.html" hreflang="en" lang="en" aria-label="English version"><b>EN</b><span>English</span></a></li>
+            <li><a href="/de/blog/qr-code-speisekarte-erstellen.html" hreflang="de" lang="de" aria-label="Deutsche Version"><b>DE</b><span>Deutsch</span></a></li>
+          </ul>
+        </li>
+        <li><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">Otwórz aplikację</a></li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+<div class="container docs post">
+    <nav class="docs-nav" aria-label="W tym poradniku">
+      <p>W tym poradniku</p>
+      <ul>
+        <li><a href="#co-dostajesz">Co dostajesz i dla kogo to jest</a></li>
+        <li><a href="#koszt">Ile kosztuje takie menu QR</a></li>
+        <li><a href="#serwer-docker">Krok 1: serwer z naszym zestawem Docker</a></li>
+        <li><a href="#instalacja-wtyczki">Krok 2: instalacja wtyczki z pliku ZIP</a></li>
+        <li><a href="#menu-w-edytorze">Krok 3: ułóż menu w edytorze</a></li>
+        <li><a href="#kody-qr-na-stoliki">Krok 4: aktywuj ankietę i wydrukuj kody QR na stoliki</a></li>
+        <li><a href="#zamowienia">Krok 5: przyjmuj zamówienia na tablicy</a></li>
+        <li><a href="#proba-i-ograniczenia">Próba przed otwarciem i ograniczenia</a></li>
+        <li><a href="#co-dalej">Co dalej</a></li>
+      </ul>
+      <p><a class="post-back" href="/blog/">← Wszystkie poradniki</a></p>
+    </nav>
+
+    <main id="main" class="prose">
+      <article>
+        <header class="post-header">
+          <nav class="crumbs" aria-label="breadcrumb"><a href="/">LimeControl</a> › <a href="/blog/">Blog i poradniki</a></nav>
+          <h1>Jak zrobić menu QR w restauracji za darmo, krok po kroku</h1>
+          <p class="lead-docs">Menu QR z zamawianiem do stolika możesz mieć za darmo, bez abonamentu i bez prowizji. Pokazujemy, jak je zrobić: stawiasz serwer z naszego zestawu Docker, instalujesz wtyczkę, układasz menu i drukujesz kody na stoliki.</p>
+          <p class="post-meta">Opublikowano <time datetime="2026-12-18">18 grudnia 2026</time> · 5 min czytania</p>
+        </header>
+
+<section id="co-dostajesz">
+  <h2>Co dostajesz i dla kogo to jest</h2>
+  <p>Gość skanuje kod QR przy stoliku, wybiera dania w przeglądarce telefonu i wysyła zamówienie. Nie instaluje aplikacji i nie zakłada konta. Obsługa widzi zamówienie na tablicy z numerem stolika i sumą. Gość płaci jak dotąd: przy barze lub u kelnera.</p>
+  <figure style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px">
+    <img src="/menu-orders/img/pl-menu.webp" width="780" height="1688" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:14px" alt="Menu QR kawiarni na telefonie: kategorie Kawa, Śniadania, Ciasta i Napoje oraz pozycje z cenami" />
+    <img src="/menu-orders/img/pl-dialog.webp" width="780" height="1688" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:14px" alt="Wybór wariantu i dodatków na telefonie: duże cappuccino z mlekiem owsianym i dodatkowym espresso" />
+    <img src="/menu-orders/img/pl-cart.webp" width="780" height="1688" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:14px" alt="Zamówienie na telefonie gościa: pozycje, ilości, suma i sposób podania" />
+    <figcaption style="grid-column:1/-1;margin-top:0">Widok gościa: menu, wybór wariantu z dodatkami i zamówienie z sumą.</figcaption>
+  </figure>
+  <p>Całość działa na LimeSurvey, otwartym programie do ankiet, z naszą wtyczką <a href="/menu-qr/">LimeControl Menu i zamówienia</a>. Menu jest pytaniem w ankiecie, a zamówienie odpowiedzią. Sprawdzi się w kawiarni, barze, food trucku i małej restauracji. Do uruchomienia serwera przyda się ktoś, kto umie połączyć się z nim przez SSH. Resztę zrobisz w przeglądarce.</p>
+</section>
+
+<section id="koszt">
+  <h2>Ile kosztuje takie menu QR</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Element</th><th>Koszt</th></tr></thead>
+      <tbody>
+        <tr><td>Wtyczka LimeControl Menu i zamówienia (licencja GPL-2.0 lub nowsza)</td><td>0 zł</td></tr>
+        <tr><td>LimeSurvey Community Edition</td><td>0 zł</td></tr>
+        <tr><td>Nasz zestaw Docker z HTTPS i kopiami zapasowymi</td><td>0 zł</td></tr>
+        <tr><td>Abonament i prowizja od zamówień</td><td>nie ma</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Pieniądze kosztują tylko serwer i domena, jeśli lokal jeszcze ich nie ma.</strong> Płacisz za nie swojemu dostawcy, nie nam.</p>
+</section>
+
+<section id="serwer-docker">
+  <h2>Krok 1: serwer z naszym zestawem Docker</h2>
+  <p>Masz już LimeSurvey na własnym serwerze? Sprawdź na <a href="/menu-qr/#pobierz">stronie wtyczki</a>, jakiej wersji wymaga, i przejdź do kroku 2. Jeśli nie, przygotuj:</p>
+  <ul>
+    <li>serwer z Ubuntu 22.04/24.04 lub Debianem 12 i wolnymi portami 80 i 443,</li>
+    <li>domenę lub subdomenę, np. <code>menu.example.com</code>, z rekordem DNS wskazującym na ten serwer.</li>
+  </ul>
+  <p>Połącz się z serwerem przez SSH i pobierz <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener">zestaw <code>limesurvey-stack</code></a>. Wystarczą trzy polecenia:</p>
+<pre>git clone https://github.com/lukasz5/limesurvey-stack.git
+cd limesurvey-stack
+sudo ./install.sh</pre>
+  <p>Jeśli na serwerze nie ma Dockera, skrypt zaproponuje jego instalację. Potem otworzy się kreator. Zapyta o domenę (od razu sprawdzi DNS), e-mail do certyfikatów Let's Encrypt, e-mail i login administratora, strefę czasową, dostęp do panelu, kopie zapasowe, rodzaj certyfikatów i zaporę <code>ufw</code>. Wpisać musisz tylko domenę i adres e-mail, reszta ma wartości domyślne. Przed ekranem podsumowania nic się nie zmienia.</p>
+  <p>W lokalu ważne są dwie odpowiedzi:</p>
+  <ul>
+    <li><strong>Dostęp do panelu:</strong> zostaw „Z dowolnego adresu (domyślnie)”. Jeśli wybierzesz „Tylko z mojego adresu”, obsługa nie zaloguje się na tablecie w innej sieci.</li>
+    <li><strong>Certyfikaty:</strong> wybierz „Let's Encrypt — produkcyjne”. Przy testowych telefony gości pokażą ostrzeżenie.</li>
+  </ul>
+  <p>Pierwsze uruchomienie trwa kilka minut. Panel znajdziesz pod adresem <code>https://menu.example.com/index.php/admin</code>, a początkowe hasło administratora odczytasz poleceniem:</p>
+<pre>sudo cat secrets/admin_password</pre>
+  <p>Zmień je po pierwszym logowaniu. Kopia zapasowa robi się codziennie; katalog <code>backups/</code> kopiuj też poza serwer. Nie chcesz zajmować się serwerem? <a href="/#hosting">Wdrożenie i utrzymanie</a> możesz zlecić nam, to już usługa płatna.</p>
+</section>
+
+<section id="instalacja-wtyczki">
+  <h2>Krok 2: instalacja wtyczki z pliku ZIP</h2>
+  <ol>
+    <li>Pobierz plik ZIP ze <a href="/menu-qr/#pobierz">strony wtyczki</a>. Nie rozpakowuj go.</li>
+    <li>W panelu LimeSurvey otwórz <strong>Konfiguracja → Wtyczki</strong>, kliknij <strong>Prześlij i zainstaluj</strong>, wskaż plik i potwierdź.</li>
+    <li>Na liście wtyczek włącz <strong>LimeControlMenuOrders</strong>.</li>
+  </ol>
+  <p>Gdy kiedyś wgrasz nowszą wersję wtyczki, uruchom potem w katalogu zestawu <code>sudo docker compose restart limesurvey</code>. Zestaw trzyma skompilowany kod PHP w pamięci i bez tego działałby ze starą wersją.</p>
+</section>
+
+<section id="menu-w-edytorze">
+  <h2>Krok 3: ułóż menu w edytorze</h2>
+  <p>Na szybki start pobierz <a href="/menu-orders/kawiarnia-zamowienia.lss" download>ankietę fikcyjnej kawiarni (.lss)</a> i zaimportuj ją do LimeSurvey (<a href="/blog/import-szablonu-ankiety-limesurvey.html">jak zaimportować plik .lss</a>). Ma cztery kategorie i dziewięć pozycji po polsku, angielsku i niemiecku. Językiem podstawowym jest polski, więc po polsku przyjdą też powiadomienia e-mail.</p>
+  <p>Możesz też utworzyć własną ankietę. Dodaj do niej pytanie typu „Bardzo długi dowolny tekst”, ustaw je jako obowiązkowe i wyłącz stronę powitalną (w przykładzie jest to już zrobione). W edytorze menu kliknij <strong>Wstaw przykładowe menu kawiarni</strong> albo zacznij od pustej karty.</p>
+  <p>W ankiecie otwórz <strong>Narzędzia → Menu: edytor</strong> i uzupełnij:</p>
+  <ul>
+    <li><strong>Ustawienia zamówień</strong> — walutę (w przykładzie PLN), sposoby podania „Na miejscu” i „Na wynos”, dozwolone stoliki, np. <code>1-12, Bar</code>.</li>
+    <li><strong>Kategorie i pozycje</strong> — nazwę, opis, cenę i zdjęcie (JPG, PNG, WebP lub GIF, do 2 MB).</li>
+    <li><strong>Warianty i dodatki</strong> — np. małą i dużą kawę z osobnymi cenami albo mleko owsiane z dopłatą.</li>
+    <li><strong>Alergeny i oznaczenia</strong> — 14 alergenów z przepisów UE oraz m.in. „Wegańskie”, „Bez glutenu” i ostrość. Za poprawność tych danych odpowiada lokal.</li>
+    <li><strong>Języki</strong> — nazwy i opisy wpisujesz obok siebie w każdym języku ankiety.</li>
+  </ul>
+  <p>Na koniec kliknij <strong>Zapisz menu</strong>.</p>
+  <figure>
+    <img src="/menu-orders/img/pl-editor.webp" width="1600" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:10px" alt="Edytor menu: formularz pozycji Cappuccino z ceną, nazwą i opisem w trzech językach, zdjęciem, alergenami i oznaczeniami" />
+    <figcaption>Edytor menu: jedna pozycja w trzech językach, z alergenami i oznaczeniami.</figcaption>
+  </figure>
+  <div class="callout"><p>W ustawieniach zamówień włącz <strong>Przyjmuj numer stolika tylko z podpisanych linków i kodów QR</strong>. Bez tego gość może zmienić numer stolika w adresie strony.</p></div>
+</section>
+
+<section id="kody-qr-na-stoliki">
+  <h2>Krok 4: aktywuj ankietę i wydrukuj kody QR na stoliki</h2>
+  <ol>
+    <li>Kliknij <strong>Aktywuj ankietę</strong> i zostaw tryb dostępu otwartego. Jeśli menu jest uszkodzone, wtyczka zatrzyma aktywację.</li>
+    <li>Otwórz <strong>Narzędzia → Menu: stoliki i kody QR</strong> i wpisz stoliki, np. <code>1-12, Bar</code>.</li>
+    <li>Wybierz język, w którym ma się otwierać menu, i kliknij <strong>Generuj kody</strong>.</li>
+    <li>Kliknij <strong>Drukuj kody</strong> i połóż wydruki na stolikach.</li>
+  </ol>
+  <figure>
+    <img src="/menu-orders/img/pl-tables.webp" width="1600" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:10px" alt="Strona Stoliki i kody QR: lista stolików, wybór języka, przyciski Generuj kody i Drukuj kody oraz kody dla stolików od 1 do 4" />
+    <figcaption>Każdy stolik ma własny kod QR.</figcaption>
+  </figure>
+  <p>Na końcu strony jest jeszcze kod bez stolika, np. na plakat przy barze albo do zamówień na wynos. Ceny i dania możesz potem zmieniać bez ponownego drukowania. Nowe kody są potrzebne dopiero, gdy zmienisz adres strony, ankietę albo nazwy stolików.</p>
+</section>
+
+<section id="zamowienia">
+  <h2>Krok 5: przyjmuj zamówienia na tablicy</h2>
+  <p>Na tablecie lub laptopie za barem otwórz <strong>Narzędzia → Menu: zamówienia</strong>. Lista odświeża się co 15 sekund. Każde zamówienie ma numer, stolik, pozycje, uwagi i sumę. Zmieniasz jego status: Nowe, W przygotowaniu, Gotowe do wydania, Wydane albo Anulowane. Przyciskiem <strong>Drukuj</strong> wydrukujesz bon z przeglądarki.</p>
+  <figure>
+    <img src="/menu-orders/img/pl-orders.webp" width="1600" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:10px" alt="Tablica zamówień: trzy zamówienia ze stolikami, pozycjami, sumą i statusem, niżej przełączniki dostępności pozycji" />
+    <figcaption>Tablica zamówień, a pod nią przełączniki dostępności.</figcaption>
+  </figure>
+  <p>Skończył się sernik? W części <strong>Dostępność pozycji</strong> wyłącz go jednym przełącznikiem. Goście zobaczą „Chwilowo niedostępne”, a serwer nie przyjmie takiego zamówienia.</p>
+  <p>Kelnerowi załóż osobne konto w LimeSurvey. Do pracy z tablicą wystarczą uprawnienia do odczytu i aktualizacji odpowiedzi w tej ankiecie. Edytora menu wtedy nie otworzy, ale zobaczy wszystkie odpowiedzi tej ankiety.</p>
+</section>
+
+<section id="proba-i-ograniczenia">
+  <h2>Próba przed otwarciem i ograniczenia</h2>
+  <p>To pierwsze publiczne wydanie wtyczki, dlatego zrób próbę, zanim zobaczą ją goście:</p>
+  <ol>
+    <li>Zeskanuj kody różnymi telefonami i sprawdź numery stolików.</li>
+    <li>Złóż zamówienie z wariantem, dodatkiem i uwagami. Porównaj sumę z kartą.</li>
+    <li>Wyłącz jedną pozycję i zobacz, co widzi gość.</li>
+    <li>Ustal, kto podczas zmiany patrzy na tablicę.</li>
+  </ol>
+  <p>Na początek połóż kody na kilku stolikach i zostaw papierową kartę. Ograniczenia tej wersji:</p>
+  <ul>
+    <li>Nie ma płatności online. Gość płaci przy barze lub u kelnera.</li>
+    <li>Nie łączy się z kasą fiskalną, systemem POS ani drukarką kuchenną.</li>
+    <li>Nie daje dźwięku przy nowym zamówieniu. Możesz ustawić powiadomienia e-mail na maksymalnie 5 adresów, jeśli LimeSurvey ma skonfigurowaną pocztę.</li>
+    <li>Jedna ankieta to jeden lokal i jedna waluta.</li>
+  </ul>
+</section>
+
+<section id="co-dalej">
+  <h2>Co dalej</h2>
+  <ul>
+    <li><a href="/menu-qr/">Strona wtyczki</a> — wymagania, odpowiedzi na pytania i plik do pobrania.</li>
+    <li><a href="/szablony.html#hospitality">Motyw LimeControl Hospitality</a> — darmowy wygląd dla gastronomii, widoczny na zrzutach z telefonu (<a href="/blog/motyw-ankiety-limesurvey-instalacja.html">jak zainstalować motyw</a>).</li>
+    <li><a href="/wtyczki.html">Inne wtyczki dla LimeSurvey</a> — np. logo w ankiecie i eksport odpowiedzi.</li>
+  </ul>
+  <p>Prowadzisz lokal i chcesz sprawdzić menu QR jako jeden z pierwszych? Napisz na <a href="mailto:info@strefabadan.pl">info@strefabadan.pl</a>, jak dziś przyjmujesz zamówienia i czego brakuje w tej wersji.</p>
+</section>
+
+        <aside class="callout post-cta">
+          <p><strong>Wypróbuj LimeControl na swoich ankietach</strong></p>
+          <p>Darmowa aplikacja open source dla LimeSurvey 3.x–7.x — w przeglądarce, na iOS i Androidzie.</p>
+          <p class="post-cta-actions"><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">Otwórz aplikację</a> <a class="btn btn-ghost btn-sm" href="/docs.html">Dokumentacja</a></p>
+        </aside>
+      </article>
+
+      <section class="post-related" aria-labelledby="related-h">
+        <h2 id="related-h">Przeczytaj też</h2>
+        <div class="grid grid-2">
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-16">16 grudnia 2026</time> · 2 min czytania</p>
+          <h3><a href="/blog/import-szablonu-ankiety-limesurvey.html">Jak zaimportować gotowy szablon ankiety do LimeSurvey (.lss)</a></h3>
+          <p>Trzy sposoby importu pliku .lss do LimeSurvey: w panelu, w aplikacji LimeControl i przez API. Plus darmowe szablony ankiet NPS, CSAT, HR i CATI do pobrania.</p>
+          <ul class="post-tags"><li>Szablony ankiet</li><li>Import</li><li>LSS</li></ul>
+          <a class="post-more" href="/blog/import-szablonu-ankiety-limesurvey.html" aria-hidden="true" tabindex="-1">Czytaj dalej <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-13">13 grudnia 2026</time> · 2 min czytania</p>
+          <h3><a href="/blog/motyw-ankiety-limesurvey-instalacja.html">Jak zainstalować motyw ankiety w LimeSurvey 6 i 7</a></h3>
+          <p>Instalacja motywu ankiety w LimeSurvey 6 i 7 krok po kroku: plik ZIP, przypisanie do ankiety, logo, motyw domyślny, aktualizacja i najczęstsze problemy.</p>
+          <ul class="post-tags"><li>Motywy ankiet</li><li>Wygląd</li><li>Dostępność</li></ul>
+          <a class="post-more" href="/blog/motyw-ankiety-limesurvey-instalacja.html" aria-hidden="true" tabindex="-1">Czytaj dalej <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LimeControl — strona główna">
+          <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
+        </a>
+        <p>Otwarta aplikacja do zarządzania ankietami LimeSurvey — w przeglądarce i na urządzeniach mobilnych.</p>
+        <div class="footer-actions">
+          <a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">Otwórz aplikację</a>
+          <a class="footer-icon" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Kod źródłowy LimeControl na GitHubie"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        </div>
+      </div>
+        <nav class="footer-col" aria-label="Produkt">
+          <h2>Produkt</h2>
+          <ul>
+            <li><a href="/#funkcje">Funkcje</a></li>
+            <li><a href="https://app.limecontrol.eu">Aplikacja</a></li>
+            <li><a href="/#hosting">Hosting i wdrożenia</a></li>
+            <li><a href="/docs.html">Dokumentacja</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Zasoby">
+          <h2>Zasoby</h2>
+          <ul>
+            <li><a href="/szablony.html">Motywy ankiet</a></li>
+            <li><a href="/ankiety.html">Szablony ankiet</a></li>
+            <li><a href="/wtyczki.html">Wtyczki dla LimeSurvey</a></li>
+            <li><a href="/blog/">Blog i poradniki</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Projekt">
+          <h2>Projekt</h2>
+          <ul>
+            <li><a href="https://github.com/lukasz5/LimeControl" rel="noopener">GitHub</a></li>
+            <li><a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a></li>
+            <li><a href="https://www.paypal.com/biz/profile/strefabadan" target="_blank" rel="noopener noreferrer">Postaw mi kawę</a></li>
+            <li><a href="/prywatnosc.html">Prywatność</a></li>
+            <li><button type="button" class="link-btn" data-cookie-settings>Ustawienia cookie</button></li>
+          </ul>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> LimeControl · Made with ♥ by <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a>.</p>
+      <ul class="footer-langs" aria-label="Język">
+        <li><a href="/blog/jak-zrobic-menu-qr-w-restauracji.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
+        <li><a href="/en/blog/how-to-create-qr-code-menu-restaurant.html" hreflang="en" lang="en">English</a></li>
+        <li><a href="/de/blog/qr-code-speisekarte-erstellen.html" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </div>
+    <div class="container footer-legal">
+      <p>Aplikacja, motywy, wtyczki i wdrożenia są otwartym oprogramowaniem; treść i wygląd tej strony — wszelkie prawa zastrzeżone. LimeSurvey jest zastrzeżonym znakiem towarowym LimeSurvey GmbH. LimeControl oraz usługi strefabadan.pl są niezależnymi projektami i nie są powiązane z LimeSurvey GmbH.</p>
+    </div>
+  </footer>
+
+
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Zgoda na pliki cookie" hidden>
+    <p>Chcemy używać plików cookie Google Analytics, żeby wiedzieć, które treści są przydatne. Ustawimy je tylko za Twoją zgodą — możesz ją w każdej chwili wycofać w stopce strony. <a href="/prywatnosc.html#cookies">Polityka prywatności</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">Odrzucam</button>
+      <button type="button" class="btn btn-primary btn-sm" data-consent="granted">Akceptuję</button>
+    </div>
+  </div>
+
+  <a class="to-top" href="#main" aria-label="Wróć na górę strony"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <script src="/assets/site.js?v=13" defer></script>
+</body>
+</html>

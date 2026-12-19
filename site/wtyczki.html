@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Wtyczki StrefaAnkiet dla LimeSurvey — CATI, CAPI, Amazon SES</title>
-  <meta name="description" content="Darmowe, otwarte wtyczki StrefaAnkiet dla LimeSurvey: wysyłka przez Amazon SES, VoIP do CATI, ankieterzy CAPI i analiza wyników. Płatne jest tylko konto." />
+  <title>Darmowe wtyczki dla LimeSurvey: pobierz CRM, CATI i inne</title>
+  <meta name="description" content="Wtyczki GPL dla LimeSurvey 6 i 7: CRM, wywiady CATI, eksport odpowiedzi, menu z zamówieniami, opinie klientów. Pobierz ZIP, większość działa bez konta." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
   <link rel="canonical" href="https://limecontrol.eu/wtyczki.html" />
@@ -17,9 +17,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LimeControl" />
   <meta property="og:url" content="https://limecontrol.eu/wtyczki.html" />
-  <meta property="og:title" content="Darmowe wtyczki łączące LimeSurvey ze StrefąAnkiet" />
-  <meta property="og:description" content="Wtyczki StrefaAnkiet dla LimeSurvey są bezpłatne i mają otwarty kod. Łączą ankietę z platformą StrefaAnkiet: zarządzana wysyłka przez Amazon SES, telefonia VoIP do wywiadów CATI, praca ankieterów CAPI i analiza wyników. Płatne jest konto i usługi platformy." />
-  <meta property="og:image" content="https://limecontrol.eu/assets/og/pl.png?v=12" />
+  <meta property="og:title" content="Darmowe wtyczki dla LimeSurvey 6 i 7 — pobierz ZIP" />
+  <meta property="og:description" content="CRM, wywiady telefoniczne CATI, eksport odpowiedzi, menu z zamówieniami i opinie klientów sklepu. Otwarty kod na licencji GPL, większość wtyczek działa bez konta." />
+  <meta property="og:image" content="https://limecontrol.eu/assets/og/pl.png?v=13" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LimeControl — aplikacja do zarządzania ankietami LimeSurvey" />
@@ -34,9 +34,415 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=12" />
+  <link rel="stylesheet" href="/assets/style.css?v=13" />
   <script>document.documentElement.classList.add('js')</script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://limecontrol.eu/wtyczki.html#page",
+    "url": "https://limecontrol.eu/wtyczki.html",
+    "name": "Darmowe wtyczki dla LimeSurvey 6 i 7 — pobierz ZIP",
+    "description": "Wtyczki GPL dla LimeSurvey 6 i 7: CRM, wywiady CATI, eksport odpowiedzi, menu z zamówieniami, opinie klientów. Pobierz ZIP, większość działa bez konta.",
+    "inLanguage": "pl",
+    "dateModified": "2026-12-18",
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://limecontrol.eu/#website",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://limecontrol.eu/#organization",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu/"
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "Darmowe wtyczki dla LimeSurvey",
+      "numberOfItems": 15,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlCati",
+            "name": "CATI dla LimeSurvey: wywiady telefoniczne",
+            "alternateName": "LimeControlCati",
+            "url": "https://limecontrol.eu/wtyczki.html#LimeControlCati",
+            "description": "Przygotuj próbę z uczestników ankiety. Ankieter pobiera sprawę, otwiera telefon i zapisuje odpowiedzi w kwestionariuszu LimeSurvey.",
+            "version": "0.1.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.17+, 7.11+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/cati/LimeControlCati-0.1.0.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlMenuOrders",
+            "name": "Menu QR i zamówienia do stolika",
+            "alternateName": "LimeControlMenuOrders",
+            "url": "https://limecontrol.eu/menu-qr/",
+            "description": "Dla kawiarni, barów i restauracji. Gość skanuje kod przy stoliku i zamawia z telefonu, a obsługa widzi zamówienie na tablicy.",
+            "version": "0.1.1",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.15+, 7.10+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/menu-orders/LimeControlMenuOrders-0.1.1.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#StrefaResponseExport",
+            "name": "Eksport odpowiedzi do JSON",
+            "alternateName": "StrefaResponseExport",
+            "url": "https://limecontrol.eu/wtyczki.html#StrefaResponseExport",
+            "description": "Udostępnia zakodowane odpowiedzi aktywnej ankiety do analiz — stronicowane i bez technicznych identyfikatorów.",
+            "version": "1.0.1",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.0+, 7.10+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/strefaankiet/StrefaResponseExport-1.0.1.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#StrefaSurveyExchange",
+            "name": "Eksport kwestionariusza do LSS i JSON",
+            "alternateName": "StrefaSurveyExchange",
+            "url": "https://limecontrol.eu/wtyczki.html#StrefaSurveyExchange",
+            "description": "Pobiera kwestionariusz z LimeSurvey jako strukturę .lss albo pakiet JSON z mapą pól i raportem różnic.",
+            "version": "1.0.1",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.0+, 7.10+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/strefaankiet/StrefaSurveyExchange-1.0.1.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlJsonQuestions",
+            "name": "Pytania zależne JSON",
+            "alternateName": "LimeControlJsonQuestions",
+            "url": "https://limecontrol.eu/wtyczki.html#LimeControlJsonQuestions",
+            "description": "Buduj kolejne pytania z wcześniejszych odpowiedzi. Po wyborze miast i rodzajów prac ankieta może zebrać liczbę godzin dla każdej pary i poprosić o wyjaśnienie po przekroczeniu progu.",
+            "version": "0.1.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.15.12+, 7.11+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.0/LimeControlJsonQuestions-0.1.0.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlFeedback",
+            "name": "Opinie klientów sklepu",
+            "alternateName": "LimeControlFeedback",
+            "url": "https://limecontrol.eu/wtyczki.html#LimeControlFeedback",
+            "description": "Wysyła ankiety po zakupie, po doręczeniu, po czasie użytkowania produktu i po zwrocie — na podstawie zamówień ze sklepu. Raport pokazuje CSAT, NPS i oceny wariantów obok przyczyn zwrotów. Działa samodzielnie albo razem z CRM.",
+            "version": "0.1.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.15.12+, 7.11+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlFeedback-0.1.0.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlBranding",
+            "name": "Logotypy i kolor marki w ankiecie",
+            "alternateName": "LimeControlBranding",
+            "url": "https://limecontrol.eu/wtyczki.html#LimeControlBranding",
+            "description": "Dodaje logo w nagłówku, pasek logotypów partnerów i tekst w stopce ankiety oraz kolor marki — bez edycji szablonów. Przygotowana do motywów LimeControl.",
+            "version": "1.0.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.0+, 7.0+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/szablony/pobierz/LimeControlBranding.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlCampaigns",
+            "name": "LimeControl Campaigns",
+            "alternateName": "LimeControlCampaigns",
+            "url": "https://limecontrol.eu/campaigns/",
+            "description": "Wtyczka dla gmin i NGO: kalendarz, zadania i budżet kampanii. Porównaj wyniki ankiet, korzystanie z usługi i koszty w kolejnych latach i pobierz zestawienie w PDF lub CSV.",
+            "version": "0.4.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.17+, 7.11+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.4.0/LimeControlCampaigns-0.4.0.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlCrm",
+            "name": "CRM dla LimeSurvey: firmy, kontakty i sprawy",
+            "alternateName": "LimeControlCrm",
+            "url": "https://limecontrol.eu/wtyczki.html#LimeControlCrm",
+            "description": "Dodaje do panelu LimeSurvey pozycję CRM: firmy, kontakty, szanse sprzedaży, zadania i sprawy klientów. Po wypełnieniu formularza zapytanie z prośbą o kontakt trafia do wskazanego zespołu jako szansa sprzedaży lub sprawa obsługi.",
+            "version": "0.1.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.15.12+, 7.11+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrm-0.1.0.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlCrmDesk",
+            "name": "Oferty, skrzynka zespołu i kalendarz",
+            "alternateName": "LimeControlCrmDesk",
+            "url": "https://limecontrol.eu/wtyczki.html#LimeControlCrmDesk",
+            "description": "Rozszerzenie CRM dla handlowców i obsługi klienta: oferty w kolejnych wersjach z PDF, korespondencja ze wspólnej skrzynki przypisywana do spraw i terminy zadań w prywatnym kalendarzu.",
+            "version": "0.1.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.15.12+, 7.11+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrmDesk-0.1.0.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#LimeControlElectionPolls",
+            "name": "LimeControl Elections",
+            "alternateName": "LimeControlElectionPolls",
+            "url": "https://limecontrol.eu/elections/",
+            "description": "Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Na mapie wyników wcześniejszych wyborów centrala widzi wydarzenia i trasy udostępnione przez lokalne sztaby.",
+            "version": "0.13.0",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.17+, 7.11+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.13.0/LimeControlElectionPolls-0.13.0.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#StrefaConverters",
+            "name": "Konwertery LSS, JSON i CSV",
+            "alternateName": "StrefaConverters",
+            "url": "https://limecontrol.eu/wtyczki.html#StrefaConverters",
+            "description": "Niezależne narzędzia do konwersji kwestionariuszy i odpowiedzi — przydatne przy migracjach i archiwizacji.",
+            "version": "1.0.1",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "PHP 8.1+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/strefaankiet/StrefaConverters-1.0.1.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#StrefaInvitationRelay",
+            "name": "Wysyłki przez Amazon SES",
+            "alternateName": "StrefaInvitationRelay",
+            "url": "https://limecontrol.eu/wtyczki.html#StrefaInvitationRelay",
+            "description": "Zaproszenia i przypomnienia LimeSurvey wysyłane kanałem Amazon SES Twojej firmy w StrefieAnkiet — bez zmiany sposobu pracy z uczestnikami.",
+            "version": "1.0.1",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.0+, 7.10+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/strefaankiet/StrefaInvitationRelay-1.0.1.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#StrefaWorkspace",
+            "name": "Skróty do badania w menu ankiety",
+            "alternateName": "StrefaWorkspace",
+            "url": "https://limecontrol.eu/wtyczki.html#StrefaWorkspace",
+            "description": "Łączy ankietę LimeSurvey z badaniem w StrefieAnkiet i dodaje do menu ankiety skróty do całego warsztatu.",
+            "version": "1.0.1",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.0+, 7.10+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/strefaankiet/StrefaWorkspace-1.0.1.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://limecontrol.eu/wtyczki.html#StrefaResearch",
+            "name": "Realizacja CATI i CAPI, analizy",
+            "alternateName": "StrefaResearch",
+            "url": "https://limecontrol.eu/wtyczki.html#StrefaResearch",
+            "description": "Panel pracy badawczej osadzony w LimeSurvey: przydziały ankieterów, koordynacja rozmów telefonicznych i analiza odpowiedzi.",
+            "version": "1.0.1",
+            "programmingLanguage": "PHP",
+            "runtimePlatform": "LimeSurvey Community Edition 6.0+, 7.10+",
+            "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+            "isAccessibleForFree": true,
+            "encoding": {
+              "@type": "MediaObject",
+              "contentUrl": "https://limecontrol.eu/strefaankiet/StrefaResearch-1.0.1.zip",
+              "encodingFormat": "application/zip"
+            },
+            "publisher": {
+              "@id": "https://limecontrol.eu/#organization"
+            }
+          }
+        }
+      ]
+    }
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,12 +457,13 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Wtyczki StrefaAnkiet",
+        "name": "Wtyczki dla LimeSurvey",
         "item": "https://limecontrol.eu/wtyczki.html"
       }
     ]
   }
-  </script><link rel="stylesheet" href="/assets/plugin-catalog.css?v=1" />
+  </script>
+  <link rel="stylesheet" href="/assets/plugin-catalog.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -64,8 +471,8 @@
   <header class="nav">
     <div class="container">
       <a class="nav-logo" href="/" aria-label="LimeControl — strona główna">
-        <img class="logo-light" src="/assets/logo.svg?v=12" alt="LimeControl" width="106" height="34" />
-        <img class="logo-dark" src="/assets/logo-dark.svg?v=12" alt="LimeControl" width="106" height="34" />
+        <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="106" height="34" />
+        <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="106" height="34" />
       </a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-label-open="Menu" data-label-close="Zamknij menu">
         <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -99,42 +506,66 @@
         <div>
           <span class="eyebrow">Darmowe wtyczki dla LimeSurvey</span>
           <h1>Wtyczki dla LimeSurvey. <span class="lime">Darmowe, z otwartym kodem</span>.</h1>
-          <p class="lead">Dwie grupy do wyboru. <strong>Otwarte wtyczki</strong> działają w Twoim LimeSurvey bez konta i bez rejestracji. <strong>Wtyczki StrefaAnkiet</strong> łączą ankietę z usługami platformy: zarządzaną wysyłką przez Amazon SES, telefonią VoIP do wywiadów CATI, pracą ankieterów w terenie i analizą wyników. Kod obu grup jest bezpłatny — płacisz tylko za konto i usługi StrefaAnkiet, z których korzystasz.</p>
+          <p class="lead">14 wtyczek i jedno narzędzie wiersza poleceń dla LimeSurvey 6 i 7: CRM, wywiady telefoniczne CATI, eksport odpowiedzi, pytania zależne od wcześniejszych odpowiedzi, menu z zamówieniami, opinie klientów sklepu i logo w ankiecie. Pobierasz plik ZIP i wgrywasz go w menedżerze wtyczek. <strong>11 wtyczek działa bez konta i bez rejestracji.</strong> Trzy łączą ankietę z płatną platformą StrefaAnkiet: wysyłką przez Amazon SES, telefonią VoIP i pracą ankieterów w terenie.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#pobierz-strefaankiet">Pobierz wtyczki</a>
-            <a class="btn btn-ghost" href="#LimeControlJsonQuestions">Pytania zależne JSON</a>
-            <a class="btn btn-ghost" href="https://strefaankiet.pl/#cena" rel="noopener">Cennik StrefaAnkiet</a>
+            <a class="btn btn-primary" href="#lista">Zobacz wszystkie wtyczki</a>
+            <a class="btn btn-ghost" href="#instalacja">Jak zainstalować</a>
           </div>
           <ul class="hero-meta">
-            <li>Wtyczki: 0 zł, otwarty kod</li>
-            <li>Sprawdzone na LimeSurvey 6.15.12 i 7.10.0</li>
-            <li>PHP 8.1+</li>
-            <li>Dane zostają w Twoim LimeSurvey</li>
+            <li>Licencja GPL-2.0 lub nowsza</li>
+            <li>LimeSurvey CE 6 i 7 na własnym serwerze</li>
+            <li>11 z 14 wtyczek bez konta</li>
+            <li>Instalacja z pliku ZIP</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <aside class="container" aria-labelledby="campaigns-title">
-      <a class="card pcard pcard-product" href="/campaigns/" aria-labelledby="campaigns-title">
-        <span class="status">Wtyczka dla gmin i NGO</span>
-        <h2 class="card-title" id="campaigns-title">LimeControl Campaigns</h2>
-        <p>Prowadź kalendarz, zadania i budżet kampanii. Porównaj wyniki ankiet, korzystanie z usługi i koszty w kolejnych latach. Pobierz zestawienie w PDF lub CSV.</p>
-        <strong class="pcard-foot">Pobierz wtyczkę i zobacz porównanie trzech edycji</strong>
-      </a>
-    </aside>
+    <section id="lista" class="section-soft" aria-labelledby="lista-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Lista wtyczek</span>
+          <h2 id="lista-h">Wszystkie wtyczki w jednej tabeli</h2>
+          <p>Wszystkie paczki są na licencji GPL-2.0 lub nowszej. Kolumna „Wymagany LimeSurvey” podaje najniższe wydanie linii 6 i 7 (w starszym instalacja zostanie odrzucona) oraz wydania Community Edition, na których testowaliśmy wtyczkę.</p>
+        </div>
+        <div class="table-scroll" role="region" aria-labelledby="lista-h" tabindex="0">
+          <table class="compare plugin-list">
+            <thead>
+              <tr><th scope="col">Wtyczka</th><th scope="col">Do czego służy</th><th scope="col">Wersja</th><th scope="col">Wymagany LimeSurvey</th><th scope="col">Język panelu</th><th scope="col">Konto StrefaAnkiet</th><th scope="col">Pobierz</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><a href="#LimeControlCati">CATI dla LimeSurvey: wywiady telefoniczne</a><code class="pname">LimeControlCati</code></th><td>Kolejka wywiadów telefonicznych i oddzwonienia przez własną telefonię</td><td>0.1.0 (pilotaż)</td><td>od 6.17 lub od 7.11<span class="plugin-tested">sprawdzona na 6.17.19, 7.11.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="/cati/LimeControlCati-0.1.0.zip" download aria-label="Pobierz LimeControlCati (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="/menu-qr/">Menu QR i zamówienia do stolika</a><code class="pname">LimeControlMenuOrders</code></th><td>Menu pod kodem QR i zamówienia z telefonu gościa</td><td>0.1.1</td><td>od 6.15 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="/menu-orders/LimeControlMenuOrders-0.1.1.zip" download aria-label="Pobierz LimeControlMenuOrders (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#StrefaResponseExport">Eksport odpowiedzi do JSON</a><code class="pname">StrefaResponseExport</code></th><td>Zakodowane odpowiedzi w JSON, bez tokenów i adresów IP</td><td>1.0.1</td><td>od 6.0 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>nie</td><td><a href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download aria-label="Pobierz StrefaResponseExport (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#StrefaSurveyExchange">Eksport kwestionariusza do LSS i JSON</a><code class="pname">StrefaSurveyExchange</code></th><td>Kwestionariusz jako plik .lss lub JSON z raportem różnic</td><td>1.0.1</td><td>od 6.0 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>nie</td><td><a href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download aria-label="Pobierz StrefaSurveyExchange (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#LimeControlJsonQuestions">Pytania zależne JSON</a><code class="pname">LimeControlJsonQuestions</code></th><td>Pytania i tabele budowane z wcześniejszych odpowiedzi</td><td>0.1.0</td><td>od 6.15.12 lub od 7.11<span class="plugin-tested">sprawdzona na 6.15.12, 6.17.19, 7.11.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.0/LimeControlJsonQuestions-0.1.0.zip" aria-label="Pobierz LimeControlJsonQuestions (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#LimeControlFeedback">Opinie klientów sklepu</a><code class="pname">LimeControlFeedback</code></th><td>Ankiety CSAT i NPS po zakupie, dostawie i zwrocie</td><td>0.1.0</td><td>od 6.15.12 lub od 7.11<span class="plugin-tested">sprawdzona na 6.15.12, 7.11.0</span></td><td>PL, EN</td><td>nie</td><td><a href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlFeedback-0.1.0.zip" aria-label="Pobierz LimeControlFeedback (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#LimeControlBranding">Logotypy i kolor marki w ankiecie</a><code class="pname">LimeControlBranding</code></th><td>Logo w nagłówku i stopce oraz kolor marki w motywach LimeControl</td><td>1.0.0</td><td>od 6.0 lub od 7.0<span class="plugin-tested">sprawdzona na 6.15.12</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="/szablony/pobierz/LimeControlBranding.zip" download aria-label="Pobierz LimeControlBranding (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="/campaigns/">LimeControl Campaigns</a><code class="pname">LimeControlCampaigns</code></th><td>Plan, budżet i pomiar efektów kampanii społecznej</td><td>0.4.0</td><td>od 6.17 lub od 7.11<span class="plugin-tested">sprawdzona na 6.17.19, 7.11.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="https://github.com/lukasz5/limecontrol-campaigns/releases/download/v0.4.0/LimeControlCampaigns-0.4.0.zip" aria-label="Pobierz LimeControlCampaigns (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#LimeControlCrm">CRM dla LimeSurvey: firmy, kontakty i sprawy</a><code class="pname">LimeControlCrm</code></th><td>Firmy, kontakty, szanse sprzedaży i sprawy w panelu LimeSurvey</td><td>0.1.0</td><td>od 6.15.12 lub od 7.11<span class="plugin-tested">sprawdzona na 6.15.12, 7.11.0</span></td><td>PL</td><td>nie</td><td><a href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrm-0.1.0.zip" aria-label="Pobierz LimeControlCrm (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#LimeControlCrmDesk">Oferty, skrzynka zespołu i kalendarz</a><code class="pname">LimeControlCrmDesk</code></th><td>Rozszerzenie CRM: oferty z PDF, poczta zespołu i kalendarz zadań</td><td>0.1.0</td><td>od 6.15.12 lub od 7.11<span class="plugin-tested">sprawdzona na 6.15.12, 7.11.0</span></td><td>PL, EN</td><td>nie</td><td><a href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrmDesk-0.1.0.zip" aria-label="Pobierz LimeControlCrmDesk (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="/elections/">LimeControl Elections</a><code class="pname">LimeControlElectionPolls</code></th><td>Kalendarz, zadania, budżet i trasy kampanii wyborczej</td><td>0.13.0</td><td>od 6.17 lub od 7.11<span class="plugin-tested">sprawdzona na 6.17.19, 7.11.0</span></td><td>PL</td><td>nie</td><td><a href="https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.13.0/LimeControlElectionPolls-0.13.0.zip" aria-label="Pobierz LimeControlElectionPolls (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#StrefaConverters">Konwertery LSS, JSON i CSV</a><code class="pname">StrefaConverters</code></th><td>Konwersja kwestionariuszy i odpowiedzi z wiersza poleceń</td><td>1.0.1</td><td>działa poza LimeSurvey</td><td>wiersz poleceń</td><td>nie</td><td><a href="/strefaankiet/StrefaConverters-1.0.1.zip" download aria-label="Pobierz StrefaConverters (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#StrefaInvitationRelay">Wysyłki przez Amazon SES</a><code class="pname">StrefaInvitationRelay</code></th><td>Zaproszenia i przypomnienia przez zarządzany Amazon SES</td><td>1.0.1</td><td>od 6.0 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>tak</td><td><a href="/strefaankiet/StrefaInvitationRelay-1.0.1.zip" download aria-label="Pobierz StrefaInvitationRelay (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#StrefaWorkspace">Skróty do badania w menu ankiety</a><code class="pname">StrefaWorkspace</code></th><td>Przejście z ankiety do badania na platformie StrefaAnkiet</td><td>1.0.1</td><td>od 6.0 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>tak</td><td><a href="/strefaankiet/StrefaWorkspace-1.0.1.zip" download aria-label="Pobierz StrefaWorkspace (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#StrefaResearch">Realizacja CATI i CAPI, analizy</a><code class="pname">StrefaResearch</code></th><td>Przydziały CAPI, kolejka CATI i analiza odpowiedzi</td><td>1.0.1</td><td>od 6.0 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>tak</td><td><a href="/strefaankiet/StrefaResearch-1.0.1.zip" download aria-label="Pobierz StrefaResearch (ZIP)">ZIP</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <section id="wtyczki" aria-labelledby="wtyczki-h">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Otwarte wtyczki <span class="group-tag is-open">Bez konta</span></span>
-          <h2 id="wtyczki-h">Otwarte wtyczki do własnej instalacji LimeSurvey</h2>
-          <p>Instalujesz je w swoim LimeSurvey i używasz bez rejestracji i bez limitu czasu. Każdą instalujesz osobno — tylko te, których potrzebujesz. Pytania zależne JSON, CRM i opinie klientów sklepu to osobne wtyczki LimeControl z własnymi paczkami do pobrania.</p>
+          <h2 id="wtyczki-h">Darmowe wtyczki dla LimeSurvey, które działają bez konta</h2>
+          <p>Instalujesz je w swoim LimeSurvey i używasz bez rejestracji i bez limitu czasu. Każda wtyczka to osobna paczka ZIP, więc wybierasz tylko te, których potrzebujesz. Wyjątek: oferty, skrzynka i kalendarz wymagają aktywnej wtyczki CRM.</p>
         </div>
         <div class="pgrid">
           <article class="card pcard is-open pcard-with-download" id="LimeControlCati"><div class="pcard-description">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
-            <h3>Panel wywiadów telefonicznych CATI</h3>
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3>CATI dla LimeSurvey: wywiady telefoniczne</h3>
             <code class="pname">LimeControlCati</code>
             <p>Przygotuj próbę z uczestników ankiety. Ankieter pobiera sprawę, otwiera telefon i zapisuje odpowiedzi w kwestionariuszu LimeSurvey.</p>
             <ul>
@@ -142,45 +573,41 @@
               <li>Własny softphone, Twilio Voice w przeglądarce, aplikacja DIDWW phone.systems lub DIDWW przez Twilio BYOC</li>
               <li>Wznowienie rozpoczętego wywiadu z tokenem uczestnika</li>
             </ul>
-            <p class="pcard-foot"><span>Działa w</span> Wystarczy LimeSurvey CE i własna telefonia. W Twilio i BYOC oddzwonienie trafia najpierw do dostępnego opiekuna sprawy, potem do zespołu. W phone.systems odbiera grupa skonfigurowana w DIDWW, a przy zwykłym telefonie trasę ustala Twoja centrala. Połączenia rozlicza operator.</p></div>
+            <p class="pcard-foot"><span>Środowisko</span> Wystarczy LimeSurvey CE i własna telefonia. W Twilio i BYOC oddzwonienie trafia najpierw do dostępnego opiekuna sprawy, potem do zespołu. W phone.systems odbiera grupa skonfigurowana w DIDWW, a przy zwykłym telefonie trasę ustala Twoja centrala. Połączenia rozlicza operator.</p></div>
             <div class="pcard-downloads">
-    <h4>Paczka pilotażowa 0.1.0</h4>
-    <a class="btn btn-primary" href="/cati/LimeControlCati-0.1.0.zip">Pobierz wtyczkę (ZIP)</a>
+    <p class="pcard-version">Paczka pilotażowa 0.1.0</p>
+    <a class="btn btn-primary" href="/cati/LimeControlCati-0.1.0.zip" download>Pobierz wtyczkę (ZIP)</a>
     <ul><li><a href="/cati/pl.md">Instrukcja (PL)</a></li><li><a href="/cati/cati-library.lss">Ankieta (LSS, PL/EN/DE)</a></li><li><a href="/cati/participants.csv">Próba testowa (CSV)</a></li><li><a href="/cati/provider.example.json">Przykład konfiguracji</a></li><li><a href="/cati/SHA256SUMS">Sumy SHA-256</a></li></ul>
   </div>
           </article>
-          <a class="card pcard is-open pcard-product" id="LimeControlElectionPolls" href="/elections/" aria-labelledby="LimeControlElectionPolls-title">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
-            <h3 class="card-title" id="LimeControlElectionPolls-title">LimeControl Elections</h3>
-            <p>Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Na mapie wyników wcześniejszych wyborów centrala widzi wydarzenia i trasy udostępnione przez lokalne sztaby.</p>
-            <strong class="pcard-foot">Zobacz planer kampanii <b aria-hidden="true">→</b></strong>
-          </a>
-          <article class="card pcard is-open pcard-with-download" id="StrefaSurveyExchange"><div class="pcard-description">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
-            <h3>Wymiana kwestionariuszy</h3>
-            <code class="pname">StrefaSurveyExchange</code>
-            <p>Pobiera kwestionariusz z LimeSurvey jako strukturę .lss albo pakiet JSON z mapą pól i raportem różnic.</p>
+          <article class="card pcard is-open pcard-with-download" id="LimeControlMenuOrders"><div class="pcard-description">
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3>Menu QR i zamówienia do stolika</h3>
+            <code class="pname">LimeControlMenuOrders</code>
+            <p>Dla kawiarni, barów i restauracji. Gość skanuje kod przy stoliku i zamawia z telefonu, a obsługa widzi zamówienie na tablicy.</p>
+            <img class="pcard-shot" src="/menu-orders/img/pl-orders.webp" width="1600" height="1075" loading="lazy" decoding="async" alt="Tablica zamówień w panelu LimeSurvey: numery stolików, pozycje, kwoty i statusy" />
             <ul>
-              <li>Eksport struktury (.lss) lub pakietu JSON z mapą kodów pól</li>
-              <li>Lista elementów, których nie da się przenieść — bez cichego upraszczania</li>
-              <li>Ustawienia innych wtyczek są usuwane z eksportu</li>
+              <li>Menu ze zdjęciami, alergenami, wariantami i płatnymi dodatkami</li>
+              <li>Gotowe do druku kody QR na stoliki, ceny liczone na serwerze</li>
+              <li>Tablica zamówień ze statusami, e-mail i eksport CSV</li>
             </ul>
-            <p class="pcard-foot"><span>Działa w</span> LimeSurvey (sprawdzone na 6.15.12 i 7.10.0)</p></div>
+            <p><a href="/menu-qr/">Zobacz menu QR na zrzutach ekranu</a></p>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey CE 6.15+ lub 7.10+; bez płatności online i kasy</p></div>
             <div class="pcard-downloads">
-              <h4>Wersja 1.0.1</h4>
-              <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
-              <p>Wgraj ZIP w menedżerze wtyczek LimeSurvey (Konfiguracja → Wtyczki → Prześlij i zainstaluj) i aktywuj.</p>
-              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download>Pobierz wtyczkę (ZIP)</a>
-                <a class="btn btn-ghost" href="/strefaankiet/pl.md">Instrukcja</a></div>
+              <p class="pcard-version">Wersja 0.1.1</p>
+              <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.3 · Licencja GPL-2.0 lub nowsza</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/menu-orders/LimeControlMenuOrders-0.1.1.zip" download>Pobierz wtyczkę (ZIP)</a>
+                <a class="btn btn-ghost" href="/menu-orders/pl.md">Instrukcja (PL)</a></div>
+              <ul><li><a href="/menu-orders/kawiarnia-zamowienia.lss" download>Przykładowa ankieta kawiarni (.lss, PL/EN/DE)</a></li></ul>
               <details><summary>Suma kontrolna SHA-256</summary>
-                <dl><dt>StrefaSurveyExchange-1.0.1.zip</dt><dd><code>690e8003164faab818bbf70f930da507148b95182b4c20d70592eccbae692194</code></dd></dl>
-                <a href="/strefaankiet/SHA256SUMS">Plik SHA256SUMS</a>
+                <dl><dt>LimeControlMenuOrders-0.1.1.zip</dt><dd><code>09442376f9f5d471a7ca66afb8617ff6d26d1e233e887b819bf875f3276f4aee</code></dd></dl>
+                <a href="/menu-orders/SHA256SUMS">Plik SHA256SUMS</a>
               </details>
             </div>
           </article>
           <article class="card pcard is-open pcard-with-download" id="StrefaResponseExport"><div class="pcard-description">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
-            <h3>Eksport odpowiedzi</h3>
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3>Eksport odpowiedzi do JSON</h3>
             <code class="pname">StrefaResponseExport</code>
             <p>Udostępnia zakodowane odpowiedzi aktywnej ankiety do analiz — stronicowane i bez technicznych identyfikatorów.</p>
             <ul>
@@ -188,9 +615,9 @@
               <li>Wymaga uprawnień odczytu i eksportu odpowiedzi do konkretnej ankiety</li>
               <li>Pobieranie załączników z pytań plikowych</li>
             </ul>
-            <p class="pcard-foot"><span>Działa w</span> LimeSurvey (sprawdzone na 6.15.12 i 7.10.0)</p></div>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey (sprawdzone na 6.15.12 i 7.10.0)</p></div>
             <div class="pcard-downloads">
-              <h4>Wersja 1.0.1</h4>
+              <p class="pcard-version">Wersja 1.0.1</p>
               <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
               <p>Wgraj ZIP w menedżerze wtyczek LimeSurvey (Konfiguracja → Wtyczki → Prześlij i zainstaluj) i aktywuj.</p>
               <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download>Pobierz wtyczkę (ZIP)</a>
@@ -201,31 +628,31 @@
               </details>
             </div>
           </article>
-          <article class="card pcard is-open pcard-with-download" id="StrefaConverters"><div class="pcard-description">
-            <span class="status is-free">Narzędzie wiersza poleceń</span>
-            <h3>Konwertery LSS, JSON i CSV</h3>
-            <code class="pname">StrefaConverters</code>
-            <p>Niezależne narzędzia do konwersji kwestionariuszy i odpowiedzi — przydatne przy migracjach i archiwizacji.</p>
+          <article class="card pcard is-open pcard-with-download" id="StrefaSurveyExchange"><div class="pcard-description">
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3>Eksport kwestionariusza do LSS i JSON</h3>
+            <code class="pname">StrefaSurveyExchange</code>
+            <p>Pobiera kwestionariusz z LimeSurvey jako strukturę .lss albo pakiet JSON z mapą pól i raportem różnic.</p>
             <ul>
-              <li>LSS ↔ JSON z kontrolą sumy SHA-256</li>
-              <li>Odpowiedzi z JSON, CSV i eksportu VV</li>
-              <li>Zachowuje kody z zerami wiodącymi (np. 001) jako tekst</li>
+              <li>Eksport struktury (.lss) lub pakietu JSON z mapą kodów pól</li>
+              <li>Lista elementów, których nie da się przenieść — bez cichego upraszczania</li>
+              <li>Ustawienia innych wtyczek są usuwane z eksportu</li>
             </ul>
-            <p class="pcard-foot"><span>Działa w</span> Wiersz poleceń, poza LimeSurvey</p></div>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey (sprawdzone na 6.15.12 i 7.10.0)</p></div>
             <div class="pcard-downloads">
-              <h4>Wersja 1.0.1</h4>
+              <p class="pcard-version">Wersja 1.0.1</p>
               <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
-              <p>Rozpakuj i uruchom <code>php bin/convert.php</code> (PHP 8.1+). Nie instaluje się w LimeSurvey.</p>
-              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaConverters-1.0.1.zip" download>Pobierz konwertery (ZIP)</a>
+              <p>Wgraj ZIP w menedżerze wtyczek LimeSurvey (Konfiguracja → Wtyczki → Prześlij i zainstaluj) i aktywuj.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download>Pobierz wtyczkę (ZIP)</a>
                 <a class="btn btn-ghost" href="/strefaankiet/pl.md">Instrukcja</a></div>
               <details><summary>Suma kontrolna SHA-256</summary>
-                <dl><dt>StrefaConverters-1.0.1.zip</dt><dd><code>95d589a2478dafe54d417823b3e367d04ace20d3f2359ad74d884443cf4028bd</code></dd></dl>
+                <dl><dt>StrefaSurveyExchange-1.0.1.zip</dt><dd><code>690e8003164faab818bbf70f930da507148b95182b4c20d70592eccbae692194</code></dd></dl>
                 <a href="/strefaankiet/SHA256SUMS">Plik SHA256SUMS</a>
               </details>
             </div>
           </article>
           <article class="card pcard is-open pcard-with-download" id="LimeControlJsonQuestions"><div class="pcard-description">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
             <h3>Pytania zależne JSON</h3>
             <code class="pname">LimeControlJsonQuestions</code>
             <p>Buduj kolejne pytania z wcześniejszych odpowiedzi. Po wyborze miast i rodzajów prac ankieta może zebrać liczbę godzin dla każdej pary i poprosić o wyjaśnienie po przekroczeniu progu.</p>
@@ -234,9 +661,9 @@
               <li>Warunki widoczności, wymagalności i komentarza w edytorze wizualnym</li>
               <li>Jeden blok zajmuje jedno pole odpowiedzi, także w dużych macierzach; eksport CSV w układzie długim ze słownikiem kodów</li>
             </ul>
-            <p class="pcard-foot"><span>Działa w</span> LimeSurvey CE (sprawdzone na 6.15.12, 6.17.19, 7.11.0)</p></div>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey CE (sprawdzone na 6.15.12, 6.17.19, 7.11.0)</p></div>
             <div class="pcard-downloads">
-              <h4>Wersja 0.1.0</h4>
+              <p class="pcard-version">Wersja 0.1.0</p>
               <p>Sprawdzone wersje LimeSurvey CE · 6.15.12, 6.17.19, 7.11.0</p>
               <p>Włącz wtyczkę w menedżerze wtyczek i zaimportuj wybrane motywy w sekcji motywów pytań.</p>
               <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.0/LimeControlJsonQuestions-0.1.0.zip">Pobierz wtyczkę (ZIP)</a>
@@ -246,65 +673,15 @@
                 <dl><dt>Wtyczka</dt><dd><code>5395109f5fce80a2f0aba36ede56b4292ae87899a328a29734d76d9f6bc7c4fe</code></dd><dt>Wybór dla każdej pozycji</dt><dd><code>e8c3d63a525fb3d9ae8f6e61b938aef45e62bb84149a8458ec87dd9855324130</code></dd><dt>Tabela z wcześniejszych odpowiedzi</dt><dd><code>3985174e496de435f04af1e6549f0007a2c86c4c474c85b95248b998369890bc</code></dd><dt>Pytanie uzupełniające</dt><dd><code>81d778f2c5d2b57d2c8e3ef9206d52566a2e82b97df7e8420b629b0a4d04a4ab</code></dd></dl>
                 <a href="https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.0/SHA256SUMS">Pobierz plik SHA256SUMS</a>
               </details>
-              <h4>Interaktywne demo wersji 0.2.0</h4>
+              <p class="pcard-version">Interaktywne demo wydania kandydującego 0.2.0</p>
               <ul>
                 <li><a href="/pytania-json/?example=fieldwork" hreflang="pl">Prace terenowe</a></li>
                 <li><a href="/pytania-json/?example=equipment" hreflang="pl">Gotowość sprzętu do zajęć</a></li>
               </ul>
             </div>
           </article>
-          <article class="card pcard is-open pcard-with-download" id="LimeControlCrm"><div class="pcard-description">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
-            <h3>CRM: firmy, kontakty i sprawy</h3>
-            <code class="pname">LimeControlCrm</code>
-            <p>Dodaje do panelu LimeSurvey pozycję CRM: firmy, kontakty, szanse sprzedaży, zadania i sprawy klientów. Po wypełnieniu formularza zapytanie z prośbą o kontakt trafia do wskazanego zespołu jako szansa sprzedaży lub sprawa obsługi.</p>
-            <ul>
-              <li>Zespoły oparte na grupach użytkowników LimeSurvey: kierownik widzi zespół, pracownik własne rekordy</li>
-              <li>Lejek sprzedaży, historia zmian i raport kwot osobno dla każdej waluty</li>
-              <li>Import kontaktów z CSV z podglądem duplikatów przed zapisem</li>
-            </ul>
-            <p class="pcard-foot"><span>Działa w</span> LimeSurvey CE (sprawdzone na 6.15.12, 7.11.0)</p></div>
-            <div class="pcard-downloads">
-              <h4>Wersja 0.1.0</h4>
-              <p>Sprawdzone wersje LimeSurvey CE · 6.15.12, 7.11.0</p>
-              <p>Wgraj ZIP w menedżerze wtyczek i aktywuj. Aktywacja tworzy tabele CRM w bazie tej instalacji, a wyłączenie wtyczki zachowuje dane.</p>
-              <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrm-0.1.0.zip">Pobierz wtyczkę (ZIP)</a>
-                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite/blob/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/limecontrol-crm/README.md">Instrukcja</a>
-                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite">Kod źródłowy</a></div>
-              
-              <details><summary>Sumy kontrolne SHA-256</summary>
-                <dl><dt>LimeControlCrm-0.1.0.zip</dt><dd><code>8b219cbc0a5056ff1785e6a368def69ef521da0da811bd6b508538682cbd7757</code></dd></dl>
-                <a href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/SHA256SUMS">Pobierz plik SHA256SUMS</a>
-              </details>
-            </div>
-          </article>
-          <article class="card pcard is-open pcard-with-download" id="LimeControlCrmDesk"><div class="pcard-description">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
-            <h3>Oferty, skrzynka zespołu i kalendarz</h3>
-            <code class="pname">LimeControlCrmDesk</code>
-            <p>Rozszerzenie CRM dla handlowców i obsługi klienta: oferty w kolejnych wersjach z PDF, korespondencja ze wspólnej skrzynki przypisywana do spraw i terminy zadań w prywatnym kalendarzu.</p>
-            <ul>
-              <li>Wersje oferty z pozycjami, walutą, PDF i zapisaną decyzją klienta</li>
-              <li>Poczta z IMAP przez TLS (tylko odczyt) lub z katalogu Maildir, bez załączników</li>
-              <li>Subskrypcja ICS własnych zadań; nowy adres unieważnia poprzedni</li>
-            </ul>
-            <p class="pcard-foot"><span>Działa w</span> LimeSurvey CE z wtyczką CRM (sprawdzone na 6.15.12, 7.11.0)</p></div>
-            <div class="pcard-downloads">
-              <h4>Wersja 0.1.0</h4>
-              <p>Sprawdzone wersje LimeSurvey CE · 6.15.12, 7.11.0</p>
-              <p>Najpierw zainstaluj i aktywuj CRM, potem wgraj ten ZIP. Pocztę pobiera cykliczne polecenie konsoli LimeSurvey.</p>
-              <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrmDesk-0.1.0.zip">Pobierz wtyczkę (ZIP)</a>
-                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite/blob/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/limecontrol-crm-desk/README.md">Instrukcja</a>
-                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite">Kod źródłowy</a></div>
-              
-              <details><summary>Sumy kontrolne SHA-256</summary>
-                <dl><dt>LimeControlCrmDesk-0.1.0.zip</dt><dd><code>76f5dccd4a8aeb1228883b244284aca7b176ada2306c56aa08753436f4a097a9</code></dd></dl>
-                <a href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/SHA256SUMS">Pobierz plik SHA256SUMS</a>
-              </details>
-            </div>
-          </article>
           <article class="card pcard is-open pcard-with-download" id="LimeControlFeedback"><div class="pcard-description">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
             <h3>Opinie klientów sklepu</h3>
             <code class="pname">LimeControlFeedback</code>
             <p>Wysyła ankiety po zakupie, po doręczeniu, po czasie użytkowania produktu i po zwrocie — na podstawie zamówień ze sklepu. Raport pokazuje CSAT, NPS i oceny wariantów obok przyczyn zwrotów. Działa samodzielnie albo razem z CRM.</p>
@@ -313,9 +690,9 @@
               <li>Jedno zaproszenie na zamówienie i kampanię, minimalny odstęp między kampaniami i rezygnacja z potwierdzeniem</li>
               <li>Jeśli klient zgodzi się na kontakt, zgłoszenie zwrotu lub niska ocena w ankiecie imiennej tworzy sprawę obsługi — w samej wtyczce albo w CRM</li>
             </ul>
-            <p class="pcard-foot"><span>Działa w</span> LimeSurvey CE (sprawdzone na 6.15.12, 7.11.0) i Twój sklep</p></div>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey CE (sprawdzone na 6.15.12, 7.11.0) i Twój sklep</p></div>
             <div class="pcard-downloads">
-              <h4>Wersja 0.1.0</h4>
+              <p class="pcard-version">Wersja 0.1.0</p>
               <p>Sprawdzone wersje LimeSurvey CE · 6.15.12, 7.11.0</p>
               <p>Wgraj ZIP w menedżerze wtyczek, zaimportuj szablony ankiet i zainstaluj konektor swojego sklepu. Kolejkę zaproszeń obsługuje cron LimeSurvey.</p>
               <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlFeedback-0.1.0.zip">Pobierz wtyczkę (ZIP)</a>
@@ -331,17 +708,104 @@
             </div>
           </article>
           <article class="card pcard is-open" id="LimeControlBranding">
-            <span class="status is-free">Wtyczka LimeSurvey</span>
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
             <h3>Logotypy i kolor marki w ankiecie</h3>
             <code class="pname">LimeControlBranding</code>
             <p>Dodaje logo w nagłówku, pasek logotypów partnerów i tekst w stopce ankiety oraz kolor marki — bez edycji szablonów. Przygotowana do motywów LimeControl.</p>
+            <img class="pcard-shot" src="/szablony/img/branding-header.jpg" width="960" height="450" loading="lazy" decoding="async" alt="Nagłówek ankiety z logo instytutu po lewej i logo partnera po prawej" />
             <ul>
               <li>Logotypy wgrywane prosto z formularza ustawień, z podglądem i tekstem alternatywnym</li>
               <li>Ustawienia domyślne dla wszystkich ankiet albo własne w każdej ankiecie</li>
               <li>Kolor marki z automatyczną korektą kontrastu do WCAG 2.2 AA</li>
             </ul>
-            <p><a href="/szablony.html#branding">Pobierz i zobacz zrzuty</a></p>
-            <p class="pcard-foot"><span>Działa w</span> LimeSurvey 6.x i 7.x, motywy LimeControl</p>
+            <div class="hero-cta"><a class="btn btn-primary" href="/szablony/pobierz/LimeControlBranding.zip" download>Pobierz wtyczkę (ZIP)</a></div>
+            <p><a href="/szablony.html#branding">Zobacz zrzuty i instrukcję</a></p>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey 6.x i 7.x, motywy LimeControl</p>
+          </article>
+          <a class="card pcard is-open pcard-product" id="LimeControlCampaigns" href="/campaigns/" aria-labelledby="LimeControlCampaigns-title">
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3 class="card-title" id="LimeControlCampaigns-title">LimeControl Campaigns</h3>
+            <p>Wtyczka dla gmin i NGO: kalendarz, zadania i budżet kampanii. Porównaj wyniki ankiet, korzystanie z usługi i koszty w kolejnych latach i pobierz zestawienie w PDF lub CSV.</p>
+            <strong class="pcard-foot">Pobierz wtyczkę i zobacz porównanie trzech edycji <b aria-hidden="true">→</b></strong>
+          </a>
+          <article class="card pcard is-open pcard-with-download" id="LimeControlCrm"><div class="pcard-description">
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3>CRM dla LimeSurvey: firmy, kontakty i sprawy</h3>
+            <code class="pname">LimeControlCrm</code>
+            <p>Dodaje do panelu LimeSurvey pozycję CRM: firmy, kontakty, szanse sprzedaży, zadania i sprawy klientów. Po wypełnieniu formularza zapytanie z prośbą o kontakt trafia do wskazanego zespołu jako szansa sprzedaży lub sprawa obsługi.</p>
+            <ul>
+              <li>Zespoły oparte na grupach użytkowników LimeSurvey: kierownik widzi zespół, pracownik własne rekordy</li>
+              <li>Lejek sprzedaży, historia zmian i raport kwot osobno dla każdej waluty</li>
+              <li>Import kontaktów z CSV z podglądem duplikatów przed zapisem</li>
+            </ul>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey CE (sprawdzone na 6.15.12, 7.11.0)</p></div>
+            <div class="pcard-downloads">
+              <p class="pcard-version">Wersja 0.1.0</p>
+              <p>Sprawdzone wersje LimeSurvey CE · 6.15.12, 7.11.0</p>
+              <p>Wgraj ZIP w menedżerze wtyczek i aktywuj. Aktywacja tworzy tabele CRM w bazie tej instalacji, a wyłączenie wtyczki zachowuje dane.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrm-0.1.0.zip">Pobierz wtyczkę (ZIP)</a>
+                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite/blob/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/limecontrol-crm/README.md">Instrukcja</a>
+                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite">Kod źródłowy</a></div>
+              
+              <details><summary>Sumy kontrolne SHA-256</summary>
+                <dl><dt>LimeControlCrm-0.1.0.zip</dt><dd><code>8b219cbc0a5056ff1785e6a368def69ef521da0da811bd6b508538682cbd7757</code></dd></dl>
+                <a href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/SHA256SUMS">Pobierz plik SHA256SUMS</a>
+              </details>
+            </div>
+          </article>
+          <article class="card pcard is-open pcard-with-download" id="LimeControlCrmDesk"><div class="pcard-description">
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3>Oferty, skrzynka zespołu i kalendarz</h3>
+            <code class="pname">LimeControlCrmDesk</code>
+            <p>Rozszerzenie CRM dla handlowców i obsługi klienta: oferty w kolejnych wersjach z PDF, korespondencja ze wspólnej skrzynki przypisywana do spraw i terminy zadań w prywatnym kalendarzu.</p>
+            <ul>
+              <li>Wersje oferty z pozycjami, walutą, PDF i zapisaną decyzją klienta</li>
+              <li>Poczta z IMAP przez TLS (tylko odczyt) lub z katalogu Maildir, bez załączników</li>
+              <li>Subskrypcja ICS własnych zadań; nowy adres unieważnia poprzedni</li>
+            </ul>
+            <p class="pcard-foot"><span>Środowisko</span> LimeSurvey CE z wtyczką CRM (sprawdzone na 6.15.12, 7.11.0)</p></div>
+            <div class="pcard-downloads">
+              <p class="pcard-version">Wersja 0.1.0</p>
+              <p>Sprawdzone wersje LimeSurvey CE · 6.15.12, 7.11.0</p>
+              <p>Najpierw zainstaluj i aktywuj CRM, potem wgraj ten ZIP. Pocztę pobiera cykliczne polecenie konsoli LimeSurvey.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/LimeControlCrmDesk-0.1.0.zip">Pobierz wtyczkę (ZIP)</a>
+                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite/blob/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/limecontrol-crm-desk/README.md">Instrukcja</a>
+                <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-survey-suite">Kod źródłowy</a></div>
+              
+              <details><summary>Sumy kontrolne SHA-256</summary>
+                <dl><dt>LimeControlCrmDesk-0.1.0.zip</dt><dd><code>76f5dccd4a8aeb1228883b244284aca7b176ada2306c56aa08753436f4a097a9</code></dd></dl>
+                <a href="https://github.com/lukasz5/limecontrol-survey-suite/raw/0cd5b522f8805654abde226347dcbdf09cdb758c/limesurvey-plugins/suite/dist/SHA256SUMS">Pobierz plik SHA256SUMS</a>
+              </details>
+            </div>
+          </article>
+          <a class="card pcard is-open pcard-product" id="LimeControlElectionPolls" href="/elections/" aria-labelledby="LimeControlElectionPolls-title">
+            <span class="status is-free">Wtyczka dla LimeSurvey</span>
+            <h3 class="card-title" id="LimeControlElectionPolls-title">LimeControl Elections</h3>
+            <p>Kalendarz, zadania, budżet i trasy zespołu w jednym planerze. Na mapie wyników wcześniejszych wyborów centrala widzi wydarzenia i trasy udostępnione przez lokalne sztaby.</p>
+            <strong class="pcard-foot">Zobacz planer kampanii <b aria-hidden="true">→</b></strong>
+          </a>
+          <article class="card pcard is-open pcard-with-download" id="StrefaConverters"><div class="pcard-description">
+            <span class="status is-free">Narzędzie wiersza poleceń</span>
+            <h3>Konwertery LSS, JSON i CSV</h3>
+            <code class="pname">StrefaConverters</code>
+            <p>Niezależne narzędzia do konwersji kwestionariuszy i odpowiedzi — przydatne przy migracjach i archiwizacji.</p>
+            <ul>
+              <li>LSS ↔ JSON z kontrolą sumy SHA-256</li>
+              <li>Odpowiedzi z JSON, CSV i eksportu VV</li>
+              <li>Zachowuje kody z zerami wiodącymi (np. 001) jako tekst</li>
+            </ul>
+            <p class="pcard-foot"><span>Środowisko</span> Wiersz poleceń, poza LimeSurvey</p></div>
+            <div class="pcard-downloads">
+              <p class="pcard-version">Wersja 1.0.1</p>
+              <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
+              <p>Rozpakuj i uruchom <code>php bin/convert.php</code> (PHP 8.1+). Nie instaluje się w LimeSurvey.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaConverters-1.0.1.zip" download>Pobierz konwertery (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/pl.md">Instrukcja</a></div>
+              <details><summary>Suma kontrolna SHA-256</summary>
+                <dl><dt>StrefaConverters-1.0.1.zip</dt><dd><code>95d589a2478dafe54d417823b3e367d04ace20d3f2359ad74d884443cf4028bd</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">Plik SHA256SUMS</a>
+              </details>
+            </div>
           </article>
         </div>
         
@@ -352,35 +816,12 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Wtyczki StrefaAnkiet <span class="group-tag is-strefa">Konto StrefaAnkiet</span></span>
-          <h2 id="strefaankiet-h">Łączą LimeSurvey z usługami StrefyAnkiet</h2>
+          <h2 id="strefaankiet-h">Wtyczki łączące LimeSurvey z platformą StrefaAnkiet</h2>
           <p>Wtyczki są darmowe i mają otwarty kod, ale do działania potrzebują konta StrefaAnkiet. Respondent nadal wypełnia tę samą ankietę LimeSurvey — platforma dokłada wysyłkę, realizację wywiadów i analizy.</p>
         </div>
         <div class="pgrid">
-          <article class="card pcard is-strefa pcard-with-download" id="StrefaWorkspace"><div class="pcard-description">
-            <span class="status">Wtyczka LimeSurvey</span>
-            <h3>Menu badania</h3>
-            <code class="pname">StrefaWorkspace</code>
-            <p>Łączy ankietę LimeSurvey z badaniem w StrefieAnkiet i dodaje do menu ankiety skróty do całego warsztatu.</p>
-            <ul>
-              <li>Realizacja CAWI, CATI i CAPI, wyniki, analizy, respondenci i zespół — z poziomu ankiety</li>
-              <li>Jawne mapowanie numeru ankiety (SID) na badanie</li>
-              <li>Linki nie nadają uprawnień — obowiązują role z platformy</li>
-            </ul>
-            <p class="pcard-foot"><span>Łączy z</span> Przestrzeń zespołu w StrefieAnkiet</p></div>
-            <div class="pcard-downloads">
-              <h4>Wersja 1.0.1</h4>
-              <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
-              <p>Wgraj ZIP w menedżerze wtyczek LimeSurvey (Konfiguracja → Wtyczki → Prześlij i zainstaluj) i aktywuj. Do działania potrzebne jest konto StrefaAnkiet; klucze ustawiasz po stronie serwera LimeSurvey.</p>
-              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaWorkspace-1.0.1.zip" download>Pobierz wtyczkę (ZIP)</a>
-                <a class="btn btn-ghost" href="/strefaankiet/pl.md">Instrukcja</a></div>
-              <details><summary>Suma kontrolna SHA-256</summary>
-                <dl><dt>StrefaWorkspace-1.0.1.zip</dt><dd><code>069e90fcc98fd7c7710a4e449b61d7070cb75e1d5fb3714d15adbd75074bd44a</code></dd></dl>
-                <a href="/strefaankiet/SHA256SUMS">Plik SHA256SUMS</a>
-              </details>
-            </div>
-          </article>
           <article class="card pcard is-strefa pcard-with-download" id="StrefaInvitationRelay"><div class="pcard-description">
-            <span class="status">Wtyczka LimeSurvey</span>
+            <span class="status">Wtyczka dla LimeSurvey</span>
             <h3>Wysyłki przez Amazon SES</h3>
             <code class="pname">StrefaInvitationRelay</code>
             <p>Zaproszenia i przypomnienia LimeSurvey wysyłane kanałem Amazon SES Twojej firmy w StrefieAnkiet — bez zmiany sposobu pracy z uczestnikami.</p>
@@ -389,9 +830,9 @@
               <li>Potwierdzenia doręczeń, odbicia i skargi w historii wysyłek; ochrona przed podwójną wysyłką</li>
               <li>Klucze AWS pozostają po stronie platformy</li>
             </ul>
-            <p class="pcard-foot"><span>Łączy z</span> Zarządzany Amazon SES</p></div>
+            <p class="pcard-foot"><span>Integracja</span> Zarządzany Amazon SES</p></div>
             <div class="pcard-downloads">
-              <h4>Wersja 1.0.1</h4>
+              <p class="pcard-version">Wersja 1.0.1</p>
               <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
               <p>Wgraj ZIP w menedżerze wtyczek LimeSurvey (Konfiguracja → Wtyczki → Prześlij i zainstaluj) i aktywuj. Do działania potrzebne jest konto StrefaAnkiet; klucze ustawiasz po stronie serwera LimeSurvey.</p>
               <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaInvitationRelay-1.0.1.zip" download>Pobierz wtyczkę (ZIP)</a>
@@ -402,8 +843,31 @@
               </details>
             </div>
           </article>
+          <article class="card pcard is-strefa pcard-with-download" id="StrefaWorkspace"><div class="pcard-description">
+            <span class="status">Wtyczka dla LimeSurvey</span>
+            <h3>Skróty do badania w menu ankiety</h3>
+            <code class="pname">StrefaWorkspace</code>
+            <p>Łączy ankietę LimeSurvey z badaniem w StrefieAnkiet i dodaje do menu ankiety skróty do całego warsztatu.</p>
+            <ul>
+              <li>Realizacja CAWI, CATI i CAPI, wyniki, analizy, respondenci i zespół — z poziomu ankiety</li>
+              <li>Jawne mapowanie numeru ankiety (SID) na badanie</li>
+              <li>Linki nie nadają uprawnień — obowiązują role z platformy</li>
+            </ul>
+            <p class="pcard-foot"><span>Integracja</span> Przestrzeń zespołu w StrefieAnkiet</p></div>
+            <div class="pcard-downloads">
+              <p class="pcard-version">Wersja 1.0.1</p>
+              <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
+              <p>Wgraj ZIP w menedżerze wtyczek LimeSurvey (Konfiguracja → Wtyczki → Prześlij i zainstaluj) i aktywuj. Do działania potrzebne jest konto StrefaAnkiet; klucze ustawiasz po stronie serwera LimeSurvey.</p>
+              <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaWorkspace-1.0.1.zip" download>Pobierz wtyczkę (ZIP)</a>
+                <a class="btn btn-ghost" href="/strefaankiet/pl.md">Instrukcja</a></div>
+              <details><summary>Suma kontrolna SHA-256</summary>
+                <dl><dt>StrefaWorkspace-1.0.1.zip</dt><dd><code>069e90fcc98fd7c7710a4e449b61d7070cb75e1d5fb3714d15adbd75074bd44a</code></dd></dl>
+                <a href="/strefaankiet/SHA256SUMS">Plik SHA256SUMS</a>
+              </details>
+            </div>
+          </article>
           <article class="card pcard is-strefa pcard-with-download" id="StrefaResearch"><div class="pcard-description">
-            <span class="status">Wtyczka LimeSurvey</span>
+            <span class="status">Wtyczka dla LimeSurvey</span>
             <h3>Realizacja CATI i CAPI, analizy</h3>
             <code class="pname">StrefaResearch</code>
             <p>Panel pracy badawczej osadzony w LimeSurvey: przydziały ankieterów, koordynacja rozmów telefonicznych i analiza odpowiedzi.</p>
@@ -412,9 +876,9 @@
               <li>CATI: próba, kolejka spraw, przydziały, oddzwonienia i kwoty próby w jednym widoku</li>
               <li>Analiza: wersje zbiorów danych, słownik zmiennych, analizy w R, raporty</li>
             </ul>
-            <p class="pcard-foot"><span>Łączy z</span> Telefonia VoIP (CATI), praca w terenie (CAPI), analizy</p></div>
+            <p class="pcard-foot"><span>Integracja</span> Telefonia VoIP (CATI), praca w terenie (CAPI), analizy</p></div>
             <div class="pcard-downloads">
-              <h4>Wersja 1.0.1</h4>
+              <p class="pcard-version">Wersja 1.0.1</p>
               <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.1+ · Licencja GPL-2.0 lub nowsza</p>
               <p>Wgraj ZIP w menedżerze wtyczek LimeSurvey (Konfiguracja → Wtyczki → Prześlij i zainstaluj) i aktywuj. Do działania potrzebne jest konto StrefaAnkiet; klucze ustawiasz po stronie serwera LimeSurvey.</p>
               <div class="hero-cta"><a class="btn btn-primary" href="/strefaankiet/StrefaResearch-1.0.1.zip" download>Pobierz wtyczkę (ZIP)</a>
@@ -428,50 +892,48 @@
         </div>
         <div class="callout" id="pobierz-strefaankiet" style="margin-top:32px">
           <p><strong>Pakiet StrefaAnkiet 1.0.1.</strong> Stabilne wydanie sześciu wtyczek i narzędzi na licencji GPL-2.0 lub nowszej, sprawdzone na LimeSurvey CE 6.15.12 i 7.10.0 (PHP 8.1+). Pobierz pojedyncze wtyczki z kart powyżej albo wybierz z listy:</p>
-          <ul><li><a href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download>Wymiana kwestionariuszy — <code>StrefaSurveyExchange-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download>Eksport odpowiedzi — <code>StrefaResponseExport-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaConverters-1.0.1.zip" download>Konwertery LSS, JSON i CSV — <code>StrefaConverters-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaWorkspace-1.0.1.zip" download>Menu badania — <code>StrefaWorkspace-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaInvitationRelay-1.0.1.zip" download>Wysyłki przez Amazon SES — <code>StrefaInvitationRelay-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaResearch-1.0.1.zip" download>Realizacja CATI i CAPI, analizy — <code>StrefaResearch-1.0.1.zip</code></a></li><li><a href="/strefaankiet/pl.md">Instrukcja instalacji i konfiguracji</a></li><li><a href="/strefaankiet/SHA256SUMS">Sumy kontrolne SHA256SUMS</a></li></ul>
+          <ul><li><a href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download>Eksport odpowiedzi do JSON — <code>StrefaResponseExport-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download>Eksport kwestionariusza do LSS i JSON — <code>StrefaSurveyExchange-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaConverters-1.0.1.zip" download>Konwertery LSS, JSON i CSV — <code>StrefaConverters-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaInvitationRelay-1.0.1.zip" download>Wysyłki przez Amazon SES — <code>StrefaInvitationRelay-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaWorkspace-1.0.1.zip" download>Skróty do badania w menu ankiety — <code>StrefaWorkspace-1.0.1.zip</code></a></li><li><a href="/strefaankiet/StrefaResearch-1.0.1.zip" download>Realizacja CATI i CAPI, analizy — <code>StrefaResearch-1.0.1.zip</code></a></li><li><a href="/strefaankiet/pl.md">Instrukcja instalacji i konfiguracji</a></li><li><a href="/strefaankiet/SHA256SUMS">Sumy kontrolne SHA256SUMS</a></li></ul>
           <p>Wtyczki z pakietu nie dodają własnych tabel do bazy LimeSurvey.</p>
+          <div class="hero-cta"><a class="btn btn-ghost" href="https://strefaankiet.pl/#cena" rel="noopener">Cennik StrefaAnkiet</a></div>
         </div>
       </div>
     </section>
 
-    <section id="darmowe-i-platne" aria-labelledby="model-h">
+    <section id="pytania" aria-labelledby="pytania-h">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Jak to działa</span>
-          <h2 id="model-h">Darmowe oprogramowanie, płatne usługi</h2>
-          <p>Oprogramowanie instalujesz u siebie za darmo. Płatne jest to, czego nie da się rozdać jako kodu: infrastruktura wysyłkowa, telefonia i konto zespołu na platformie.</p>
+          <span class="eyebrow">Pytania i odpowiedzi</span>
+          <h2 id="pytania-h">Pytania o wtyczki</h2>
         </div>
-        <div class="grid grid-2">
-          <article class="card host-card">
-            <span class="tag">Bezpłatnie</span>
-            <h3>Wtyczki i narzędzia</h3>
-            <p>Instalujesz je w swoim LimeSurvey i używasz bez ograniczeń czasowych.</p>
-            <ul>
-              <li>Sześć wtyczek i narzędzi StrefaAnkiet oraz pięć wtyczek LimeControl dla LimeSurvey z kodem źródłowym</li>
-              <li>Wymiana kwestionariuszy, eksport odpowiedzi i konwertery działają bez konta</li>
-              <li>Aplikacja LimeControl (iOS, Android, web), <a href="/szablony.html">motywy</a> i <a href="/ankiety.html">szablony ankiet</a></li>
-              <li>Zestawy wdrożeniowe Docker dla LimeSurvey i LimeControl</li>
-            </ul>
-            <div class="actions">
-              <a class="btn btn-ghost" href="#pobierz-strefaankiet">Pobierz wtyczki</a>
-            </div>
-          </article>
-          <article class="card host-card featured">
-            <span class="tag">Konto StrefaAnkiet</span>
-            <h3>Usługi platformy</h3>
-            <p>Abonament platformy oraz usługi dodatkowe rozliczane według użycia. Zakres dobierasz do badania.</p>
-            <ul>
-              <li><strong>Zarządzany Amazon SES</strong> — podajesz nadawcę i dodajesz trzy rekordy DNS; bez własnego konta AWS i bez kluczy</li>
-              <li><strong>Telefonia VoIP do CATI</strong> — telefon w przeglądarce ankietera, serwer VoIP StrefyAnkiet, numer, połączenia i nagrania</li>
-              <li><strong>Praca w terenie (CAPI)</strong> — przydziały i cele ankieterów, aplikacja ankietera do pracy bez sieci</li>
-              <li><strong>Przestrzeń zespołu</strong> — projekty, role, kwoty między trybami, analizy w R i raporty PDF/DOCX</li>
-            </ul>
-            <p class="fineprint">Telefonia, masowe wysyłki, transkrypcja i AI wymagają osobnej konfiguracji i mają własne warunki rozliczenia.</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="https://strefaankiet.pl/#cena" rel="noopener">Cennik StrefaAnkiet</a>
-              <a class="btn btn-ghost" href="mailto:info@strefabadan.pl?subject=Wtyczki%20StrefaAnkiet%20dla%20LimeSurvey">Porozmawiajmy</a>
-            </div>
-          </article>
+        <div class="faq">
+          <details id="instalacja" open>
+            <summary>Jak zainstalować wtyczkę w LimeSurvey?</summary>
+            <p>Pobierz plik ZIP i nie rozpakowuj go. W LimeSurvey CE otwórz <em>Konfiguracja → Wtyczki</em>, kliknij <em>Prześlij i zainstaluj</em>, wskaż plik i potwierdź, a potem aktywuj wtyczkę na liście. Potrzebujesz globalnego uprawnienia „Ustawienia i wtyczki” z prawem aktualizacji. Jeśli nie widzisz przycisku, wgrywanie wtyczek mógł wyłączyć administrator serwera. Przy pytaniach zależnych JSON zaimportuj jeszcze motywy pytań.</p>
+          </details>
+          <details>
+            <summary>Czy wtyczki działają w LimeSurvey Cloud?</summary>
+            <p>W LimeSurvey Cloud nie wgrasz własnej wtyczki. Według <a href="https://www.limesurvey.org/manual/Plugin_manager" rel="noopener">instrukcji LimeSurvey</a> wtyczki innych autorów są tam możliwe tylko w planie Corporate. Nasze paczki sprawdzamy na LimeSurvey Community Edition na własnym serwerze.</p>
+          </details>
+          <details>
+            <summary>Z którą wersją LimeSurvey działają?</summary>
+            <p>Z LimeSurvey CE 6 i 7, ale od różnych wydań. Pakiet StrefaAnkiet działa od 6.0 i 7.10, opinie klientów, pytania zależne i CRM od 6.15.12 i 7.11, menu z zamówieniami od 6.15 i 7.10, a CATI, Elections i Campaigns od 6.17 i 7.11. Starsze wydania LimeSurvey odmówią instalacji. Wydania, na których testowaliśmy, podaje <a href="#lista">tabela</a>.</p>
+          </details>
+          <details>
+            <summary>Czy wtyczki są naprawdę darmowe?</summary>
+            <p>Tak. Kod jest na licencji GPL-2.0 lub nowszej: możesz go używać także komercyjnie, zmieniać i przekazywać dalej na warunkach tej licencji. Płatne jest <a href="#strefaankiet">konto StrefaAnkiet</a>, którego potrzebują trzy wtyczki, a przy CATI połączenia rozlicza Twój operator.</p>
+          </details>
+          <details>
+            <summary>Czy w LimeSurvey można prowadzić wywiady telefoniczne (CATI)?</summary>
+            <p>Tak, z <a href="#LimeControlCati">wtyczką CATI</a>. Koordynator wybiera próbę z uczestników ankiety, a ankieter pobiera sprawę, dzwoni i zapisuje odpowiedzi w zwykłym kwestionariuszu. Rozmowy idą przez Twój softphone, Twilio albo DIDWW. To wydanie pilotażowe 0.1.0, więc przed badaniem wykonaj próbne połączenia u swojego operatora.</p>
+          </details>
+          <details>
+            <summary>Czy LimeSurvey można połączyć z CRM?</summary>
+            <p><a href="#LimeControlCrm">Wtyczka CRM</a> dodaje firmy, kontakty, szanse sprzedaży i sprawy do samego panelu LimeSurvey, a zapytanie z formularza trafia do wskazanego zespołu. Jeśli masz już inny CRM, odpowiedzi pobierzesz przez <a href="/blog/api-limesurvey-remotecontrol-2.html">API RemoteControl 2</a>.</p>
+          </details>
+          <details>
+            <summary>Co wtyczki zmieniają w bazie LimeSurvey?</summary>
+            <p>Wtyczki z pakietu StrefaAnkiet nie dodają własnych tabel. CRM z rozszerzeniem, CATI, opinie klientów, menu z zamówieniami, Elections i Campaigns zakładają własne tabele w tej samej bazie. Przed instalacją i aktualizacją zrób kopię zapasową bazy.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -516,21 +978,21 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Co jest darmowe, a co płatne</span>
-          <h2 id="compare-h">Od darmowych narzędzi do usług platformy</h2>
-          <p>Zacznij od tego, co darmowe. Konto StrefaAnkiet dołączasz, gdy badanie potrzebuje infrastruktury i zespołu.</p>
+          <h2 id="compare-h">Co jest darmowe, a co wymaga konta StrefaAnkiet</h2>
+          <p>Zacznij od tego, co darmowe. Konto StrefaAnkiet dołączasz, gdy badanie potrzebuje infrastruktury i zespołu. Telefonia, masowe wysyłki, transkrypcja i AI na platformie wymagają osobnej konfiguracji i mają własne warunki rozliczenia.</p>
         </div>
-        <div class="table-scroll">
+        <div class="table-scroll" role="region" aria-labelledby="compare-h" tabindex="0">
           <table class="compare">
             <thead>
               <tr><th scope="col">Potrzeba</th><th scope="col">Bezpłatnie — LimeControl i wtyczki</th><th scope="col">Płatnie — konto i usługi StrefaAnkiet</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">Zarządzanie ankietami z telefonu</th><td>Aplikacja na iOS, Androida i web: aktywacja, harmonogram, uczestnicy, eksport</td><td>—</td></tr>
-              <tr><th scope="row">Wygląd ankiety</th><td>Dziewiętnaście motywów WCAG 2.2 AA (w tym CATI, CAPI i dwa ciemne) i wtyczka z logotypami w nagłówku i stopce</td><td>—</td></tr>
-              <tr><th scope="row">Gotowe kwestionariusze</th><td>25 szablonów PL/EN, w tym szkielety CATI i CAPI oraz szablony branżowe</td><td>Biblioteka szablonów badań i raportów</td></tr>
+              <tr><th scope="row">Wygląd ankiety</th><td><a href="/szablony.html">Dziewiętnaście motywów WCAG 2.2 AA</a> (w tym CATI, CAPI i dwa ciemne) i wtyczka z logotypami w nagłówku i stopce</td><td>—</td></tr>
+              <tr><th scope="row">Gotowe kwestionariusze</th><td><a href="/ankiety.html">25 szablonów PL/EN</a>, w tym szkielety CATI i CAPI oraz szablony branżowe</td><td>Biblioteka szablonów badań i raportów</td></tr>
               <tr><th scope="row">Połączenie LimeSurvey z platformą</th><td>Wtyczki: instalacja, aktualizacje i kod źródłowy</td><td>Konto organizacji z rolami zespołu</td></tr>
               <tr><th scope="row">Wysyłka zaproszeń</th><td>Poczta LimeSurvey, harmonogram zaproszeń i przypomnień w LimeControl</td><td>Zarządzany Amazon SES: nadawca we własnej domenie, potwierdzenia doręczeń, odbicia i skargi</td></tr>
-              <tr><th scope="row">Wywiady telefoniczne</th><td>Motyw CATI, kwestionariusz i panel LimeControl CATI z kolejką oraz oddzwonieniami przez własną telefonię</td><td>Kolejka spraw, przydziały, oddzwonienia, telefon VoIP w przeglądarce, serwer VoIP, nagrania</td></tr>
+              <tr><th scope="row">Wywiady telefoniczne</th><td><a href="/szablony.html#cati">Motyw CATI</a>, <a href="/ankiety.html#wywiad-cati">szkielet wywiadu</a> i <a href="#LimeControlCati">panel LimeControl CATI</a> z kolejką oraz oddzwonieniami przez własną telefonię</td><td>Kolejka spraw, przydziały, oddzwonienia, telefon VoIP w przeglądarce, serwer VoIP, nagrania</td></tr>
               <tr><th scope="row">Wywiady terenowe</th><td>Motyw CAPI i pętla wywiadów na tablecie (online)</td><td>Przydziały i cele ankieterów, potwierdzanie wywiadów, aplikacja do pracy bez sieci</td></tr>
               <tr><th scope="row">Kwoty i kontrola jakości</th><td>Natywne kwoty LimeSurvey</td><td>Kwoty łączone między trybami, kontrola jakości wywiadów</td></tr>
               <tr><th scope="row">Analiza wyników</th><td>Podsumowania i wykresy, eksport CSV / Excel / JSON, konwertery</td><td>Wersjonowane zbiory, analizy w R, raporty PDF i DOCX</td></tr>
@@ -545,7 +1007,7 @@
       <div class="container split">
         <div>
           <span class="eyebrow">Połączenie z LimeControl</span>
-          <h2 id="connect-h">Postęp realizacji w aplikacji</h2>
+          <h2 id="connect-h">Postęp wywiadów CATI i CAPI w aplikacji LimeControl</h2>
           <p class="muted">Jeśli ankieta jest powiązana z badaniem w StrefieAnkiet, LimeControl pokaże przy niej stan realizacji — bez otwierania panelu.</p>
           <a class="btn btn-ghost" href="/docs.html#strefaankiet">Jak połączyć konto</a>
         </div>
@@ -558,53 +1020,52 @@
       </div>
     </section>
 
-    <section id="start" aria-labelledby="start-h">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Jak zacząć</span>
-          <h2 id="start-h">Cztery kroki — trzy pierwsze są darmowe</h2>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Przygotuj serwer ankiet</h3>
-            <p>Użyj własnej instancji LimeSurvey, darmowego zestawu Docker albo zleć nam <a href="/#hosting">wdrożenie i utrzymanie serwera</a>.</p>
-          </li>
-          <li>
-            <h3>Dodaj motyw i szablon</h3>
-            <p>Zainstaluj <a href="/szablony.html#cati">motyw CATI lub CAPI</a> i zaimportuj <a href="/ankiety.html#wywiad-cati">szkielet wywiadu</a>.</p>
-          </li>
-          <li>
-            <h3>Zainstaluj darmowe wtyczki</h3>
-            <p>Wgraj paczki w menedżerze wtyczek LimeSurvey i wskaż, która ankieta odpowiada któremu badaniu.</p>
-          </li>
-          <li>
-            <h3>Włącz usługi, gdy ich potrzebujesz</h3>
-            <p>Załóż konto StrefaAnkiet, skonfiguruj wysyłkę lub telefonię i śledź postęp w <a href="https://app.limecontrol.eu">LimeControl</a>.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section style="padding-top:0">
+    <section>
       <div class="container">
         <div class="cta">
           <h2>Planujesz badanie CATI lub CAPI?</h2>
           <p>Opisz badanie — liczbę wywiadów, tryby i terminy. Odpowiemy, co zrobisz darmowymi narzędziami, a gdzie przyda się konto StrefaAnkiet.</p>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="mailto:info@strefabadan.pl?subject=Wtyczki%20StrefaAnkiet%20dla%20LimeSurvey">info@strefabadan.pl</a>
+            <a class="btn btn-primary" href="mailto:info@strefabadan.pl?subject=Wtyczki%20dla%20LimeSurvey">info@strefabadan.pl</a>
             <a class="btn btn-ghost" href="https://strefaankiet.pl" rel="noopener">strefaankiet.pl</a>
           </div>
         </div>
       </div>
     </section>
+    <!--pillar-guides-->
+    <section class="section-soft pillar-guides" aria-labelledby="pillar-guides-h">
+      <div class="container">
+        <div class="pillar-guides-head">
+          <h2 id="pillar-guides-h">Poradniki krok po kroku</h2>
+          <a class="post-back" href="/blog/">Wszystkie poradniki →</a>
+        </div>
+        <div class="grid grid-3">
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-18">18 grudnia 2026</time> · 5 min czytania</p>
+          <h3><a href="/blog/jak-zrobic-menu-qr-w-restauracji.html">Jak zrobić menu QR w restauracji za darmo, krok po kroku</a></h3>
+          <p>Jak zrobić menu QR z zamawianiem do stolika: serwer z darmowego zestawu Docker, wtyczka dla LimeSurvey, kody QR na stoliki i próba przed otwarciem.</p>
+          <ul class="post-tags"><li>Gastronomia</li><li>Menu QR</li><li>Docker</li></ul>
+          <a class="post-more" href="/blog/jak-zrobic-menu-qr-w-restauracji.html" aria-hidden="true" tabindex="-1">Czytaj dalej <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-10">10 grudnia 2026</time> · 3 min czytania</p>
+          <h3><a href="/blog/api-limesurvey-remotecontrol-2.html">API LimeSurvey (RemoteControl 2): włączenie, test i przykłady</a></h3>
+          <p>Jak włączyć API RemoteControl 2 w LimeSurvey, sprawdzić je poleceniem curl, pobrać wyniki ankiety w Pythonie i rozwiązać najczęstsze błędy JSON-RPC.</p>
+          <ul class="post-tags"><li>API</li><li>JSON-RPC</li><li>Python</li></ul>
+          <a class="post-more" href="/blog/api-limesurvey-remotecontrol-2.html" aria-hidden="true" tabindex="-1">Czytaj dalej <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        </div>
+      </div>
+    </section>
+    <!--/pillar-guides-->
   </main>
 
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="/" aria-label="LimeControl — strona główna">
-          <img class="logo-light" src="/assets/logo.svg?v=12" alt="LimeControl" width="88" height="28" loading="lazy" />
-          <img class="logo-dark" src="/assets/logo-dark.svg?v=12" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-light" src="/assets/logo.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-dark" src="/assets/logo-dark.svg?v=13" alt="LimeControl" width="88" height="28" loading="lazy" />
         </a>
         <p>Otwarta aplikacja do zarządzania ankietami LimeSurvey — w przeglądarce i na urządzeniach mobilnych.</p>
         <div class="footer-actions">
@@ -626,7 +1087,7 @@
           <ul>
             <li><a href="/szablony.html">Motywy ankiet</a></li>
             <li><a href="/ankiety.html">Szablony ankiet</a></li>
-            <li><a href="/wtyczki.html">Wtyczki StrefaAnkiet</a></li>
+            <li><a href="/wtyczki.html">Wtyczki dla LimeSurvey</a></li>
             <li><a href="/blog/">Blog i poradniki</a></li>
           </ul>
         </nav>
@@ -664,6 +1125,6 @@
   </div>
 
   <a class="to-top" href="#main" aria-label="Wróć na górę strony"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-  <script src="/assets/site.js?v=12" defer></script>
+  <script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>

@@ -1,0 +1,142 @@
+<!--meta
+{
+  "slug": "qr-code-speisekarte-erstellen",
+  "title": "QR-Code-Speisekarte kostenlos erstellen: Anleitung",
+  "description": "QR-Code-Speisekarte mit Bestellung am Tisch erstellen: Server mit kostenlosem Docker-Kit, Plugin für LimeSurvey, Tischcodes drucken und Probelauf.",
+  "lead": "Eine QR-Code-Speisekarte mit Bestellung am Tisch können Sie kostenlos erstellen, ohne Abo und ohne Provision. Diese Anleitung zeigt den Weg: Server mit unserem Docker-Kit einrichten, Plugin installieren, Speisekarte anlegen und Codes für die Tische drucken.",
+  "tags": ["Gastronomie", "QR-Code-Speisekarte", "Docker"]
+}
+-->
+<section id="was-sie-bekommen">
+  <h2>Was Sie bekommen und für wen es passt</h2>
+  <p>Ihr Gast scannt den QR-Code am Tisch, wählt im Browser seines Smartphones aus und sendet die Bestellung ab. App und Konto sind nicht nötig. Das Personal sieht die Bestellung mit Tischnummer und Summe in einer Übersicht. Bezahlt wird wie bisher: an der Theke oder beim Service.</p>
+  <figure style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px">
+    <img src="/menu-orders/img/de-menu.webp" width="780" height="1688" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:14px" alt="QR-Code-Speisekarte eines Cafés auf dem Smartphone: Kategorien Kaffee, Frühstück, Kuchen und Getränke mit Preisen" />
+    <img src="/menu-orders/img/de-dialog.webp" width="780" height="1688" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:14px" alt="Auswahl von Größe und Extras auf dem Smartphone: großer Cappuccino mit Hafermilch und extra Shot" />
+    <img src="/menu-orders/img/de-cart.webp" width="780" height="1688" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:14px" alt="Bestellung auf dem Smartphone des Gastes: Positionen, Mengen, Summe und Serviceart" />
+    <figcaption style="grid-column:1/-1;margin-top:0">Die Ansicht der Gäste: Speisekarte, Auswahl mit Extras und Bestellung mit Summe.</figcaption>
+  </figure>
+  <p>Die Grundlage ist LimeSurvey, eine Open-Source-Software für Umfragen, zusammen mit unserem Plugin <a href="{{menuOrders}}">LimeControl Speisekarte &amp; Bestellungen</a>. Die Speisekarte ist eine Frage in einer Umfrage, die Bestellung eine Antwort. Das passt für Cafés, Bars, Foodtrucks und kleine Restaurants. Für den Server brauchen Sie jemanden, der mit SSH umgehen kann. Alles andere erledigen Sie im Browser.</p>
+</section>
+
+<section id="kosten">
+  <h2>Was die QR-Code-Speisekarte kostet</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Baustein</th><th>Kosten</th></tr></thead>
+      <tbody>
+        <tr><td>Plugin LimeControl Speisekarte &amp; Bestellungen (Lizenz GPL-2.0 oder neuer)</td><td>kostenlos</td></tr>
+        <tr><td>LimeSurvey Community Edition</td><td>kostenlos</td></tr>
+        <tr><td>Unser Docker-Kit mit HTTPS und Backups</td><td>kostenlos</td></tr>
+        <tr><td>Abo und Provision auf Bestellungen</td><td>keine</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Geld kosten nur ein Server und eine Domain, falls Ihr Betrieb sie noch nicht hat.</strong> Dafür bezahlen Sie Ihren Anbieter, nicht uns.</p>
+</section>
+
+<section id="server-docker">
+  <h2>Schritt 1: Server mit unserem Docker-Kit</h2>
+  <p>LimeSurvey läuft schon auf Ihrem Server? Prüfen Sie die nötige Version auf der <a href="{{menuOrders}}#download">Seite des Plugins</a> und gehen Sie zu Schritt 2. Sonst brauchen Sie:</p>
+  <ul>
+    <li>einen Server mit Ubuntu 22.04/24.04 oder Debian 12 und freien Ports 80 und 443,</li>
+    <li>eine Domain oder Subdomain wie <code>menu.example.com</code>, deren DNS-Eintrag auf diesen Server zeigt.</li>
+  </ul>
+  <p>Verbinden Sie sich per SSH und laden Sie das <a href="{{STACK_URL}}" target="_blank" rel="noopener">Kit <code>limesurvey-stack</code></a>. Drei Befehle genügen:</p>
+<pre>git clone {{STACK_URL}}.git
+cd limesurvey-stack
+sudo ./install.sh</pre>
+  <p>Fehlt Docker, bietet das Skript die Installation an. Danach öffnet sich ein Assistent auf Englisch oder Polnisch. Er fragt nach der Domain (und prüft sofort das DNS), einer E-Mail-Adresse für Let's Encrypt, E-Mail und Login des Administrators, Zeitzone, Panel-Zugriff, Backups, Zertifikaten und der Firewall <code>ufw</code>. Eintippen müssen Sie nur die Domain und eine E-Mail-Adresse, der Rest hat Standardwerte. Bis zur Zusammenfassung wird nichts verändert.</p>
+  <p>Zwei Antworten sind in der Gastronomie wichtig:</p>
+  <ul>
+    <li><strong>Zugriff auf das Panel:</strong> Lassen Sie „From any address (default)“ stehen. Mit „Only from my address“ kann sich das Personal auf einem Tablet in einem anderen Netz nicht anmelden.</li>
+    <li><strong>Zertifikate:</strong> Wählen Sie „Let's Encrypt — production“. Mit Staging-Zertifikaten zeigen die Smartphones Ihrer Gäste eine Warnung.</li>
+  </ul>
+  <p>Der erste Start dauert einige Minuten. Danach finden Sie das Panel unter <code>https://menu.example.com/index.php/admin</code>. Das Startpasswort des Administrators lesen Sie so aus:</p>
+<pre>sudo cat secrets/admin_password</pre>
+  <p>Ändern Sie es nach der ersten Anmeldung. Backups laufen täglich; kopieren Sie das Verzeichnis <code>backups/</code> zusätzlich auf ein anderes System. Lieber kein eigener Server? <a href="{{home}}#hosting">Einrichtung und Betreuung</a> bieten wir als kostenpflichtige Leistung an.</p>
+</section>
+
+<section id="plugin-installieren">
+  <h2>Schritt 2: Plugin aus der ZIP-Datei installieren</h2>
+  <ol>
+    <li>Laden Sie die ZIP-Datei auf der <a href="{{menuOrders}}#download">Seite des Plugins</a> herunter. Entpacken Sie sie nicht.</li>
+    <li>Öffnen Sie im LimeSurvey-Panel <strong>Konfiguration → Plugins</strong>, klicken Sie auf <strong>Hochladen &amp; installieren</strong>, wählen Sie die Datei und bestätigen Sie.</li>
+    <li>Aktivieren Sie <strong>LimeControlMenuOrders</strong> in der Plugin-Liste.</li>
+  </ol>
+  <p>Wenn Sie später eine neuere Version des Plugins hochladen, führen Sie danach im Verzeichnis des Kits <code>sudo docker compose restart limesurvey</code> aus. Das Kit hält kompilierten PHP-Code im Speicher und würde sonst weiter die alte Version verwenden.</p>
+</section>
+
+<section id="speisekarte-anlegen">
+  <h2>Schritt 3: Speisekarte im Editor anlegen</h2>
+  <p>Für einen schnellen Start laden Sie die <a href="/menu-orders/kawiarnia-zamowienia.lss" download>Umfrage eines fiktiven Cafés (.lss)</a> herunter und importieren Sie sie in LimeSurvey (<a href="{{post:import-szablonu}}">so importieren Sie eine .lss-Datei</a>). Sie enthält vier Kategorien und neun Positionen auf Deutsch, Englisch und Polnisch. Die Basissprache ist Polnisch.</p>
+  <p>Für den Alltag legen Sie besser eine eigene Umfrage mit der Basissprache Deutsch an, denn in dieser Sprache kommen die E-Mail-Benachrichtigungen. Fügen Sie eine Frage vom Typ „Ausführlicher Freitext“ hinzu, machen Sie sie zur Pflichtfrage und schalten Sie die Willkommensseite aus (im Beispiel ist beides erledigt). Im Editor klicken Sie auf <strong>Beispiel-Café-Speisekarte einfügen</strong> oder beginnen von vorn.</p>
+  <p>Öffnen Sie in der Umfrage <strong>Werkzeuge → Speisekarte: Editor</strong> und füllen Sie aus:</p>
+  <ul>
+    <li><strong>Bestelleinstellungen</strong> — Währung (im Beispiel PLN), die Servicearten „Vor Ort“ und „Zum Mitnehmen“ und die zulässigen Tische, z. B. <code>1-12, Bar</code>.</li>
+    <li><strong>Kategorien und Positionen</strong> — Name, Beschreibung, Preis und Foto (JPG, PNG, WebP oder GIF, bis 2 MB).</li>
+    <li><strong>Varianten und Extras</strong> — etwa kleiner und großer Kaffee mit eigenen Preisen oder Hafermilch gegen Aufpreis.</li>
+    <li><strong>Allergene und Kennzeichnungen</strong> — die 14 Allergene aus dem EU-Recht, dazu unter anderem „Vegan“, „Glutenfrei“ und die Schärfe. Für richtige Angaben ist der Betrieb verantwortlich.</li>
+    <li><strong>Sprachen</strong> — Namen und Beschreibungen tragen Sie für jede Umfragesprache nebeneinander ein.</li>
+  </ul>
+  <p>Zum Schluss klicken Sie auf <strong>Speisekarte speichern</strong>.</p>
+  <figure>
+    <img src="/menu-orders/img/de-editor.webp" width="1600" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:10px" alt="Speisekarten-Editor: Formular der Position Cappuccino mit Preis, Name und Beschreibung in drei Sprachen, Foto, Allergenen und Kennzeichnungen" />
+    <figcaption>Der Editor: eine Position in drei Sprachen, mit Allergenen und Kennzeichnungen.</figcaption>
+  </figure>
+  <div class="callout"><p>Schalten Sie in den Bestelleinstellungen <strong>Tischnummer nur aus signierten Links und QR-Codes annehmen</strong> ein. Ohne diese Option können Gäste die Tischnummer in der Adresse ändern.</p></div>
+</section>
+
+<section id="qr-codes-fuer-tische">
+  <h2>Schritt 4: Umfrage aktivieren und QR-Codes für die Tische drucken</h2>
+  <ol>
+    <li>Klicken Sie auf <strong>Umfrage aktivieren</strong> und bleiben Sie beim offenen Zugang (Open-Access-Modus). Ist die Speisekarte beschädigt, stoppt das Plugin die Aktivierung.</li>
+    <li>Öffnen Sie <strong>Werkzeuge → Speisekarte: Tische und QR-Codes</strong> und geben Sie Ihre Tische ein, z. B. <code>1-12, Bar</code>.</li>
+    <li>Wählen Sie die Sprache, in der sich die Speisekarte öffnen soll, und klicken Sie auf <strong>Codes erzeugen</strong>.</li>
+    <li>Klicken Sie auf <strong>Codes drucken</strong> und legen Sie die Ausdrucke auf die Tische.</li>
+  </ol>
+  <figure>
+    <img src="/menu-orders/img/de-tables.webp" width="1600" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:10px" alt="Seite Tische und QR-Codes: Tischliste, Sprachauswahl, Schaltflächen Codes erzeugen und Codes drucken sowie die Codes für die Tische 1 bis 4" />
+    <figcaption>Jeder Tisch hat seinen eigenen QR-Code.</figcaption>
+  </figure>
+  <p>Der letzte Code auf der Seite hat keine Tischnummer, etwa für ein Plakat an der Theke oder zum Mitnehmen. Preise und Gerichte ändern Sie, ohne neu zu drucken. Neue Codes brauchen Sie erst, wenn sich die Adresse der Website, die Umfrage oder die Tischnamen ändern.</p>
+</section>
+
+<section id="bestellungen">
+  <h2>Schritt 5: Bestellungen in der Übersicht annehmen</h2>
+  <p>Öffnen Sie auf einem Tablet oder Laptop hinter der Theke <strong>Werkzeuge → Speisekarte: Bestellungen</strong>. Die Liste aktualisiert sich alle 15 Sekunden. Zu jeder Bestellung sehen Sie Nummer, Tisch, Positionen, Anmerkungen und Summe. Sie setzen den Status: Neu, In Zubereitung, Abholbereit, Serviert oder Storniert. Mit <strong>Drucken</strong> geben Sie einen Bon über den Browser aus.</p>
+  <figure>
+    <img src="/menu-orders/img/de-orders.webp" width="1600" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:10px" alt="Bestellübersicht: drei Bestellungen mit Tisch, Positionen, Summe und Status, darunter die Schalter für die Verfügbarkeit" />
+    <figcaption>Bestellübersicht und Schalter für die Verfügbarkeit.</figcaption>
+  </figure>
+  <p>Der Käsekuchen ist aus? Schalten Sie ihn unter <strong>Verfügbarkeit</strong> ab. Gäste sehen „Derzeit nicht verfügbar“, und der Server nimmt eine solche Bestellung nicht an.</p>
+  <p>Legen Sie für Servicekräfte ein eigenes LimeSurvey-Konto an. Für die Übersicht genügt das Recht, die Antworten dieser Umfrage zu lesen und zu aktualisieren. Den Editor können sie damit nicht öffnen, sie sehen aber alle Antworten dieser Umfrage.</p>
+</section>
+
+<section id="probelauf-und-grenzen">
+  <h2>Probelauf vor dem Start und Grenzen</h2>
+  <p>Dies ist die erste öffentliche Version des Plugins. Testen Sie es deshalb, bevor Ihre Gäste es nutzen:</p>
+  <ol>
+    <li>Scannen Sie die Codes mit verschiedenen Smartphones und prüfen Sie die Tischnummern.</li>
+    <li>Geben Sie eine Bestellung mit Variante, Extra und Anmerkung auf. Vergleichen Sie die Summe mit Ihrer Karte.</li>
+    <li>Schalten Sie eine Position ab und sehen Sie nach, was der Gast sieht.</li>
+    <li>Legen Sie fest, wer während der Schicht auf die Übersicht achtet.</li>
+  </ol>
+  <p>Beginnen Sie mit wenigen Tischen und behalten Sie die gedruckte Speisekarte. Die Grenzen dieser Version:</p>
+  <ul>
+    <li>Es gibt keine Online-Zahlung. Gäste bezahlen an der Theke oder beim Service.</li>
+    <li>Es gibt keine Anbindung an Kassensystem, TSE oder Küchendrucker.</li>
+    <li>Bei neuen Bestellungen ertönt kein Signal. E-Mail-Benachrichtigungen an bis zu 5 Adressen sind möglich, wenn der Versand in LimeSurvey eingerichtet ist.</li>
+    <li>Eine Umfrage steht für einen Betrieb mit einer Währung.</li>
+  </ul>
+</section>
+
+<section id="wie-es-weitergeht">
+  <h2>Wie es weitergeht</h2>
+  <ul>
+    <li><a href="{{menuOrders}}">Die Seite des Plugins</a> — Voraussetzungen, Antworten auf häufige Fragen und der Download.</li>
+    <li><a href="{{themes}}#hospitality">Das Design LimeControl Hospitality</a> — kostenlos, für die Gastronomie und auf den Smartphone-Screenshots zu sehen (<a href="{{post:motyw-ankiety}}">Designvorlage installieren</a>).</li>
+    <li><a href="{{plugins}}">Weitere Plugins für LimeSurvey</a> — zum Beispiel Logos in Umfragen und Antwortexport.</li>
+  </ul>
+  <p>Sie führen einen Betrieb und möchten zu den Ersten gehören, die das Plugin testen? Schreiben Sie an <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>, wie Sie heute Bestellungen aufnehmen und was noch fehlt.</p>
+</section>

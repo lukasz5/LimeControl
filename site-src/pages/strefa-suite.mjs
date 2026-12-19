@@ -73,7 +73,7 @@ export function strefaPanel(key, lang, opts = {}) {
   const s = copy[lang];
   const asset = r.assets[key];
   return `<div class="pcard-downloads">
-              <h4>${s.version} ${esc(r.version)}</h4>
+              <p class="pcard-version">${s.version} ${esc(r.version)}</p>
               <p>${s.tested} ${r.qualifiedOn.map(esc).join(', ')} · PHP ${esc(r.php)}+ · ${s.license}</p>
               <p>${opts.tool ? s.installTool : s.install}${opts.account ? ` ${s.needsAccount}` : ''}</p>
               <div class="hero-cta"><a class="btn btn-primary" href="${esc(strefaAssetUrl(key))}" download>${opts.tool ? s.downloadTool : s.download} (ZIP)</a>

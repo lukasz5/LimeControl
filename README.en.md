@@ -118,12 +118,17 @@ The server picks the mode: `AUTH_MODE=local|firebase`; without that variable it 
   Download: [limecontrol.eu/en/templates.html](https://limecontrol.eu/en/templates.html); source format:
   [survey-templates/README.md](./survey-templates/README.md).
 
+- **Plugins for LimeSurvey** — CATI, response export, survey branding,
+  [QR code menus with table ordering](https://limecontrol.eu/en/qr-code-ordering/) for cafés and restaurants, and more.
+  All under the GPL: [limecontrol.eu/en/plugins.html](https://limecontrol.eu/en/plugins.html).
+
 ## CATI, CAPI and StrefaAnkiet
 
 The free tools get a survey ready for an interviewer: the CATI (keyboard shortcuts) and CAPI (large touch
-targets) themes, interview skeletons and the interview loop in the app. Interviewer assignments, a call queue,
-VoIP telephony and quotas across modes are provided by the [StrefaAnkiet](https://strefaankiet.pl) platform.
-The **free StrefaAnkiet plugins** 1.0.0, licensed GPL-2.0-or-later, connect it to LimeSurvey (description and
+targets) themes, interview skeletons and the interview loop in the app. The free
+[CATI plugin for LimeSurvey](https://limecontrol.eu/en/plugins.html#LimeControlCati) (pilot release) adds a call queue
+and callbacks through your own phone service. CAPI interviewer assignments, managed VoIP telephony and quotas across
+modes are provided by the [StrefaAnkiet](https://strefaankiet.pl) platform. The **free StrefaAnkiet plugins** 1.0.1, licensed GPL-2.0-or-later, connect it to LimeSurvey (description and
 downloads at [limecontrol.eu/en/plugins.html](https://limecontrol.eu/en/plugins.html#pobierz-strefaankiet)); the platform account and its
 services are paid. The plugins are developed outside this repository, and LimeControl connects to the platform
 only to read the fieldwork status.

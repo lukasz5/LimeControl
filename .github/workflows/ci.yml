@@ -185,7 +185,9 @@ jobs:
 
           has '<html lang="pl"' "$SITE/"
           has '<html lang="en"' "$SITE/en/"
-          has 'id="strefaankiet"' "$SITE/en/docs"
+          has 'id="strefaankiet"' "$SITE/en/docs.html"
+          # The short address redirects to the page's only address.
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/en/docs")" = 301
           headers="$(curl -fsSI "$SITE/ankiety/pobierz/nps-klienta.lss")"
           grep -qi 'content-disposition: attachment' <<<"$headers"
 

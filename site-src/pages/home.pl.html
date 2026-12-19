@@ -187,7 +187,7 @@
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.7 0 2.5-1.2 2-2.5-.6-1.6.4-3 2-3H18a4 4 0 0 0 4-4c0-5.5-4.5-10.5-10-10.5z"/></svg></div>
             <h3>Motywy ankiet</h3>
             <p>{{THEME_COUNT}} motywów WCAG 2.2 AA dla LimeSurvey 6 i 7 — od medycznego po minimalistyczny, a do tego motywy ankietera CATI i CAPI ze skrótami klawiszowymi.</p>
-            <a class="card-link" href="{{themes}}">Pobierz motywy →</a>
+            <a class="card-link" href="{{themes}}">Zobacz motywy ankiet dla LimeSurvey →</a>
           </article>
 
           <article class="card">
@@ -199,9 +199,9 @@
 
           <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-            <h3>Wtyczki StrefaAnkiet</h3>
-            <p>Darmowe wtyczki łączące LimeSurvey z platformą StrefaAnkiet: wysyłki przez Amazon SES, telefonia VoIP do CATI, praca ankieterów i analizy. Płatne jest tylko konto i usługi platformy.</p>
-            <a class="card-link" href="{{plugins}}">Poznaj wtyczki →</a>
+            <h3>Wtyczki dla LimeSurvey</h3>
+            <p>Darmowe wtyczki na licencji GPL: wywiady telefoniczne CATI, eksport odpowiedzi, <a href="{{menuOrders}}">menu QR z zamówieniami</a>, CRM, opinie klientów sklepu i logo w ankiecie. Większość działa bez konta, trzy łączą ankietę z platformą StrefaAnkiet.</p>
+            <a class="card-link" href="{{plugins}}">Zobacz wtyczki dla LimeSurvey →</a>
           </article>
 
           <article class="card">
@@ -342,9 +342,9 @@
         <div>
           <span class="eyebrow">CATI i CAPI</span>
           <h2>Wywiady telefoniczne i terenowe w LimeSurvey</h2>
-          <p class="muted">Darmowe narzędzia LimeControl przygotowują ankietę do pracy ankietera: wygodny motyw, gotowy szkielet wywiadu i tryb „wywiad za wywiadem”. Gdy badanie wymaga przydziałów, kolejki rozmów, telefonii i kwot, dołączasz darmowe wtyczki oraz konto platformy StrefaAnkiet — a postęp realizacji widzisz w aplikacji.</p>
+          <p class="muted">Darmowe narzędzia LimeControl przygotowują ankietę do pracy ankietera: wygodny motyw, gotowy szkielet wywiadu i tryb „wywiad za wywiadem”. Kolejkę rozmów i oddzwonienia dodaje darmowa wtyczka CATI (wydanie pilotażowe). Gdy badanie wymaga przydziałów CAPI, zarządzanej telefonii i wspólnych kwot, dołączasz konto platformy StrefaAnkiet — a postęp realizacji widzisz w aplikacji.</p>
           <div class="hero-cta" style="margin-bottom:0">
-            <a class="btn btn-primary" href="{{plugins}}">Darmowe wtyczki StrefaAnkiet</a>
+            <a class="btn btn-primary" href="{{plugins}}#LimeControlCati">Wtyczka CATI dla LimeSurvey</a>
             <a class="btn btn-ghost" href="{{docs}}#wywiady">Jak prowadzić wywiady</a>
           </div>
         </div>
@@ -374,7 +374,7 @@
             <ul>
               <li>Aplikacja LimeControl: na iOS i Androida, w przeglądarce (PWA) i na własnym serwerze</li>
               <li>{{THEME_COUNT}} motywów ankiet i {{TEMPLATE_COUNT}} szablonów ankiet</li>
-              <li>Wtyczki StrefaAnkiet dla LimeSurvey</li>
+              <li><a href="{{plugins}}">Wtyczki dla LimeSurvey</a> z kodem na licencji GPL</li>
               <li>Zestawy Docker dla LimeSurvey i LimeControl</li>
             </ul>
             <div class="actions">
@@ -407,14 +407,14 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Hosting i wdrożenia</span>
-          <h2>Własny serwer LimeSurvey w Dockerze — albo zleć to nam</h2>
+          <h2>Własny serwer ankiet w Dockerze — albo zleć to nam</h2>
           <p>Własny serwer ankiet i LimeControl uruchomisz samodzielnie z otwartych zestawów Docker. Możesz też zlecić nam wdrożenie i utrzymanie serwera ankietowego — gotowego do pracy od pierwszego dnia.</p>
         </div>
 
         <div class="grid grid-3">
           <article class="card host-card">
             <span class="tag">Open source · serwer ankiet</span>
-            <h3>Serwer LimeSurvey: gotowy stack Docker na GitHubie</h3>
+            <h3>Serwer ankiet z LimeSurvey: gotowy stack Docker na GitHubie</h3>
             <p>Zestaw do samodzielnego uruchomienia serwera ankiet (LimeSurvey 7) na Ubuntu jednym skryptem <code>install.sh</code>.</p>
             <ul>
               <li>HTTPS z Let's Encrypt (Traefik), TLS 1.2+, HSTS</li>
@@ -501,7 +501,7 @@
           </details>
           <details>
             <summary>Czy kod LimeControl jest otwarty?</summary>
-            <p>Tak. Kod aplikacji, motywów ankiet i zestawów wdrożeniowych jest na <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHubie</a> na licencji GPL-2.0-or-later, a szablony ankiet są na CC0. Otwarty kod mają też wtyczki StrefaAnkiet dla LimeSurvey. Zgłoszenia błędów i propozycje zmian są mile widziane. Treść i wygląd tej strony nie są częścią otwartego kodu.</p>
+            <p>Tak. Kod aplikacji, motywów ankiet i zestawów wdrożeniowych jest na <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHubie</a> na licencji GPL-2.0-or-later, a szablony ankiet są na CC0. Otwarty kod mają też nasze <a href="{{plugins}}">wtyczki dla LimeSurvey</a>. Zgłoszenia błędów i propozycje zmian są mile widziane. Treść i wygląd tej strony nie są częścią otwartego kodu.</p>
           </details>
           <details>
             <summary>Czy mogę uruchomić LimeControl na własnym serwerze?</summary>
@@ -517,7 +517,7 @@
           </details>
           <details>
             <summary>Czy muszę instalować wtyczkę w LimeSurvey?</summary>
-            <p>Nie. LimeControl korzysta z wbudowanego API RemoteControl 2 — wystarczy włączyć interfejs JSON-RPC w ustawieniach globalnych. Motywy ankiet i wtyczki StrefaAnkiet są opcjonalne.</p>
+            <p>Nie. LimeControl korzysta z wbudowanego API RemoteControl 2 — wystarczy włączyć interfejs JSON-RPC w ustawieniach globalnych. Motywy ankiet i wtyczki są opcjonalne.</p>
           </details>
           <details>
             <summary>Działa z LimeSurvey Cloud i z własnym serwerem?</summary>
@@ -525,7 +525,7 @@
           </details>
           <details>
             <summary>Czy LimeControl obsługuje badania CATI i CAPI?</summary>
-            <p>Darmowe narzędzia obejmują motywy ankietera, szkielety wywiadów, pętlę wywiadów CAPI w aplikacji i <a href="{{plugins}}">wtyczki StrefaAnkiet</a>. Przydziały ankieterów, kolejkę rozmów, telefonię VoIP i kwoty między trybami zapewnia płatne konto platformy StrefaAnkiet.</p>
+            <p>Darmowe narzędzia obejmują motywy ankietera, szkielety wywiadów i pętlę wywiadów CAPI w aplikacji. Kolejkę rozmów i oddzwonienia przez własną telefonię daje darmowa <a href="{{plugins}}#LimeControlCati">wtyczka CATI dla LimeSurvey</a> (wydanie pilotażowe). Przydziały ankieterów CAPI, zarządzaną telefonię VoIP i kwoty między trybami zapewnia płatne konto StrefaAnkiet.</p>
           </details>
           <details>
             <summary>Jak zaimportować szablon ankiety?</summary>
