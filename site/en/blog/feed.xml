@@ -5,9 +5,20 @@
   <link rel="self" type="application/atom+xml" href="https://limecontrol.eu/en/blog/feed.xml" />
   <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/" />
   <id>https://limecontrol.eu/en/blog/</id>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
   <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
   <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
+  <entry>
+    <title>LimeSurvey mobile app: manage surveys on iPhone and Android</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/limesurvey-mobile-app.html" />
+    <id>https://limecontrol.eu/en/blog/limesurvey-mobile-app.html</id>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>Manage LimeSurvey surveys from your phone: connect a server, unlock with Face ID, scan a QR code, activate surveys, check statistics and export responses.</summary>
+    <category term="Mobile app" />
+    <category term="iOS" />
+    <category term="Android" />
+  </entry>
   <entry>
     <title>How to create a free QR code menu for your restaurant</title>
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html" />
