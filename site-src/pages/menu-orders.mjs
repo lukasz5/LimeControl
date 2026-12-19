@@ -74,7 +74,7 @@ const S = {
     lead: 'Gość skanuje kod QR przy stoliku, wybiera dania na telefonie i wysyła zamówienie. Obsługa widzi je na tablicy w przeglądarce. Wtyczka działa na Twoim serwerze z LimeSurvey: bez abonamentu, bez prowizji i bez aplikacji dla gości.',
     download: 'Pobierz wtyczkę',
     seeHow: 'Zobacz, jak działa',
-    meta: ['Licencja GPL, pełny kod w paczce', `LimeSurvey CE ${menuOrdersRelease.requires.join(' i ')}`, 'Polski, angielski, niemiecki', 'Bez płatności online i kasy fiskalnej'],
+    meta: [`Licencja GPL, <a href="${menuOrdersRelease.repository}">kod na GitHubie</a>`, `LimeSurvey CE ${menuOrdersRelease.requires.join(' i ')}`, 'Polski, angielski, niemiecki', 'Bez płatności online i kasy fiskalnej'],
     ids: { how: 'jak-dziala', guest: 'gosc', staff: 'obsluga', limits: 'ograniczenia', install: 'pobierz', faq: 'pytania' },
     howEyebrow: 'Jak to działa',
     howH: 'Od kodu QR na stoliku do zamówienia',
@@ -137,7 +137,7 @@ const S = {
     ],
     panel: {
       h: 'Wersja', tested: 'Sprawdzone na LimeSurvey CE', php: 'testy na PHP', license: 'Licencja GPL-2.0 lub nowsza',
-      button: 'Pobierz wtyczkę', guide: 'Instrukcja (PL)', example: 'Przykładowa ankieta kawiarni (.lss, PL/EN/DE)', sums: 'Suma kontrolna SHA-256', allSums: 'Plik SHA256SUMS',
+      button: 'Pobierz wtyczkę', guide: 'Instrukcja (PL)', source: 'Kod na GitHubie', example: 'Przykładowa ankieta kawiarni (.lss, PL/EN/DE)', sums: 'Suma kontrolna SHA-256', allSums: 'Plik SHA256SUMS',
       released: (d) => `Wydanie z ${d}`,
     },
     faqEyebrow: 'Pytania i odpowiedzi',
@@ -151,7 +151,7 @@ const S = {
       ['Czy ktoś może zamówić na cudzy stolik?', 'Możesz przyjmować numer stolika tylko z podpisanych kodów QR. Wtedy nie da się go zmienić w adresie. Jeśli włączysz też wymaganie numeru stolika, zamówienie na miejscu przejdzie tylko po zeskanowaniu kodu. Podpis nie wygasa i nie chroni przed kimś, kto ma zdjęcie kodu, dlatego obsługa powinna potwierdzać nietypowe zamówienia.'],
       ['Jakie dane zapisuje wtyczka?', 'Pozycje, stolik i uwagi wpisane przez gościa. Są w odpowiedzi ankiety i w jednej dodatkowej tabeli z listą dla obsługi. Z tej listy wtyczka usuwa wpisy starsze niż ustawiona liczba dni (domyślnie 90), gdy otworzysz tablicę i gdy przyjdzie kolejne zamówienie. Gdy włączysz szyfrowanie pytania, pozycje i uwagi są zaszyfrowane w obu miejscach. Nic nie trafia do zewnętrznych usług poza powiadomieniami e-mail, jeśli je ustawisz.'],
       ['Czy menu jest dostępne dla osób z niepełnosprawnościami?', 'Widok gościa zaprojektowaliśmy według WCAG 2.2 AA i przechodzi nasze testy automatyczne, w tym obsługę klawiaturą. Ręczne testy z czytnikiem ekranu są jeszcze przed nami.'],
-      ['Czy mogę zmieniać wtyczkę i używać jej komercyjnie?', 'Tak, licencja GPL na to pozwala. Kod źródłowy jest w paczce ZIP.'],
+      ['Czy mogę zmieniać wtyczkę i używać jej komercyjnie?', `Tak, licencja GPL na to pozwala. Kod źródłowy jest w paczce ZIP i w <a href="${menuOrdersRelease.repository}">repozytorium na GitHubie</a>. Tam też możesz <a href="${menuOrdersRelease.repository}/issues">zgłosić błąd</a> albo zaproponować zmianę.`],
       ['Co stanie się z zamówieniami po wyłączeniu wtyczki?', 'Odpowiedzi zostają w LimeSurvey. Przed wyłączeniem odłącz menu od pytania w edytorze; wtyczka o tym przypomni i nie pozwoli wyłączyć się wcześniej.'],
     ],
     relatedH: 'Przyda się też',
@@ -175,7 +175,7 @@ const S = {
     lead: 'Guests scan the QR code on their table, choose from the menu on their phone and send the order. Staff see it on a board in the browser. The plugin runs on your own LimeSurvey server: no subscription, no commission and no app for guests to install.',
     download: 'Download the plugin',
     seeHow: 'See how it works',
-    meta: ['GPL licence, full source in the package', `LimeSurvey CE ${menuOrdersRelease.requires.join(' and ')}`, 'English, German, Polish', 'No online payments or POS'],
+    meta: [`GPL licence, <a href="${menuOrdersRelease.repository}">code on GitHub</a>`, `LimeSurvey CE ${menuOrdersRelease.requires.join(' and ')}`, 'English, German, Polish', 'No online payments or POS'],
     ids: { how: 'how-it-works', guest: 'guest', staff: 'staff', limits: 'limits', install: 'download', faq: 'questions' },
     howEyebrow: 'How it works',
     howH: 'From the QR code on the table to the order',
@@ -238,7 +238,7 @@ const S = {
     ],
     panel: {
       h: 'Version', tested: 'Tested on LimeSurvey CE', php: 'with PHP', license: 'GPL-2.0-or-later licence',
-      button: 'Download the plugin', guide: 'Guide (EN)', example: 'Sample café survey (.lss, EN/DE/PL)', sums: 'SHA-256 checksum', allSums: 'SHA256SUMS file',
+      button: 'Download the plugin', guide: 'Guide (EN)', source: 'Code on GitHub', example: 'Sample café survey (.lss, EN/DE/PL)', sums: 'SHA-256 checksum', allSums: 'SHA256SUMS file',
       released: (d) => `Released ${d}`,
     },
     faqEyebrow: 'Questions and answers',
@@ -252,7 +252,7 @@ const S = {
       ['Can someone order for another table?', 'You can accept table numbers only from signed QR codes. Then nobody can change the number in the address. If you also require a table number, eat-in orders work only after scanning a code. A signature does not expire and does not stop someone who has a photo of the code, so staff should confirm unusual orders.'],
       ['What data does the plugin store?', 'The items, the table and the notes typed by the guest. They are in the survey response and in one extra table with the staff list. The plugin removes entries older than a set number of days (90 by default) from that list when you open the board and when the next order arrives. If you encrypt the question, the items and notes are encrypted in both places. Nothing goes to external services except the notification e-mails, if you set them up.'],
       ['Is the menu accessible to people with disabilities?', 'The guest view is designed to WCAG 2.2 AA and passes our automated tests, including keyboard use. Manual screen reader testing is still to come.'],
-      ['May I modify the plugin and use it commercially?', 'Yes, the GPL allows it. The source code is in the ZIP package.'],
+      ['May I modify the plugin and use it commercially?', `Yes, the GPL allows it. The source code is in the ZIP package and in the <a href="${menuOrdersRelease.repository}">GitHub repository</a>, where you can also <a href="${menuOrdersRelease.repository}/issues">report a bug</a> or propose a change.`],
       ['What happens to the orders if I deactivate the plugin?', 'The responses stay in LimeSurvey. Disconnect the menu from the question in the editor first; the plugin reminds you and refuses to be deactivated before that.'],
     ],
     relatedH: 'Also useful',
@@ -276,7 +276,7 @@ const S = {
     lead: 'Gäste scannen den QR-Code am Tisch, wählen auf dem Smartphone aus der Speisekarte und senden die Bestellung ab. Das Personal sieht sie in einer Übersicht im Browser. Das Plugin läuft auf Ihrem eigenen Server mit LimeSurvey: ohne Abo, ohne Provision und ohne App für die Gäste.',
     download: 'Plugin herunterladen',
     seeHow: 'So funktioniert es',
-    meta: ['GPL-Lizenz, vollständiger Quellcode im Paket', `LimeSurvey CE ${menuOrdersRelease.requires.join(' und ')}`, 'Deutsch, Englisch, Polnisch', 'Ohne Online-Zahlung und Kassensystem'],
+    meta: [`GPL-Lizenz, <a href="${menuOrdersRelease.repository}">Code auf GitHub</a>`, `LimeSurvey CE ${menuOrdersRelease.requires.join(' und ')}`, 'Deutsch, Englisch, Polnisch', 'Ohne Online-Zahlung und Kassensystem'],
     ids: { how: 'so-funktioniert-es', guest: 'gaeste', staff: 'personal', limits: 'grenzen', install: 'download', faq: 'fragen' },
     howEyebrow: 'So funktioniert es',
     howH: 'Vom QR-Code am Tisch zur Bestellung',
@@ -339,7 +339,7 @@ const S = {
     ],
     panel: {
       h: 'Version', tested: 'Getestet mit LimeSurvey CE', php: 'mit PHP', license: 'Lizenz GPL-2.0 oder neuer',
-      button: 'Plugin herunterladen', guide: 'Anleitung (DE)', example: 'Beispielumfrage Café (.lss, DE/EN/PL)', sums: 'SHA-256-Prüfsumme', allSums: 'Datei SHA256SUMS',
+      button: 'Plugin herunterladen', guide: 'Anleitung (DE)', source: 'Code auf GitHub', example: 'Beispielumfrage Café (.lss, DE/EN/PL)', sums: 'SHA-256-Prüfsumme', allSums: 'Datei SHA256SUMS',
       released: (d) => `Veröffentlicht am ${d}`,
     },
     faqEyebrow: 'Fragen und Antworten',
@@ -353,7 +353,7 @@ const S = {
       ['Kann jemand für einen fremden Tisch bestellen?', 'Sie können Tischnummern nur aus signierten QR-Codes annehmen. Dann lässt sich die Nummer in der Adresse nicht ändern. Verlangen Sie zusätzlich eine Tischnummer, sind Bestellungen vor Ort nur nach dem Scannen eines Codes möglich. Die Signatur läuft nicht ab und hilft nicht gegen jemanden, der ein Foto des Codes hat. Ungewöhnliche Bestellungen sollte das Personal deshalb bestätigen.'],
       ['Welche Daten speichert das Plugin?', 'Positionen, Tisch und die Anmerkungen der Gäste. Sie stehen in der Umfrageantwort und in einer zusätzlichen Tabelle mit der Liste für das Personal. Aus dieser Liste entfernt das Plugin Einträge, die älter als die eingestellte Zahl von Tagen sind (Standard: 90), sobald Sie die Übersicht öffnen und wenn die nächste Bestellung eingeht. Verschlüsseln Sie die Frage, sind Positionen und Anmerkungen an beiden Stellen verschlüsselt. An externe Dienste geht nichts, außer den E-Mail-Benachrichtigungen, wenn Sie diese einrichten.'],
       ['Ist die Speisekarte barrierefrei?', 'Die Gästeansicht ist nach WCAG 2.2 AA gestaltet und besteht unsere automatischen Tests, auch bei Bedienung mit der Tastatur. Manuelle Tests mit Screenreadern stehen noch aus.'],
-      ['Darf ich das Plugin ändern und gewerblich nutzen?', 'Ja, die GPL erlaubt das. Der Quellcode liegt im ZIP-Paket.'],
+      ['Darf ich das Plugin ändern und gewerblich nutzen?', `Ja, die GPL erlaubt das. Der Quellcode liegt im ZIP-Paket und im <a href="${menuOrdersRelease.repository}">Repository auf GitHub</a>. Dort können Sie auch <a href="${menuOrdersRelease.repository}/issues">Fehler melden</a> oder Änderungen vorschlagen.`],
       ['Was passiert mit den Bestellungen, wenn ich das Plugin deaktiviere?', 'Die Antworten bleiben in LimeSurvey. Trennen Sie vorher im Editor die Speisekarte von der Frage; das Plugin weist Sie darauf hin und lässt sich nicht früher deaktivieren.'],
     ],
     relatedH: 'Ebenfalls nützlich',
@@ -385,6 +385,7 @@ function downloadPanel(lang) {
             <div class="hero-cta">
               <a class="btn btn-primary" href="${zipUrl}" download>${DOWNLOAD_ICON}${p.button} (ZIP, ${size()})</a>
               <a class="btn btn-ghost" href="${guideUrl(lang)}">${p.guide}</a>
+              <a class="btn btn-ghost" href="${r.repository}">${p.source}</a>
             </div>
             <p><a href="${exampleUrl}" download>${p.example}</a></p>
             <details><summary>${p.sums}</summary>
@@ -403,7 +404,8 @@ export function menuOrdersPanel(lang) {
               <p class="pcard-version">${p.h} ${esc(r.version)}</p>
               <p>${p.tested} ${r.qualifiedOn.map(esc).join(', ')} · PHP ${esc(r.php)} · ${p.license}</p>
               <div class="hero-cta"><a class="btn btn-primary" href="${zipUrl}" download>${p.button} (ZIP)</a>
-                <a class="btn btn-ghost" href="${guideUrl(lang)}">${p.guide}</a></div>
+                <a class="btn btn-ghost" href="${guideUrl(lang)}">${p.guide}</a>
+                <a class="btn btn-ghost" href="${r.repository}">${p.source}</a></div>
               <ul><li><a href="${exampleUrl}" download>${p.example}</a></li></ul>
               <details><summary>${p.sums}</summary>
                 <dl><dt>${esc(r.file)}</dt><dd><code>${esc(r.sha256)}</code></dd></dl>
@@ -429,6 +431,7 @@ function jsonLd(lang) {
     dateModified: menuOrdersRelease.released,
     license: 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html',
     isAccessibleForFree: true,
+    codeRepository: menuOrdersRelease.repository,
     programmingLanguage: ['PHP', 'JavaScript'],
     runtimePlatform: `LimeSurvey Community Edition ${menuOrdersRelease.requires.join(', ')}`,
     inLanguage: ['pl', 'en', 'de'],

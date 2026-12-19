@@ -90,7 +90,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/plugins.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/plugins.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/plugins.html" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -100,7 +100,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/plugins.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/plugins.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/plugins.html" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -110,7 +110,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/plugins.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/plugins.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/plugins.html" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -201,7 +201,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/qr-code-ordering/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/qr-bestellsystem/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/qr-code-ordering/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -211,7 +211,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/qr-code-ordering/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/qr-bestellsystem/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/qr-code-ordering/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -221,7 +221,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/qr-code-ordering/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/qr-bestellsystem/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/qr-code-ordering/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -285,7 +285,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -295,7 +295,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -305,9 +305,39 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-mobile-app.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-app-iphone-android.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-mobile-app.html" />
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/blog/limesurvey-mobile-app.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-mobile-app.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-app-iphone-android.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-mobile-app.html" />
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/blog/limesurvey-app-iphone-android.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-mobile-app.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-app-iphone-android.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-mobile-app.html" />
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html</loc>
