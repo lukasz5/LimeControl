@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/lukasz5/limecontrol-plugin-json-questions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "published",
   "qualifiedOn": [
     "6.15.12",
@@ -10,19 +10,19 @@
   "assets": {
     "plugin": {
       "name": "LimeControlJsonQuestions",
-      "sha256": "5395109f5fce80a2f0aba36ede56b4292ae87899a328a29734d76d9f6bc7c4fe"
+      "sha256": "50664970d60d89305c78739c3104f98b95c39b3497441f94b6d80197e0375e20"
     },
     "choice": {
       "name": "LcJsonChoice",
-      "sha256": "e8c3d63a525fb3d9ae8f6e61b938aef45e62bb84149a8458ec87dd9855324130"
+      "sha256": "c9fcd2b0256da9e4fe0fa649d231546216ecb985c9cedcef27331b2b88734166"
     },
     "matrix": {
       "name": "LcJsonMatrix",
-      "sha256": "3985174e496de435f04af1e6549f0007a2c86c4c474c85b95248b998369890bc"
+      "sha256": "0a55f4ffcb434ab831c3d058f5f33a9a35675d5190d1079e62c5f8f710f94676"
     },
     "followup": {
       "name": "LcJsonFollowup",
-      "sha256": "81d778f2c5d2b57d2c8e3ef9206d52566a2e82b97df7e8420b629b0a4d04a4ab"
+      "sha256": "1b3997ec4d705ccd5ffc77de32175e32f7a7165e7139252c81d7aa6b28e3d05d"
     }
   }
 }

@@ -29,11 +29,11 @@
 </table></div>
 <p><a href="en/index.html">Open the English demo</a> · <a href="demo/index.html">Polish demo</a> · <a href="docs/author-guide.en.html">Author guide</a></p>
 <p>To run the demo offline, extract the entire demo archive and open <code>demo/en/index.html</code> in your browser. Both forms use files from the extracted project.</p>
-<p>Version 0.2.0 adds optional inclusive minimum and maximum values to number columns. Install the four matching 0.2.0 packages to use the battery constraints in LimeSurvey. The fieldwork example also runs on version 0.1.0.</p>
+<p>Version 0.2.0 adds optional inclusive minimum and maximum values to number columns. Install the four matching 0.2.1 packages to use the battery constraints in LimeSurvey. The fieldwork example also runs on version 0.1.0.</p>
 <p><img src="docs/screenshot.png" alt="Hours matrix for two activities on a real LimeSurvey installation" /></p>
 <h2 id="install-on-your-server">Install on your server</h2>
 <p>Use an administrator account with permission to install extensions. The installation must allow ZIP uploads and meet LimeSurvey's PHP extension requirements. The plugin requires PHP 8.1.29 or later. The LS 7.11.0 installer requires PHP 8.2.27 or later. Integration tests use PHP 8.3. <a href="https://github.com/LimeSurvey/LimeSurvey/blob/e717e9445015c8ac6a03811877e0ac7a9a9b010a/application/models/InstallerConfigForm.php#L53">7.11.0 installer requirements</a></p>
-<h2 id="paczki">0.2.0 release candidate packages</h2><ul class="files"><li><a class="btn btn-sm" download href="packages/LimeControlJsonQuestions-0.2.0.zip">Plugin</a></li><li><a class="btn btn-sm" download href="packages/LcJsonChoice-0.2.0.zip">Choice</a></li><li><a class="btn btn-sm" download href="packages/LcJsonMatrix-0.2.0.zip">Matrix</a></li><li><a class="btn btn-sm" download href="packages/LcJsonFollowup-0.2.0.zip">Follow-up</a></li><li><a class="btn btn-sm" download href="packages/SHA256SUMS">SHA-256 checksums</a></li></ul><div class="scroll"><table>
+<h2 id="paczki">0.2.1 release candidate packages</h2><ul class="files"><li><a class="btn btn-sm" download href="packages/LimeControlJsonQuestions-0.2.1.zip">Plugin</a></li><li><a class="btn btn-sm" download href="packages/LcJsonChoice-0.2.1.zip">Choice</a></li><li><a class="btn btn-sm" download href="packages/LcJsonMatrix-0.2.1.zip">Matrix</a></li><li><a class="btn btn-sm" download href="packages/LcJsonFollowup-0.2.1.zip">Follow-up</a></li><li><a class="btn btn-sm" download href="packages/SHA256SUMS">SHA-256 checksums</a></li></ul><div class="scroll"><table>
 <thead>
 <tr>
 <th>Edition</th>
@@ -168,16 +168,16 @@
 </tr>
 </tbody>
 </table></div>
-<p>The release also includes a repeat qualification on archives downloaded from GitHub Release. It records the actual PHP and database versions and all four ZIP checksums. <a href="https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.0/qualification.json">Version 0.1.0 qualification report</a></p>
+<p>The release also includes a repeat qualification on archives downloaded from GitHub Release. It records the actual PHP and database versions and all four ZIP checksums. <a href="https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.1/qualification.json">Version 0.1.1 qualification report</a></p>
 <pre><code class="language-sh">composer install
 npm ci
 npx playwright install chromium
 php tests/model.php
 node tests/respondent.browser.cjs
 node tests/respondent.parity.cjs
-python3 scripts/package.py --tag v0.2.0 --output dist/0.2.0
-python3 scripts/package.py --verify --output dist/0.2.0
+python3 scripts/package.py --tag v0.2.1 --output dist/0.2.1
+python3 scripts/package.py --verify --output dist/0.2.1
 python3 scripts/analyse.py /path/to/limesurvey/source
 </code></pre>
 <p>Licensed under GPL-2.0-or-later. Question themes extend LimeSurvey's native U question. Historical question themes by Łukasz Szemiako provided the original use cases. <a href="LICENSE">License</a> · <a href="SECURITY.html">Security reporting</a></p>
-</article><aside class="contents" aria-label="On this page"><h2>On this page</h2><nav><a href="#try-the-two-surveys">Try the two surveys</a><a href="#install-on-your-server">Install on your server</a><a href="#paczki">0.2.0 release candidate packages</a><a href="#build-your-first-survey">Build your first survey</a><a href="#configure-and-check-the-equipment-survey">Configure and check the equipment survey</a><a href="#large-surveys-data-and-removal">Large surveys, data and removal</a><a href="#compatibility-and-development">Compatibility and development</a></nav></aside></main></body></html>
+</article><aside class="contents" aria-label="On this page"><h2>On this page</h2><nav><a href="#try-the-two-surveys">Try the two surveys</a><a href="#install-on-your-server">Install on your server</a><a href="#paczki">0.2.1 release candidate packages</a><a href="#build-your-first-survey">Build your first survey</a><a href="#configure-and-check-the-equipment-survey">Configure and check the equipment survey</a><a href="#large-surveys-data-and-removal">Large surveys, data and removal</a><a href="#compatibility-and-development">Compatibility and development</a></nav></aside></main></body></html>
