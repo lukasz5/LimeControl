@@ -7,7 +7,7 @@
  * 2. Tworzy limesurvey-themes/dist/<ls6|ls7>/lc_<id>/ (config.xml, css, scripts, files, views).
  * 3. Pakuje ZIP-y do site/szablony/pobierz/<ls6|ls7>/ (nazwa pliku = nazwa motywu w LS).
  * 4. Kopiuje zrzuty z previews/ do site/szablony/img/ i fonty motywów do site/szablony/fonts/ (próbki na stronie).
- * 5. Pakuje wtyczkę LimeControlBranding (logotypy w nagłówku i stopce) do site/szablony/pobierz/.
+ * 5. Pakuje wtyczki z PLUGINS (LimeControlBranding, LimeControlImageRating) do site/szablony/pobierz/.
  *
  * Podstrony z motywami (PL i EN) generuje osobno site-src/build.mjs — `npm run build:site`.
  *
@@ -16,7 +16,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, statSync, readdirSync, utimesSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -26,7 +26,11 @@ const SITE = join(REPO, 'site', 'szablony');
 const cfg = JSON.parse(readFileSync(join(ROOT, 'themes.json'), 'utf8'));
 // Fonty (SIL OFL 1.1) skopiowane z pakietów @fontsource przez fonts/vendor.mjs — pakowane do motywów, bez CDN.
 const FONTS = JSON.parse(readFileSync(join(ROOT, 'fonts', 'fonts.json'), 'utf8'));
-const PLUGIN = { name: 'LimeControlBranding', dir: join(ROOT, 'plugin', 'LimeControlBranding') };
+// Wtyczki pakowane razem z motywami. key: nazwa pola w wyniku build(), shots: zrzuty w previews/ kopiowane na stronę.
+const PLUGINS = [
+  { key: 'plugin', name: 'LimeControlBranding', shots: /^branding-[a-z]+\.jpg$/ },
+  { key: 'imageRating', name: 'LimeControlImageRating', shots: /^image-rating-[a-z0-9-]+\.(jpg|webp)$/ },
+].map((p) => ({ ...p, dir: join(ROOT, 'plugin', p.name) }));
 
 // ---------- kontrast WCAG ----------
 const hexToRgb = (h) => { const n = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)); };
@@ -156,6 +160,24 @@ ${faces.join('\n\n')}
 `;
 }
 
+/**
+ * Opcjonalny arkusz tylko dla jednego motywu (css/lc-extra.css, ładowany po lc-base.css):
+ * moduły z themes/modules/<nazwa>.css (themes.json → modules), a po nich themes/<id>.css.
+ * Motyw bez modułów i bez własnego pliku nie dostaje lc-extra.css.
+ */
+function extraCss(t) {
+  const files = (t.modules || []).map((m) => join(ROOT, 'themes', 'modules', `${m}.css`));
+  const own = join(ROOT, 'themes', `${t.id}.css`);
+  if (existsSync(own)) files.push(own);
+  if (!files.length) return '';
+  return `/*!
+ * ${t.title} — style tylko tego motywu (lc-extra.css), ładowane po lc-base.css.
+ * Licencja: GPL-2.0-or-later (jak LimeSurvey).
+ */
+${files.map((f) => readFileSync(f, 'utf8').trim()).join('\n\n')}
+`;
+}
+
 /** Opcjonalne ustawienia układu motywu (themes.json → layout) jako zmienne CSS czytane przez lc-base.css. */
 function layoutCss(layout) {
   if (!layout) return '';
@@ -236,7 +258,7 @@ function engineXml(t, variant) {
   let xml = raw.slice(raw.indexOf('-->') + 3).trim();
   // Edytor motywów: zamiast CSS/JS motywu bazowego pokazujemy pliki tego motywu.
   xml = xml.replace(/^[ \t]*<file type="(css|js)">[^<]*<\/file>\r?\n/gm, '');
-  const own = [...(t.fonts ? ['./css/lc-fonts.css'] : []), './css/lc-theme.css', './css/lc-base.css', './scripts/lc-a11y.js']
+  const own = [...(t.fonts ? ['./css/lc-fonts.css'] : []), './css/lc-theme.css', './css/lc-base.css', ...(extraCss(t) ? ['./css/lc-extra.css'] : []), './scripts/lc-a11y.js']
     .map((f) => `                    <file type="${f.endsWith('.js') ? 'js' : 'css'}">${f}</file>\n`).join('');
   xml = xml.replace(/<(\w+)>(\s*<screen_title[\s\S]*?)<\/\1>/g, (m, tag, body) => `<${tag}>${body.replace(/\s*$/, '\n')}${own}                </${tag}>`);
   return xml.replace(/^/gm, '    ').trimStart();
@@ -276,7 +298,8 @@ const configXml = (t, variant) => `<?xml version="1.0" encoding="UTF-8"?>
         <css>${t.fonts ? `
             <add>css/lc-fonts.css</add>` : ''}
             <add>css/lc-theme.css</add>
-            <add>css/lc-base.css</add>
+            <add>css/lc-base.css</add>${extraCss(t) ? `
+            <add>css/lc-extra.css</add>` : ''}
         </css>
         <js>
             <add>scripts/lc-a11y.js</add>
@@ -326,7 +349,13 @@ in Configuration → Themes.
 - Several logos in the header, a logo strip in the footer (e.g. partners or EU funding) and your brand
   colour: the free LimeControlBranding plugin — https://limecontrol.eu/en/themes.html#branding
 - Your own CSS tweaks: Theme editor → css/custom.css.
-- Interviewer instructions: give a question the CSS class "lc-interviewer"
+${t.modules?.includes('image-cards') ? `- Image answers: insert a picture into the answer text and the answer turns into a card with the caption below.
+  Always add a caption (or alternative text) - screen readers and the ranking lists need it. Size, spacing and
+  cropping: the --lc-pic-* variables in css/lc-extra.css. Put answers without a picture after the picture
+  answers: each one takes a full row, so in between it splits the grid.${t.id === 'variants' ? `
+  The letters A, B, C follow the order on screen. If you randomise the answers, a letter is not the answer
+  code - analyse the codes, not the letters.` : ''}
+` : ''}- Interviewer instructions: give a question the CSS class "lc-interviewer"
   (Question settings → Display → CSS class) to highlight it as a script or an interviewer-only field.
 
 ### Accessibility (WCAG 2.2 AA)
@@ -363,7 +392,13 @@ Konfiguracja → Motywy kliknij „Zainstaluj” przy motywie.
 - Kilka logotypów w nagłówku, pasek logotypów w stopce (np. partnerzy, fundusze UE) i kolor marki:
   darmowa wtyczka LimeControlBranding — https://limecontrol.eu/szablony.html#branding
 - Własne poprawki CSS: Edytor motywów → css/custom.css.
-- Wskazówki dla ankietera: nadaj pytaniu klasę CSS „lc-interviewer”
+${t.modules?.includes('image-cards') ? `- Odpowiedzi ze zdjęciem: wstaw obraz do treści odpowiedzi, a zamieni się ona w kartę z podpisem pod zdjęciem.
+  Zawsze dodaj podpis (lub tekst alternatywny) - potrzebują go czytniki ekranu i listy rankingowe. Rozmiar,
+  odstępy i kadrowanie: zmienne --lc-pic-* w css/lc-extra.css. Odpowiedzi bez zdjęcia umieść za odpowiedziami
+  ze zdjęciem: każda zajmuje cały wiersz, więc w środku listy rozdziela karty.${t.id === 'variants' ? `
+  Litery A, B, C wynikają z kolejności na ekranie. Przy losowej kolejności odpowiedzi litera nie jest kodem
+  odpowiedzi - analizuj kody, nie litery.` : ''}
+` : ''}- Wskazówki dla ankietera: nadaj pytaniu klasę CSS „lc-interviewer”
   (Ustawienia pytania → Wyświetlanie → Klasa CSS), aby wyróżnić je jako skrypt lub pole ankietera.
 
 ### Dostępność (WCAG 2.2 AA)
@@ -382,21 +417,35 @@ export function fontRoles(t, lang) {
   return Object.entries(t.fonts).map(([role, slug]) => `${names[role] || role}: ${FONTS[slug].family}`).join(', ');
 }
 
-/** Pakuje wtyczkę LimeControlBranding: ZIP z katalogiem wtyczki w korzeniu (jak oczekuje menedżer wtyczek LS). */
-function buildPlugin(log) {
-  if (!existsSync(PLUGIN.dir)) return null;
-  const configXml = readFileSync(join(PLUGIN.dir, 'config.xml'), 'utf8');
-  const version = (configXml.match(/<version>([^<]+)<\/version>/) || [])[1];
+/**
+ * Pakuje wtyczkę: ZIP z katalogiem wtyczki w korzeniu (jak oczekuje menedżer wtyczek LS) i kopiuje jej zrzuty.
+ * Testy i narzędzia trzymaj obok katalogu wtyczki (plugin/tests/), nie w nim — tu trafia wszystko, co w nim jest.
+ */
+function buildPlugin({ name, dir, shots }, log) {
+  const manifest = join(dir, 'config.xml');
+  if (!existsSync(manifest)) {
+    console.warn(`  ! brak plugin/${name}/config.xml — pomijam wtyczkę ${name}`);
+    return null;
+  }
+  const version = (readFileSync(manifest, 'utf8').match(/<version>([^<]+)<\/version>/) || [])[1];
   const outDir = join(SITE, 'pobierz');
   mkdirSync(outDir, { recursive: true });
-  const zip = join(outDir, `${PLUGIN.name}.zip`);
-  const files = stampedFiles(PLUGIN.dir, PLUGIN.name);
-  execFileSync('zip', ['-qX', zip, ...files], { cwd: dirname(PLUGIN.dir), env: ZIP_ENV });
+  const zip = join(outDir, `${name}.zip`);
+  const files = stampedFiles(dir, name);
+  // Instalator wtyczek w LimeSurvey po cichu pomija pliki o innych rozszerzeniach (pliki bez rozszerzenia przyjmuje).
+  const refused = files.filter((f) => extname(f) && !PLUGIN_FILE_TYPES.has(extname(f).slice(1).toLowerCase()));
+  if (refused.length) console.warn(`  ! ${name}: instalator wtyczek LimeSurvey pominie pliki: ${refused.join(', ')}`);
+  execFileSync('zip', ['-qX', zip, ...files], { cwd: dirname(dir), env: ZIP_ENV });
   utimesSync(zip, today, today);
   const size = statSync(zip).size;
-  log(`✓ ${PLUGIN.name}.zip ${version}  ${(size / 1024).toFixed(1)} kB`);
-  return { name: PLUGIN.name, version, size, file: `/szablony/pobierz/${PLUGIN.name}.zip` };
+  log(`✓ ${name}.zip ${version}  ${(size / 1024).toFixed(1)} kB`);
+  const images = readdirSync(join(ROOT, 'previews')).filter((f) => shots.test(f)).sort();
+  for (const f of images) copyFileSync(join(ROOT, 'previews', f), join(SITE, 'img', f));
+  return { name, version, size, file: `/szablony/pobierz/${name}.zip`, shots: images };
 }
+
+/** Rozszerzenia, które przepuszcza instalator wtyczek LimeSurvey 6/7. */
+const PLUGIN_FILE_TYPES = new Set('gif ico jpg png css js map json eot otf ttf woff txt md xml woff2 twig php html po mo'.split(' '));
 
 // ---------- build ----------
 /**
@@ -451,6 +500,8 @@ export function build({ quiet = false } = {}) {
         }
       }
       copyFileSync(join(ROOT, 'shared/css/lc-base.css'), join(dir, 'css/lc-base.css'));
+      const extra = extraCss(t);
+      if (extra) writeFileSync(join(dir, 'css/lc-extra.css'), extra);
       copyFileSync(join(ROOT, 'shared/scripts/lc-a11y.js'), join(dir, 'scripts/lc-a11y.js'));
       if (existsSync(preview)) copyFileSync(preview, join(dir, 'files/preview.png'));
 
@@ -487,13 +538,9 @@ export function build({ quiet = false } = {}) {
     utimesSync(join(SITE, 'fonts', 'specimens.css'), today, today);
   }
 
-  const plugin = buildPlugin(log);
-  // Zrzuty wtyczki (sekcja #branding na stronie): previews/branding-*.jpg → site/szablony/img/.
-  if (plugin) {
-    plugin.shots = readdirSync(join(ROOT, 'previews')).filter((f) => /^branding-[a-z]+\.jpg$/.test(f)).sort();
-    for (const f of plugin.shots) copyFileSync(join(ROOT, 'previews', f), join(SITE, 'img', f));
-  }
-  return { cfg, report, bundles, plugin, fonts: FONTS };
+  // plugin = LimeControlBranding, imageRating = LimeControlImageRating (null, gdy wtyczki nie ma w repozytorium)
+  const plugins = Object.fromEntries(PLUGINS.map((p) => [p.key, buildPlugin(p, log)]));
+  return { cfg, report, bundles, ...plugins, fonts: FONTS };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) build();

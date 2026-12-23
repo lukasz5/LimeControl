@@ -22,7 +22,7 @@ ankiet LimeControl w LimeSurvey 6.x i 7.x. Bez edycji szablonów Twig i bez kodu
 ## Instalacja
 
 1. Pobierz `LimeControlBranding.zip`: <https://limecontrol.eu/szablony.html#branding>.
-2. *Konfiguracja → Wtyczki → Wgraj i zainstaluj* → wybierz plik ZIP → *Zainstaluj*.
+2. *Konfiguracja → Wtyczki → Prześlij i zainstaluj* → wybierz plik ZIP → *Zainstaluj*.
 3. Na liście wtyczek kliknij *Aktywuj* przy **LimeControlBranding**.
 
 Wymagania: LimeSurvey 6.x lub 7.x. Najlepiej działa z motywami LimeControl (`lc_*`); w innych motywach

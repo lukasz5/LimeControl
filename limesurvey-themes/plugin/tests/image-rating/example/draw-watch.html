@@ -1,0 +1,134 @@
+<!doctype html><meta charset="utf-8"><title>Rysunek zegarka / wristwatch drawing</title>
+<canvas id="c" width="1600" height="1200"></canvas>
+<script>
+// Własny rysunek zegarka (Canvas 2D, bez zdjęć i zewnętrznych plików). Licencja: GPL-2.0-or-later, jak wtyczka.
+const c = document.getElementById('c'), g = c.getContext('2d'), TAU = Math.PI * 2;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const lin = (x0, y0, x1, y1, ...s) => { const q = g.createLinearGradient(x0, y0, x1, y1); s.forEach(([o, k]) => q.addColorStop(o, k)); return q; };
+const rad = (x, y, r0, r1, ...s) => { const q = g.createRadialGradient(x, y, r0, x, y, r1); s.forEach(([o, k]) => q.addColorStop(o, k)); return q; };
+const cone = (a, ...s) => { const q = g.createConicGradient(a, 0, 0); s.forEach(([o, k]) => q.addColorStop(o, k)); return q; };
+const circ = (r, x = 0, y = 0) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
+const shadow = (b, x, y, k) => { g.shadowBlur = b; g.shadowOffsetX = x; g.shadowOffsetY = y; g.shadowColor = k; };
+const plain = () => shadow(0, 0, 0, 'transparent');
+
+// tło: ciepły, jasny kamień
+g.fillStyle = lin(0, 0, 1600, 1200, [0, '#f1ece4'], [.55, '#e4dcd0'], [1, '#cfc4b5']); g.fillRect(0, 0, 1600, 1200);
+g.fillStyle = rad(420, 180, 40, 1100, [0, 'rgba(255,255,255,.75)'], [1, 'rgba(255,255,255,0)']); g.fillRect(0, 0, 1600, 1200);
+
+const ANGLE = 40 * Math.PI / 180, CX = 640, CY = 760, R = 262;
+g.save(); g.translate(CX, CY); g.rotate(ANGLE);
+
+// ---------- pasek ----------
+function strapPath(y0, y1, w0, w1, tip) {
+  g.beginPath(); g.moveTo(-w0, y0); g.bezierCurveTo(-w0, y0 + (y1 - y0) * .3, -w1, y0 + (y1 - y0) * .3, -w1, y0 + (y1 - y0) * .55);
+  g.lineTo(-w1, y1);
+  if (tip) g.bezierCurveTo(-w1, y1 + tip, w1, y1 + tip, w1, y1); else g.lineTo(w1, y1);
+  g.lineTo(w1, y0 + (y1 - y0) * .55); g.bezierCurveTo(w1, y0 + (y1 - y0) * .3, w0, y0 + (y1 - y0) * .3, w0, y0); g.closePath();
+}
+function strap(y0, y1, w0, w1, tip) {
+  g.save(); shadow(46, 26, 34, 'rgba(66,46,28,.5)'); strapPath(y0, y1, w0, w1, tip); g.fillStyle = '#7a4526'; g.fill(); plain(); g.restore();
+  g.save(); strapPath(y0, y1, w0, w1, tip); g.clip();
+  g.fillStyle = lin(-w0, 0, w0, 0, [0, '#4a2712'], [.07, '#8a5130'], [.2, '#a5653d'], [.5, '#b47146'], [.8, '#97592f'], [.93, '#7a4424'], [1, '#3f200e']); g.fillRect(-w0, Math.min(y0, y1) - 60, w0 * 2, Math.abs(y1 - y0) + 120);
+  for (let i = 0; i < 5200; i++) { // ziarno skóry
+    const x = (rnd() * 2 - 1) * w0, y = y0 + (y1 - y0) * rnd() * 1.06, r = .7 + rnd() * 2.2;
+    g.fillStyle = rnd() > .5 ? 'rgba(52,24,8,.13)' : 'rgba(255,214,170,.10)'; g.beginPath(); g.ellipse(x, y, r * 1.5, r, rnd() * 3, 0, TAU); g.fill();
+  }
+  const d = y1 > y0 ? 1 : -1; // cieniowanie przy kopercie i końcu
+  g.fillStyle = lin(0, y0, 0, y0 + d * 150, [0, 'rgba(30,12,2,.62)'], [1, 'rgba(30,12,2,0)']); g.fillRect(-w0, Math.min(y0, y0 + d * 150), w0 * 2, 150);
+  g.restore();
+  // szwy
+  g.lineCap = 'round';
+  for (const s of [-1, 1]) {
+    for (const [off, col, wd] of [[1.6, 'rgba(40,18,6,.6)', 5], [0, '#f0ddbd', 4]]) {
+      g.beginPath(); g.moveTo(s * (w0 - 17) + off, y0 + d * 34 + off);
+      g.bezierCurveTo(s * (w0 - 17) + off, y0 + (y1 - y0) * .3, s * (w1 - 15) + off, y0 + (y1 - y0) * .3, s * (w1 - 15) + off, y0 + (y1 - y0) * .55); g.lineTo(s * (w1 - 15) + off, y1 - d * 8);
+      g.strokeStyle = col; g.lineWidth = wd; g.setLineDash([13, 9]); g.stroke(); g.setLineDash([]);
+    }
+  }
+}
+strap(200, 1100, 118, 98, 60);   // dłuższa część z dziurkami (schodzi poza kadr)
+strap(-200, -700, 118, 98, 0);   // część ze sprzączką
+for (let i = 0; i < 6; i++) { const y = 480 + i * 66; circ(9, 0, y); g.fillStyle = '#2a1206'; g.fill(); g.beginPath(); g.arc(0, y, 10, .3, 2.8); g.strokeStyle = 'rgba(255,220,180,.55)'; g.lineWidth = 2; g.stroke(); }
+
+// szlufki
+for (const y of [-604, -520]) {
+  g.save(); shadow(16, 8, 12, 'rgba(40,20,8,.6)'); g.beginPath(); g.roundRect(-111, y - 21, 222, 42, 9);
+  g.fillStyle = lin(-111, 0, 111, 0, [0, '#40200f'], [.12, '#8c5231'], [.5, '#b87549'], [.88, '#84492a'], [1, '#381a0b']); g.fill(); plain();
+  g.fillStyle = lin(0, y - 21, 0, y + 21, [0, 'rgba(255,225,190,.38)'], [.3, 'rgba(255,225,190,0)'], [.75, 'rgba(30,10,0,0)'], [1, 'rgba(30,10,0,.5)']); g.fill(); g.restore();
+}
+// ---------- sprzączka ----------
+const steel = (x0, y0, x1, y1) => lin(x0, y0, x1, y1, [0, '#fbfcfd'], [.2, '#b9c0c8'], [.42, '#eef1f4'], [.6, '#8d96a1'], [.8, '#dfe4e9'], [1, '#79828d']);
+g.save(); shadow(26, 16, 22, 'rgba(50,34,20,.55)');
+g.beginPath(); g.roundRect(-132, -806, 264, 122, 26); g.roundRect(-104, -778, 208, 78, 12); g.fillStyle = steel(-132, -806, 132, -684); g.fill('evenodd'); plain();
+g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.roundRect(-129, -803, 258, 116, 24); g.stroke();
+g.strokeStyle = 'rgba(40,48,58,.55)'; g.beginPath(); g.roundRect(-104, -778, 208, 78, 12); g.stroke(); g.restore();
+g.save(); shadow(10, 5, 8, 'rgba(40,24,12,.6)'); g.beginPath(); g.moveTo(-9, -690); g.lineTo(-7, -792); g.quadraticCurveTo(0, -806, 7, -792); g.lineTo(9, -690); g.closePath(); g.fillStyle = lin(-9, 0, 9, 0, [0, '#8d96a1'], [.45, '#ffffff'], [1, '#7c8590']); g.fill(); g.restore();
+g.save(); shadow(12, 6, 9, 'rgba(40,24,12,.55)'); g.beginPath(); g.roundRect(-112, -712, 224, 32, 12); g.fillStyle = lin(-112, 0, 112, 0, [0, '#40200f'], [.15, '#8c5231'], [.5, '#b26c40'], [.85, '#84492a'], [1, '#381a0b']); g.fill(); plain(); g.restore();
+
+// ---------- koperta ----------
+function lugs() {
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    g.beginPath(); g.moveTo(sx * 196, sy * 150); g.bezierCurveTo(sx * 190, sy * 230, sx * 178, sy * 282, sx * 160, sy * 306);
+    g.quadraticCurveTo(sx * 142, sy * 318, sx * 126, sy * 302); g.bezierCurveTo(sx * 124, sy * 262, sx * 116, sy * 236, sx * 104, sy * 214); g.closePath();
+    g.fillStyle = lin(sx * 104, 0, sx * 200, 0, [0, '#828b96'], [.35, '#f7f9fa'], [.7, '#a9b1ba'], [1, '#6d7680']); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2; g.stroke();
+  }
+}
+g.save(); shadow(70, 34, 44, 'rgba(48,32,18,.62)'); circ(R + 6); g.fillStyle = '#8b939d'; g.fill(); g.restore();
+g.save(); shadow(18, 8, 12, 'rgba(48,32,18,.5)'); lugs(); g.restore(); lugs();
+// koronka
+g.save(); shadow(20, 12, 16, 'rgba(48,32,18,.55)'); g.fillStyle = lin(0, -26, 0, 26, [0, '#77808b'], [.4, '#f4f6f8'], [1, '#6a737e']); g.fillRect(R - 6, -24, 34, 48);
+g.beginPath(); g.roundRect(R + 18, -44, 52, 88, 13); g.fillStyle = lin(0, -44, 0, 44, [0, '#5f6873'], [.18, '#c5ccd3'], [.42, '#ffffff'], [.62, '#b3bbc4'], [1, '#515a65']); g.fill(); g.restore();
+for (let i = -5; i <= 5; i++) { const y = 41 * Math.sin(i * .27); g.fillStyle = 'rgba(35,42,50,.55)'; g.fillRect(R + 21, y - 1.6, 46, 3.2); g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(R + 21, y + 1.6, 46, 1.4); }
+// przyciski chronografu
+for (const a of [-.52, .52]) { g.save(); g.rotate(a); shadow(14, 8, 11, 'rgba(48,32,18,.5)'); g.fillStyle = lin(0, -16, 0, 16, [0, '#7a838e'], [.45, '#ffffff'], [1, '#68717c']); g.fillRect(R - 4, -13, 26, 26); g.beginPath(); g.roundRect(R + 18, -20, 20, 40, 6); g.fill(); g.restore(); }
+// pierścień szczotkowany + polerowana luneta
+circ(R); g.fillStyle = cone(-.9, [0, '#ffffff'], [.1, '#9da6b0'], [.22, '#e9edf0'], [.36, '#7f8893'], [.5, '#f6f8f9'], [.62, '#98a1ab'], [.75, '#e2e7eb'], [.88, '#79828d'], [1, '#ffffff']); g.fill();
+g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,.9)'; circ(R - 1.5); g.stroke();
+circ(R - 13); g.lineWidth = 1.5; g.strokeStyle = 'rgba(50,58,68,.5)'; g.stroke();
+circ(R - 15); g.fillStyle = '#16263a'; g.fill(); circ(R - 15); g.fillStyle = cone(-1, [0, '#2f4a69'], [.12, '#0f1d2e'], [.3, '#274060'], [.5, '#0d1826'], [.66, '#2a4565'], [.85, '#0e1b2b'], [1, '#2f4a69']); g.fill();
+// skala na lunecie
+g.font = '700 21px "Helvetica Neue", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+for (let i = 0; i < 60; i++) { g.save(); g.rotate(i / 60 * TAU); g.fillStyle = '#e9eef4'; if (i % 5) g.fillRect(-1, -(R - 23), 2, 9); else if (i) { g.fillText(String(i), 0, -(R - 32)); } else { g.beginPath(); g.moveTo(-10, -(R - 21)); g.lineTo(10, -(R - 21)); g.lineTo(0, -(R - 40)); g.fill(); } g.restore(); }
+circ(R - 49); g.fillStyle = cone(.6, [0, '#fff'], [.25, '#8d96a0'], [.5, '#fafbfc'], [.75, '#7f8892'], [1, '#fff']); g.fill();
+
+// ---------- tarcza ----------
+const D = R - 57;
+circ(D); g.fillStyle = '#f5f1e8'; g.fill();
+g.save(); circ(D); g.clip(); // promienisty szlif
+for (let i = 0; i < 720; i++) { g.save(); g.rotate(i / 720 * TAU); g.globalAlpha = .05 + .10 * Math.abs(Math.sin(i / 720 * TAU * 2 + .5)); g.fillStyle = rnd() > .5 ? '#fff' : '#b7a88d'; g.fillRect(0, 0, 1.8, D); g.restore(); }
+g.globalAlpha = 1; g.fillStyle = rad(0, 0, D * .55, D, [0, 'rgba(120,100,70,0)'], [1, 'rgba(110,88,56,.28)']); g.fillRect(-D, -D, 2 * D, 2 * D); g.restore();
+for (let i = 0; i < 60; i++) { g.save(); g.rotate(i / 60 * TAU); g.fillStyle = '#2b3645'; g.fillRect(-1.2, -(D - 6), 2.4, i % 5 ? 9 : 13); g.restore(); }
+// podtarcze
+function sub(x, y, r, n) {
+  g.save(); g.translate(x, y); circ(r); g.fillStyle = rad(0, -r * .3, 2, r * 1.2, [0, '#e4dccb'], [1, '#f7f3ea']); g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba(70,58,40,.45)'; g.stroke();
+  for (let i = 1; i < 6; i++) { circ(r * i / 6); g.lineWidth = .7; g.strokeStyle = 'rgba(110,94,66,.22)'; g.stroke(); }
+  for (let i = 0; i < n; i++) { g.save(); g.rotate(i / n * TAU); g.fillStyle = '#2b3645'; g.fillRect(-1, -r + 4, 2, i % 3 ? 5 : 10); g.restore(); }
+  g.save(); shadow(4, 2, 3, 'rgba(0,0,0,.4)'); g.rotate(x < 0 ? 2.2 : x > 0 ? -.7 : .9); g.fillStyle = '#27405e'; g.beginPath(); g.moveTo(-2.6, 10); g.lineTo(-1, -r + 12); g.lineTo(1, -r + 12); g.lineTo(2.6, 10); g.fill(); circ(4.5); g.fill(); g.restore(); g.restore();
+}
+sub(-92, 0, 47, 12); sub(92, 0, 47, 12); sub(0, 92, 47, 12);
+// indeksy
+for (let i = 0; i < 12; i++) {
+  if (i === 3 || i === 6 || i === 9) continue;
+  g.save(); g.rotate(i / 12 * TAU); shadow(4, 2, 3, 'rgba(60,44,20,.55)'); const w = i ? 9 : 22;
+  g.beginPath(); g.roundRect(-w / 2, -(D - 24), w, 40, 2); g.fillStyle = lin(-w / 2, 0, w / 2, 0, [0, '#ffffff'], [.5, '#8f99a5'], [1, '#e8ecef']); g.fill(); plain();
+  g.fillStyle = '#fbfaf3'; if (i) g.fillRect(-2.2, -(D - 28), 4.4, 32); else { g.fillRect(-8, -(D - 28), 5.5, 32); g.fillRect(2.5, -(D - 28), 5.5, 32); } g.restore();
+}
+// wskazówki
+function hand(a, len, w, tail) {
+  g.save(); g.rotate(a); shadow(9, 5, 8, 'rgba(40,30,16,.5)'); g.beginPath(); g.moveTo(-w * .6, tail); g.lineTo(-w, -len * .22); g.lineTo(-w * .42, -len + 10); g.lineTo(0, -len); g.lineTo(w * .42, -len + 10); g.lineTo(w, -len * .22); g.lineTo(w * .6, tail); g.closePath();
+  g.fillStyle = lin(-w, 0, w, 0, [0, '#3c5d84'], [.49, '#1f3a59'], [.51, '#0f2136'], [1, '#2a4a70']); g.fill(); plain();
+  g.beginPath(); g.moveTo(0, -len * .82); g.lineTo(-w * .34, -len * .3); g.lineTo(w * .34, -len * .3); g.fillStyle = '#f6f4ea'; g.fill(); g.restore();
+}
+hand(-TAU / 12 * 1.85, D * .58, 11, 24); hand(TAU / 60 * 9, D * .86, 9, 30);
+g.save(); g.rotate(TAU / 60 * 32.5); shadow(7, 5, 7, 'rgba(40,30,16,.45)'); g.fillStyle = '#c8452c'; g.beginPath(); g.moveTo(-1.6, 44); g.lineTo(-1, -D + 14); g.lineTo(1, -D + 14); g.lineTo(1.6, 44); g.fill(); circ(8, 0, 44); g.fill(); g.restore();
+g.save(); shadow(6, 3, 4, 'rgba(0,0,0,.45)'); circ(11); g.fillStyle = rad(-3, -3, 1, 12, [0, '#ffffff'], [1, '#8a949f']); g.fill(); g.restore();
+// szkło: cień wewnętrzny i delikatny refleks
+g.save(); circ(D); g.clip(); g.lineWidth = 26; g.strokeStyle = 'rgba(40,30,16,.20)'; g.filter = 'blur(9px)'; circ(D + 8, 6, 8); g.stroke(); g.filter = 'none';
+g.rotate(-ANGLE); g.beginPath(); g.moveTo(-D, -D * .15); g.quadraticCurveTo(-D * .1, -D * .28, D * .72, -D); g.lineTo(-D, -D); g.closePath(); g.fillStyle = lin(-D, -D, 0, 0, [0, 'rgba(255,255,255,.5)'], [1, 'rgba(255,255,255,.03)']); g.fill(); g.restore();
+g.restore();
+
+// drobny szum: miększe przejścia po kompresji
+const im = g.getImageData(0, 0, 1600, 1200), d = im.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - .5) * 6; d[i] += n; d[i + 1] += n; d[i + 2] += n; } g.putImageData(im, 0, 0);
+window.ready = true;
+</script>

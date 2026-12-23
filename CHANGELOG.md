@@ -47,6 +47,31 @@ The survey themes and the survey templates carry their own version numbers, note
 - SEO for the plugins and themes pages in Polish, English and German: titles and descriptions, per-item
   anchors, comparison table, WebP previews, structured data, one address per page, localized 404 pages.
 
+**Survey themes 1.4.0** (2026-12-23)
+- Three themes, twenty-two in total: Jewelry (`lc_jewelry`: Marcellus and Mulish, a sapphire header and gold
+  lines, for jewellery shops), Product Review (`lc_review`: Schibsted Grotesk, large 1–5 scales, a picture from the
+  question text beside the scale on wide screens) and Variants (`lc_variants`: Unbounded and Onest, answer cards with
+  the letters A, B, C, for choosing product variants for marketing campaigns).
+- In these three themes an answer with a picture becomes a card with its caption below: in single choice, multiple
+  choice, Image select, Bootstrap buttons and ranking questions.
+- All themes: picture-only answers get a readable name for screen readers ("Image 1").
+- Tested on LimeSurvey 6.15.12 and 7.10.0. LimeSurvey does not overwrite an installed theme: replace its files, or
+  uninstall and delete the old version before importing the new ZIP.
+
+**LimeControlImageRating plugin 1.0.0** (2026-12-23)
+- Respondents rate individual elements of a picture by choosing numbered points. Works with any survey theme based on
+  the standard question templates and with five native array question types; LimeSurvey stores the answers itself and
+  the plugin adds no database tables.
+- A visual editor in the admin panel: JPG or PNG upload, points placed by mouse, keyboard or coordinates, alternative
+  text per survey language, desktop and phone preview. Interface in Polish, English and German.
+- Without JavaScript, the picture or the active plugin the question is a normal table.
+- Tested on LimeSurvey 6.15.12 and 7.10.0; an example survey (PL, EN, DE) is on the themes page.
+
+**Website: image rating and picture cards**
+- Themes pages (PL, EN, DE): sections on rating elements of a picture and on answer cards with pictures, with
+  screenshots in each language, step-by-step instructions, the plugin ZIP and the example survey. The plugins pages
+  list LimeControlImageRating.
+
 **Survey themes 1.3.0**
 - Three industry themes, each with its own self-hosted typefaces: Gaming (dark, neon lime, Chakra Petch and
   Exo 2), School (Fredoka and Nunito, a blue header with a yellow stripe, 18 px text) and Health & Beauty

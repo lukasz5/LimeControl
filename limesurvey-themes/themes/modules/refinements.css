@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Moduł „refinements”: poprawki szczegółów pytań, których nie ma jeszcze lc-base.css
+   (starsze motywy zachowują swój dotychczasowy wygląd).
+   ========================================================================== */
+/* Pole „Inne” i wielokrotny wybór z komentarzem: odstęp między kontrolką a etykietą, kafelek jak u pozostałych */
+html body .othertext-label-checkox-container,
+html body .othertext-label-checkbox-container,
+html body .checkbox-text-item .checkbox-item.answer-item { display: flex; align-items: center; gap: .75rem; }
+html body li.answer-item.checkbox-text-item {
+  margin: 0 0 .5rem !important;
+  padding: .55rem 1rem !important;
+  background: var(--lc-surface);
+  border: 1px solid var(--lc-border);
+  border-radius: calc(var(--lc-radius) * .8);
+}
+html body li.answer-item.checkbox-text-item:has(input:checked) { background: var(--lc-accent); border-color: var(--lc-primary); }
+html body li.answer-item.checkbox-text-item > .row { margin: 0 !important; gap: .25rem 1rem; }
+/* Pole tekstowe tuż za etykietą „Inne”, jak w pytaniu jednokrotnego wyboru */
+html body li.answer-item.checkbox-text-item > .row > :has(.checkbox-item) { flex: 0 1 auto; }
+html body li.answer-item.checkbox-text-item :is(.checkbox-item, .text-item) { padding-inline: 0; margin: 0; }
+html body li.answer-item.checkbox-text-item > .row > * { padding-inline: 0; margin-block: 0; }
+html body li.checkbox-text-item:not(.answer-item) .form-check { padding-left: .75rem; }
+html body li.checkbox-text-item:not(.answer-item) .checkbox-item.answer-item { padding-left: 0; }
+html body li.answer-item.radio-text-item > div { padding-inline: 0; }
+
+/* Tablice na szerokim ekranie: kontrolka dokładnie pod nagłówkiem kolumny */
+/* te same progi, przy których fruity_twentythree zostawia tabelę tabelą */
+@media only screen and (min-width: 761px) and (max-device-width: 767px), only screen and (min-width: 761px) and (min-device-width: 1025px), print {
+  html body:not(.no-tables-general, :has(.no-tables-general)) table.ls-answers thead th:not(:first-child), html body:not(.no-tables-general, :has(.no-tables-general)) table.ls-answers .ls-heading th:not(:first-child) { text-align: center; }
+  html body:not(.no-tables-general, :has(.no-tables-general)) table.ls-answers td.answer-item:is(.radio-item, .checkbox-item) > input { display: block; margin-inline: auto !important; }
+}
+
+html body table.ls-answers tbody :is(td.answer-item:is(.radio-item, .checkbox-item), th) { vertical-align: middle; }
+/* Etykieta (na komputerze niewidoczna) wypełnia komórkę: można kliknąć w dowolnym miejscu pola */
+/* te same progi, przy których fruity_twentythree zostawia tabelę tabelą */
+@media only screen and (min-width: 761px) and (max-device-width: 767px), only screen and (min-width: 761px) and (min-device-width: 1025px), print {
+  html body:not(.no-tables-general, :has(.no-tables-general)) table.ls-answers td.answer-item:is(.radio-item, .checkbox-item) { position: relative; height: 3rem; }
+  html body:not(.no-tables-general, :has(.no-tables-general)) table.ls-answers td.answer-item:is(.radio-item, .checkbox-item) > input { position: relative; z-index: 1; }
+  html body:not(.no-tables-general, :has(.no-tables-general)) table.ls-answers td.answer-item:is(.radio-item, .checkbox-item) > label.ls-label-xs-visibility { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; opacity: 0; cursor: pointer; }
+}
+html body table.ls-answers td.answer-item:has(input:focus-visible) { outline-offset: -3px; }
+
+/* Pole „Inne”: wyraźny obrys fokusu */
+html body .checkbox-text-item :is(input[type=checkbox], input[type=text], textarea):focus-visible,
+html body .radio-text-item input[type=text]:focus-visible { outline: 3px solid var(--lc-focus) !important; outline-offset: 2px; }
+
+/* Ranking bez obrazów: pełny kontrast tekstu i widoczne miejsce na wynik */
+html body .select-sortable-lists .sortable-item:is(:not(:has(img)), #lc-x) { display: flex; align-items: center; color: var(--lc-text); font-weight: 500; }
+html body .select-sortable-lists .sortable-item:is(:not(:has(img)), #lc-x) .selector__dragHandle { color: var(--lc-text); }
+html body .select-sortable-lists .answers-list:is(:not(:has(.sortable-item img)), #lc-x) .sortable-rank-subtitle { display: block; margin-bottom: .5rem; color: var(--lc-text); }
+html body .question-container .select-sortable-lists .ranking-sorted-items:is(.ranking-sorted-items, #lc-x) { background: transparent; }
+html body .select-sortable-lists .answers-list:is(:not(:has(.sortable-item img)), #lc-x) .sortable-rank { background: var(--lc-bg); border: 2px dashed var(--lc-border) !important; border-radius: calc(var(--lc-radius) * .7); }
+
+/* Obraz w treści pytania: oznaczenie obowiązkowości zostaje przy tekście, a nie pod obrazem */
+html body .question-text img { display: block; max-width: 100%; height: auto; margin-top: 1rem; }
+html body .question-container.mandatory .question-text:has(img) { position: relative; }
+html body .question-container.mandatory .ls-label-question:has(img)::after { position: absolute; top: 0; left: -.75em; }
+html body .question-title-container:has(.question-text img) > .ls-question-mandatory { order: 0; }
+html body .question-title-container:has(.question-text img) > .question-text { flex: 1 1 100%; }
+
+/* Bez dzielenia wyrazów także w opisie ankiety, i podpowiedziach */
+html body :is(.survey-description, .group-description, .ls-question-message, .ls-question-help){ -webkit-hyphens: manual; hyphens: manual; }
+
+/* Przyciski bez obrazów: szerokość według tekstu, bez łamania wyrazów */
+html body .bootstrap-buttons-div:not(:has(img)) .btn { min-width: max-content; -webkit-hyphens: manual; hyphens: manual; }
+
+/* Komunikat o błędach z przyciskiem zamykania (56 px): przycisk mieści się w ramce i nie dotyka tekstu */
+html body .alert-dismissible { display: flow-root; min-height: 3.75rem; padding: 1rem 4rem 1rem 1.125rem; }
+html body .alert-dismissible .btn-close { top: 0; bottom: 0; margin-block: auto; }
+
+/* Ranking z klawiatury: LimeSurvey ukrywa listy wyboru, ale zostawia je w kolejności Tab. Po wejściu fokusu są widoczne. */
+html body .select-sortable-lists .select-list.ls-js-hidden-sr:focus-within {
+  position: static !important;
+  display: grid; gap: .5rem;
+  width: 100% !important; height: auto !important;
+  margin: 0 0 1rem !important; padding: 1rem !important;
+  clip: auto !important; clip-path: none !important; overflow: visible !important; white-space: normal !important;
+  background: var(--lc-bg);
+  border: 1px solid var(--lc-border); border-radius: calc(var(--lc-radius) * .7);
+}
+html body .select-list.ls-js-hidden-sr:focus-within .select-item { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 0 !important; }
+html body .select-list.ls-js-hidden-sr:focus-within .select-item > label { flex: 0 0 9rem; width: auto; margin: 0; padding: 0; color: var(--lc-text) !important; font-weight: 600; }
+html body .select-list.ls-js-hidden-sr:focus-within .select-item > div { flex: 1 1 14rem; width: auto; min-width: 0; padding: 0; }

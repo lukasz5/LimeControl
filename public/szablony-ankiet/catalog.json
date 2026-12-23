@@ -166,6 +166,18 @@
     {
       "id": "lc_beauty",
       "label": "Health & Beauty"
+    },
+    {
+      "id": "lc_jewelry",
+      "label": "Jewelry"
+    },
+    {
+      "id": "lc_review",
+      "label": "Product Review"
+    },
+    {
+      "id": "lc_variants",
+      "label": "Variants"
     }
   ],
   "templates": [

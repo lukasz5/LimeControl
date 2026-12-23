@@ -1,0 +1,60 @@
+/* ==========================================================================
+   LimeControl Jewelry: wyśrodkowane tytuły i cienka linia w kolorze szampańskiego złota.
+   Złoto jest tylko ozdobą — informacje niosą tekst, ramki i pola w kolorze szafirowym.
+   ========================================================================== */
+:root {
+  --lc-gold: #B9954F;
+  --lc-gold-soft: #DCC690;
+  --lc-pic-image-bg: #FBFAF8;
+}
+
+/* Nagłówek: włoskowa złota linia tuż nad dolną krawędzią */
+html body #survey-nav.navbar { min-height: 4.5rem; box-shadow: inset 0 -5px 0 0 var(--lc-header-bg), inset 0 -6px 0 0 var(--lc-gold); }
+
+/* Tytuł ankiety i grupy pośrodku */
+/* LS 6 zwęża blok z tytułem i opisem do 750 px przy lewej krawędzi: środek wypadał obok osi strony */
+html body #welcome-container { width: 100%; max-width: none; }
+html body .survey-name { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.9rem); line-height: 1.15; text-align: center; text-wrap: balance; margin: clamp(1rem, 4vw, 2.25rem) 0 .85rem; }
+html body .survey-description { text-align: center; color: var(--lc-muted); max-width: 38rem; margin-inline: auto; text-wrap: pretty; }
+html body .group-title, html body h2.group-title {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 0; border: 0;
+  margin-block: calc(var(--lc-gap) * .6) calc(var(--lc-gap) * .8);
+  font-size: clamp(1.35rem, 1.15rem + .9vw, 1.75rem) !important;
+  text-align: center; text-wrap: balance;
+}
+html body .group-title::before, html body .group-title::after {
+  content: ""; flex: 1 1 2rem; height: 9px; min-width: 1.5rem;
+  background:
+    linear-gradient(var(--lc-gold), var(--lc-gold)) center / 100% 1px no-repeat;
+}
+html body .group-title::before { -webkit-mask: linear-gradient(90deg, transparent, #000 70%); mask: linear-gradient(90deg, transparent, #000 70%); }
+html body .group-title::after { -webkit-mask: linear-gradient(270deg, transparent, #000 70%); mask: linear-gradient(270deg, transparent, #000 70%); }
+html body .group-description { text-align: center; max-width: 38rem; margin-inline: auto; }
+
+html body .question-title-container .question-text,
+html body .question-title-container .ls-label-question { font-size: 1.32em; line-height: 1.35; }
+html body .ls-question-help, html body .question-help-container { font-size: 1em; }
+
+/* Zaznaczona odpowiedź: szampańskie tło, szafirowa ramka i pogrubienie */
+html body .ls-answers li.answer-item:has(input:checked) label { font-weight: 700 !important; }
+html body .ls-answers li.answer-item:not(.sortable-item, :has(label img)) { padding-inline: 1.1rem !important; }
+
+/* Karty ze zdjęciem: podpis na środku */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label:has(img) { text-align: center !important; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img):not(:has(input:checked)):not(:hover),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:not(:checked) + .btn:has(img):not(:hover) { border-color: var(--lc-border) !important; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img):has(input:checked),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:checked + .btn:has(img) { box-shadow: 0 0 0 1px var(--lc-primary), 0 0 0 4px var(--lc-gold-soft); }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) { --lc-pic-badge: 1.75rem; }
+
+html body .question-text img { margin-inline: auto; }
+
+/* Przyciski: rozstrzelone, ze złotą nitką */
+html body .navigator .btn, html body #navigator-container .btn { font-weight: 700; letter-spacing: .04em; min-height: 3.25rem; padding-inline: 1.75rem; }
+html body #ls-button-submit, html body .ls-move-next-btn, html body .ls-move-submit-btn { box-shadow: inset 0 0 0 3px var(--lc-primary), inset 0 0 0 4px var(--lc-gold); }
+html body #ls-button-submit:hover, html body .ls-move-next-btn:hover, html body .ls-move-submit-btn:hover { box-shadow: inset 0 0 0 3px var(--lc-primary-hover), inset 0 0 0 4px var(--lc-gold-soft); }
+
+/* Pasek postępu cienki jak łańcuszek */
+html body .progress { height: .375rem; box-shadow: none; background: #DCD5C6; }
+

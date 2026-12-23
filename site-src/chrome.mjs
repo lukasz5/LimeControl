@@ -38,11 +38,11 @@ export const GA_MEASUREMENT_ID = 'G-C03RCY4KMD';
 export const GSC_VERIFICATION = 'CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0';
 /** Domyślny obrazek podglądu linku (1200×630) dla podstron bez własnego (generuje site-src/og-image.mjs). */
 /** Data ostatniej istotnej zmiany treści stron (dateModified i <lastmod> w sitemap.xml). Zmieniaj tylko razem z treścią. */
-export const PAGE_DATES = { themes: '2026-12-18', plugins: '2026-12-19', menuOrders: '2026-12-19' };
+export const PAGE_DATES = { themes: '2026-12-23', plugins: '2026-12-23', menuOrders: '2026-12-19' };
 
 export const defaultOgImage = (lang) => `/assets/og/${lang}.png?v=${ASSET_VERSION}`;
 /** Podbij po zmianie site/assets/style.css lub site.js (nagłówki cache: 7 dni). */
-export const ASSET_VERSION = '13';
+export const ASSET_VERSION = '14';
 
 export const LANGS = ['pl', 'en', 'de'];
 /** Nazwy języków w przełączniku (każdy we własnym języku). */

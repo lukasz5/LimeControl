@@ -699,6 +699,21 @@ td code { white-space: normal; }
 .brand-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); background: #fff; }
 .brand-shots figcaption { margin-top: 8px; font-size: .85rem; font-weight: 600; color: var(--text-muted); }
 @media (max-width: 900px) { .brand-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+/* Pokaz wtyczki LimeControlImageRating (#image-rating): duży zrzut i telefon obok siebie, niżej edytor */
+.brand-text > h3 { margin-top: 22px; }
+.rating-shots { grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.rating-shots .shot-image-rating { grid-column: 1; }
+.rating-shots .shot-image-rating-phone { grid-column: 2; grid-row: 1 / span 2; }
+.rating-shots .shot-image-rating-editor { grid-column: 1; }
+.rating-text { margin-top: 36px; }
+.rating-text .checklist { margin-top: 0; }
+.rating-text .brand-text > h3 { margin-top: 0; }
+.rating-text .hero-cta { margin: 22px 0; }
+@media (max-width: 700px) {
+  .rating-shots { grid-template-columns: minmax(0, 1fr); }
+  .rating-shots figure { grid-column: 1; grid-row: auto; }
+  .rating-shots .shot-image-rating-phone { grid-column: 1; grid-row: auto; max-width: 300px; }
+}
 
 .install-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin-top: 32px; }
 .install-more .card h3 { margin-top: 0; }

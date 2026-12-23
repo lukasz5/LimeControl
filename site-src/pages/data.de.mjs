@@ -99,6 +99,21 @@ export const THEMES_DE = {
     description: 'Ein Design für Gesundheit und Schönheit: Titel in Cormorant Garamond, Fließtext in Jost, Salbeigrün auf puderrosa Hintergrund, weiche Eckenradien und Pillen-Buttons. Konform mit WCAG 2.2 AA.',
     useCases: ['Feedback nach dem Besuch im Studio oder Spa', 'Kosmetik- und Pflegetests', 'Fitness- und Wellness-Umfragen'],
   },
+  jewelry: {
+    summary: 'Saphirblaue Kopfzeile, perlfarbener Hintergrund und eine feine Linie in Champagnergold, Titel in Marcellus — für Schmuckgeschäfte, Goldschmieden und Uhrenboutiquen.',
+    description: 'Ein Design für Schmuckgeschäfte: saphirblaue Kopfzeile, perlfarbener Hintergrund, Titel in Marcellus mit goldener Linie und ruhiger Fließtext in Mulish. Antworten mit Bildern (z. B. Ringe zur Auswahl) erscheinen als gleich große Karten. Gestaltet nach WCAG 2.2 AA.',
+    useCases: ['Auswahl von Modell, Edelmetall und Stein', 'Feedback nach Kauf und Abholung', 'Anfragen für Einzelanfertigungen'],
+  },
+  review: {
+    summary: 'Neutraler Hintergrund wie im Fotostudio, breites Layout für ein großes Produktbild und deutliche Skalen von 1 bis 5 — für die Bewertung eines Produkts und seiner Teile.',
+    description: 'Ein Design für Produktbewertungen: nahtloser grauer Hintergrund, der das Bild hervorhebt, die Schrift Schibsted Grotesk, ein azurblauer Akzent und große Skalen von 1 bis 5. Auf breiten Bildschirmen steht ein Bild aus dem Fragetext neben den Antworten. Auch auf das Plugin LimeControlImageRating abgestimmt. Gestaltet nach WCAG 2.2 AA.',
+    useCases: ['Produktbewertung mit Bild', 'Bewertung einzelner Produktteile im Bild (mit Plugin)', 'Prototypen- und Verpackungstests'],
+  },
+  variants: {
+    summary: 'Antworten mit Bildern als große A/B/C-Karten mit deutlicher Auswahl, eine korallenrote Kopfzeile und die plakative Unbounded — für die Wahl von Produktvarianten und Kampagnenmotiven.',
+    description: 'Ein Design für die Wahl von Varianten in einer Marketingkampagne: Listen, Mehrfachauswahl und Rangfolgen mit Bildern in den Antworten werden zu einem Raster großer Karten mit Bildunterschrift; in Listen erhalten die Karten die Buchstaben A, B, C. Funktioniert auch mit den Fragendesigns „Image select“ und „Bootstrap buttons“. Titel in Unbounded, Fließtext in Onest. Gestaltet nach WCAG 2.2 AA.',
+    useCases: ['Auswahl einer Produkt- oder Verpackungsvariante', 'Vergleich von Werbemotiven A/B/C', 'Rangfolge von Entwürfen vor der Kampagne'],
+  },
 };
 
 export const TEMPLATES_DE = {

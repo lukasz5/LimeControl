@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de" data-ga="G-C03RCY4KMD">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)</title>
+  <meta name="description" content="So betreiben Sie LimeSurvey 7 in Docker: MariaDB, HTTPS mit Let's Encrypt, tägliches Backup und Updates — alles mit einem einzigen install.sh-Skript." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
+  <link rel="canonical" href="https://limecontrol.eu/de/blog/limesurvey-docker-server.html" />
+  <link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/serwer-limesurvey-docker.html" />
+  <link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+  <link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-docker-server.html" />
+  <link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+  <meta name="theme-color" content="#1b5e36" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LimeControl" />
+  <meta property="og:url" content="https://limecontrol.eu/de/blog/limesurvey-docker-server.html" />
+  <meta property="og:title" content="LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)" />
+  <meta property="og:description" content="So betreiben Sie LimeSurvey 7 in Docker: MariaDB, HTTPS mit Let's Encrypt, tägliches Backup und Updates — alles mit einem einzigen install.sh-Skript." />
+  <meta property="og:image" content="https://limecontrol.eu/assets/og/de.png?v=14" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LimeControl — eine App zur Verwaltung von LimeSurvey-Umfragen" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css?v=14" />
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)",
+    "description": "So betreiben Sie LimeSurvey 7 in Docker: MariaDB, HTTPS mit Let's Encrypt, tägliches Backup und Updates — alles mit einem einzigen install.sh-Skript.",
+    "inLanguage": "de",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://limecontrol.eu/de/blog/limesurvey-docker-server.html"
+    },
+    "url": "https://limecontrol.eu/de/blog/limesurvey-docker-server.html",
+    "image": "https://limecontrol.eu/assets/og/de.png?v=14",
+    "keywords": "Docker, Server, Sicherheit",
+    "author": {
+      "@type": "Organization",
+      "name": "strefabadan.pl",
+      "url": "https://strefabadan.pl"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://limecontrol.eu/#organization",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://limecontrol.eu/apple-touch-icon.png"
+      }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "LimeControl",
+        "item": "https://limecontrol.eu/de/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog & Ratgeber",
+        "item": "https://limecontrol.eu/de/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)",
+        "item": "https://limecontrol.eu/de/blog/limesurvey-docker-server.html"
+      }
+    ]
+  }
+  </script>
+  <meta property="article:published_time" content="2026-12-22" />
+  <link rel="alternate" type="application/atom+xml" title="LimeControl-Blog — LimeSurvey-Anleitungen" href="/de/blog/feed.xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="nav">
+    <div class="container">
+      <a class="nav-logo" href="/de/" aria-label="LimeControl — Startseite">
+        <img class="logo-light" src="/assets/logo.svg?v=14" alt="LimeControl" width="106" height="34" />
+        <img class="logo-dark" src="/assets/logo-dark.svg?v=14" alt="LimeControl" width="106" height="34" />
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav-links" data-label-open="Menü" data-label-close="Menü schließen">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/de/#funktionen">Funktionen</a></li>
+        <li><a href="/de/designs.html">Designs</a></li>
+        <li><a href="/de/vorlagen.html">Vorlagen</a></li>
+        <li><a href="/de/plugins.html">Plugins</a></li>
+        <li><a href="/de/#hosting">Hosting & Betrieb</a></li>
+        <li><a href="/de/docs.html">Doku</a></li>
+        <li><a href="/de/blog/" aria-current="page">Ratgeber</a></li>
+        <li><a class="nav-gh" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Quellcode von LimeControl auf GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+        <li class="lang-menu">
+          <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list" aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>DE</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="lang-list" id="lang-list" aria-label="Sprache">
+            <li><a href="/blog/serwer-limesurvey-docker.html" hreflang="pl" lang="pl" aria-label="Wersja polska"><b>PL</b><span>Polski</span></a></li>
+            <li><a href="/en/blog/limesurvey-docker-server.html" hreflang="en" lang="en" aria-label="English version"><b>EN</b><span>English</span></a></li>
+            <li><a href="/de/blog/limesurvey-docker-server.html" hreflang="de" lang="de" aria-current="true"><b>DE</b><span>Deutsch</span></a></li>
+          </ul>
+        </li>
+        <li><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">App öffnen</a></li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+<div class="container docs post">
+    <nav class="docs-nav" aria-label="In dieser Anleitung">
+      <p>In dieser Anleitung</p>
+      <ul>
+        <li><a href="#warum-docker">Warum LimeSurvey mit Docker</a></li>
+        <li><a href="#inhalt">Was im Kit steckt</a></li>
+        <li><a href="#voraussetzungen">Was Sie brauchen</a></li>
+        <li><a href="#installation">Installation mit drei Befehlen</a></li>
+        <li><a href="#betrieb">Im Alltag: Backups, Logs, Updates</a></li>
+        <li><a href="#naechste-schritte">Nächster Schritt: API und App</a></li>
+      </ul>
+      <p><a class="post-back" href="/de/blog/">← Alle Anleitungen</a></p>
+    </nav>
+
+    <main id="main" class="prose">
+      <article>
+        <header class="post-header">
+          <nav class="crumbs" aria-label="breadcrumb"><a href="/de/">LimeControl</a> › <a href="/de/blog/">Blog & Ratgeber</a></nav>
+          <h1>LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)</h1>
+          <p class="lead-docs">Ein eigener Umfrageserver muss keine stundenlange Einrichtung bedeuten. Wir zeigen, wie Sie LimeSurvey 7 in wenigen Minuten in Docker-Containern starten — mit HTTPS-Zertifikat, gehärtetem Admin-Panel und täglichem Backup.</p>
+          <p class="post-meta">Veröffentlicht <time datetime="2026-12-22">22. Dezember 2026</time> · 2 Min. Lesezeit</p>
+        </header>
+
+<section id="warum-docker">
+  <h2>Warum LimeSurvey mit Docker</h2>
+  <p>Eine klassische LimeSurvey-Installation besteht aus Webserver, PHP mit passenden Erweiterungen, Datenbank und einem von Hand eingerichteten Zertifikat — und alles davon muss aktuell gehalten werden. Docker packt die Teile in getrennte Container, beschrieben in einer Datei. Dadurch:</p>
+  <ul>
+    <li>läuft jede Neuinstallation gleich ab,</li>
+    <li>bedeutet ein Update nur den Austausch eines Images,</li>
+    <li>ist die Datenbank nie aus dem Internet erreichbar,</li>
+    <li>lassen sich Backup und Wiederherstellung automatisieren.</li>
+  </ul>
+  <p>Wir verwenden <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a>, unser Open-Source-Kit genau für solche Installationen.</p>
+</section>
+
+<section id="inhalt">
+  <h2>Was im Kit steckt</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dienst</th><th>Aufgabe</th></tr></thead>
+      <tbody>
+        <tr><td>Traefik</td><td>HTTPS mit Let's Encrypt, Sicherheits-Header, Ratenbegrenzung für das Admin-Panel</td></tr>
+        <tr><td>LimeSurvey 7</td><td>PHP 8.3 + Apache, schreibgeschützter Code, Image aus dem offiziellen Release, per SHA-256 geprüft</td></tr>
+        <tr><td>MariaDB 11.4 LTS</td><td>Datenbank, nur im internen Netz erreichbar</td></tr>
+        <tr><td>Backup</td><td>tägliche Sicherung von Datenbank, Dateien und Schlüsseln</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="voraussetzungen">
+  <h2>Was Sie brauchen</h2>
+  <ul>
+    <li>Einen Server mit Ubuntu 22.04/24.04 oder Debian 12 (ein kleiner VPS genügt).</li>
+    <li>Freie Ports 80 und 443.</li>
+    <li>Eine Domain oder Subdomain wie <code>umfragen.ihrefirma.de</code> mit DNS-A/AAAA-Eintrag auf den Server — ohne ihn gibt es kein Zertifikat.</li>
+  </ul>
+  <p>Docker müssen Sie nicht vorab installieren: Das Installationsskript kann es aus dem offiziellen Docker-Repository nachinstallieren.</p>
+</section>
+
+<section id="installation">
+  <h2>Installation mit drei Befehlen</h2>
+<pre>git clone https://github.com/lukasz5/limesurvey-stack.git
+cd limesurvey-stack
+sudo ./install.sh</pre>
+  <p>Ein Assistent im Terminal fragt nach Domain (und prüft sofort das DNS), E-Mail für Let's Encrypt, erstem Administrator, Zeitzone, Backup-Zeitpunkt und ob die Firewall <code>ufw</code> aktiviert werden soll. Bis zur Zusammenfassung wird nichts verändert.</p>
+  <p>Danach erzeugt das Skript zufällige Passwörter, baut das Image und startet die Dienste. Wenige Minuten später ist das Panel unter <code>https://ihre-domain/admin</code> erreichbar. Das Startpasswort des Administrators lesen Sie so aus:</p>
+<pre>sudo cat secrets/admin_password</pre>
+  <div class="callout"><p><strong>Nur ein Test?</strong> Wählen Sie im Assistenten die Staging-Zertifikate von Let's Encrypt — ohne Ausstellungslimits. Auf Produktionszertifikate wechseln Sie später im Menü.</p></div>
+</section>
+
+<section id="betrieb">
+  <h2>Im Alltag: Backups, Logs, Updates</h2>
+  <p>Ein erneutes <code>sudo ./install.sh</code> öffnet das Verwaltungsmenü: Dienststatus, Backup auf Abruf, Wiederherstellung aus einer Liste mit Datum, Logs, Konfiguration und Updates. Beim LimeSurvey-Update schlägt das Menü die neueste Version vor, sichert vorher alles und verhindert ein Downgrade.</p>
+  <p>Lieber per Befehl:</p>
+<pre>docker compose ps                    <span class="c"># Dienststatus</span>
+docker compose logs -f limesurvey    <span class="c"># Anwendungslogs</span></pre>
+  <div class="callout warn"><p><code>security.php</code> enthält die Schlüssel zur Verschlüsselung der Antworten. Ändern Sie die Datei nie und bewahren Sie eine Kopie auf — ohne sie sind verschlüsselte Daten nicht mehr lesbar.</p></div>
+</section>
+
+<section id="naechste-schritte">
+  <h2>Nächster Schritt: API und App</h2>
+  <p>Ihr Server läuft über HTTPS, Sie können also gleich die RemoteControl-2-API aktivieren (<a href="/de/blog/limesurvey-api-remotecontrol-2.html">Anleitung</a>) und <a href="https://app.limecontrol.eu">LimeControl</a> verbinden, um Umfragen im Browser oder auf dem Smartphone zu verwalten. Fertige Fragebögen für die erste Studie finden Sie in der <a href="/de/vorlagen.html">Vorlagenbibliothek</a>.</p>
+  <p>Sie möchten den Server nicht selbst betreiben? Wir richten eine auf LimeSurvey basierende Umfrageumgebung für Sie ein und betreuen sie — siehe <a href="/de/#hosting">Hosting &amp; Betrieb</a>.</p>
+</section>
+
+        <aside class="callout post-cta">
+          <p><strong>Testen Sie LimeControl mit Ihren eigenen Umfragen</strong></p>
+          <p>Eine kostenlose Open-Source-App für LimeSurvey 3.x–7.x — im Browser, auf iOS und Android.</p>
+          <p class="post-cta-actions"><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">App öffnen</a> <a class="btn btn-ghost btn-sm" href="/de/docs.html">Dokumentation</a></p>
+        </aside>
+      </article>
+
+      <section class="post-related" aria-labelledby="related-h">
+        <h2 id="related-h">Auch interessant</h2>
+        <div class="grid grid-2">
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-19">19. Dezember 2026</time> · 2 Min. Lesezeit</p>
+          <h3><a href="/de/blog/limesurvey-app-iphone-android.html">LimeSurvey-App: Umfragen auf iPhone und Android verwalten</a></h3>
+          <p>LimeSurvey-Umfragen vom Smartphone verwalten: Server verbinden, Face ID, QR-Code, Umfragen aktivieren, Statistiken prüfen und Antworten exportieren.</p>
+          <ul class="post-tags"><li>Mobile App</li><li>iOS</li><li>Android</li></ul>
+          <a class="post-more" href="/de/blog/limesurvey-app-iphone-android.html" aria-hidden="true" tabindex="-1">Weiterlesen <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-18">18. Dezember 2026</time> · 6 Min. Lesezeit</p>
+          <h3><a href="/de/blog/qr-code-speisekarte-erstellen.html">QR-Code-Speisekarte kostenlos erstellen: Anleitung</a></h3>
+          <p>QR-Code-Speisekarte mit Bestellung am Tisch erstellen: Server mit kostenlosem Docker-Kit, Plugin für LimeSurvey, Tischcodes drucken und Probelauf.</p>
+          <ul class="post-tags"><li>Gastronomie</li><li>QR-Code-Speisekarte</li><li>Docker</li></ul>
+          <a class="post-more" href="/de/blog/qr-code-speisekarte-erstellen.html" aria-hidden="true" tabindex="-1">Weiterlesen <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/de/" aria-label="LimeControl — Startseite">
+          <img class="logo-light" src="/assets/logo.svg?v=14" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-dark" src="/assets/logo-dark.svg?v=14" alt="LimeControl" width="88" height="28" loading="lazy" />
+        </a>
+        <p>Open-Source-App zur Verwaltung von LimeSurvey-Umfragen — im Browser und auf Mobilgeräten.</p>
+        <div class="footer-actions">
+          <a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">App öffnen</a>
+          <a class="footer-icon" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Quellcode von LimeControl auf GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        </div>
+      </div>
+        <nav class="footer-col" aria-label="Produkt">
+          <h2>Produkt</h2>
+          <ul>
+            <li><a href="/de/#funktionen">Funktionen</a></li>
+            <li><a href="https://app.limecontrol.eu">App</a></li>
+            <li><a href="/de/#hosting">Hosting & Betrieb</a></li>
+            <li><a href="/de/docs.html">Dokumentation</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Ressourcen">
+          <h2>Ressourcen</h2>
+          <ul>
+            <li><a href="/de/designs.html">Umfrage-Designs</a></li>
+            <li><a href="/de/vorlagen.html">Umfragevorlagen</a></li>
+            <li><a href="/de/plugins.html">Plugins für LimeSurvey</a></li>
+            <li><a href="/de/blog/">Blog & Ratgeber</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Projekt">
+          <h2>Projekt</h2>
+          <ul>
+            <li><a href="https://github.com/lukasz5/LimeControl" rel="noopener">GitHub</a></li>
+            <li><a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a></li>
+            <li><a href="https://www.paypal.com/biz/profile/strefabadan" target="_blank" rel="noopener noreferrer">Einen Kaffee spendieren</a></li>
+            <li><a href="/de/datenschutz.html">Datenschutz</a></li>
+            <li><button type="button" class="link-btn" data-cookie-settings>Cookie-Einstellungen</button></li>
+          </ul>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> LimeControl · Made with ♥ by <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a>.</p>
+      <ul class="footer-langs" aria-label="Sprache">
+        <li><a href="/blog/serwer-limesurvey-docker.html" hreflang="pl" lang="pl">Polski</a></li>
+        <li><a href="/en/blog/limesurvey-docker-server.html" hreflang="en" lang="en">English</a></li>
+        <li><a href="/de/blog/limesurvey-docker-server.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+      </ul>
+    </div>
+    <div class="container footer-legal">
+      <p>App, Designs, Plugins und Deployment-Kits sind Open-Source-Software; Inhalt und Gestaltung dieser Website — alle Rechte vorbehalten. LimeSurvey ist eine eingetragene Marke der LimeSurvey GmbH. LimeControl und die Dienste von strefabadan.pl sind unabhängige Projekte und stehen in keiner Verbindung zur LimeSurvey GmbH.</p>
+    </div>
+  </footer>
+
+
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie-Einwilligung" hidden>
+    <p>Wir möchten Cookies von Google Analytics verwenden, um zu erfahren, welche Inhalte nützlich sind. Sie werden nur mit Ihrer Einwilligung gesetzt — widerrufen können Sie sie jederzeit in der Fußzeile. <a href="/de/datenschutz.html#cookies">Datenschutzerklärung</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">Ablehnen</button>
+      <button type="button" class="btn btn-primary btn-sm" data-consent="granted">Akzeptieren</button>
+    </div>
+  </div>
+
+  <a class="to-top" href="#main" aria-label="Nach oben"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <script src="/assets/site.js?v=14" defer></script>
+</body>
+</html>

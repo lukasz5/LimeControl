@@ -11,7 +11,7 @@ survey templates and ready-made deployments.
 | Part | What it contains | Directory |
 | --- | --- | --- |
 | **App** | A PWA (React + Express) for the RemoteControl 2 API: surveys, scheduler, participants, statistics, export | `src/`, `server.ts`, `server/` |
-| **Survey themes** | 19 WCAG 2.2 AA themes for LimeSurvey 6 and 7, including CATI and CAPI interviewer themes, and the LimeControlBranding plugin (header and footer logos) | [`limesurvey-themes/`](./limesurvey-themes/) |
+| **Survey themes** | 22 WCAG 2.2 AA themes for LimeSurvey 6 and 7, including CATI and CAPI interviewer themes, and the plugins LimeControlBranding (header and footer logos) and LimeControlImageRating (rating elements of a picture) | [`limesurvey-themes/`](./limesurvey-themes/) |
 | **Survey templates** | 12 questionnaires in English and Polish in `.lss` format, including CATI and CAPI interview skeletons | [`survey-templates/`](./survey-templates/) |
 | **CRM and e-commerce** | Team CRM, PDF quotes, customer feedback, product-quality reporting, connectors for WooCommerce, PrestaShop, Shopify, Shoper and OpenCart 4 | [Packages and installation](./limesurvey-plugins/suite/README.md) |
 | **Deployments** | LimeControl in your own Docker container (no Firebase) and the production service deployment | [`deploy/`](./deploy/) |
@@ -106,10 +106,13 @@ The server picks the mode: `AUTH_MODE=local|firebase`; without that variable it 
 ## Survey themes and templates
 
 - **Themes** — Medical, Professional, Social, Marketing, Eco, Minimalist, CATI and CAPI, plus themes with their
-  own typography: Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality, the dark Midnight, the dark Gaming, School and Health & Beauty. Child
+  own typography: Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality, the dark Midnight, the dark Gaming, School, Health & Beauty,
+  Jewelry (jewellery shops), Product Review (product rating) and Variants (choosing variants on picture cards). Child
   themes of `fruity_twentythree`, contrast checked at build time, separate packages for LimeSurvey 6.x and 7.x.
   The [LimeControlBranding](./limesurvey-themes/plugin/LimeControlBranding/README.md) plugin adds header and
-  footer logos and a brand colour.
+  footer logos and a brand colour, and
+  [LimeControlImageRating](./limesurvey-themes/plugin/LimeControlImageRating/README.md) lets respondents rate individual
+  elements of a picture (it also works with other themes).
   Download: [limecontrol.eu/en/themes.html](https://limecontrol.eu/en/themes.html); sources and build notes:
   [limesurvey-themes/README.md](./limesurvey-themes/README.md).
 - **Survey templates** — NPS, CSAT, employee engagement, exit interview, training evaluation, event and course
@@ -118,7 +121,7 @@ The server picks the mode: `AUTH_MODE=local|firebase`; without that variable it 
   Download: [limecontrol.eu/en/templates.html](https://limecontrol.eu/en/templates.html); source format:
   [survey-templates/README.md](./survey-templates/README.md).
 
-- **Plugins for LimeSurvey** — CATI, response export, survey branding,
+- **Plugins for LimeSurvey** — CATI, response export, image rating, survey branding,
   [QR code menus with table ordering](https://limecontrol.eu/en/qr-code-ordering/) for cafés and restaurants, and more.
   All under the GPL: [limecontrol.eu/en/plugins.html](https://limecontrol.eu/en/plugins.html).
 

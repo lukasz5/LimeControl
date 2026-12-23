@@ -33,7 +33,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/themes.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/designs.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/themes.html" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -43,7 +43,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/themes.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/designs.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/themes.html" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -53,7 +53,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/themes.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/designs.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/themes.html" />
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -90,7 +90,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/plugins.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/plugins.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/plugins.html" />
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -100,7 +100,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/plugins.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/plugins.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/plugins.html" />
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -110,7 +110,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/plugins.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/plugins.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/plugins.html" />
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -285,7 +285,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -295,7 +295,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -305,9 +305,39 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/" />
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/blog/serwer-limesurvey-docker.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/serwer-limesurvey-docker.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-docker-server.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/en/blog/limesurvey-docker-server.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/serwer-limesurvey-docker.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-docker-server.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://limecontrol.eu/de/blog/limesurvey-docker-server.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/serwer-limesurvey-docker.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-docker-server.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/limesurvey-docker-server.html" />
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html</loc>
