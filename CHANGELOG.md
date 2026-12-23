@@ -44,6 +44,8 @@ The survey themes and the survey templates carry their own version numbers, note
 - LimeControl Menu & Orders 0.1.1 (GPL-2.0-or-later), a free plugin for LimeSurvey: pages `/menu-qr/`,
   `/en/qr-code-ordering/` and `/de/qr-bestellsystem/` with the ZIP, its SHA-256, an example survey and guides,
   plus a blog article on setting up a restaurant menu with our Docker kit.
+- Version 0.1.2 (2026-12-23) fixes HTTP 500 in the classic LimeSurvey question editor for "Huge free text" questions
+  while the plugin is active.
 - SEO for the plugins and themes pages in Polish, English and German: titles and descriptions, per-item
   anchors, comparison table, WebP previews, structured data, one address per page, localized 404 pages.
 

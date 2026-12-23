@@ -21,7 +21,7 @@ Seite mit Screenshots und Download: <https://limecontrol.eu/de/qr-bestellsystem/
 
 ## Voraussetzungen
 
-- LimeSurvey Community Edition ab 6.15 (Serie 6) oder ab 7.10 (Serie 7); Version 0.1.1 geprüft mit 6.15.12 und 7.10.0 unter MariaDB und PostgreSQL.
+- LimeSurvey Community Edition ab 6.15 (Serie 6) oder ab 7.10 (Serie 7); Version 0.1.2 geprüft mit 6.15.12 und 7.10.0 unter MariaDB und PostgreSQL.
 - Die von Ihrer LimeSurvey-Version verlangte PHP-Version (getestet mit PHP 8.3).
 
 ## Installation
