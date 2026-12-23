@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "released": "2026-12-18",
+  "version": "1.4.0",
+  "released": "2026-12-23",
   "extends": "fruity_twentythree",
   "variants": [
     {
@@ -1032,6 +1032,196 @@
         "baseSize": "1.0625rem",
         "questionFont": "\"Jost\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
         "questionWeight": "500"
+      }
+    },
+    {
+      "id": "jewelry",
+      "title": "LimeControl Jewelry",
+      "label": "Jewelry",
+      "summary": {
+        "pl": "Szafirowy nagłówek, perłowe tło i cienka linia w kolorze szampańskiego złota, tytuły krojem Marcellus — dla sklepów z biżuterią, jubilerów i salonów z zegarkami.",
+        "en": "A sapphire header, a pearl background and a thin champagne-gold line, with Marcellus titles — for jewellery shops, goldsmiths and watch boutiques."
+      },
+      "description": {
+        "pl": "Motyw dla sklepu z biżuterią: szafirowy nagłówek, perłowe tło, wyśrodkowane tytuły krojem Marcellus ze złotą linią i spokojny tekst Mulish. Odpowiedzi ze zdjęciami (np. pierścionki do wyboru) układają się w równe karty. Zaprojektowany według WCAG 2.2 AA.",
+        "en": "A theme for a jewellery shop: a sapphire header, a pearl background, centred Marcellus titles with a gold line and calm Mulish body text. Answers with pictures (e.g. rings to choose from) become a grid of equal cards. Designed to WCAG 2.2 AA."
+      },
+      "useCases": {
+        "pl": [
+          "Wybór wzoru, kruszcu i kamienia",
+          "Opinie po zakupie i odbiorze zamówienia",
+          "Zapytanie o projekt na zamówienie"
+        ],
+        "en": [
+          "Choosing a design, metal and stone",
+          "Feedback after a purchase or pick-up",
+          "Enquiries about bespoke pieces"
+        ]
+      },
+      "fonts": {
+        "heading": "marcellus",
+        "body": "mulish"
+      },
+      "modules": [
+        "image-cards",
+        "refinements"
+      ],
+      "tokens": {
+        "primary": "#1C2F74",
+        "primaryHover": "#121F52",
+        "onPrimary": "#FFFFFF",
+        "bg": "#F4F3F1",
+        "surface": "#FFFFFF",
+        "text": "#1A1D29",
+        "muted": "#5B5E6B",
+        "border": "#85807A",
+        "borderSoft": "#E3DDD0",
+        "accent": "#F7F0E1",
+        "headerBg": "#0D1738",
+        "headerText": "#F7F2E6",
+        "focus": "#1C2F74",
+        "danger": "#A8201A",
+        "dangerBg": "#FCECEA",
+        "radius": "3px",
+        "radiusBtn": "2px",
+        "shadow": "0 1px 2px rgba(13,23,56,.04), 0 18px 40px -18px rgba(13,23,56,.16)",
+        "font": "\"Mulish\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+        "fontHeading": "\"Marcellus\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "headingWeight": "400",
+        "baseSize": "1.0625rem",
+        "headingTracking": "0.01em"
+      },
+      "layout": {
+        "maxWidth": "54rem",
+        "gap": "clamp(1.25rem, 3.5vw, 2.25rem)",
+        "cardPadding": "clamp(1.1rem, 4vw, 2.25rem)"
+      }
+    },
+    {
+      "id": "review",
+      "title": "LimeControl Product Review",
+      "label": "Product Review",
+      "summary": {
+        "pl": "Neutralne tło jak w studiu fotograficznym, szeroki układ na duże zdjęcie produktu i wyraźne skale 1–5 — do oceny produktu i jego elementów.",
+        "en": "A neutral, photo-studio background, a wide layout for a large product picture and clear 1–5 scales — for rating a product and its parts."
+      },
+      "description": {
+        "pl": "Motyw do oceny produktu: bezszwowe szare tło, na którym zdjęcie wychodzi na pierwszy plan, krój Schibsted Grotesk, lazurowy akcent i duże skale 1–5. Na szerokim ekranie zdjęcie z treści pytania stoi obok odpowiedzi. Przygotowany także pod wtyczkę LimeControlImageRating. Zaprojektowany według WCAG 2.2 AA.",
+        "en": "A theme for product rating: a seamless grey background that brings the picture forward, the Schibsted Grotesk typeface, an azure accent and large 1–5 scales. On wide screens a picture in the question text sits next to the answers. Also styled for the LimeControlImageRating plugin. Designed to WCAG 2.2 AA."
+      },
+      "useCases": {
+        "pl": [
+          "Ocena produktu ze zdjęciem",
+          "Ocena elementów produktu na zdjęciu (z wtyczką)",
+          "Testy prototypów i opakowań"
+        ],
+        "en": [
+          "Rating a product shown in a picture",
+          "Rating parts of a product on a picture (with the plugin)",
+          "Prototype and packaging tests"
+        ]
+      },
+      "fonts": {
+        "heading": "schibsted-grotesk",
+        "body": "schibsted-grotesk"
+      },
+      "modules": [
+        "image-cards",
+        "refinements"
+      ],
+      "tokens": {
+        "primary": "#0A53E4",
+        "primaryHover": "#063DB0",
+        "onPrimary": "#FFFFFF",
+        "bg": "#E9EAEB",
+        "surface": "#FFFFFF",
+        "text": "#121416",
+        "muted": "#53585E",
+        "border": "#777D84",
+        "borderSoft": "#D8DADD",
+        "accent": "#E6EEFD",
+        "headerBg": "#FFFFFF",
+        "headerText": "#121416",
+        "focus": "#0A53E4",
+        "danger": "#B42318",
+        "dangerBg": "#FDECEA",
+        "radius": "14px",
+        "radiusBtn": "10px",
+        "shadow": "none",
+        "font": "\"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+        "fontHeading": "\"Schibsted Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+        "headingWeight": "700",
+        "baseSize": "1.0625rem",
+        "headingTracking": "-0.02em",
+        "questionWeight": "650"
+      },
+      "layout": {
+        "maxWidth": "58rem",
+        "cardPadding": "clamp(1rem, 3vw, 2rem)"
+      }
+    },
+    {
+      "id": "variants",
+      "title": "LimeControl Variants",
+      "label": "Variants",
+      "summary": {
+        "pl": "Odpowiedzi ze zdjęciami jako duże karty A/B/C z wyraźnym zaznaczeniem, koralowy nagłówek i plakatowy krój Unbounded — do wyboru wariantów produktu i kreacji kampanii.",
+        "en": "Answers with pictures as large A/B/C cards with a clear selected state, a coral header and the poster-like Unbounded — for choosing product variants and campaign creatives."
+      },
+      "description": {
+        "pl": "Motyw do wyboru wariantów w kampanii marketingowej: lista, wielokrotny wybór i ranking z obrazami w odpowiedziach zamieniają się w siatkę dużych kart z podpisem; w listach karty dostają litery A, B, C. Działa też z motywami pytań „Image select” i „Bootstrap buttons”. Tytuły Unbounded, tekst Onest. Zaprojektowany według WCAG 2.2 AA.",
+        "en": "A theme for choosing variants in a marketing campaign: lists, multiple choice and ranking questions with pictures in the answers become a grid of large captioned cards; cards in lists get the letters A, B, C. Also works with the “Image select” and “Bootstrap buttons” question themes. Unbounded titles, Onest body text. Designed to WCAG 2.2 AA."
+      },
+      "useCases": {
+        "pl": [
+          "Wybór wariantu produktu lub opakowania",
+          "Porównanie kreacji reklamowych A/B/C",
+          "Ranking projektów przed kampanią"
+        ],
+        "en": [
+          "Choosing a product or packaging variant",
+          "Comparing A/B/C advertising creatives",
+          "Ranking designs before a campaign"
+        ]
+      },
+      "fonts": {
+        "heading": "unbounded",
+        "body": "onest"
+      },
+      "modules": [
+        "image-cards",
+        "refinements"
+      ],
+      "tokens": {
+        "primary": "#1D1238",
+        "primaryHover": "#3A2670",
+        "onPrimary": "#FFFFFF",
+        "bg": "#ECE8FA",
+        "surface": "#FFFFFF",
+        "text": "#1D1238",
+        "muted": "#574E72",
+        "border": "#7E759B",
+        "borderSoft": "#D9D2EF",
+        "accent": "#FFE7E0",
+        "headerBg": "#FF6F4D",
+        "headerText": "#1D1238",
+        "focus": "#5B21D6",
+        "danger": "#B0152B",
+        "dangerBg": "#FDEBEE",
+        "radius": "18px",
+        "radiusBtn": "999px",
+        "shadow": "none",
+        "font": "\"Onest\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+        "fontHeading": "\"Unbounded\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+        "headingWeight": "700",
+        "baseSize": "1.0625rem",
+        "headingTracking": "-0.02em",
+        "questionFont": "\"Onest\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+        "questionWeight": "700"
+      },
+      "layout": {
+        "maxWidth": "58rem",
+        "cardPadding": "clamp(1rem, 3vw, 2rem)"
       }
     }
   ]

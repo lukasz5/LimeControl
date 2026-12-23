@@ -40,7 +40,7 @@ identyczne na każdej podstronie. Tam też zmienisz adres aplikacji (`APP_URL`),
 adres publicznego wydania wtyczek (`PLUGINS_URL`) oraz linki do sklepów z aplikacją mobilną.
 
 W plikach `site-src/pages/*.html` działają znaczniki `{{…}}`, np. `{{APP_URL}}`, `{{docs}}` (adres dokumentacji
-w języku strony), `{{THEME_COUNT}}`, `{{TEMPLATE_COUNT}}`, `{{VERSION}}`. Nieznany znacznik przerywa budowanie.
+w języku strony), `{{THEME_COUNT}}`, `{{THEMES_PL}}` (polska odmiana: motywy/motywów), `{{TEMPLATE_COUNT}}`, `{{VERSION}}`. Nieznany znacznik przerywa budowanie.
 
 Po zmianie `assets/style.css` lub `assets/site.js` podbij `ASSET_VERSION` w `site-src/chrome.mjs`
 (pliki są cache'owane przez 7 dni).
@@ -81,6 +81,12 @@ odpowiednika, niedziałający link albo kotwicę, której nie ma na stronie doce
 Opisy motywów, szablonów i kategorii po niemiecku są w `site-src/pages/data.de.mjs` (dane źródłowe i katalog
 aplikacji zostają PL/EN). Nowy motyw lub szablon bez wpisu w tym pliku przerywa budowanie. Interfejs aplikacji
 jest tylko PL/EN, dlatego niemiecka strona pokazuje angielskie zrzuty ekranu.
+
+## Zrzuty pokazowe motywów i wtyczki oceny zdjęć
+
+Sekcje `#image-rating` i `#image-cards` na stronach motywów oraz karta LimeControlImageRating korzystają z plików
+`limesurvey-themes/previews/<nazwa>-<język>-showcase.{jpg,webp}`. Kopiuje je `site-src/showcase.mjs`, razem
+z przykładową ankietą wtyczki (`szablony/pobierz/ocena-zegarka.lss`).
 
 ## Podgląd lokalny
 

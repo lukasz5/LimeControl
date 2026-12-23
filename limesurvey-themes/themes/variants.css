@@ -1,0 +1,75 @@
+/* ==========================================================================
+   LimeControl Variants: plakatowe tytuły i litery A, B, C na kartach.
+   ========================================================================== */
+:root {
+  --lc-pop: #FF6F4D;             /* kolor kampanii: nagłówek, litery kart, znaczniki */
+  --lc-on-pop: #1D1238;
+  --lc-pic-image-bg: #F6F4FD;
+  --lc-pic-bar: 3rem;            /* litera i pole wyboru nad obrazem — nie zasłaniają kreacji */
+}
+
+/* Tytuł ankiety jak nagłówek plakatu */
+html body .survey-name { font-size: clamp(1.75rem, 1.1rem + 2.9vw, 3rem); line-height: 1.12; text-wrap: balance; margin: .75rem 0 1rem; }
+html body .survey-description, html body .survey-welcome { font-size: 1.1em; max-width: 44rem; }
+html body #survey-nav.navbar { min-height: 4rem; }
+
+/* Nazwa grupy: koralowy klocek zamiast linii */
+html body .group-title, html body h2.group-title {
+  display: flex; align-items: baseline; gap: .75rem;
+  padding: 0; border: 0;
+  font-size: clamp(1.15rem, 1rem + .7vw, 1.45rem) !important;
+  letter-spacing: -.01em;
+}
+html body .group-title::before {
+  content: ""; flex: 0 0 auto; align-self: center;
+  width: 1.5rem; height: .75rem;
+  background: var(--lc-pop); border-radius: 999px;
+}
+html body .question-container { border: 0; }
+html body .question-title-container .question-text,
+html body .question-title-container .ls-label-question { font-size: 1.3em; line-height: 1.3; }
+
+/* ---------- Litery kart (kolejność na ekranie: pierwsza karta = A) ---------- */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label:has(img)::before {
+  content: counter(lc-pic, upper-alpha) !important;
+  position: absolute !important;
+  top: 0; left: 0; z-index: 1;
+  display: grid !important; place-items: center;
+  box-sizing: border-box;
+  width: 3rem; height: 3rem;
+  margin: 0; padding: 0; border: 0;
+  background: var(--lc-pop); color: var(--lc-on-pop);
+  border-radius: calc(var(--lc-pic-radius) - 1px) 0 var(--lc-pic-radius) 0;
+  font: 800 1.35rem/1 var(--lc-font-heading);
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) :is(li.answer-item:not(.bootstrap-buttons-div):has(input:checked) label, .btn-check:checked + .btn):has(img)::before {
+  background: var(--lc-primary); color: #fff;
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label:has(img) { font-size: 1.05em; }
+html body .sortable-rank .sortable-item:is(:has(img), #lc-cards)::before {
+  top: 0; left: 0; width: 2.5rem; height: 2.5rem;
+  background: var(--lc-pop); color: var(--lc-on-pop);
+  border-radius: 0 0 .75rem 0;
+  font: 800 1.1rem/1 var(--lc-font-heading);
+}
+
+/* Pole wyboru pośrodku paska nad obrazem */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) { --lc-pic-badge: 1.875rem; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img) input:is([type="radio"], [type="checkbox"]),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check + .btn:has(img)::after { top: calc((var(--lc-pic-bar) - var(--lc-pic-badge)) / 2) !important; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label img { border-radius: 0; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label.lc-image-only img { border-radius: 0 0 calc(var(--lc-pic-radius) - 1px) calc(var(--lc-pic-radius) - 1px); }
+
+/* Zwykłe odpowiedzi: grubszy brzeg zaznaczenia i pogrubienie */
+html body .ls-answers li.answer-item:has(input:checked) { box-shadow: inset 0 0 0 2px var(--lc-primary); }
+html body .ls-answers li.answer-item:has(input:checked) label { font-weight: 700 !important; }
+html body #ls-button-submit, html body .ls-move-next-btn, html body .ls-move-submit-btn { min-height: 3.25rem; padding-inline: 2rem; }
+
+@media (max-width: 575.98px) {
+  :root { --lc-pic-bar: 2.75rem; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label:has(img)::before { width: 2.75rem; height: 2.75rem; font-size: 1.15rem; }
+}
+
+@media (forced-colors: active) {
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label:has(img)::before { border: 1px solid CanvasText; }
+}

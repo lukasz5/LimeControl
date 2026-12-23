@@ -42,6 +42,11 @@ export const FONTS = [
   { slug: 'nunito', family: 'Nunito', pkg: '@fontsource-variable/nunito', faces: [['wght.css'], ['wght-italic.css']] },
   { slug: 'cormorant-garamond', family: 'Cormorant Garamond', pkg: '@fontsource/cormorant-garamond', faces: [['600.css'], ['700.css']] },
   { slug: 'jost', family: 'Jost', pkg: '@fontsource-variable/jost', faces: [['wght.css'], ['wght-italic.css']] },
+  { slug: 'marcellus', family: 'Marcellus', pkg: '@fontsource/marcellus', faces: [['400.css']] },
+  { slug: 'mulish', family: 'Mulish', pkg: '@fontsource-variable/mulish', faces: [['wght.css'], ['wght-italic.css']] },
+  { slug: 'schibsted-grotesk', family: 'Schibsted Grotesk', pkg: '@fontsource-variable/schibsted-grotesk', faces: [['wght.css'], ['wght-italic.css']] },
+  { slug: 'unbounded', family: 'Unbounded', pkg: '@fontsource-variable/unbounded', faces: [['wght.css']] },
+  { slug: 'onest', family: 'Onest', pkg: '@fontsource-variable/onest', faces: [['wght.css']] },
 ];
 
 /** Odczytuje bloki @font-face z arkusza fontsource. */

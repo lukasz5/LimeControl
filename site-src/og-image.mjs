@@ -37,8 +37,9 @@ const TEXT = {
 };
 
 const THEME_COUNT = JSON.parse(readFileSync(join(REPO, 'limesurvey-themes', 'themes.json'), 'utf8')).themes.length;
+const plFew = THEME_COUNT % 10 >= 2 && THEME_COUNT % 10 <= 4 && !(THEME_COUNT % 100 >= 12 && THEME_COUNT % 100 <= 14);
 const THEMES_TEXT = {
-  pl: { title: `${THEME_COUNT} darmowych motywów ankiet`, sub: 'Dla LimeSurvey 6 i 7 · kontrast WCAG 2.2 AA · ZIP do importu w panelu', tag: 'Licencja GPL' },
+  pl: { title: `${THEME_COUNT} ${plFew ? 'darmowe motywy' : 'darmowych motywów'} ankiet`, sub: 'Dla LimeSurvey 6 i 7 · kontrast WCAG 2.2 AA · ZIP do importu w panelu', tag: 'Licencja GPL' },
   en: { title: `${THEME_COUNT} free survey themes`, sub: 'For LimeSurvey 6 and 7 · WCAG 2.2 AA contrast · ZIP files to import in the panel', tag: 'GPL licence' },
   de: { title: `${THEME_COUNT} kostenlose Designvorlagen`, sub: 'Für LimeSurvey 6 und 7 · Kontrast nach WCAG 2.2 AA · ZIP zum Import im Panel', tag: 'GPL-Lizenz' },
 };

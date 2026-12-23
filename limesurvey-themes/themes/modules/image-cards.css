@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Moduł „image-cards”: odpowiedzi z obrazem jako siatka kart.
+   Włącza się sam, gdy treść odpowiedzi zawiera <img>:
+   - lista (radio) i wielokrotny wybór,
+   - motywy pytań LimeSurvey „Image select” i „Bootstrap buttons”,
+   - ranking, także „Ranking advanced”.
+   Odpowiedź bez obrazu („Inne”, „Brak odpowiedzi”, „Żaden z nich”) zostaje zwykłym kafelkiem na całą szerokość.
+
+   Dostosowanie: zmień zmienne --lc-pic-* poniżej.
+   :is(…, #lc-cards) nie szuka żadnego id — podnosi tylko wagę selektora ponad lc-base.css i style motywów pytań.
+   ========================================================================== */
+:root {
+  --lc-pic-ratio: 1 / 1;        /* proporcje pola obrazu, np. 4 / 5 dla kreacji pionowych, 16 / 9 dla banerów */
+  --lc-pic-fit: contain;        /* contain = cały obraz, cover = wypełnia pole i przycina brzegi */
+  --lc-pic-image-bg: #fff;      /* tło pod obrazem */
+  --lc-pic-gap: 1rem;
+  --lc-pic-pad: 1rem;           /* odstęp wokół podpisu */
+  --lc-pic-radius: var(--lc-radius);
+  --lc-pic-badge: 2rem;         /* pole wyboru w rogu karty */
+  --lc-pic-bar: 0px;            /* wysokość paska nad obrazem: 0 = pole wyboru leży na obrazie, np. 3rem = nic nie zasłania obrazu */
+  --lc-pic-check: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='m3.5 8.5 3 3 6-7'/%3e%3c/svg%3e");
+}
+
+/* ---------- Siatka ---------- */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) {
+  --lc-pic-cols: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--lc-pic-cols), minmax(0, 1fr));
+  gap: var(--lc-pic-gap);
+  margin: 0;
+  padding: 0;
+  columns: auto;
+  grid-auto-rows: auto;
+  counter-reset: lc-pic;
+}
+/* Opakowania list i kolumn (LS 6: div > ul, LS 7: samo ul) nie tworzą własnych pudełek */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) :is(ul, .btn-toolbar, div.answers-list):has(label img) { display: contents; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) > :not(ul, li, .btn-toolbar, .bootstrap-buttons-div, .answers-list),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) :is(li, .bootstrap-buttons-div):not(:has(label img)) {
+  grid-column: 1 / -1;
+  width: 100%; max-width: 100%;
+  margin: 0 !important;
+}
+html body .ls-answers:is(:has(label img), #lc-cards) .bootstrap-buttons-div:not(:has(img)) { padding: 0; }
+html body .container-fluid:has(> .ls-answers label img) { padding: 0; }
+/* Liczba kolumn zależy od liczby kart, żeby ostatni wiersz nie zostawał z jedną kartą */
+@media (min-width: 48rem) {
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(3) label img) { --lc-pic-cols: 3; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(4) label img) { --lc-pic-cols: 2; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(5) label img) { --lc-pic-cols: 3; }
+}
+@media (min-width: 62rem) {
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(4) label img) { --lc-pic-cols: 4; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(5) label img) { --lc-pic-cols: 3; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(7) label img) { --lc-pic-cols: 4; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(9) label img) { --lc-pic-cols: 3; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):has(:is(li, .bootstrap-buttons-div):nth-of-type(10) label img) { --lc-pic-cols: 4; }
+}
+/* Ustawienie pytania „Wyświetl w kolumnach” ma pierwszeństwo (LS 6: kilka list obok siebie, LS 7: klasa ls-column-count-*) */
+@media (min-width: 48rem) {
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):is(:has(ul + ul), .ls-column-count-2) { --lc-pic-cols: 2 !important; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):is(:has(ul + ul + ul), .ls-column-count-3) { --lc-pic-cols: 3 !important; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards):is(:has(ul + ul + ul + ul), .ls-column-count-4) { --lc-pic-cols: 4 !important; }
+}
+@media (max-width: 575.98px) {
+  :root { --lc-pic-gap: .75rem; --lc-pic-pad: .625rem; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label:has(img) { font-size: .95em; }
+}
+/* 320 px i powiększenie 400%: jedna karta w wierszu */
+@media (max-width: 22.4375rem) {
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) { --lc-pic-cols: 1; }
+}
+
+/* ---------- Karta ---------- */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check + .btn:has(img) {
+  position: relative;
+  display: flex !important;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%; min-width: 0; height: 100%; min-height: 0;
+  margin: 0 !important;
+  padding: var(--lc-pic-bar) 0 0 !important;
+  overflow: visible;
+  text-align: start;
+  white-space: normal;
+  background: var(--lc-surface) !important;
+  color: var(--lc-text) !important;
+  border: 1px solid var(--lc-border) !important;
+  border-radius: var(--lc-pic-radius) !important;
+  transition: border-color .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .bootstrap-buttons-div:has(img) { width: 100%; max-width: 100%; margin: 0; padding: 0; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .bootstrap-buttons-div:has(img) > .form-check { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img) :is(.row, .row > [class*="col"], .imageselect-container) { display: contents; }
+
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div) label:has(img),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check + .btn:has(img) {
+  counter-increment: lc-pic;
+  font-family: var(--lc-font);
+  font-weight: 500 !important;
+  line-height: 1.4;
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div) label:has(img) {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%; min-width: 0;
+  margin: 0 !important;
+  padding: 0 var(--lc-pic-pad) var(--lc-pic-pad) !important;
+  border: 0 !important;
+  cursor: pointer;
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check + .btn:has(img) {
+  display: block !important;
+  padding: var(--lc-pic-bar) var(--lc-pic-pad) var(--lc-pic-pad) !important;
+}
+
+/* „Bootstrap buttons”: właściwe pole jest ukryte, jego stan pokazuje plakietka w rogu karty */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:not(#lc-x) { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .bootstrap-buttons-div:not(:has(img)) :is(.form-check, .btn) { width: 100%; height: auto; margin: 0 !important; }
+
+/* Obraz: na całą szerokość karty, równe pole niezależnie od proporcji pliku i rozmiaru wpisanego w edytorze */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label img {
+  display: block;
+  width: calc(100% + 2 * var(--lc-pic-pad)) !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 calc(-1 * var(--lc-pic-pad)) var(--lc-pic-pad) !important;
+  aspect-ratio: var(--lc-pic-ratio);
+  object-fit: var(--lc-pic-fit);
+  background: var(--lc-pic-image-bg);
+  border: 0;
+  border-radius: calc(var(--lc-pic-radius) - 1px) calc(var(--lc-pic-radius) - 1px) 0 0;
+}
+/* Edytor treści opakowuje obraz i podpis w akapity */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label :is(p, figure) { margin: 0; }
+/* Sam obraz, bez podpisu (klasę .lc-image-only dodaje lc-a11y.js) */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label.lc-image-only:is(:has(img), #lc-x) { padding-bottom: 0 !important; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) label.lc-image-only img { margin-bottom: 0 !important; border-radius: calc(var(--lc-pic-radius) - 1px); }
+
+/* ---------- Pole wyboru w rogu karty ---------- */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img) input:is([type="radio"], [type="checkbox"]),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check + .btn:has(img)::after {
+  position: absolute !important;
+  top: .65rem !important; right: .65rem !important; left: auto !important; bottom: auto !important;
+  z-index: 2 !important;
+  width: var(--lc-pic-badge) !important;
+  height: var(--lc-pic-badge) !important;
+  display: block !important; visibility: visible;
+  -webkit-appearance: none; appearance: none;
+  background: var(--lc-surface) center / 78% no-repeat;
+  border: 2px solid var(--lc-border);
+  border-radius: 50%;
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check + .btn:has(img)::after { content: ""; box-sizing: border-box; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img) input[type="checkbox"]:not(#lc-x),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check[type="checkbox"]:not(#lc-x) + .btn:has(img)::after { border-radius: .5rem; }
+
+/* ---------- Stany ---------- */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img):hover,
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check + .btn:has(img):hover { border-color: var(--lc-primary) !important; box-shadow: 0 0 0 1px var(--lc-primary); }
+/* Zaznaczenie: gruba ramka, pełna plakietka ze znakiem wyboru i pogrubiony podpis — nie tylko kolor */
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img):has(input:checked),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:checked + .btn:has(img) {
+  background: var(--lc-accent) !important;
+  border-color: var(--lc-primary) !important;
+  box-shadow: 0 0 0 3px var(--lc-primary);
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(input:checked) label:has(img),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:checked + .btn:has(img) { font-weight: 700 !important; }
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img) input:checked,
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:checked + .btn:has(img)::after {
+  background-color: var(--lc-primary);
+  background-image: var(--lc-pic-check);
+  border-color: var(--lc-surface);
+  box-shadow: 0 0 0 2px var(--lc-primary) !important;
+}
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img):has(input:focus-visible),
+html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:focus-visible + .btn:has(img) {
+  outline: 3px solid var(--lc-focus) !important;
+  outline-offset: 5px !important;
+}
+
+/* „Image select” z przewijaniem w poziomie: jeden rząd kart */
+html body .ls-answers.imageselect-horizontal:is(:has(label img), #lc-cards) { display: flex; flex-wrap: nowrap; align-items: stretch; overflow-x: auto; padding: 8px; }
+html body .ls-answers.imageselect-horizontal:is(:has(label img), #lc-cards) > li { flex: 0 0 min(15rem, 70vw); height: auto; }
+/* LS 6 ucina przewijaną listę ramką o stałej wysokości */
+html body .imageselect-horizontal:has(> .imageselect-list):is(:has(label img), #lc-cards) { width: 100%; height: auto !important; overflow: visible; white-space: normal; }
+
+/* ---------- Ranking ---------- */
+/* :has(.sortable-item img) na wspólnym opakowaniu, żeby obejmowało też pustą listę „Twój ranking” */
+html body .answers-list.row:is(:has(.sortable-item img), #lc-cards) { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem; margin: 0; }
+html body .answers-list.row:is(:has(.sortable-item img), #lc-cards) > div { display: flex; flex-direction: column; flex: 1 1 20rem; width: auto; min-width: 0; max-width: 100%; margin: 0; padding: 0; background: none; }
+html body .answers-list.row:is(:has(.sortable-item img), #lc-cards) .sortable-rank-subtitle { display: block; margin: 0 0 .5rem; color: var(--lc-text); font-weight: 700; }
+html body .answers-list.row:is(:has(.sortable-item img), #lc-cards) .sortable-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  flex: 1 1 auto;
+  gap: .75rem;
+  box-sizing: border-box;
+  width: 100%; height: auto !important; min-height: 11rem !important;
+  margin: 0; padding: .75rem;
+  background: var(--lc-bg);
+  border: 1px solid transparent !important;
+  border-radius: var(--lc-pic-radius);
+}
+html body .answers-list.row:is(:has(.sortable-item img), #lc-cards) .sortable-rank {
+  counter-reset: lc-rank;
+  background: var(--lc-surface);
+  border: 2px dashed var(--lc-border) !important;
+}
+html body .sortable-list .sortable-item:is(:has(img), #lc-cards) {
+  position: relative;
+  box-sizing: border-box;
+  display: block !important;
+  width: 100%; height: auto !important; min-height: 0 !important;
+  margin: 0; padding: 0 .75rem .75rem;
+  text-align: start; white-space: normal; font-weight: 500; line-height: 1.4;
+  background: var(--lc-surface); color: var(--lc-text);
+  border: 1px solid var(--lc-border) !important;
+  border-radius: calc(var(--lc-pic-radius) * .7);
+  overflow: hidden;
+}
+html body .sortable-list .sortable-item:is(:has(img), #lc-cards) .sortable-block-content { position: static; }
+html body .sortable-list .sortable-item:is(:has(img), #lc-cards) img {
+  display: block;
+  width: calc(100% + 1.5rem) !important; max-width: none !important; height: auto !important;
+  margin: 0 -.75rem .65rem !important;
+  aspect-ratio: var(--lc-pic-ratio);
+  object-fit: var(--lc-pic-fit);
+  background: var(--lc-pic-image-bg);
+  pointer-events: none;
+}
+/* Uchwyt do przeciągania: w rogu, na jasnym polu */
+html body .sortable-list .sortable-item:is(:has(img), #lc-cards) .selector__dragHandle.d-none {
+  position: absolute; top: .5rem; right: .5rem;
+  display: grid !important; place-items: center;
+  width: 1.75rem; height: 1.75rem; margin: 0;
+  transform: none;
+  background: var(--lc-surface); color: var(--lc-text);
+  border-radius: .4rem;
+}
+html body .sortable-rank .sortable-item:is(:has(img), #lc-cards) { counter-increment: lc-rank; border: 2px solid var(--lc-primary) !important; font-weight: 700; }
+html body .sortable-rank .sortable-item:is(:has(img), #lc-cards)::before {
+  content: counter(lc-rank);
+  position: absolute; top: .5rem; left: .5rem; z-index: 1;
+  display: grid; place-items: center;
+  width: 2rem; height: 2rem;
+  background: var(--lc-primary); color: var(--lc-on-primary);
+  border-radius: 50%;
+  font: 700 1rem/1 var(--lc-font);
+}
+html body .sortable-list .sortable-item:is(:has(img), #lc-cards) .selector__index_row { display: none; }
+
+/* ---------- Wysoki kontrast ---------- */
+@media (forced-colors: active) {
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img) input:is([type="radio"], [type="checkbox"]) { -webkit-appearance: auto; appearance: auto; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item:not(.bootstrap-buttons-div):has(label img):has(input:checked),
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:checked + .btn:has(img) { border: 4px solid Highlight !important; }
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) .btn-check:checked + .btn:has(img)::after { background: Highlight; forced-color-adjust: none; }
+  html body .sortable-rank .sortable-item:is(:has(img), #lc-cards)::before { border: 1px solid CanvasText; }
+}
+@media print {
+  html body .ls-answers:is(:has(label img):not(table, :has(.sortable-list)), #lc-cards) li.answer-item { break-inside: avoid; }
+}

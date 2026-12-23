@@ -1,6 +1,7 @@
 // Podstrony z motywami ankiet: site/szablony.html (PL), site/en/themes.html (EN) i site/de/designs.html (DE).
 // Dane (palety, rozmiary paczek, kontrasty) pochodzą z limesurvey-themes/build.mjs.
 import { APP_URL, ASSET_VERSION, PAGE_DATES, ROUTES, SITE_URL, absolute, esc, homeUrl, layout, outputPath } from '../chrome.mjs';
+import { imageRatingExample, showcase } from '../showcase.mjs';
 import { TEMPLATES_DE, THEMES_DE, localized } from './data.de.mjs';
 
 const themeText = (t, field, lang) => localized(t, field, lang, THEMES_DE, 'Motiv');
@@ -9,10 +10,15 @@ const templateTitle = (t, lang) => localized(t, 'title', lang, TEMPLATES_DE, 'Sz
 
 const kb = (n) => `${Math.max(1, Math.round(n / 1024))} kB`;
 const NUMBER_WORDS = {
-  pl: { 6: 'Sześć', 7: 'Siedem', 8: 'Osiem', 9: 'Dziewięć', 10: 'Dziesięć', 11: 'Jedenaście', 12: 'Dwanaście', 13: 'Trzynaście', 14: 'Czternaście', 15: 'Piętnaście', 16: 'Szesnaście', 17: 'Siedemnaście', 18: 'Osiemnaście', 19: 'Dziewiętnaście', 20: 'Dwadzieścia' },
-  en: { 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen', 19: 'Nineteen', 20: 'Twenty' },
-  de: { 6: 'Sechs', 7: 'Sieben', 8: 'Acht', 9: 'Neun', 10: 'Zehn', 11: 'Elf', 12: 'Zwölf', 13: 'Dreizehn', 14: 'Vierzehn', 15: 'Fünfzehn', 16: 'Sechzehn', 17: 'Siebzehn', 18: 'Achtzehn', 19: 'Neunzehn', 20: 'Zwanzig' },
+  pl: { 6: 'Sześć', 7: 'Siedem', 8: 'Osiem', 9: 'Dziewięć', 10: 'Dziesięć', 11: 'Jedenaście', 12: 'Dwanaście', 13: 'Trzynaście', 14: 'Czternaście', 15: 'Piętnaście', 16: 'Szesnaście', 17: 'Siedemnaście', 18: 'Osiemnaście', 19: 'Dziewiętnaście', 20: 'Dwadzieścia', 21: 'Dwadzieścia jeden', 22: 'Dwadzieścia dwa', 23: 'Dwadzieścia trzy', 24: 'Dwadzieścia cztery', 25: 'Dwadzieścia pięć' },
+  en: { 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen', 19: 'Nineteen', 20: 'Twenty', 21: 'Twenty-one', 22: 'Twenty-two', 23: 'Twenty-three', 24: 'Twenty-four', 25: 'Twenty-five' },
+  de: { 6: 'Sechs', 7: 'Sieben', 8: 'Acht', 9: 'Neun', 10: 'Zehn', 11: 'Elf', 12: 'Zwölf', 13: 'Dreizehn', 14: 'Vierzehn', 15: 'Fünfzehn', 16: 'Sechzehn', 17: 'Siebzehn', 18: 'Achtzehn', 19: 'Neunzehn', 20: 'Zwanzig', 21: 'Einundzwanzig', 22: 'Zweiundzwanzig', 23: 'Dreiundzwanzig', 24: 'Vierundzwanzig', 25: 'Fünfundzwanzig' },
 };
+export const numberWord = (lang, n) => NUMBER_WORDS[lang][n] || String(n);
+
+/** Polska odmiana po liczebniku: 22 „darmowe motywy”, ale 19 i 25 „darmowych motywów”. */
+export const plFew = (n) => n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14);
+const plFree = (n) => (plFew(n) ? 'darmowe motywy' : 'darmowych motywów');
 
 /**
  * Krótki opis zastosowania przy nazwie motywu (nagłówek karty i teksty alternatywne podglądów).
@@ -37,15 +43,18 @@ const USE = {
   gaming: { pl: 'ciemny motyw dla graczy i e-sportu', en: 'dark gaming and esports survey theme', de: 'dunkles Design für Gaming und E-Sport' },
   school: { pl: 'motyw dla szkół i przedszkoli', en: 'school and parent survey theme', de: 'Design für Schulen und Kitas' },
   beauty: { pl: 'motyw dla salonów urody i wellness', en: 'beauty salon and wellness survey theme', de: 'Design für Kosmetik und Wellness' },
+  jewelry: { pl: 'motyw dla sklepu z biżuterią', en: 'jewellery shop survey theme', de: 'Design für Schmuckgeschäfte' },
+  review: { pl: 'motyw do oceny produktu', en: 'product rating survey theme', de: 'Design für Produktbewertungen' },
+  variants: { pl: 'motyw do wyboru wariantów produktu', en: 'product variant choice theme', de: 'Design für die Wahl von Produktvarianten' },
   midnight: { pl: 'ciemny motyw dla LimeSurvey', en: 'dark theme for LimeSurvey', de: 'dunkles Design für LimeSurvey' },
 };
 
 const S = {
   pl: {
     ratio: (r) => `${r.toFixed(1).replace('.', ',')}:1`,
-    title: (n) => `${n} darmowych motywów ankiet dla LimeSurvey 6 i 7 do pobrania`,
-    description: (n) => `${n} darmowych motywów, czyli szablonów wyglądu ankiety, dla LimeSurvey 6 i 7: medyczny, dla urzędów, ciemny, CATI/CAPI. Kontrast WCAG 2.2 AA, pliki ZIP.`,
-    ogTitle: (n) => `${n} darmowych motywów ankiet dla LimeSurvey 6 i 7`,
+    title: (n) => `${n} ${plFree(n)} ankiet dla LimeSurvey 6 i 7 do pobrania`,
+    description: (n) => `${n} ${plFree(n)}, czyli ${plFew(n) ? 'szablony' : 'szablonów'} wyglądu ankiety, dla LimeSurvey 6 i 7: medyczny, dla urzędów, ciemny, CATI/CAPI. Kontrast WCAG 2.2 AA, pliki ZIP.`,
+    ogTitle: (n) => `${n} ${plFree(n)} ankiet dla LimeSurvey 6 i 7`,
     ogDescription: 'Od ankiet medycznych i urzędowych po ciemny motyw i ekrany ankietera CATI/CAPI. Kontrast WCAG 2.2 AA, bez zewnętrznych fontów, licencja GPL.',
     listName: 'Motywy ankiet dla LimeSurvey od LimeControl',
     views: { desktop: 'Komputer', mobile: 'Telefon', errors: 'Błąd' },
@@ -62,16 +71,16 @@ const S = {
     downloadAria: (l, v, id, size) => `Pobierz ${l} dla LimeSurvey ${v} (lc_${id}.zip, ${size})`,
     eyebrow: 'Motywy ankiet dla LimeSurvey',
     h1: 'Darmowe motywy dla LimeSurvey: ankiety, które <span class="lime">każdy przeczyta</span>',
-    lead: (n, install, templates) => `${n} darmowych motywów dla LimeSurvey&nbsp;6 i&nbsp;7 — w&nbsp;starszych wersjach nazywanych szablonami — zmienia wygląd ankiety, a&nbsp;nie jej pytania. Duże pola odpowiedzi, wyraźny fokus, czytelne błędy i&nbsp;kontrast zgodny z&nbsp;WCAG&nbsp;2.2&nbsp;AA, na telefonie i&nbsp;komputerze. Pobierz ZIP dla swojej wersji, zaimportuj go w&nbsp;panelu i&nbsp;wybierz motyw w&nbsp;ankiecie. <a href="#${install}">Instrukcja instalacji</a>. Szukasz gotowych pytań? Zobacz <a href="${templates}">szablony ankiet</a>.`,
+    lead: (n, install, templates, total) => `${n} ${plFree(total)} dla LimeSurvey&nbsp;6 i&nbsp;7 — w&nbsp;starszych wersjach ${plFew(total) ? 'nazywane' : 'nazywanych'} szablonami — ${plFew(total) ? 'zmieniają' : 'zmienia'} wygląd ankiety, a&nbsp;nie jej pytania. Duże pola odpowiedzi, wyraźny fokus, czytelne błędy i&nbsp;kontrast zgodny z&nbsp;WCAG&nbsp;2.2&nbsp;AA, na telefonie i&nbsp;komputerze. Pobierz ZIP dla swojej wersji, zaimportuj go w&nbsp;panelu i&nbsp;wybierz motyw w&nbsp;ankiecie. <a href="#${install}">Instrukcja instalacji</a>. Szukasz gotowych pytań? Zobacz <a href="${templates}">szablony ankiet</a>.`,
     allFor: (v, size) => `Wszystkie dla LimeSurvey ${v} (${size})`,
     meta: (v, date, tested) => [`Wersja ${v} z ${date}`, `Sprawdzone na LimeSurvey ${tested}`, 'WCAG 2.2 AA', 'Responsywne od 320 px', 'Tryb ankietera CATI/CAPI', 'Bez zewnętrznych fontów i skryptów', 'Licencja GPL'],
     and: ' i ',
     ids: { gallery: 'motywy', a11y: 'dostepnosc', interviewer: 'tryb-ankietera', install: 'instalacja', faq: 'pytania' },
     galleryEyebrow: 'Galeria',
     quickLabel: 'Szybki wybór:',
-    quick: [['midnight', 'ciemny motyw'], ['medical', 'ankiety pacjentów'], ['civic', 'urzędy i samorządy'], ['professional', 'badania pracownicze'], ['hospitality', 'hotele i restauracje'], ['cati', 'wywiady telefoniczne CATI'], ['capi', 'tablet w terenie CAPI']],
+    quick: [['midnight', 'ciemny motyw'], ['medical', 'ankiety pacjentów'], ['civic', 'urzędy i samorządy'], ['professional', 'badania pracownicze'], ['hospitality', 'hotele i restauracje'], ['jewelry', 'sklep z biżuterią'], ['review', 'ocena produktu'], ['variants', 'wybór wariantów'], ['cati', 'wywiady telefoniczne CATI'], ['capi', 'tablet w terenie CAPI']],
     matching: 'Pasujące szablony ankiet:',
-    galleryH: (n) => `Galeria: ${n} motywów ankiet do pobrania`,
+    galleryH: (n) => `Galeria: ${n} ${plFew(n) ? 'motywy' : 'motywów'} ankiet do pobrania`,
     galleryP: (tested) => `Zrzuty pochodzą z prawdziwej instalacji LimeSurvey. Każdy motyw sprawdziliśmy na LimeSurvey ${tested}. Przełącz podgląd, żeby zobaczyć widok na telefonie i komunikat o&nbsp;błędzie.`,
     a11yEyebrow: 'Dostępność',
     a11yH: 'Dostępność WCAG 2.2 AA w każdym motywie',
@@ -136,6 +145,7 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
       ['LimeSurvey zgłasza: „Nie można importować motywu &#39;lc_medical&#39;, ponieważ nie zainstalowano &#39;fruity_twentythree&#39;.”', 'Motywy dziedziczą po wbudowanym motywie <em>Fruity TwentyThree</em>, dostępnym w&nbsp;LimeSurvey 6 i&nbsp;7. Zainstaluj go w&nbsp;<em>Konfiguracja → Motywy</em> albo zaktualizuj LimeSurvey. Wersje 5.x i&nbsp;starsze nie są obsługiwane.'],
       ['Po zmianach w&nbsp;CSS ankieta wygląda tak samo', 'LimeSurvey buforuje pliki motywów. W&nbsp;<em>Konfiguracja → Globalne → Ogólne</em>, przy „Wyczyść pamięć podręczną zasobów”, kliknij <strong>Wyczyść teraz</strong> i&nbsp;odśwież stronę ankiety z&nbsp;pominięciem cache przeglądarki.'],
       ['Jak wyłączyć skróty klawiszowe w&nbsp;motywie CATI?', 'Ankieter wyłącza je przyciskiem „Skróty” w&nbsp;pasku nawigacji (wybór jest pamiętany w&nbsp;przeglądarce). Aby wyłączyć je na stałe, usuń linię <code>--lc-hotkeys: 1;</code> z&nbsp;<code>css/lc-theme.css</code>.'],
+      ['Czy respondent może ocenić poszczególne elementy na zdjęciu produktu?', 'Tak, z&nbsp;darmową wtyczką <a href="#image-rating">LimeControlImageRating</a>. Zaznaczasz punkty na obrazie, a&nbsp;odpowiedzi zapisuje zwykłe pytanie typu „Tabela”. Wtyczka nie wymaga motywu LimeControl. Bez niej motyw Product Review pokazuje zdjęcie obok skali, ale bez punktów.'],
       ['Czy motywy pobierają fonty z&nbsp;Google Fonts?', 'Nie. Motywy z&nbsp;własną typografią mają pliki fontów w&nbsp;paczce — przeglądarka pobiera je z&nbsp;Twojego serwera LimeSurvey, więc adres IP respondenta nie trafia do podmiotów trzecich. Pozostałe motywy używają fontów systemowych. Fonty są na licencji SIL Open Font License 1.1 (pliki <code>fonts/OFL-*.txt</code> w&nbsp;paczce).'],
       ['Czy mogę używać motywów komercyjnie i&nbsp;je modyfikować?', 'Tak. Motywy są na licencji GPL-2.0-or-later (jak LimeSurvey) — możesz je zmieniać, rebrandować i&nbsp;używać w&nbsp;projektach komercyjnych.'],
       ['Czy motywy działają z&nbsp;LimeControl?', `Tak — motyw jest ustawieniem ankiety po stronie LimeSurvey. W&nbsp;aplikacji <a href="${APP_URL}">LimeControl</a> możesz przypisać zainstalowany motyw do ankiety.`],
@@ -174,7 +184,7 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
     ids: { gallery: 'themes', a11y: 'accessibility', interviewer: 'interviewer-mode', install: 'install', faq: 'questions' },
     galleryEyebrow: 'Gallery',
     quickLabel: 'Quick picks:',
-    quick: [['midnight', 'dark theme'], ['medical', 'patient surveys'], ['civic', 'public sector'], ['professional', 'employee surveys'], ['hospitality', 'hotels and restaurants'], ['cati', 'CATI phone interviews'], ['capi', 'CAPI tablet interviews']],
+    quick: [['midnight', 'dark theme'], ['medical', 'patient surveys'], ['civic', 'public sector'], ['professional', 'employee surveys'], ['hospitality', 'hotels and restaurants'], ['jewelry', 'jewellery shop'], ['review', 'product rating'], ['variants', 'product variants'], ['cati', 'CATI phone interviews'], ['capi', 'CAPI tablet interviews']],
     matching: 'Matching survey templates:',
     galleryH: (n) => `${n} survey themes to choose from`,
     galleryP: (tested) => `The screenshots come from a real LimeSurvey installation. Every theme was tested on LimeSurvey ${tested}. Switch the preview to see the phone view and an error message. The demo survey in the screenshots is in Polish; the themes’ own interface texts are available in English, German, French, Spanish, Ukrainian and Polish.`,
@@ -241,6 +251,7 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
       ['LimeSurvey says “You can’t import the theme &#39;lc_medical&#39; because &#39;fruity_twentythree&#39; is not installed.”', 'The themes extend the built-in <em>Fruity TwentyThree</em> theme available in LimeSurvey 6 and 7. Install it in <em>Configuration → Themes</em> or update LimeSurvey. Versions 5.x and older are not supported.'],
       ['The survey looks the same after CSS changes', 'LimeSurvey caches theme files. Click <strong>Clear now</strong> next to “Clear assets cache” in <em>Configuration → Global → General</em> and reload the survey page bypassing the browser cache.'],
       ['How do I switch off keyboard shortcuts in the CATI theme?', 'Interviewers switch them off with the “Shortcuts” button in the navigation bar (the choice is remembered in the browser). To disable them permanently, remove the line <code>--lc-hotkeys: 1;</code> from <code>css/lc-theme.css</code>.'],
+      ['Can respondents rate individual parts of a product picture?', 'Yes, with the free <a href="#image-rating">LimeControlImageRating</a> plugin. You mark points on the picture, and an ordinary Array question stores the answers. The plugin does not need a LimeControl theme. Without it, the Product Review theme shows the picture next to the scale, but without points.'],
       ['Do the themes load fonts from Google Fonts?', 'No. Themes with their own typography carry the font files inside the package — the browser loads them from your LimeSurvey server, so respondents\' IP addresses are not sent to third parties. The other themes use system fonts. The fonts are licensed under the SIL Open Font License 1.1 (<code>fonts/OFL-*.txt</code> in the package).'],
       ['May I use the themes commercially and modify them?', 'Yes. The themes are licensed under GPL-2.0-or-later (like LimeSurvey) — you may change them, rebrand them and use them in commercial projects.'],
       ['Do the themes work with LimeControl?', `Yes — a theme is a survey setting on the LimeSurvey side. In the <a href="${APP_URL}">LimeControl</a> app you can assign an installed theme to a survey.`],
@@ -279,7 +290,7 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
     ids: { gallery: 'designs', a11y: 'barrierefreiheit', interviewer: 'interviewer-mode', install: 'install', faq: 'fragen' },
     galleryEyebrow: 'Galerie',
     quickLabel: 'Schnellauswahl:',
-    quick: [['midnight', 'dunkles Design'], ['medical', 'Patientenbefragungen'], ['civic', 'Behörden und Kommunen'], ['professional', 'Mitarbeiterbefragungen'], ['hospitality', 'Hotels und Restaurants'], ['cati', 'CATI-Telefoninterviews'], ['capi', 'CAPI-Interviews am Tablet']],
+    quick: [['midnight', 'dunkles Design'], ['medical', 'Patientenbefragungen'], ['civic', 'Behörden und Kommunen'], ['professional', 'Mitarbeiterbefragungen'], ['hospitality', 'Hotels und Restaurants'], ['jewelry', 'Schmuckgeschäft'], ['review', 'Produktbewertung'], ['variants', 'Produktvarianten'], ['cati', 'CATI-Telefoninterviews'], ['capi', 'CAPI-Interviews am Tablet']],
     matching: 'Passende Umfragevorlagen:',
     galleryH: (n) => `${n} Designvorlagen zur Auswahl`,
     galleryP: (tested) => `Die Screenshots stammen aus einer echten LimeSurvey-Installation. Jedes Design wurde mit LimeSurvey ${tested} getestet. Schalten Sie die Vorschau um, um die Smartphone-Ansicht und eine Fehlermeldung zu sehen. Die Beispielumfrage in den Screenshots ist auf Polnisch; die Oberflächentexte der Designs gibt es auf Deutsch, Englisch, Französisch, Spanisch, Ukrainisch und Polnisch.`,
@@ -346,6 +357,7 @@ unzip lc_medical.zip -d upload/themes/survey/lc_medical</code></pre>
       ['LimeSurvey meldet: „Sie können die Designvorlage &#39;lc_medical&#39; nicht importieren, weil &#39;fruity_twentythree&#39; nicht installiert ist.“', 'Die Designs erweitern das eingebaute Design <em>Fruity TwentyThree</em> aus LimeSurvey 6 und 7. Installieren Sie es unter <em>Konfiguration → Designvorlagen</em> oder aktualisieren Sie LimeSurvey. Versionen 5.x und älter werden nicht unterstützt.'],
       ['Die Umfrage sieht nach CSS-Änderungen gleich aus', 'LimeSurvey cacht Designdateien. Klicken Sie unter <em>Konfiguration → Global → Generell</em> neben „Asset-Cache leeren“ auf <strong>Jetzt leeren</strong> und laden Sie die Umfrageseite ohne Browser-Cache neu.'],
       ['Wie schalte ich die Tastenkürzel im CATI-Design ab?', 'Interviewer schalten sie mit der Schaltfläche „Tastenkürzel“ in der Navigationsleiste ab (die Wahl merkt sich der Browser). Um sie dauerhaft zu deaktivieren, entfernen Sie die Zeile <code>--lc-hotkeys: 1;</code> aus <code>css/lc-theme.css</code>.'],
+      ['Können Befragte einzelne Teile eines Produktbilds bewerten?', 'Ja, mit dem kostenlosen Plugin <a href="#image-rating">LimeControlImageRating</a>. Sie markieren Punkte im Bild, die Antworten speichert eine gewöhnliche Matrixfrage. Ein LimeControl-Design ist dafür nicht nötig. Ohne Plugin zeigt das Design Product Review das Bild neben der Skala, aber ohne Punkte.'],
       ['Laden die Designs Schriften von Google Fonts?', 'Nein. Designs mit eigener Typografie enthalten die Schriftdateien im Paket — der Browser lädt sie von Ihrem LimeSurvey-Server, die IP-Adressen der Befragten gehen also nicht an Dritte. Die übrigen Designs nutzen Systemschriften. Die Schriften stehen unter der SIL Open Font License 1.1 (<code>fonts/OFL-*.txt</code> im Paket).'],
       ['Darf ich die Designs kommerziell nutzen und verändern?', 'Ja. Die Designs stehen unter GPL-2.0-or-later (wie LimeSurvey) — Sie dürfen sie ändern, umbranden und in kommerziellen Projekten einsetzen.'],
       ['Funktionieren die Designs mit LimeControl?', `Ja — das Design ist eine Umfrageeinstellung auf der LimeSurvey-Seite. In der App <a href="${APP_URL}">LimeControl</a> können Sie einer Umfrage ein installiertes Design zuweisen.`],
@@ -446,6 +458,215 @@ const BRAND = {
     },
   },
 };
+
+/** Sekcja #image-rating: wtyczka LimeControlImageRating (limesurvey-themes/plugin/). */
+const RATING = {
+  pl: {
+    eyebrow: 'Wtyczka LimeControlImageRating',
+    h: 'Ocena elementów produktu wprost na zdjęciu',
+    p: 'Respondent wybiera numer na obrazie, np. tarczę, pasek albo sprzączkę zegarka, i&nbsp;ocenia ten element w&nbsp;panelu obok. Darmowa wtyczka działa w&nbsp;LimeSurvey&nbsp;6 i&nbsp;7 i&nbsp;nie wymaga motywu LimeControl. Motyw <a href="#review">Product Review</a> nadaje jej własne kolory.',
+    list: [
+      '<strong>Zwykłe pytanie „Tabela”:</strong> odpowiedzi zapisuje samo LimeSurvey, więc eksportujesz je jak z&nbsp;każdej tabeli.',
+      '<strong>Edytor wizualny:</strong> wgrywasz JPG lub PNG (do 5&nbsp;MB) i&nbsp;ustawiasz punkty kliknięciem, przeciąganiem albo z&nbsp;klawiatury. Podgląd pokazuje widok na komputerze i&nbsp;telefonie.',
+      '<strong>Mysz, dotyk i&nbsp;klawiatura:</strong> obok obrazu jest pełna lista elementów, a&nbsp;respondent może też przełączyć pytanie na tabelę.',
+      '<strong>Bez JavaScriptu lub obrazu</strong> pytanie wyświetla się jako zwykła tabela.',
+      '<strong>Prywatność:</strong> żadnych dodatkowych danych, plików cookie ani zapytań do zewnętrznych serwerów. Wgrany obraz jest publicznie dostępny pod swoim adresem, jak inne obrazy ankiety.',
+    ],
+    download: (v, size) => `Pobierz wtyczkę ${v} (${size})`,
+    example: 'Przykładowa ankieta (.lss)',
+    stepsH: 'Jak zacząć',
+    steps: [
+      '<em>Konfiguracja → Wtyczki → Prześlij i&nbsp;zainstaluj</em>: wskaż <code>LimeControlImageRating.zip</code> i&nbsp;aktywuj wtyczkę.',
+      'Dodaj pytanie typu „Tabela”. W&nbsp;podpytaniach wpisz elementy do oceny, a&nbsp;w&nbsp;opcjach odpowiedzi skalę.',
+      'W&nbsp;ankiecie otwórz <em>Narzędzia → Ocena elementów na zdjęciu</em>, wgraj obraz i&nbsp;rozmieść punkty. W&nbsp;nowym edytorze LimeSurvey&nbsp;7 menu <em>Narzędzia</em> jest na stronach ustawień ankiety (koło zębate → <em>Ogólne</em>).',
+    ],
+    note: 'Obsługiwane tabele: z&nbsp;własnymi etykietami, 5- i&nbsp;10-punktowa, tak/nie/nie wiem oraz wzrost/bez zmian/spadek. Wtyczka nie działa z&nbsp;listami rozwijanymi ani z&nbsp;tabelami dwuskalowymi, tekstowymi, liczbowymi i&nbsp;według kolumn. Plik .lss nie zawiera Twojego obrazu, więc po imporcie wgraj go ponownie; punkty zostaną. Wersję 1.0.0 sprawdziliśmy na LimeSurvey 6.15.12 i&nbsp;7.10.0. Licencja GPL-2.0-or-later. Zegarek na zrzutach to ilustracja, nie zdjęcie prawdziwego produktu.',
+    shots: {
+      'image-rating': ['Pytanie w motywie Product Review', 'Pytanie „Jak podobają Ci się poszczególne elementy zegarka?”: ilustracja zegarka z pięcioma numerowanymi punktami, trzy z oceną, obok skala dla skórzanego paska, niżej lista wszystkich elementów'],
+      'image-rating-phone': ['Na telefonie', 'To samo pytanie na telefonie: skala wybranego elementu znajduje się pod obrazem'],
+      'image-rating-editor': ['Edytor punktów w panelu', 'Edytor wtyczki: obraz zegarka z punktami, a obok lista elementów z polami X i Y'],
+    },
+  },
+  en: {
+    eyebrow: 'LimeControlImageRating plugin',
+    h: 'Let respondents rate product details on the picture',
+    p: 'The respondent chooses a number on the picture, such as the dial, strap or buckle of a watch, and rates that element in the panel beside it. The free plugin runs on LimeSurvey&nbsp;6 and&nbsp;7 and does not need a LimeControl theme. The <a href="#review">Product Review</a> theme gives it matching colours.',
+    list: [
+      '<strong>An ordinary Array question:</strong> LimeSurvey itself stores the answers, so you export them like any other array.',
+      '<strong>Visual editor:</strong> upload a JPG or PNG (up to 5&nbsp;MB) and place points by clicking, dragging or with the keyboard. The preview shows desktop and phone views.',
+      '<strong>Mouse, touch and keyboard:</strong> a full list of elements accompanies the picture, and respondents can switch the question to a table.',
+      '<strong>Without JavaScript or the picture</strong>, the question appears as a normal table.',
+      '<strong>Privacy:</strong> no additional data, no cookies and no requests to external servers. An uploaded picture is publicly available at its address, like other survey pictures.',
+    ],
+    download: (v, size) => `Download the plugin ${v} (${size})`,
+    example: 'Example survey (.lss)',
+    stepsH: 'Getting started',
+    steps: [
+      '<em>Configuration → Plugins → Upload &amp; install</em>: choose <code>LimeControlImageRating.zip</code> and activate the plugin.',
+      'Add an “Array” question. Enter the elements to rate as subquestions and the scale as answer options.',
+      'In the survey, open <em>Tools → Image rating</em>, upload the picture and place the points. In the new LimeSurvey&nbsp;7 editor, the <em>Tools</em> menu is on the survey settings pages (gear icon → <em>General</em>).',
+    ],
+    note: 'Supported arrays: your own labels, 5 point, 10 point, Yes/No/Uncertain and Increase/Same/Decrease. The plugin does not work with dropdowns or with dual-scale, text, number and by-column arrays. An .lss file does not contain your picture, so upload it again after an import; the points are kept. Version 1.0.0 was tested on LimeSurvey 6.15.12 and 7.10.0. Licensed under GPL-2.0-or-later. The watch in the screenshots is an illustration, not a photograph of a real product.',
+    shots: {
+      'image-rating': ['A question in the Product Review theme', 'The question “How do you like the individual elements of the watch?”: an illustration of a watch with five numbered points, three of them rated, a scale for the leather strap beside it and a list of all elements below'],
+      'image-rating-phone': ['On a phone', 'The same question on a phone: the scale for the chosen element is below the picture'],
+      'image-rating-editor': ['The point editor in the admin panel', 'The plugin editor: the watch picture with points and a list of elements with X and Y fields'],
+    },
+  },
+  de: {
+    eyebrow: 'Plugin LimeControlImageRating',
+    h: 'Einzelne Produktdetails direkt im Bild bewerten',
+    p: 'Befragte wählen eine Nummer im Bild, etwa Zifferblatt, Armband oder Schließe einer Uhr, und bewerten dieses Element im Feld daneben. Das kostenlose Plugin läuft mit LimeSurvey&nbsp;6 und&nbsp;7 und braucht kein LimeControl-Design. Das Design <a href="#review">Product Review</a> gibt ihm passende Farben.',
+    list: [
+      '<strong>Eine gewöhnliche Matrixfrage:</strong> LimeSurvey speichert die Antworten selbst, Sie exportieren sie also wie bei jeder anderen Matrix.',
+      '<strong>Visueller Editor:</strong> JPG oder PNG (bis 5&nbsp;MB) hochladen und Punkte per Klick, Ziehen oder Tastatur setzen. Die Vorschau zeigt Desktop und Smartphone.',
+      '<strong>Maus, Touch und Tastatur:</strong> Neben dem Bild gibt es eine vollständige Liste der Elemente, und Befragte können die Frage auf eine Tabelle umschalten.',
+      '<strong>Ohne JavaScript oder Bild</strong> erscheint die Frage als normale Matrix.',
+      '<strong>Datenschutz:</strong> keine zusätzlichen Daten, keine Cookies und keine Anfragen an externe Server. Ein hochgeladenes Bild ist wie andere Umfragebilder unter seiner Adresse öffentlich abrufbar.',
+    ],
+    download: (v, size) => `Plugin ${v} herunterladen (${size})`,
+    example: 'Beispielumfrage (.lss)',
+    stepsH: 'So fangen Sie an',
+    steps: [
+      '<em>Konfiguration → Plugins → Hochladen &amp; installieren</em>: <code>LimeControlImageRating.zip</code> wählen und das Plugin aktivieren.',
+      'Eine Frage vom Typ „Matrix“ anlegen: die zu bewertenden Elemente als Teilfragen, die Skala als Antwortoptionen.',
+      'In der Umfrage <em>Werkzeuge → Bildbewertung</em> öffnen, das Bild hochladen und die Punkte setzen. Im neuen Editor von LimeSurvey&nbsp;7 finden Sie das Menü <em>Werkzeuge</em> auf den Seiten der Umfrage-Einstellungen (Zahnrad → <em>Generell</em>).',
+    ],
+    note: 'Unterstützte Matrizen: eigene Beschriftungen, 5 Punkte, 10 Punkte, Ja/Nein/Unsicher sowie Zunahme/Gleich/Abnahme. Nicht unterstützt werden Dropdowns sowie Matrizen mit zwei Skalen, Text- oder Zahleneingabe oder Anordnung nach Spalten. Eine .lss-Datei enthält Ihr Bild nicht; laden Sie es nach dem Import erneut hoch, die Punkte bleiben erhalten. Version 1.0.0 wurde mit LimeSurvey 6.15.12 und 7.10.0 getestet. Lizenz GPL-2.0-or-later. Die Uhr in den Screenshots ist eine Illustration, kein Foto eines echten Produkts.',
+    shots: {
+      'image-rating': ['Eine Frage im Design Product Review', 'Die Frage „Wie gefallen Ihnen die einzelnen Elemente der Uhr?“: Illustration einer Uhr mit fünf nummerierten Punkten, drei davon bewertet, daneben die Skala für das Lederarmband, darunter die Liste aller Elemente'],
+      'image-rating-phone': ['Auf dem Smartphone', 'Dieselbe Frage auf dem Smartphone: Die Skala für das gewählte Element steht unter dem Bild'],
+      'image-rating-editor': ['Der Punkte-Editor im Admin-Panel', 'Der Editor des Plugins: das Bild der Uhr mit Punkten und daneben die Liste der Elemente mit X- und Y-Feldern'],
+    },
+  },
+};
+
+/** Sekcja #image-cards: odpowiedzi ze zdjęciami w motywach Variants, Jewelry i Product Review (moduł image-cards). */
+const CARDS = {
+  pl: {
+    eyebrow: 'Odpowiedzi ze zdjęciami',
+    h: 'Wybór wariantów na kartach ze zdjęciem',
+    p: 'W&nbsp;motywach <a href="#variants">Variants</a>, <a href="#jewelry">Jewelry</a> i&nbsp;<a href="#review">Product Review</a> odpowiedź z&nbsp;obrazem staje się kartą z&nbsp;podpisem. Działa to w&nbsp;pytaniach jednokrotnego i&nbsp;wielokrotnego wyboru oraz w&nbsp;rankingu, bez wtyczki i&nbsp;bez kodu.',
+    stepsH: 'Jak zrobić takie pytanie',
+    steps: [
+      'W&nbsp;klasycznym edytorze pytania kliknij ołówek przy opcji odpowiedzi. Otworzy się edytor HTML. W&nbsp;pytaniu wielokrotnego wyboru zrób to samo przy podpytaniach.',
+      'Przyciskiem <em>Obrazek</em> wstaw zdjęcie wariantu, a&nbsp;pod nim wpisz krótką nazwę. Najlepiej wyglądają zdjęcia o&nbsp;tych samych proporcjach.',
+      'Zapisz pytanie i&nbsp;wybierz jeden z&nbsp;tych motywów w&nbsp;ustawieniach ankiety.',
+    ],
+    note: 'Litery A, B, C w&nbsp;motywie Variants wynikają z&nbsp;kolejności na ekranie. Przy losowej kolejności litera nie jest kodem odpowiedzi, więc analizuj kody. Każdy obraz potrzebuje podpisu lub tekstu alternatywnego, a&nbsp;w&nbsp;rankingu zawsze podpisu. Puszki i&nbsp;pierścionki na zrzutach to rendery 3D, nie zdjęcia prawdziwych produktów.',
+    shots: {
+      variants: ['Motyw Variants: wybór projektu do kampanii', 'Ankieta w motywie Variants: cztery projekty puszki na kartach A, B, C i D, zaznaczona karta C „Mango i imbir”'],
+      jewelry: ['Motyw Jewelry: wybór pierścionka', 'Ankieta w motywie Jewelry: trzy pierścionki na kartach, zaznaczony szafir z dwoma brylantami'],
+    },
+  },
+  en: {
+    eyebrow: 'Answers with pictures',
+    h: 'Choosing variants on picture cards',
+    p: 'In the <a href="#variants">Variants</a>, <a href="#jewelry">Jewelry</a> and <a href="#review">Product Review</a> themes, an answer with a picture becomes a captioned card. This works in single choice, multiple choice and ranking questions, with no plugin and no code.',
+    stepsH: 'How to build such a question',
+    steps: [
+      'In the classic question editor, click the pencil next to an answer option to open the HTML editor. In a multiple choice question, do the same with the subquestions.',
+      'Use the <em>Image</em> button to insert a picture of the variant and type a short name below it. Pictures with the same proportions look best.',
+      'Save the question and select one of these themes in the survey settings.',
+    ],
+    note: 'The letters A, B, C in the Variants theme follow the order on screen. If you randomise the answers, a letter is not the answer code, so analyse the codes. Every picture needs a caption or alternative text, and ranking questions always need a caption. The cans (with Polish labels) and rings in the screenshots are 3D renders, not photographs of real products.',
+    shots: {
+      variants: ['Variants theme: choosing a campaign design', 'A survey in the Variants theme: four can designs on cards A, B, C and D, with card C “Mango and ginger” selected'],
+      jewelry: ['Jewelry theme: choosing a ring', 'A survey in the Jewelry theme: three rings on cards, with the sapphire with two diamonds selected'],
+    },
+  },
+  de: {
+    eyebrow: 'Antworten mit Bildern',
+    h: 'Varianten auf Bildkarten auswählen',
+    p: 'In den Designs <a href="#variants">Variants</a>, <a href="#jewelry">Jewelry</a> und <a href="#review">Product Review</a> wird eine Antwort mit Bild zu einer Karte mit Bildunterschrift. Das funktioniert bei Einfachauswahl, Mehrfachauswahl und Rangfolge, ohne Plugin und ohne Code.',
+    stepsH: 'So legen Sie eine solche Frage an',
+    steps: [
+      'Im klassischen Frageneditor auf den Stift neben einer Antwortoption klicken: Der HTML-Editor öffnet sich. Bei Mehrfachauswahl gehen Sie bei den Teilfragen genauso vor.',
+      'Mit der Schaltfläche <em>Bild</em> ein Bild der Variante einfügen und darunter einen kurzen Namen eingeben. Am besten wirken Bilder mit gleichem Seitenverhältnis.',
+      'Frage speichern und eines dieser Designs in den Umfrage-Einstellungen auswählen.',
+    ],
+    note: 'Die Buchstaben A, B, C im Design Variants folgen der Reihenfolge auf dem Bildschirm. Bei zufälliger Reihenfolge ist der Buchstabe nicht der Antwortcode; werten Sie daher die Codes aus. Jedes Bild braucht eine Bildunterschrift oder einen Alternativtext, in Rangfolgen immer eine Bildunterschrift. Die Dosen (mit polnischer Beschriftung) und Ringe in den Screenshots sind 3D-Renderings, keine Fotos echter Produkte.',
+    shots: {
+      variants: ['Design Variants: Auswahl für eine Kampagne', 'Eine Umfrage im Design Variants: vier Dosendesigns auf den Karten A, B, C und D, ausgewählt ist Karte C „Mango und Ingwer“'],
+      jewelry: ['Design Jewelry: Auswahl eines Rings', 'Eine Umfrage im Design Jewelry: drei Ringe auf Karten, ausgewählt ist der Saphir mit zwei Brillanten'],
+    },
+  },
+};
+
+const showcaseFigure = (shots, lang) => (name) => {
+  const { jpg, webp, width, height } = showcase(name, lang);
+  return `<figure class="shot-${name}">
+            <picture>
+              <source type="image/webp" srcset="${webp}" />
+              <img src="${jpg}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(shots[name][1])}" />
+            </picture>
+            <figcaption>${shots[name][0]}</figcaption>
+          </figure>`;
+};
+
+const stepList = (t) => `<h3>${t.stepsH}</h3>
+          <ol class="brand-steps">
+            ${t.steps.map((st) => `<li>${st}</li>`).join('\n            ')}
+          </ol>`;
+
+function ratingSection(plugin, lang) {
+  if (!plugin) return '';
+  const r = RATING[lang];
+  const figure = showcaseFigure(r.shots, lang);
+  return `
+    <section id="image-rating" aria-labelledby="rating-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">${r.eyebrow}</span>
+          <h2 id="rating-h">${r.h}</h2>
+          <p>${r.p}</p>
+        </div>
+        <div class="brand-shots rating-shots">
+          ${['image-rating', 'image-rating-phone', 'image-rating-editor'].map(figure).join('\n          ')}
+        </div>
+        <div class="brand-grid rating-text">
+          <div class="brand-text">
+            <ul class="checklist">
+              ${r.list.map((li) => `<li><span>${li}</span></li>`).join('\n              ')}
+            </ul>
+          </div>
+          <div class="brand-text">
+          ${stepList(r)}
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="${plugin.file}" download>
+              ${r.download(plugin.version, kb(plugin.size))}
+              ${DOWNLOAD_ICON}
+            </a>
+            <a class="btn btn-ghost" href="${imageRatingExample}" download>${r.example}</a>
+          </div>
+          <p class="muted brand-note">${r.note}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+`;
+}
+
+function cardsSection(lang) {
+  const c = CARDS[lang];
+  const figure = showcaseFigure(c.shots, lang);
+  return `
+    <section id="image-cards" class="section-soft" aria-labelledby="cards-h">
+      <div class="container brand-grid">
+        <div class="brand-text">
+          <span class="eyebrow">${c.eyebrow}</span>
+          <h2 id="cards-h">${c.h}</h2>
+          <p class="muted">${c.p}</p>
+          ${stepList(c)}
+          <p class="muted brand-note">${c.note}</p>
+        </div>
+        <div class="brand-shots">
+          ${['variants', 'jewelry'].map(figure).join('\n          ')}
+        </div>
+      </div>
+    </section>
+`;
+}
 
 /** Atrybut class z niepustych nazw (sekcje zmieniają tło naprzemiennie, zależnie od obecności sekcji wtyczki). */
 const cls = (...names) => (names.filter(Boolean).length ? ` class="${names.filter(Boolean).join(' ')}"` : '');
@@ -561,17 +782,17 @@ function themeCard(t, rep, variants, lang, templates) {
 }
 
 /**
- * @param {{ cfg: object, report: object[], bundles: Record<string, number>, plugin: object|null, lang: 'pl'|'en'|'de' }} o
+ * @param {{ cfg: object, report: object[], bundles: Record<string, number>, plugin: object|null, imageRating: object|null, lang: 'pl'|'en'|'de' }} o
  * @returns {{ path: string, html: string }} ścieżka względem site/ i gotowy HTML
  */
-export function renderPage({ cfg, report, bundles, plugin, lang, templates = [] }) {
+export function renderPage({ cfg, report, bundles, plugin, imageRating, lang, templates = [] }) {
   const s = S[lang];
   const variants = cfg.variants;
   const tested = variants.map((v) => v.testedOn).join(s.and);
   const cards = cfg.themes.map((t) => themeCard(t, report.find((r) => r.id === t.id), variants, lang, templates)).join('\n');
   const names = cfg.themes.map((t) => `<code>lc_${t.id}</code>`).join(', ');
   const released = `<time datetime="${cfg.released}">${new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${cfg.released}T00:00:00Z`))}</time>`;
-  const count = NUMBER_WORDS[lang][cfg.themes.length] || String(cfg.themes.length);
+  const count = numberWord(lang, cfg.themes.length);
 
   const body = `
   <main id="main">
@@ -580,7 +801,7 @@ export function renderPage({ cfg, report, bundles, plugin, lang, templates = [] 
         <div>
           <span class="eyebrow">${s.eyebrow}</span>
           <h1>${s.h1}</h1>
-          <p class="lead">${s.lead(count, s.ids.install, ROUTES.templates[lang])}</p>
+          <p class="lead">${s.lead(count, s.ids.install, ROUTES.templates[lang], cfg.themes.length)}</p>
           <div class="hero-cta">
             ${variants.map((v, i) => `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}" href="/szablony/pobierz/${v.id}/limecontrol-motywy-ankiet-${v.id}.zip" download>
               ${s.allFor(v.label, kb(bundles[v.id]))}
@@ -607,7 +828,7 @@ ${cards}
         </div>
       </div>
     </section>
-${brandSection(plugin, lang)}
+${ratingSection(imageRating, lang)}${cardsSection(lang)}${brandSection(plugin, lang)}
     <section id="${s.ids.a11y}"${cls(plugin && 'section-soft')} aria-labelledby="a11y-h">
       <div class="container split">
         <div>
@@ -758,7 +979,7 @@ ${brandSection(plugin, lang)}
     footerNote: s.footerNote(cfg.version),
     scripts: `
   <script>
-    // Próbki krojów pisma (12 plików) wczytują się dopiero, gdy galeria jest blisko ekranu
+    // Próbki krojów pisma wczytują się dopiero, gdy galeria jest blisko ekranu
     (function () {
       var gallery = document.querySelector('.tgrid');
       var load = function () {

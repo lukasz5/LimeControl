@@ -1,0 +1,97 @@
+/* ==========================================================================
+   LimeControl Product Review: tło jak w studiu fotograficznym, duże zdjęcie i wyraźne skale.
+   ========================================================================== */
+:root { --lc-pic-image-bg: #F4F5F6; }
+
+/* Bezszwowe tło: jaśniejszy „blat” u góry strony przechodzi w szarość */
+html body { background-image: linear-gradient(180deg, #F6F7F7 0, #E9EAEB 34rem) !important; background-repeat: no-repeat !important; }
+
+html body .survey-name { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.6rem); line-height: 1.12; text-wrap: balance; margin-top: .75rem; }
+html body .survey-description { font-size: 1.1em; color: var(--lc-muted); }
+html body .group-title, html body h2.group-title { border-bottom: 0; padding-bottom: 0; margin-bottom: 1.1rem; }
+html body .question-container { border-color: transparent; }
+html body .question-title-container .question-text,
+html body .question-title-container .ls-label-question { font-size: 1.3em; line-height: 1.3; letter-spacing: -.01em; }
+
+/* ---------- Zdjęcie w treści pytania ---------- */
+html body .question-text img,
+html body .question-text figure { max-width: 100%; }
+html body .question-text img {
+  display: block;
+  width: auto; height: auto !important;
+  max-height: min(38rem, 80vh);
+  margin: 1rem auto 0;
+  object-fit: contain;
+  border-radius: calc(var(--lc-radius) * .7);
+}
+html body .question-text :is(p, figure):has(> img) { margin: 1rem 0 0; }
+html body .question-text :is(p, figure) > img { margin-top: 0; }
+
+/* ---------- Skale 1–5 ---------- */
+/* Lista pięciopunktowa: pięć równych pól z dużą cyfrą, zaznaczone pole jest wypełnione */
+html body .ls-answers.list-group-horizontal > li.answer-item.radio-item,
+html body .answers-list.list-group-horizontal > li.answer-item.radio-item {
+  flex: 1 1 0 !important;
+  min-width: 2.75rem;
+  min-height: 5.25rem;
+  padding-inline: .25rem !important;
+  border-width: 1px;
+  border-radius: calc(var(--lc-radius) * .75);
+}
+html body .list-group-horizontal > li.answer-item.radio-item > label { font-size: 1.5em; font-weight: 700 !important; line-height: 1.1 !important; }
+html body .list-group-horizontal > li.answer-item.noanswer-item > label,
+html body .list-group-horizontal > li.answer-item.no-anwser-item > label { font-size: 1em; font-weight: 500 !important; line-height: 1.3 !important; }
+html body .ls-answers.list-group-horizontal > li.answer-item.radio-item:has(input:checked),
+html body .answers-list.list-group-horizontal > li.answer-item.radio-item:has(input:checked) { background: var(--lc-primary); border-color: var(--lc-primary); box-shadow: none; }
+html body .list-group-horizontal > li.answer-item.radio-item:has(input:checked) > label { color: var(--lc-on-primary) !important; }
+html body .list-group-horizontal > li.answer-item.radio-item:has(input:checked) > input {
+  -webkit-appearance: none; appearance: none;
+  background: radial-gradient(circle, var(--lc-on-primary) 0 38%, transparent 42%);
+  border: 2px solid var(--lc-on-primary); border-radius: 50%;
+}
+html body .ls-answers li.answer-item:has(input:checked) label { font-weight: 700 !important; }
+
+html body .list-group-horizontal > li.answer-item.radio-item:is(.noanswer-item, .no-anwser-item, #lc-x) { flex: 1 1 100% !important; min-height: var(--lc-target); }
+
+/* Tablica 5-punktowa na telefonie: pięć pól obok siebie zamiast pięciu wierszy */
+@media only screen and (max-width: 760px) {
+  html body .array-5-pt table.ls-answers tbody tr.answers-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
+  html body .array-5-pt table.ls-answers tbody tr.answers-list > :is(th, .answertext, .noanswer-item) { grid-column: 1 / -1; }
+  html body .array-5-pt table.ls-answers tbody tr.answers-list > td.answer-item.radio-item:not(.noanswer-item) { flex-direction: column; justify-content: center; gap: .2rem; width: auto; margin: 0; padding: .5rem .25rem !important; text-align: center; }
+  html body .array-5-pt table.ls-answers tbody tr.answers-list > td.answer-item.radio-item:not(.noanswer-item) > label { flex: 0 0 auto; font-weight: 700; }
+}
+
+/* Tablice: większe pola i cyfry w nagłówku. Bez tabular-nums: w Schibsted Grotesk poszerza też przecinek i kropkę. */
+html body table.ls-answers thead th { font-size: 1.05em; }
+html body table.ls-answers td.radio-item input[type="radio"] { width: 1.625rem !important; height: 1.625rem !important; }
+
+/* ---------- Szeroki ekran: zdjęcie po lewej, ocena po prawej ---------- */
+@media (min-width: 62rem) {
+  html body .question-container:is(.list-radio, .choice-5-pt-radio, .multiple-opt, .yes-no, .text-long, .text-short, .list-dropdown):has(.question-text img):not(:has(.answer-container img)):not(:has(.lcir)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 2.25rem;
+    align-content: start;
+  }
+  html body .question-container:is(.list-radio, .choice-5-pt-radio, .multiple-opt, .yes-no, .text-long, .text-short, .list-dropdown):has(.question-text img):not(:has(.answer-container img)):not(:has(.lcir)) > .question-title-container { grid-column: 1; grid-row: 1 / span 20; margin-bottom: 0; }
+  html body .question-container:is(.list-radio, .choice-5-pt-radio, .multiple-opt, .yes-no, .text-long, .text-short, .list-dropdown):has(.question-text img):not(:has(.answer-container img)):not(:has(.lcir)) > :not(.question-title-container) { grid-column: 2; }
+}
+
+/* ---------- Wtyczka LimeControlImageRating (publiczne zmienne --lcir-*) ---------- */
+html body .lcir {
+  --lcir-accent: var(--lc-primary);
+  --lcir-on-accent: var(--lc-on-primary);
+  --lcir-surface: var(--lc-surface);
+  --lcir-text: var(--lc-text);
+  --lcir-muted: var(--lc-muted);
+  --lcir-border: var(--lc-border);
+  --lcir-radius: calc(var(--lc-radius) * .7);
+  --lcir-focus: var(--lc-focus);
+}
+
+
+@media (forced-colors: active) {
+  html body .list-group-horizontal > li.answer-item.radio-item:has(input:checked) > input { -webkit-appearance: auto; appearance: auto; }
+  html body .list-group-horizontal > li.answer-item.radio-item:has(input:checked) { border: 4px solid Highlight; }
+  html body .list-group-horizontal > li.answer-item.radio-item > label { color: CanvasText !important; }
+}

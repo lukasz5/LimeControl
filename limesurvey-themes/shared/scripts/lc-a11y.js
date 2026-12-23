@@ -5,6 +5,8 @@
  * - aria-required na polach pytań obowiązkowych
  * - aria-invalid + aria-describedby dla pytań z błędem
  * - fokus na pierwszym błędzie po próbie przejścia dalej
+ * - nazwa dla odpowiedzi, które są samym obrazem bez tekstu alternatywnego
+ * - etykieta z numerem miejsca dla list wyboru w rankingu (LS 7)
  * - tryb ciemny Bootstrapa w motywach ciemnych (--lc-color-scheme: dark)
  * - skróty klawiszowe dla ankietera (tylko gdy motyw ustawia --lc-hotkeys: 1, np. LimeControl CATI):
  *   1–9 i 0 wybierają odpowiedź, Ctrl+Enter = dalej, Ctrl+Shift+Enter = wstecz; można je wyłączyć
@@ -16,12 +18,12 @@
 
   var lang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
   var T = {
-    pl: { skip: 'Przejdź do pytań', required: '(pytanie obowiązkowe)', menu: 'Menu ankiety', keys: 'Skróty', answer: 'odpowiedź', next: 'dalej', prev: 'wstecz', on: 'wł.', off: 'wył.' },
-    en: { skip: 'Skip to questions', required: '(required)', menu: 'Survey menu', keys: 'Shortcuts', answer: 'answer', next: 'next', prev: 'back', on: 'on', off: 'off' },
-    de: { skip: 'Zu den Fragen springen', required: '(Pflichtfrage)', menu: 'Umfragemenü', keys: 'Tastenkürzel', answer: 'Antwort', next: 'weiter', prev: 'zurück', on: 'an', off: 'aus' },
-    fr: { skip: 'Aller aux questions', required: '(obligatoire)', menu: 'Menu du questionnaire', keys: 'Raccourcis', answer: 'réponse', next: 'suivant', prev: 'précédent', on: 'activés', off: 'désactivés' },
-    es: { skip: 'Ir a las preguntas', required: '(obligatoria)', menu: 'Menú de la encuesta', keys: 'Atajos', answer: 'respuesta', next: 'siguiente', prev: 'anterior', on: 'activados', off: 'desactivados' },
-    uk: { skip: 'Перейти до питань', required: '(обов’язкове питання)', menu: 'Меню опитування', keys: 'Клавіші', answer: 'відповідь', next: 'далі', prev: 'назад', on: 'увімк.', off: 'вимк.' }
+    pl: { skip: 'Przejdź do pytań', required: '(pytanie obowiązkowe)', menu: 'Menu ankiety', keys: 'Skróty', answer: 'odpowiedź', next: 'dalej', prev: 'wstecz', on: 'wł.', off: 'wył.', image: 'Obraz' },
+    en: { skip: 'Skip to questions', required: '(required)', menu: 'Survey menu', keys: 'Shortcuts', answer: 'answer', next: 'next', prev: 'back', on: 'on', off: 'off', image: 'Image' },
+    de: { skip: 'Zu den Fragen springen', required: '(Pflichtfrage)', menu: 'Umfragemenü', keys: 'Tastenkürzel', answer: 'Antwort', next: 'weiter', prev: 'zurück', on: 'an', off: 'aus', image: 'Bild' },
+    fr: { skip: 'Aller aux questions', required: '(obligatoire)', menu: 'Menu du questionnaire', keys: 'Raccourcis', answer: 'réponse', next: 'suivant', prev: 'précédent', on: 'activés', off: 'désactivés', image: 'Image' },
+    es: { skip: 'Ir a las preguntas', required: '(obligatoria)', menu: 'Menú de la encuesta', keys: 'Atajos', answer: 'respuesta', next: 'siguiente', prev: 'anterior', on: 'activados', off: 'desactivados', image: 'Imagen' },
+    uk: { skip: 'Перейти до питань', required: '(обов’язкове питання)', menu: 'Меню опитування', keys: 'Клавіші', answer: 'відповідь', next: 'далі', prev: 'назад', on: 'увімк.', off: 'вимк.', image: 'Зображення' }
   };
   var t = T[lang] || T.en;
 
@@ -103,6 +105,34 @@
         }
       }, 400);
     }
+  }
+
+  // Odpowiedzi z obrazem (<img> w etykiecie, motywy pytań „Image select”): obraz bez alt i bez podpisu nie ma nazwy
+  // dla czytnika ekranu — dostaje „Obraz 1”, „Obraz 2”… Klasa lc-image-only pomaga w stylach kart ze zdjęciem.
+  function nameImageAnswers() {
+    Array.prototype.forEach.call(document.querySelectorAll('.question-container'), function (q) {
+      var labels = Array.prototype.filter.call(q.querySelectorAll('.ls-answers label'), function (l) { return l.querySelector('img'); });
+      Array.prototype.forEach.call(labels, function (label, i) {
+        if (label.textContent.trim()) return;
+        label.classList.add('lc-image-only');
+        var img = label.querySelector('img');
+        if (!(img.getAttribute('alt') || '').trim()) img.setAttribute('alt', t.image + ' ' + (i + 1));
+      });
+    });
+  }
+
+  // Ranking w LS 7.10: lista wyboru miejsca n ma etykietę z nazwą n-tej odpowiedzi. Wpisujemy miejsce: „Twój ranking 1”.
+  // LS 6 podpisuje listy poprawnie („Pierwszy wybór”), więc jego etykiet nie zmieniamy.
+  function labelRankingSelects() {
+    var text = function (node) { return node.textContent.replace(/\s+/g, ' ').trim(); };
+    Array.prototype.forEach.call(document.querySelectorAll('.select-sortable-lists'), function (box) {
+      var title = box.querySelector('.ranking-sorted-items .sortable-rank-subtitle');
+      var answers = Array.prototype.map.call(box.querySelectorAll('.sortable-item'), text);
+      if (!title || !text(title)) return;
+      Array.prototype.forEach.call(box.querySelectorAll('.select-list .select-item > label'), function (label, i) {
+        if (answers.indexOf(text(label)) !== -1) label.textContent = text(title) + ' ' + (i + 1);
+      });
+    });
   }
 
   // Przycisk menu w nagłówku (ikona „…”) nie ma nazwy dostępnej w fruity_twentythree.
@@ -222,7 +252,7 @@
   }
 
   function init() {
-    try { colorScheme(); addSkipLink(); labelIconButtons(); enhanceQuestions(); addHotkeyLegend(); } catch (e) { /* nigdy nie blokuj ankiety */ }
+    try { colorScheme(); addSkipLink(); labelIconButtons(); enhanceQuestions(); nameImageAnswers(); labelRankingSelects(); addHotkeyLegend(); } catch (e) { /* nigdy nie blokuj ankiety */ }
   }
   document.addEventListener('keydown', function (e) { try { onHotkey(e); } catch (err) { /* nigdy nie blokuj ankiety */ } });
 

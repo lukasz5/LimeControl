@@ -1,22 +1,28 @@
 # Motywy ankiet LimeControl dla LimeSurvey / LimeControl survey themes
 
-🇬🇧 Nineteen survey themes for LimeSurvey 6.x and 7.x built on one WCAG 2.2 AA pattern: Medical, Professional,
-Social, Marketing, Eco, Minimalist, two interviewer themes (CATI and CAPI), and eleven themes with their own
+🇬🇧 Twenty-two survey themes for LimeSurvey 6.x and 7.x built on one WCAG 2.2 AA pattern: Medical, Professional,
+Social, Marketing, Eco, Minimalist, two interviewer themes (CATI and CAPI), and fourteen themes with their own
 self-hosted typefaces — Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality, the dark
-Midnight and, since 1.3, the dark Gaming, School and Health & Beauty. The **LimeControlBranding** plugin adds header and footer logos and a brand colour
-([plugin/LimeControlBranding/README.md](plugin/LimeControlBranding/README.md)). Download and installation
+Midnight, since 1.3 the dark Gaming, School and Health & Beauty and, since 1.4, Jewelry, Product Review and
+Variants, which turn answers with pictures into image cards. The **LimeControlBranding** plugin adds header and
+footer logos and a brand colour ([plugin/LimeControlBranding/README.md](plugin/LimeControlBranding/README.md));
+the **LimeControlImageRating** plugin lets respondents rate marked parts of a picture
+([plugin/LimeControlImageRating/README.md](plugin/LimeControlImageRating/README.md)). Download and installation
 guide: <https://limecontrol.eu/en/themes.html>. The notes below are in Polish.
 
-Dziewiętnaście motywów ankiet zbudowanych na jednym wzorcu zgodnym z WCAG 2.2 AA:
+Dwadzieścia dwa motywy ankiet zbudowane na jednym wzorcu zgodnym z WCAG 2.2 AA:
 
 - **1.0–1.1:** Medical, Professional, Social, Marketing, Eco, Minimalist, CATI, CAPI — fonty systemowe;
 - **1.2:** Editorial, Civic, Product, Studio, Logistics, Finance, Hospitality, Midnight (ciemny) — własna
   typografia (fonty SIL OFL w paczce motywu, bez CDN);
-- **1.3:** Gaming (ciemny), School, Health & Beauty (`lc_beauty`) — motywy branżowe, także z własną typografią.
+- **1.3:** Gaming (ciemny), School, Health & Beauty (`lc_beauty`) — motywy branżowe, także z własną typografią;
+- **1.4:** Jewelry (`lc_jewelry`, sklep z biżuterią), Product Review (`lc_review`, ocena produktu),
+  Variants (`lc_variants`, wybór wariantów do kampanii) — własna typografia i odpowiedzi ze zdjęciami jako karty.
 
 Każdy motyw jest motywem potomnym wbudowanego `fruity_twentythree` i ma dwa warianty: **LimeSurvey 7.x**
 i **LimeSurvey 6.x**. Logotypy w nagłówku i stopce oraz kolor marki dodaje wtyczka
-[LimeControlBranding](plugin/LimeControlBranding/README.md).
+[LimeControlBranding](plugin/LimeControlBranding/README.md), a ocenianie elementów zaznaczonych na zdjęciu —
+[LimeControlImageRating](plugin/LimeControlImageRating/README.md).
 
 Paczki: `site/szablony/pobierz/<ls7|ls6>/`. Strony pobierania (`site/szablony.html`, `site/en/themes.html`)
 generuje `site-src/build.mjs` — `npm run build:site`.
@@ -32,7 +38,8 @@ Skrypt:
 1. sprawdza kontrast każdej palety (tekst ≥ 4.5:1, obramowania i fokus ≥ 3:1) i przerywa przy błędzie,
 2. tworzy `dist/<ls7|ls6>/lc_<id>/` z fontami motywu (`fonts/`, `css/lc-fonts.css`, licencje OFL) i pakuje
    ZIP-y (pliki w korzeniu archiwum, jak eksport z LS),
-3. pakuje wtyczkę do `site/szablony/pobierz/LimeControlBranding.zip`,
+3. pakuje wtyczki z listy `PLUGINS` do `site/szablony/pobierz/<nazwa>.zip` (LimeControlBranding,
+   LimeControlImageRating; wtyczkę bez `config.xml` pomija z ostrzeżeniem),
 4. kopiuje zrzuty z `previews/` do `site/szablony/img/` i fonty do `site/szablony/fonts/` (próbki pisma na
    stronie, `specimens.css`).
 
@@ -46,16 +53,19 @@ Wymaga polecenia `zip`.
 | --- | --- |
 | `themes.json` | wersja, data wydania, warianty LS, palety (tokeny `--lc-*`), opisy PL/EN i opcjonalny układ (`layout`) |
 | `shared/css/lc-base.css` | wspólny arkusz: układ, kafelki odpowiedzi, fokus, błędy, tabele, tryb ankietera, responsywność |
-| `shared/scripts/lc-a11y.js` | link „Przejdź do pytań”, `aria-required`/`aria-invalid`, fokus na pierwszym błędzie, skróty klawiszowe ankietera |
+| `themes/modules/<moduł>.css` | moduły dołączane polem `modules` w `themes.json`: `image-cards` (karty ze zdjęciami), `refinements` (poprawki szczegółów pytań) |
+| `themes/<id>.css` | styl jednego motywu; razem z modułami trafia do paczki jako `css/lc-extra.css` |
+| `shared/scripts/lc-a11y.js` | link „Przejdź do pytań”, `aria-required`/`aria-invalid`, fokus na pierwszym błędzie, skróty klawiszowe ankietera, nazwa dla odpowiedzi z samym obrazem („Obraz 1”) |
 | `base/ls{6,7}-options.xml` | opcje `fruity_twentythree` z LS 6.15.12 / 7.10.0 (GPL, LimeSurvey GmbH) |
 | `base/ls{6,7}-engine.xml` | sekcja `<engine>` z tych samych wersji |
 | `previews/` | zrzuty z prawdziwego LimeSurvey: `<id>.png` (miniatura w LS), `<id>-{desktop,mobile,errors}.jpg` (strona) |
 | `fonts/` | fonty WOFF2 (SIL OFL 1.1) z licencjami, manifest `fonts.json` i skrypt `vendor.mjs`, który je kopiuje z pakietów @fontsource |
 | `plugin/LimeControlBranding/` | wtyczka: logotypy w nagłówku i stopce, tekst stopki, kolor marki ([README](plugin/LimeControlBranding/README.md)) |
+| `plugin/LimeControlImageRating/` | wtyczka: ocena elementów zaznaczonych na zdjęciu ([README](plugin/LimeControlImageRating/README.md)) |
 
 ## Typografia
 
-Motywy 1.2 i 1.3 mają własne kroje pisma, dobrane do zastosowania. Fonty są w paczce motywu (`fonts/`) i ładują się
+Motywy od wersji 1.2 mają własne kroje pisma, dobrane do zastosowania. Fonty są w paczce motywu (`fonts/`) i ładują się
 z serwera LimeSurvey — bez Google Fonts i innych CDN, więc ankieta nie wysyła adresu IP respondenta do
 podmiotów trzecich. Każdy krój ma zestawy znaków: łaciński, łaciński rozszerzony (polski, niemiecki,
 francuski, hiszpański) i cyrylicę, jeśli font ją ma; przeglądarka pobiera tylko te, których strona używa
@@ -74,6 +84,9 @@ francuski, hiszpański) i cyrylicę, jeśli font ją ma; przeglądarka pobiera t
 | Gaming | Chakra Petch (wersaliki) | Exo 2 | ciemny motyw dla graczy i e-sportu, neonowa limonka, pasek akcentu |
 | School | Fredoka | Nunito | szkoły i przedszkola, tekst 18 px, zaznaczenie w kolorze zakreślacza |
 | Health & Beauty | Cormorant Garamond | Jost | salony, spa, kosmetyki i wellness, przyciski „pigułki” |
+| Jewelry | Marcellus | Mulish | sklepy z biżuterią, szafir i perłowe tło, złote linie |
+| Product Review | Schibsted Grotesk | Schibsted Grotesk | ocena produktu, duże pola skali, zdjęcie obok pytania |
+| Variants | Unbounded | Onest | wybór wariantów do kampanii, karty z literami A, B, C |
 
 Nowy font: dopisz go do listy `FONTS` w `fonts/vendor.mjs` (tylko licencja OFL-1.1) i uruchom
 `node limesurvey-themes/fonts/vendor.mjs <katalog node_modules z pakietami @fontsource>`, a potem w
@@ -103,6 +116,26 @@ Motyw może zmienić układ wspólnego arkusza bez własnego CSS — build zamie
 | `target` | minimalna wysokość pól dotykowych | CAPI `56px` |
 | `stickyNav` | pasek „Wstecz / Dalej” przyklejony do dołu ekranu | CATI, CAPI |
 | `hotkeys` | skróty klawiszowe ankietera | CATI |
+
+## Karty ze zdjęciami (`modules`, `css/lc-extra.css`)
+
+Motywy 1.4 mają dodatkowy arkusz `css/lc-extra.css`, złożony przez build z modułów i pliku `themes/<id>.css`.
+Starsze motywy go nie mają. Moduł `image-cards` zamienia odpowiedź z obrazem w treści (`<img>`) w kartę:
+
+- działa w listach (radio), wielokrotnym wyborze, typach „Image select” i „Bootstrap buttons” oraz w rankingu;
+  odpowiedź bez obrazu (np. „Żadna z nich”) zostaje zwykłym kafelkiem na całą szerokość — umieszczaj takie
+  odpowiedzi za odpowiedziami z obrazem, bo w środku listy rozdzielają karty (kolejność w kodzie i na ekranie
+  jest celowo ta sama);
+- liczba kolumn zależy od liczby kart i szerokości ekranu; liczba kolumn ustawiona w pytaniu ma pierwszeństwo;
+  poniżej ok. 360 px karty są jedna pod drugą;
+- wygląd: zmienne `--lc-pic-ratio`, `--lc-pic-fit`, `--lc-pic-image-bg`, `--lc-pic-gap`, `--lc-pic-pad`, `--lc-pic-radius`;
+- obrazy powinny mieć podpis albo `alt`. Lista rozwijana, którą ranking pokazuje bez JavaScriptu, nie wyświetli
+  obrazów, więc w rankingu podpis jest konieczny;
+- **litery A, B, C w Variants to kolejność na ekranie** (licznik CSS). Przy losowej kolejności odpowiedzi litera
+  nie odpowiada kodowi — w analizie używaj kodów.
+
+`lc_review` ustawia publiczne zmienne wtyczki LimeControlImageRating (`--lcir-*`), ale działa też bez niej:
+w pytaniach z jednym zdjęciem w treści stawia na szerokim ekranie skalę obok zdjęcia.
 
 ## Tryb ankietera
 
@@ -135,6 +168,9 @@ Motyw może zmienić układ wspólnego arkusza bez własnego CSS — build zamie
 - Fonty `woff2` i licencje `.txt` przechodzą przez import motywu bez zmian w konfiguracji LS.
 - Wtyczka wgrana przez menedżera wtyczek leży w `upload/plugins/`, a `PluginBase::publish()` szuka plików w
   `plugins/` — dlatego LimeControlBranding publikuje `assets/` przez `AssetManager` z własnego katalogu.
+- LS 7.10.0 nie pokazuje tytułu i opisu ankiety na stronach z pytaniami (LS 6 pokazuje).
+- Import `.lss` w LS 7.10.0 gubi treść odpowiedzi, gdy nowy identyfikator odpowiedzi jest równy staremu
+  identyfikatorowi odpowiedzi rankingu; w generowanych ankietach używaj wysokich `aid` (np. od 700000).
 
 ## Podglądy
 
@@ -146,6 +182,7 @@ zapisem — stąd menu „…” w nagłówku — i wszystkimi pytaniami na jedn
 - `<id>-desktop.jpg` 960×720 — środkowy kadr okna 1280×900 (zrzut w 2×, pomniejszony),
 - `<id>.png` 800×600 — ten sam kadr, miniatura motywu w LimeSurvey,
 - `<id>-mobile.jpg` 390×750 — okno 390×844 (iPhone 13), górna część strony,
+- `<id>-{desktop,mobile,errors}.webp` i `<id>-desktop-720.webp` (720 px) — te same kadry dla strony,
 - `<id>-errors.jpg` 960×720 — po wysłaniu strony z pustym pytaniem obowiązkowym („Co możemy poprawić?”), dolna
   krawędź pytania z błędem 664 px od góry okna.
 

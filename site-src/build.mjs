@@ -39,6 +39,7 @@ import {
   absolute, esc, layout, outputPath,
 } from './chrome.mjs';
 import { buildBlog } from './blog.mjs';
+import { copyShowcase } from './showcase.mjs';
 import { renderPluginsPage } from './pages/plugins.mjs';
 import { renderCampaigns } from './pages/campaigns.mjs';
 import { renderMenuOrders } from './pages/menu-orders.mjs';
@@ -46,7 +47,7 @@ import { renderNotFound } from './pages/not-found.mjs';
 import { renderElections } from './pages/elections.mjs';
 import { renderElectionPoland } from './pages/election-research.mjs';
 import { renderTemplatesPage } from './pages/templates.mjs';
-import { renderPage as renderThemesPage } from './pages/themes.mjs';
+import { plFew, renderPage as renderThemesPage } from './pages/themes.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ROOT, '..');
@@ -62,6 +63,7 @@ function write(path, html) {
 
 // ---------- 1–2: otwarte paczki do pobrania ----------
 const themes = buildThemes();
+copyShowcase(SITE);
 const templates = buildTemplates();
 
 /**
@@ -208,6 +210,8 @@ function tokens(lang) {
     VERSION: readJson('package.json').version,
     THEMES_VERSION: themes.cfg.version,
     THEME_COUNT: String(themes.cfg.themes.length),
+    /** Polska odmiana po THEME_COUNT: „22 motywy”, „25 motywów”. */
+    THEMES_PL: plFew(themes.cfg.themes.length) ? 'motywy' : 'motywów',
     TEMPLATE_COUNT: String(templates.catalog.templates.length),
   };
 }

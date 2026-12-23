@@ -1,11 +1,14 @@
 // Strona „Wtyczki dla LimeSurvey” — katalog darmowych wtyczek LimeControl i StrefaAnkiet:
 // tabela z wersjami i plikami ZIP, karty, pytania oraz porównanie z płatnym kontem StrefaAnkiet.
 //   site/wtyczki.html (PL), site/en/plugins.html (EN) i site/de/plugins.html (DE)
+import { readFileSync } from 'node:fs';
 import { CONTACT_EMAIL, PAGE_DATES, ROUTES, SITE_URL, STREFAANKIET_PRICING_URL, STREFAANKIET_URL, absolute, esc, homeUrl, layout, outputPath } from '../chrome.mjs';
 import { campaignsInstaller, campaignsVersion } from './campaigns.mjs';
 import { electionRelease } from './election-research.mjs';
 import { downloadPanel, jsonQuestionsRelease, jsonQuestionsZip } from './json-questions.mjs';
 import { assertMenuOrdersFiles, menuOrdersCard, menuOrdersPanel, menuOrdersRelease, menuOrdersZip } from './menu-orders.mjs';
+import { imageRatingExample, imageRatingVersion, imageRatingZip, showcase } from '../showcase.mjs';
+import { numberWord, plFew } from './themes.mjs';
 import { suitePanel, suiteZip, surveySuiteRelease } from './survey-suite.mjs';
 import { cati, catiDownloads, catiRelease, catiZip } from './cati.mjs';
 import { assertStrefaSuiteFiles, strefaAssetUrl, strefaGuideUrl, strefaPanel, strefaSuiteRelease, strefaSumsUrl } from './strefa-suite.mjs';
@@ -156,6 +159,7 @@ const PLUGINS = [
     purpose: { pl: 'Logo w nagłówku i stopce oraz kolor marki w motywach LimeControl', en: 'Header and footer logos and a brand colour in the LimeControl themes', de: 'Logos in Kopf- und Fußzeile und eine Markenfarbe in den LimeControl-Designs' },
     group: 'open',
     kind: 'plugin',
+    direct: true,
     title: { pl: 'Logotypy i kolor marki w ankiecie', en: 'Logos and brand colour in surveys', de: 'Logos und Markenfarbe in Umfragen' },
     lead: {
       pl: 'Dodaje logo w nagłówku, pasek logotypów partnerów i tekst w stopce ankiety oraz kolor marki — bez edycji szablonów. Przygotowana do motywów LimeControl.',
@@ -174,6 +178,36 @@ const PLUGINS = [
     },
     more: {
       href: Object.fromEntries(Object.entries(ROUTES.themes).map(([lang, url]) => [lang, `${url}#branding`])),
+      label: { pl: 'Zobacz zrzuty i instrukcję', en: 'See screenshots and instructions', de: 'Screenshots und Anleitung ansehen' },
+    },
+  },
+  {
+    id: 'LimeControlImageRating',
+    version: imageRatingVersion, testedOn: ['6.15.12', '7.10.0'], min: ['6.0', '7.0'], ui: ['pl', 'en', 'de'], zip: imageRatingZip,
+    purpose: { pl: 'Ocena poszczególnych elementów na zdjęciu produktu', en: 'Rating individual elements of a product picture', de: 'Bewertung einzelner Elemente auf einem Produktbild' },
+    group: 'open',
+    kind: 'plugin',
+    title: { pl: 'Ocena elementów na zdjęciu', en: 'Image rating: rate parts of a picture', de: 'Bildbewertung: Teile eines Bildes bewerten' },
+    lead: {
+      pl: 'Na obrazie pojawiają się numerowane punkty. Respondent wybiera punkt i ocenia ten element, np. tarczę, pasek albo sprzączkę zegarka. Odpowiedzi zapisuje zwykłe pytanie typu „Tabela”.',
+      en: 'Numbered points appear on the picture. The respondent chooses a point and rates that element, for example the dial, strap or buckle of a watch. An ordinary Array question stores the answers.',
+      de: 'Auf dem Bild erscheinen nummerierte Punkte. Befragte wählen einen Punkt und bewerten dieses Element, zum Beispiel Zifferblatt, Armband oder Schließe einer Uhr. Die Antworten speichert eine gewöhnliche Matrixfrage.',
+    },
+    points: {
+      pl: ['Edytor wizualny: obraz JPG lub PNG do 5 MB, punkty ustawiane kliknięciem, przeciąganiem lub z klawiatury', 'Nie wymaga motywu LimeControl; sprawdzona także z domyślnym motywem LimeSurvey', 'Bez JavaScriptu, obrazu lub aktywnej wtyczki respondent widzi zwykłą tabelę'],
+      en: ['A visual editor: a JPG or PNG picture up to 5 MB, points placed by click, drag or keyboard', 'Needs no LimeControl theme; also checked with the default LimeSurvey theme', 'Without JavaScript, the picture or the active plugin, respondents see the normal table'],
+      de: ['Visueller Editor: JPG- oder PNG-Bild bis 5 MB, Punkte per Klick, Ziehen oder Tastatur setzen', 'Kein LimeControl-Design nötig; auch mit dem Standarddesign von LimeSurvey geprüft', 'Ohne JavaScript, Bild oder aktives Plugin sehen Befragte die normale Matrix'],
+    },
+    where: { pl: 'LimeSurvey 6.x i 7.x; bez tabel z listami rozwijanymi i dwuskalowych', en: 'LimeSurvey 6.x and 7.x; not for dropdown or dual-scale arrays', de: 'LimeSurvey 6.x und 7.x; nicht für Matrizen mit Dropdowns oder zwei Skalen' },
+    shot: (lang) => {
+      const { webp, width, height } = showcase('image-rating', lang);
+      return { src: webp, width, height };
+    },
+    shotAlt: { pl: 'Pytanie ankiety z ilustracją zegarka: pięć numerowanych punktów, trzy z oceną, a obok skala dla skórzanego paska', en: 'A survey question with an illustration of a watch: five numbered points, three of them rated, and a scale for the leather strap beside it', de: 'Umfragefrage mit der Illustration einer Uhr: fünf nummerierte Punkte, drei davon bewertet, daneben die Skala für das Lederarmband' },
+    direct: true,
+    example: { href: imageRatingExample, label: { pl: 'Przykładowa ankieta (.lss)', en: 'Example survey (.lss)', de: 'Beispielumfrage (.lss)' } },
+    more: {
+      href: Object.fromEntries(Object.entries(ROUTES.themes).map(([lang, url]) => [lang, `${url}#image-rating`])),
       label: { pl: 'Zobacz zrzuty i instrukcję', en: 'See screenshots and instructions', de: 'Screenshots und Anleitung ansehen' },
     },
   },
@@ -353,6 +387,8 @@ const PLUGINS = [
   },
 ];
 
+const THEME_COUNT = JSON.parse(readFileSync(new URL('../../limesurvey-themes/themes.json', import.meta.url), 'utf8')).themes.length;
+
 /** Liczby w tekstach liczymy z katalogu, żeby po dodaniu wtyczki nie trzeba było ich poprawiać. */
 const ALL = PLUGINS.filter((p) => p.kind === 'plugin');
 const N = ALL.length;
@@ -368,7 +404,7 @@ const S = {
     ogTitle: 'Darmowe wtyczki dla LimeSurvey 6 i 7 — pobierz ZIP',
     eyebrow: 'Darmowe wtyczki dla LimeSurvey',
     h1: 'Wtyczki dla LimeSurvey. <span class="lime">Darmowe, z otwartym kodem</span>.',
-    lead: `${N} wtyczek i jedno narzędzie wiersza poleceń dla LimeSurvey 6 i 7: CRM, wywiady telefoniczne CATI, eksport odpowiedzi, pytania zależne od wcześniejszych odpowiedzi, menu z zamówieniami, opinie klientów sklepu i logo w ankiecie. Pobierasz plik ZIP i wgrywasz go w menedżerze wtyczek. <strong>${FREE} wtyczek działa bez konta i bez rejestracji.</strong> ${linked('pl')} łączą ankietę z płatną platformą StrefaAnkiet: wysyłką przez Amazon SES, telefonią VoIP i pracą ankieterów w terenie.`,
+    lead: `${N} wtyczek i jedno narzędzie wiersza poleceń dla LimeSurvey 6 i 7: CRM, wywiady telefoniczne CATI, eksport odpowiedzi, pytania zależne od wcześniejszych odpowiedzi, menu z zamówieniami, opinie klientów sklepu, ocena elementów na zdjęciu i logo w ankiecie. Pobierasz plik ZIP i wgrywasz go w menedżerze wtyczek. <strong>${FREE} wtyczek działa bez konta i bez rejestracji.</strong> ${linked('pl')} łączą ankietę z płatną platformą StrefaAnkiet: wysyłką przez Amazon SES, telefonią VoIP i pracą ankieterów w terenie.`,
     ctaDownload: 'Zobacz wszystkie wtyczki',
     ctaPricing: 'Cennik StrefaAnkiet',
     meta: ['Licencja GPL-2.0 lub nowsza', 'LimeSurvey CE 6 i 7 na własnym serwerze', `${FREE} z ${N} wtyczek bez konta`, 'Instalacja z pliku ZIP'],
@@ -382,17 +418,17 @@ const S = {
     listYes: 'tak', listNo: 'nie', listPilot: 'pilotaż', listOutside: 'działa poza LimeSurvey',
     listMin: (a, b) => `od ${a} lub od ${b}`, listTested: 'sprawdzona na', listNoUi: 'wiersz poleceń',
     zipLabel: (name) => `Pobierz ${name} (ZIP)`,
-    brandingZip: 'Pobierz wtyczkę (ZIP)',
+    directZip: 'Pobierz wtyczkę (ZIP)',
     faqEyebrow: 'Pytania i odpowiedzi',
     faqH: 'Pytania o wtyczki',
     faq: [
       ['Jak zainstalować wtyczkę w LimeSurvey?', 'Pobierz plik ZIP i nie rozpakowuj go. W LimeSurvey CE otwórz <em>Konfiguracja → Wtyczki</em>, kliknij <em>Prześlij i zainstaluj</em>, wskaż plik i potwierdź, a potem aktywuj wtyczkę na liście. Potrzebujesz globalnego uprawnienia „Ustawienia i wtyczki” z prawem aktualizacji. Jeśli nie widzisz przycisku, wgrywanie wtyczek mógł wyłączyć administrator serwera. Przy pytaniach zależnych JSON zaimportuj jeszcze motywy pytań.'],
       ['Czy wtyczki działają w LimeSurvey Cloud?', 'W LimeSurvey Cloud nie wgrasz własnej wtyczki. Według <a href="https://www.limesurvey.org/manual/Plugin_manager" rel="noopener">instrukcji LimeSurvey</a> wtyczki innych autorów są tam możliwe tylko w planie Corporate. Nasze paczki sprawdzamy na LimeSurvey Community Edition na własnym serwerze.'],
-      ['Z którą wersją LimeSurvey działają?', 'Z LimeSurvey CE 6 i 7, ale od różnych wydań. Pakiet StrefaAnkiet działa od 6.0 i 7.10, opinie klientów, pytania zależne i CRM od 6.15.12 i 7.11, menu z zamówieniami od 6.15 i 7.10, a CATI, Elections i Campaigns od 6.17 i 7.11. Starsze wydania LimeSurvey odmówią instalacji. Wydania, na których testowaliśmy, podaje <a href="#lista">tabela</a>.'],
+      ['Z którą wersją LimeSurvey działają?', 'Z LimeSurvey CE 6 i 7, ale od różnych wydań. Pakiet StrefaAnkiet działa od 6.0 i 7.10, ocena elementów na zdjęciu i logotypy od 6.0 i 7.0, opinie klientów, pytania zależne i CRM od 6.15.12 i 7.11, menu z zamówieniami od 6.15 i 7.10, a CATI, Elections i Campaigns od 6.17 i 7.11. Starsze wydania LimeSurvey odmówią instalacji. Wydania, na których testowaliśmy, podaje <a href="#lista">tabela</a>.'],
       ['Czy wtyczki są naprawdę darmowe?', `Tak. Kod jest na licencji GPL-2.0 lub nowszej: możesz go używać także komercyjnie, zmieniać i przekazywać dalej na warunkach tej licencji. Płatne jest <a href="#strefaankiet">konto StrefaAnkiet</a>, którego potrzebują trzy wtyczki, a przy CATI połączenia rozlicza Twój operator.`],
       ['Czy w LimeSurvey można prowadzić wywiady telefoniczne (CATI)?', 'Tak, z <a href="#LimeControlCati">wtyczką CATI</a>. Koordynator wybiera próbę z uczestników ankiety, a ankieter pobiera sprawę, dzwoni i zapisuje odpowiedzi w zwykłym kwestionariuszu. Rozmowy idą przez Twój softphone, Twilio albo DIDWW. To wydanie pilotażowe 0.1.0, więc przed badaniem wykonaj próbne połączenia u swojego operatora.'],
       ['Czy LimeSurvey można połączyć z CRM?', '<a href="#LimeControlCrm">Wtyczka CRM</a> dodaje firmy, kontakty, szanse sprzedaży i sprawy do samego panelu LimeSurvey, a zapytanie z formularza trafia do wskazanego zespołu. Jeśli masz już inny CRM, odpowiedzi pobierzesz przez <a href="/blog/api-limesurvey-remotecontrol-2.html">API RemoteControl 2</a>.'],
-      ['Co wtyczki zmieniają w bazie LimeSurvey?', 'Wtyczki z pakietu StrefaAnkiet nie dodają własnych tabel. CRM z rozszerzeniem, CATI, opinie klientów, menu z zamówieniami, Elections i Campaigns zakładają własne tabele w tej samej bazie. Przed instalacją i aktualizacją zrób kopię zapasową bazy.'],
+      ['Co wtyczki zmieniają w bazie LimeSurvey?', 'Wtyczki z pakietu StrefaAnkiet, ocena elementów na zdjęciu i logotypy nie dodają własnych tabel. Punkty na zdjęciu zapisują się w atrybucie pytania, a obraz w plikach ankiety. CRM z rozszerzeniem, CATI, opinie klientów, menu z zamówieniami, Elections i Campaigns zakładają własne tabele w tej samej bazie. Przed instalacją i aktualizacją zrób kopię zapasową bazy.'],
     ],
     modesEyebrow: 'Tryby realizacji',
     modesH: 'Jedna ankieta, trzy sposoby zbierania odpowiedzi',
@@ -421,7 +457,7 @@ const S = {
     compareHead: ['Potrzeba', 'Bezpłatnie — LimeControl i wtyczki', 'Płatnie — konto i usługi StrefaAnkiet'],
     compare: [
       ['Zarządzanie ankietami z telefonu', 'Aplikacja na iOS, Androida i web: aktywacja, harmonogram, uczestnicy, eksport', '—'],
-      ['Wygląd ankiety', `<a href="${ROUTES.themes.pl}">Dziewiętnaście motywów WCAG 2.2 AA</a> (w tym CATI, CAPI i dwa ciemne) i wtyczka z logotypami w nagłówku i stopce`, '—'],
+      ['Wygląd ankiety', `<a href="${ROUTES.themes.pl}">${numberWord('pl', THEME_COUNT)} ${plFew(THEME_COUNT) ? 'motywy' : 'motywów'} WCAG 2.2 AA</a> (w tym CATI, CAPI i dwa ciemne) oraz wtyczki do logotypów i oceny elementów na zdjęciu`, '—'],
       ['Gotowe kwestionariusze', `<a href="${ROUTES.templates.pl}">25 szablonów PL/EN</a>, w tym szkielety CATI i CAPI oraz szablony branżowe`, 'Biblioteka szablonów badań i raportów'],
       ['Połączenie LimeSurvey z platformą', 'Wtyczki: instalacja, aktualizacje i kod źródłowy', 'Konto organizacji z rolami zespołu'],
       ['Wysyłka zaproszeń', 'Poczta LimeSurvey, harmonogram zaproszeń i przypomnień w LimeControl', 'Zarządzany Amazon SES: nadawca we własnej domenie, potwierdzenia doręczeń, odbicia i skargi'],
@@ -453,7 +489,7 @@ const S = {
     ogTitle: 'Free plugins for LimeSurvey 6 and 7 — download the ZIP',
     eyebrow: 'Free plugins for LimeSurvey',
     h1: 'Plugins for LimeSurvey. <span class="lime">Free and open source</span>.',
-    lead: `${N} plugins and one command-line tool for LimeSurvey 6 and 7: CATI phone interviews, response export, questions built from earlier answers, QR menu ordering, shop feedback, survey branding and a CRM (Polish interface). Download a ZIP file and upload it in the plugin manager. <strong>${FREE} plugins work without an account or sign-up.</strong> ${linked('en')} connect a survey to the paid StrefaAnkiet platform for Amazon SES mailing, VoIP telephony and interviewer fieldwork.`,
+    lead: `${N} plugins and one command-line tool for LimeSurvey 6 and 7: CATI phone interviews, response export, questions built from earlier answers, QR menu ordering, shop feedback, image rating, survey branding and a CRM (Polish interface). Download a ZIP file and upload it in the plugin manager. <strong>${FREE} plugins work without an account or sign-up.</strong> ${linked('en')} connect a survey to the paid StrefaAnkiet platform for Amazon SES mailing, VoIP telephony and interviewer fieldwork.`,
     ctaDownload: 'See all plugins',
     ctaPricing: 'StrefaAnkiet pricing',
     meta: ['GPL-2.0-or-later licence', 'Self-hosted LimeSurvey CE 6 and 7', `${FREE} of ${N} plugins need no account`, 'Install from a ZIP file'],
@@ -467,17 +503,17 @@ const S = {
     listYes: 'yes', listNo: 'no', listPilot: 'pilot', listOutside: 'runs outside LimeSurvey',
     listMin: (a, b) => `${a}+ or ${b}+`, listTested: 'tested on', listNoUi: 'command line',
     zipLabel: (name) => `Download ${name} (ZIP)`,
-    brandingZip: 'Download plugin (ZIP)',
+    directZip: 'Download plugin (ZIP)',
     faqEyebrow: 'Questions and answers',
     faqH: 'Plugin questions',
     faq: [
       ['How do I install a plugin in LimeSurvey?', 'Download the ZIP file and do not unpack it. In LimeSurvey CE open <em>Configuration → Plugins</em>, click <em>Upload &amp; install</em>, choose the file and confirm, then activate the plugin in the list. You need the global permission “Settings &amp; Plugins” with update rights. If the button is missing, the server administrator may have disabled plugin uploads. For the dependent JSON questions, also import the question themes.'],
       ['Do the plugins work on LimeSurvey Cloud?', 'You cannot upload your own plugins to LimeSurvey Cloud. According to the <a href="https://www.limesurvey.org/manual/Plugin_manager" rel="noopener">LimeSurvey manual</a>, third-party plugins are only possible there with the Corporate plan. We test our packages on a self-hosted LimeSurvey Community Edition.'],
-      ['Which LimeSurvey versions are supported?', 'LimeSurvey CE 6 and 7, with different minimum releases. The StrefaAnkiet suite needs 6.0 or 7.10; shop feedback, dependent questions and the CRM 6.15.12 or 7.11; menu ordering 6.15 or 7.10; CATI, Elections and Campaigns 6.17 or 7.11. LimeSurvey refuses to install a plugin on an older release. The <a href="#list">table</a> shows the releases we tested.'],
+      ['Which LimeSurvey versions are supported?', 'LimeSurvey CE 6 and 7, with different minimum releases. The StrefaAnkiet suite needs 6.0 or 7.10; image rating and branding 6.0 or 7.0; shop feedback, dependent questions and the CRM 6.15.12 or 7.11; menu ordering 6.15 or 7.10; CATI, Elections and Campaigns 6.17 or 7.11. LimeSurvey refuses to install a plugin on an older release. The <a href="#list">table</a> shows the releases we tested.'],
       ['Are the plugins really free?', 'Yes. The code is licensed under GPL-2.0-or-later: you may use it commercially, change it and pass it on under the terms of that licence. What costs money is the <a href="#strefaankiet">StrefaAnkiet account</a> that three plugins need, and with CATI your carrier bills the calls.'],
       ['Can LimeSurvey run telephone interviews (CATI)?', 'Yes, with the <a href="#LimeControlCati">CATI plugin</a>. A coordinator draws the sample from the survey participants; the interviewer claims a case, calls and enters answers in the regular questionnaire. Calls go through your softphone, Twilio or DIDWW. This is pilot release 0.1.0, so make test calls with your carrier before the study starts.'],
       ['Can I use LimeSurvey with a CRM?', 'The <a href="#LimeControlCrm">CRM plugin</a> adds companies, contacts, opportunities and cases to the LimeSurvey admin panel itself, and an inquiry form sends requests to the assigned team. The CRM panel itself is currently in Polish only. If you already have another CRM, you can fetch responses through the <a href="/en/blog/limesurvey-api-remotecontrol-2.html">RemoteControl 2 API</a>.'],
-      ['What do the plugins change in the LimeSurvey database?', 'The StrefaAnkiet suite adds no tables of its own. The CRM and its add-on, CATI, shop feedback, menu ordering, Elections and Campaigns create their own tables in the same database. Back up the database before you install or update a plugin.'],
+      ['What do the plugins change in the LimeSurvey database?', 'The StrefaAnkiet suite, image rating and branding add no tables of their own. Image rating keeps its points in a question attribute and the picture among the survey files. The CRM and its add-on, CATI, shop feedback, menu ordering, Elections and Campaigns create their own tables in the same database. Back up the database before you install or update a plugin.'],
     ],
     modesEyebrow: 'Fieldwork modes',
     modesH: 'One survey, three ways to collect responses',
@@ -506,7 +542,7 @@ const S = {
     compareHead: ['Need', 'Free — LimeControl and the plugins', 'Paid — StrefaAnkiet account and services'],
     compare: [
       ['Managing surveys from a phone', 'The iOS, Android and web app: activation, scheduling, participants, export', '—'],
-      ['Survey look', `<a href="${ROUTES.themes.en}">Nineteen WCAG 2.2 AA themes</a> (including CATI, CAPI and two dark ones) and a plugin for header and footer logos`, '—'],
+      ['Survey look', `<a href="${ROUTES.themes.en}">${numberWord('en', THEME_COUNT)} WCAG 2.2 AA themes</a> (including CATI, CAPI and two dark ones) and plugins for logos and image rating`, '—'],
       ['Ready-made questionnaires', `<a href="${ROUTES.templates.en}">25 EN/PL templates</a>, including CATI and CAPI skeletons and industry templates`, 'A library of study and report templates'],
       ['Connecting LimeSurvey to the platform', 'The plugins: installation, updates and source code', 'An organisation account with team roles'],
       ['Sending invitations', 'LimeSurvey mail, scheduled invitations and reminders in LimeControl', 'Managed Amazon SES: a sender on your own domain, delivery confirmations, bounces and complaints'],
@@ -538,7 +574,7 @@ const S = {
     ogTitle: 'Kostenlose Plugins für LimeSurvey 6 und 7 — ZIP-Download',
     eyebrow: 'Kostenlose Plugins für LimeSurvey',
     h1: 'Plugins für LimeSurvey. <span class="lime">Kostenlos und Open Source</span>.',
-    lead: `${N} Plugins und ein Kommandozeilen-Werkzeug für LimeSurvey 6 und 7: CATI-Telefoninterviews, Antwortexport, Fragen auf Basis früherer Antworten, QR-Speisekarte mit Bestellung, Shop-Feedback, Logos in der Umfrage und ein CRM (Oberfläche auf Polnisch). Sie laden eine ZIP-Datei herunter und installieren sie im Plugin-Manager. <strong>${FREE} Plugins laufen ohne Konto und ohne Registrierung.</strong> ${linked('de')} verbinden die Umfrage mit der kostenpflichtigen Plattform StrefaAnkiet: Versand über Amazon SES, VoIP-Telefonie und Feldarbeit.`,
+    lead: `${N} Plugins und ein Kommandozeilen-Werkzeug für LimeSurvey 6 und 7: CATI-Telefoninterviews, Antwortexport, Fragen auf Basis früherer Antworten, QR-Speisekarte mit Bestellung, Shop-Feedback, Bildbewertung, Logos in der Umfrage und ein CRM (Oberfläche auf Polnisch). Sie laden eine ZIP-Datei herunter und installieren sie im Plugin-Manager. <strong>${FREE} Plugins laufen ohne Konto und ohne Registrierung.</strong> ${linked('de')} verbinden die Umfrage mit der kostenpflichtigen Plattform StrefaAnkiet: Versand über Amazon SES, VoIP-Telefonie und Feldarbeit.`,
     ctaDownload: 'Alle Plugins ansehen',
     ctaPricing: 'Preise von StrefaAnkiet',
     meta: ['Lizenz GPL-2.0 oder neuer', 'LimeSurvey CE 6 und 7 auf eigenem Server', `${FREE} von ${N} Plugins ohne Konto`, 'Installation per ZIP-Datei'],
@@ -552,17 +588,17 @@ const S = {
     listYes: 'ja', listNo: 'nein', listPilot: 'Pilot', listOutside: 'läuft außerhalb von LimeSurvey',
     listMin: (a, b) => `ab ${a} oder ab ${b}`, listTested: 'getestet mit', listNoUi: 'Kommandozeile',
     zipLabel: (name) => `${name} herunterladen (ZIP)`,
-    brandingZip: 'Plugin herunterladen (ZIP)',
+    directZip: 'Plugin herunterladen (ZIP)',
     faqEyebrow: 'Fragen und Antworten',
     faqH: 'Fragen zu den Plugins',
     faq: [
       ['Wie installiere ich ein Plugin in LimeSurvey?', 'Laden Sie die ZIP-Datei herunter und entpacken Sie sie nicht. Öffnen Sie in LimeSurvey CE <em>Konfiguration → Plugins</em>, klicken Sie auf <em>Hochladen &amp; installieren</em>, wählen Sie die Datei und bestätigen Sie. Aktivieren Sie das Plugin anschließend in der Liste. Sie brauchen die globale Berechtigung „Einstellungen &amp; Plugins“ mit Aktualisierungsrecht. Fehlt die Schaltfläche, hat die Serveradministration das Hochladen von Plugins möglicherweise deaktiviert. Für die abhängigen JSON-Fragen importieren Sie zusätzlich die Fragendesigns.'],
       ['Funktionieren die Plugins in der LimeSurvey Cloud?', 'In der LimeSurvey Cloud können Sie keine eigenen Plugins hochladen. Laut <a href="https://www.limesurvey.org/manual/Plugin_manager" rel="noopener">LimeSurvey-Handbuch</a> sind Plugins von Drittanbietern dort nur im Corporate-Tarif möglich. Wir testen unsere Pakete mit einer selbst gehosteten LimeSurvey Community Edition.'],
-      ['Welche LimeSurvey-Versionen werden unterstützt?', 'LimeSurvey CE 6 und 7, mit unterschiedlichen Mindestversionen. Das StrefaAnkiet-Paket benötigt 6.0 oder 7.10, Shop-Feedback, abhängige Fragen und CRM 6.15.12 oder 7.11, die Speisekarte 6.15 oder 7.10, CATI, Elections und Campaigns 6.17 oder 7.11. Ältere Versionen verweigern die Installation. Die getesteten Versionen stehen in der <a href="#liste">Tabelle</a>.'],
+      ['Welche LimeSurvey-Versionen werden unterstützt?', 'LimeSurvey CE 6 und 7, mit unterschiedlichen Mindestversionen. Das StrefaAnkiet-Paket benötigt 6.0 oder 7.10, Bildbewertung und Logos 6.0 oder 7.0, Shop-Feedback, abhängige Fragen und CRM 6.15.12 oder 7.11, die Speisekarte 6.15 oder 7.10, CATI, Elections und Campaigns 6.17 oder 7.11. Ältere Versionen verweigern die Installation. Die getesteten Versionen stehen in der <a href="#liste">Tabelle</a>.'],
       ['Sind die Plugins wirklich kostenlos?', 'Ja. Der Code steht unter der Lizenz GPL-2.0 oder neuer: Sie dürfen ihn auch kommerziell nutzen, ändern und zu den Bedingungen dieser Lizenz weitergeben. Kostenpflichtig ist das <a href="#strefaankiet">StrefaAnkiet-Konto</a>, das drei Plugins benötigen; bei CATI rechnet Ihr Telefonanbieter die Gespräche ab.'],
       ['Sind mit LimeSurvey Telefoninterviews (CATI) möglich?', 'Ja, mit dem <a href="#LimeControlCati">CATI-Plugin</a>. Die Koordination stellt die Stichprobe aus den Umfrageteilnehmenden zusammen; Interviewer übernehmen einen Fall, rufen an und erfassen die Antworten im normalen Fragebogen. Telefoniert wird über Ihr Softphone, Twilio oder DIDWW. Es handelt sich um die Pilotversion 0.1.0: Führen Sie vor der Studie Testanrufe mit Ihrem Anbieter durch.'],
       ['Lässt sich LimeSurvey mit einem CRM verbinden?', 'Das <a href="#LimeControlCrm">CRM-Plugin</a> ergänzt Firmen, Kontakte, Verkaufschancen und Fälle direkt im LimeSurvey-Admin-Panel; Anfragen aus einem Formular gehen an das zugewiesene Team. Die Oberfläche des CRM gibt es derzeit nur auf Polnisch. Nutzen Sie bereits ein anderes CRM, rufen Sie Antworten über die <a href="/de/blog/limesurvey-api-remotecontrol-2.html">RemoteControl-2-API</a> ab.'],
-      ['Was ändern die Plugins an der LimeSurvey-Datenbank?', 'Die Plugins des StrefaAnkiet-Pakets legen keine eigenen Tabellen an. CRM samt Erweiterung, CATI, Shop-Feedback, Speisekarte, Elections und Campaigns legen eigene Tabellen in derselben Datenbank an. Sichern Sie die Datenbank vor jeder Installation und jedem Update.'],
+      ['Was ändern die Plugins an der LimeSurvey-Datenbank?', 'Die Plugins des StrefaAnkiet-Pakets, die Bildbewertung und das Logo-Plugin legen keine eigenen Tabellen an. Die Punkte der Bildbewertung stehen in einem Frageattribut, das Bild liegt bei den Umfragedateien. CRM samt Erweiterung, CATI, Shop-Feedback, Speisekarte, Elections und Campaigns legen eigene Tabellen in derselben Datenbank an. Sichern Sie die Datenbank vor jeder Installation und jedem Update.'],
     ],
     modesEyebrow: 'Erhebungsmodi',
     modesH: 'Eine Umfrage, drei Wege zu Antworten',
@@ -591,7 +627,7 @@ const S = {
     compareHead: ['Bedarf', 'Kostenlos — LimeControl und die Plugins', 'Kostenpflichtig — StrefaAnkiet-Konto und Dienste'],
     compare: [
       ['Umfragen vom Smartphone verwalten', 'Die App für iOS, Android und Web: Aktivierung, Zeitplan, Teilnehmer, Export', '—'],
-      ['Aussehen der Umfrage', `<a href="${ROUTES.themes.de}">Neunzehn Designs nach WCAG 2.2 AA</a> (darunter CATI, CAPI und zwei dunkle) und ein Plugin für Logos in Kopf- und Fußzeile`, '—'],
+      ['Aussehen der Umfrage', `<a href="${ROUTES.themes.de}">${numberWord('de', THEME_COUNT)} Designs nach WCAG 2.2 AA</a> (darunter CATI, CAPI und zwei dunkle) sowie Plugins für Logos und Bildbewertung`, '—'],
       ['Fertige Fragebögen', `<a href="${ROUTES.templates.de}">25 Vorlagen (EN/PL)</a>, darunter Gerüste für CATI und CAPI sowie Branchenvorlagen`, 'Eine Bibliothek mit Studien- und Berichtsvorlagen'],
       ['LimeSurvey mit der Plattform verbinden', 'Die Plugins: Installation, Updates und Quellcode', 'Ein Organisationskonto mit Teamrollen'],
       ['Einladungen versenden', 'LimeSurvey-Mail, geplante Einladungen und Erinnerungen in LimeControl', 'Verwaltetes Amazon SES: Absender in der eigenen Domain, Zustellbestätigungen, Bounces und Beschwerden'],
@@ -687,17 +723,18 @@ export function renderPluginsPage(lang) {
             <p>${esc(p.lead[lang])}</p>
             <strong class="pcard-foot">${esc(p.action[lang])} <b aria-hidden="true">→</b></strong>
           </a>`;
-    const branding = p.id === 'LimeControlBranding' ? `<div class="hero-cta"><a class="btn btn-primary" href="${p.zip}" download>${s.brandingZip}</a></div>\n            ` : '';
+    const shot = typeof p.shot === 'function' ? { ...p.shot(lang), alt: p.shotAlt } : p.shot;
+    const direct = p.direct ? `<div class="hero-cta"><a class="btn btn-primary" href="${p.zip}" download>${s.directZip}</a>${p.example ? `<a class="btn btn-ghost" href="${p.example.href}" download>${esc(p.example.label[lang])}</a>` : ''}</div>\n            ` : '';
     return `<article class="card pcard is-${p.group}${panel(p) ? ' pcard-with-download' : ''}" id="${p.id}">${panel(p) ? '<div class="pcard-description">' : ''}
             <span class="status${p.group === 'open' ? ' is-free' : ''}">${s.kind[p.kind]}</span>
             <h3>${esc(p.title[lang])}</h3>
             <code class="pname">${p.id}</code>
-            <p>${esc(p.lead[lang])}</p>${p.shot ? `
-            <img class="pcard-shot" src="${typeof p.shot.src === 'string' ? p.shot.src : p.shot.src[lang]}" width="${p.shot.width}" height="${p.shot.height}" loading="lazy" decoding="async" alt="${esc(p.shot.alt[lang])}" />` : ''}
+            <p>${esc(p.lead[lang])}</p>${shot ? `
+            <img class="pcard-shot" src="${typeof shot.src === 'string' ? shot.src : shot.src[lang]}" width="${shot.width}" height="${shot.height}" loading="lazy" decoding="async" alt="${esc(shot.alt[lang])}" />` : ''}
             <ul>
               ${p.points[lang].map((x) => `<li>${esc(x)}</li>`).join('\n              ')}
             </ul>
-            ${branding}${p.more ? `<p><a href="${p.more.href[lang]}">${esc(p.more.label[lang])}</a></p>\n            ` : ''}<p class="pcard-foot"><span>${s.whereLabel[p.group]}</span> ${esc(p.where[lang])}</p>${panel(p) ? `</div>\n            ${panel(p)}` : ''}
+            ${direct}${p.more ? `<p><a href="${p.more.href[lang]}">${esc(p.more.label[lang])}</a></p>\n            ` : ''}<p class="pcard-foot"><span>${s.whereLabel[p.group]}</span> ${esc(p.where[lang])}</p>${panel(p) ? `</div>\n            ${panel(p)}` : ''}
           </article>`;
   };
   const pluginGroup = (group, id, eyebrow, h, p, cls, after = '') => `<section id="${id}"${cls ? ` class="${cls}"` : ''} aria-labelledby="${id}-h">
