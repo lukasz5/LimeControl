@@ -46,6 +46,8 @@ The survey themes and the survey templates carry their own version numbers, note
   plus a blog article on setting up a restaurant menu with our Docker kit.
 - Version 0.1.2 (2026-12-23) fixes HTTP 500 in the classic LimeSurvey question editor for "Huge free text" questions
   while the plugin is active.
+- LimeControlJsonQuestions 0.1.1 (2026-12-23) fixes the same HTTP 500; the demo pages in `/pytania-json/` offer
+  release candidate 0.2.1 with this fix instead of 0.2.0.
 - SEO for the plugins and themes pages in Polish, English and German: titles and descriptions, per-item
   anchors, comparison table, WebP previews, structured data, one address per page, localized 404 pages.
 
