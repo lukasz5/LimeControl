@@ -9,7 +9,7 @@ generowane** — nie edytuj ich ręcznie, tylko zmień źródła i zbuduj stron�
 
 ```bash
 npm run build:site     # paczki motywów i szablonów + wszystkie podstrony → site/
-npm run check:site     # linki wewnętrzne, kotwice, wersje językowe
+npm run check:site     # linki, kotwice, wersje językowe, dane strukturalne, llms.txt
 ```
 
 | Podstrona | PL | EN | DE | Źródło |
@@ -30,6 +30,7 @@ site/
 ├── szablony/          # zrzuty i paczki ZIP motywów (generowane)
 ├── ankiety/           # pliki .lss, katalog i zrzuty szablonów ankiet (generowane)
 ├── sitemap.xml        # generowany, z wersjami językowymi (hreflang)
+├── llms.txt           # generowany (site-src/llms.mjs): opis witryny i lista stron dla narzędzi AI
 └── favicon.svg, apple-touch-icon.png, robots.txt
 ```
 
@@ -52,7 +53,7 @@ Każdy artykuł to katalog `site-src/blog/<RRRR-MM-DD>-<id>/` z plikami `pl.html
 datą jest w repozytorium, ale nie trafia na stronę ani do `sitemap.xml`, dopóki ta data nie nadejdzie.
 
 ```bash
-node site-src/blog.mjs            # tylko blog i sitemap.xml, stan na dziś
+node site-src/blog.mjs            # tylko blog, sitemap.xml i llms.txt, stan na dziś
 node site-src/blog.mjs --drafts   # podgląd wszystkich artykułów, także zaplanowanych
 ```
 
@@ -60,7 +61,16 @@ Publikacja jest automatyczna: workflow „Deploy (sb)” uruchamia się codzienn
 renderuje artykuły z datą ≤ dziś i wdraża stronę tylko wtedy, gdy pojawiło się coś nowego. Strategia, kalendarz
 tematów i zasady pisania: [`site-src/SEO.md`](../site-src/SEO.md).
 
+## Wersja aplikacji w sklepach
+
+Dokumentacja i poradnik opisują wersję z `package.json`, a sklepy bywają o krok z tyłu. Wersję, którą naprawdę wydają,
+trzymamy w `STORE_VERSIONS` (`site-src/chrome.mjs`). Dopóki jest starsza niż `MOBILE_GUIDE_VERSION`, przy opisie aplikacji
+widać uwagę o wersji. **Po wydaniu w App Store i Google Play popraw oba numery i datę sprawdzenia**, a uwaga zniknie.
+
 ## SEO, statystyki i pliki cookie
+
+- **Widoczność w wyszukiwaniu AI** (ChatGPT, Perplexity, AI Overviews…): audyt, zasady i pomiar w
+  [`site-src/GEO.md`](../site-src/GEO.md).
 
 - **Google Search Console** — w `site-src/chrome.mjs` wpisz wartość metatagu weryfikacyjnego w `GSC_VERIFICATION`
   (albo zweryfikuj domenę rekordem DNS TXT i zostaw pole puste). W Search Console zgłoś `https://limecontrol.eu/sitemap.xml`.
@@ -79,8 +89,8 @@ Każda podstrona musi istnieć we wszystkich językach z `LANGS` (PL, EN, DE) �
 odpowiednika, niedziałający link albo kotwicę, której nie ma na stronie docelowej.
 
 Opisy motywów, szablonów i kategorii po niemiecku są w `site-src/pages/data.de.mjs` (dane źródłowe i katalog
-aplikacji zostają PL/EN). Nowy motyw lub szablon bez wpisu w tym pliku przerywa budowanie. Interfejs aplikacji
-jest tylko PL/EN, dlatego niemiecka strona pokazuje angielskie zrzuty ekranu.
+aplikacji zostają PL/EN). Nowy motyw lub szablon bez wpisu w tym pliku przerywa budowanie. Aplikacja działa
+po niemiecku od wersji 1.2.0, ale zrzuty ekranu mamy tylko PL i EN, dlatego niemiecka strona pokazuje angielskie.
 
 ## Zrzuty pokazowe motywów i wtyczki oceny zdjęć
 

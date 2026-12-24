@@ -1039,6 +1039,129 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/szablony.html#faqpage",
+    "url": "https://limecontrol.eu/szablony.html",
+    "inLanguage": "pl",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Czym różni się motyw od szablonu ankiety w LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Motyw odpowiada za wygląd: kolory, fonty, przyciski i odstępy. W starszych wersjach LimeSurvey nazywał się szablonem i wiele osób nadal tak go szuka. Szablon ankiety to gotowy kwestionariusz z pytaniami i logiką w pliku .lss. Na tej stronie są motywy, a kwestionariusze znajdziesz w szablonach ankiet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy jest ciemny motyw dla LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak, dwa: Midnight (granatowe tło, błękitny akcent i żółty fokus) oraz Gaming (prawie czarne tło i neonowa limonka). Natywne pola formularza też są w nich ciemne, a kontrast sprawdzamy według tych samych progów WCAG 2.2 AA co w jasnych motywach. Oba są zawsze ciemne — nie przełączają się według ustawień urządzenia respondenta."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Z którymi wersjami LimeSurvey działają motywy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Z LimeSurvey 6.x i 7.x — każda wersja ma osobny plik ZIP. Wersję 1.4.0 sprawdziliśmy na LimeSurvey 7.10.0 i 6.15.12. Potrzebny jest wbudowany motyw Fruity TwentyThree, po którym dziedziczą nasze motywy. LimeSurvey 5.x i starsze nie są obsługiwane."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "LimeSurvey zgłasza: „Nie można zaimportować motywu, który już istnieje!”",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Motyw o tej nazwie jest już na serwerze (także po odinstalowaniu katalog zostaje). Usuń katalog upload/themes/survey/lc_… albo zaktualizuj pliki ręcznie — patrz „Aktualizacja do nowej wersji”."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Motyw ma dziwną nazwę, np. lc_medical_1, albo nie działa po imporcie",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Przeglądarka dopisała do pobranego pliku „(1)”. Usuń taki motyw, zmień nazwę pliku z powrotem na lc_medical.zip i zaimportuj ponownie. Nazwa pliku musi być zgodna z nazwą w config.xml (lc_medical, lc_professional, lc_social, lc_marketing, lc_eco, lc_minimalist, lc_cati, lc_capi, lc_editorial, lc_civic, lc_product, lc_studio, lc_logistics, lc_finance, lc_hospitality, lc_midnight, lc_gaming, lc_school, lc_beauty, lc_jewelry, lc_review, lc_variants)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Zaktualizowałem LimeSurvey z 6 do 7 — co z motywem?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Podmień pliki motywu na wariant 7.x (przez FTP w upload/themes/survey/lc_…), a potem w Konfiguracja → Motywy użyj Resetuj przy motywie, żeby wczytać nową listę opcji, i wyczyść pamięć podręczną zasobów. Ustawienia logo trzeba wtedy wybrać ponownie."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Błędy pokazują się w okienku zamiast przy pytaniu",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Motywy domyślnie wyświetlają komunikaty na stronie. Jeśli w Twojej ankiecie jest inaczej, ustaw w Opcje motywu → Opcje podstawowe pole Pokaż wyskakujące okienka na Na stronie."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "LimeSurvey zgłasza: „Nie można importować motywu 'lc_medical', ponieważ nie zainstalowano 'fruity_twentythree'.”",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Motywy dziedziczą po wbudowanym motywie Fruity TwentyThree, dostępnym w LimeSurvey 6 i 7. Zainstaluj go w Konfiguracja → Motywy albo zaktualizuj LimeSurvey. Wersje 5.x i starsze nie są obsługiwane."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Po zmianach w CSS ankieta wygląda tak samo",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LimeSurvey buforuje pliki motywów. W Konfiguracja → Globalne → Ogólne, przy „Wyczyść pamięć podręczną zasobów”, kliknij Wyczyść teraz i odśwież stronę ankiety z pominięciem cache przeglądarki."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jak wyłączyć skróty klawiszowe w motywie CATI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ankieter wyłącza je przyciskiem „Skróty” w pasku nawigacji (wybór jest pamiętany w przeglądarce). Aby wyłączyć je na stałe, usuń linię --lc-hotkeys: 1; z css/lc-theme.css."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy respondent może ocenić poszczególne elementy na zdjęciu produktu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak, z darmową wtyczką LimeControlImageRating. Zaznaczasz punkty na obrazie, a odpowiedzi zapisuje zwykłe pytanie typu „Tabela”. Wtyczka nie wymaga motywu LimeControl. Bez niej motyw Product Review pokazuje zdjęcie obok skali, ale bez punktów."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy motywy pobierają fonty z Google Fonts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nie. Motywy z własną typografią mają pliki fontów w paczce — przeglądarka pobiera je z Twojego serwera LimeSurvey, więc adres IP respondenta nie trafia do podmiotów trzecich. Pozostałe motywy używają fontów systemowych. Fonty są na licencji SIL Open Font License 1.1 (pliki fonts/OFL-*.txt w paczce)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy mogę używać motywów komercyjnie i je modyfikować?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak. Motywy są na licencji GPL-2.0-or-later (jak LimeSurvey) — możesz je zmieniać, rebrandować i używać w projektach komercyjnych."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy motywy działają z LimeControl?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak — motyw jest ustawieniem ankiety po stronie LimeSurvey. W aplikacji LimeControl możesz przypisać zainstalowany motyw do ankiety."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {

@@ -27,6 +27,17 @@ export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=eu.
  */
 export const STORES_LIVE = { appStore: true, googlePlay: true };
 /**
+ * Wersja aplikacji, którą naprawdę wydają sklepy — sprawdzaj w App Store i Google Play, nie w package.json.
+ * Dopóki któraś jest starsza niż MOBILE_GUIDE_VERSION (od tej wersji działa to, co opisują dokumentacja
+ * i poradnik o aplikacji), pod opisem aplikacji mobilnej widać uwagę o wersji (storeVersionNote).
+ * Po wydaniu nowej wersji w sklepach popraw oba pola STORE_VERSIONS: uwaga zniknie sama.
+ */
+export const STORE_VERSIONS = { appStore: '1.1.0', googlePlay: '1.1.0' };
+export const STORE_VERSIONS_CHECKED = '2026-12-24';
+export const MOBILE_GUIDE_VERSION = '1.2.0';
+/** Najstarsze systemy, na których działa aplikacja (IPHONEOS_DEPLOYMENT_TARGET i minSdkVersion 26 w katalogu mobile/). */
+export const MOBILE_OS_MIN = { ios: 'iOS 15', android: 'Android 8.0' };
+/**
  * Google Analytics 4 (identyfikator strumienia danych, np. 'G-ABC123XYZ'). Puste = brak statystyk i brak
  * baneru cookie. GA ładuje się dopiero po zgodzie odwiedzającego (baner w stopce, obsługa w assets/site.js).
  */
@@ -36,10 +47,13 @@ export const GA_MEASUREMENT_ID = 'G-C03RCY4KMD';
  * (np. gdy domena jest zweryfikowana rekordem DNS TXT, co jest zalecane dla usługi typu „Domena”).
  */
 export const GSC_VERIFICATION = 'CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0';
-/** Domyślny obrazek podglądu linku (1200×630) dla podstron bez własnego (generuje site-src/og-image.mjs). */
 /** Data ostatniej istotnej zmiany treści stron (dateModified i <lastmod> w sitemap.xml). Zmieniaj tylko razem z treścią. */
-export const PAGE_DATES = { themes: '2026-12-23', plugins: '2026-12-23', menuOrders: '2026-12-23' };
+export const PAGE_DATES = {
+  home: '2026-12-24', docs: '2026-12-24', templates: '2026-12-24',
+  themes: '2026-12-23', plugins: '2026-12-23', menuOrders: '2026-12-23',
+};
 
+/** Domyślny obrazek podglądu linku (1200×630) dla podstron bez własnego (generuje site-src/og-image.mjs). */
 export const defaultOgImage = (lang) => `/assets/og/${lang}.png?v=${ASSET_VERSION}`;
 /** Podbij po zmianie site/assets/style.css lub site.js (nagłówki cache: 7 dni). */
 export const ASSET_VERSION = '14';
@@ -89,6 +103,48 @@ export const homeUrl = (lang, anchor) => url('home', lang, HOME_ANCHORS[anchor]?
 export const absolute = (path) => `${SITE_URL}${path}`;
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const DATE_LOCALES = { pl: 'pl-PL', en: 'en-GB', de: 'de-DE' };
+/** Data RRRR-MM-DD zapisana słownie w danym języku, np. „24 grudnia 2026”. */
+export const formatDate = (iso, lang) =>
+  new Intl.DateTimeFormat(DATE_LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+
+const olderThan = (a, b) => {
+  const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+  const i = x.findIndex((n, k) => n !== y[k]);
+  return i >= 0 && x[i] < y[i];
+};
+
+const STORE_NOTES = {
+  pl: {
+    full: (date, stores, v) => `<strong>Wersja w sklepach (stan na ${date}):</strong> ${stores}. Hasło z Face ID, Touch ID lub odciskiem palca, skanowanie kodu QR profilu, linki <code>limecontrol://</code>, lista ankiet bez sieci, układ na tablet i niemiecki interfejs pojawią się w aplikacji ze sklepu razem z wersją ${v}. Wersja w przeglądarce ma już numer ${v}.`,
+    short: (stores, v) => `Teraz w sklepach: ${stores}. Hasło z biometrią i niemiecki interfejs dojdą z wersją ${v}.`,
+    german: (stores) => ` W sklepach jest jeszcze starsza wersja bez niemieckiego (${stores}).`,
+  },
+  en: {
+    full: (date, stores, v) => `<strong>Version in the stores (as of ${date}):</strong> ${stores}. Unlocking the password with Face ID, Touch ID or a fingerprint, scanning a profile's QR code, <code>limecontrol://</code> links, the offline survey list, the tablet layout and the German interface reach the store app with version ${v}. The browser version is already at ${v}.`,
+    short: (stores, v) => `Currently in the stores: ${stores}. Biometric unlock and the German interface arrive with version ${v}.`,
+    german: (stores) => ` The stores still carry an older version without German (${stores}).`,
+  },
+  de: {
+    full: (date, stores, v) => `<strong>Version in den Stores (Stand: ${date}):</strong> ${stores}. Das Passwort mit Face ID, Touch ID oder Fingerabdruck, der Scan des Profil-QR-Codes, <code>limecontrol://</code>-Links, die Umfrageliste ohne Netz, die Tablet-Ansicht und die deutsche Oberfläche kommen in der Store-App mit Version ${v}. Die Browserversion hat bereits den Stand ${v}.`,
+    short: (stores, v) => `Derzeit in den Stores: ${stores}. Entsperren per Biometrie und die deutsche Oberfläche kommen mit Version ${v}.`,
+    german: (stores) => ` In den Stores liegt noch eine ältere Version ohne Deutsch (${stores}).`,
+  },
+};
+
+/**
+ * Uwaga, że sklepy wydają wersję starszą niż opisana na stronie; pusty tekst, gdy obie są aktualne.
+ * `full` — ramka w dokumentacji i poradniku, `short` — dopisek pod przyciskami sklepów, `german` — zdanie w FAQ.
+ */
+export function storeVersionNote(lang, form = 'full', { appStore, googlePlay } = STORE_VERSIONS) {
+  if (!olderThan(appStore, MOBILE_GUIDE_VERSION) && !olderThan(googlePlay, MOBILE_GUIDE_VERSION)) return '';
+  const stores = `App Store ${appStore}, Google Play ${googlePlay}`;
+  const n = STORE_NOTES[lang];
+  if (form === 'german') return n.german(stores);
+  if (form === 'short') return `<p class="muted small-note">${n.short(stores, MOBILE_GUIDE_VERSION)}</p>`;
+  return `<div class="callout"><p>${n.full(formatDate(STORE_VERSIONS_CHECKED, lang), stores, MOBILE_GUIDE_VERSION)}</p></div>`;
+}
 
 const T = {
   pl: {
@@ -187,10 +243,10 @@ const GITHUB_ICON =
  * <head> dokumentu.
  * @param {{ lang: 'pl'|'en'|'de', page: keyof typeof ROUTES, title: string, description: string,
  *           ogTitle?: string, ogDescription?: string, ogImage?: string, ogImageAlt?: string, jsonLd?: object, extraHead?: string,
- *           ogType?: string, crumbs?: { name: string, path: string }[] }} o
+ *           ogType?: string, crumbs?: { name: string, path: string }[], faq?: object | null }} o
  *   `crumbs` zastępuje domyślne okruszki (Strona główna › podstrona), np. dla artykułów bloga.
  */
-export function head({ lang, page, title, description, ogTitle, ogDescription, ogImage, ogImageAlt, jsonLd, extraHead = '', ogType = 'website', crumbs, robots = 'index, follow, max-image-preview:large, max-snippet:-1' }) {
+export function head({ lang, page, title, description, ogTitle, ogDescription, ogImage, ogImageAlt, jsonLd, faq, extraHead = '', ogType = 'website', crumbs, robots = 'index, follow, max-image-preview:large, max-snippet:-1' }) {
   const t = T[lang];
   const canonical = absolute(ROUTES[page][lang]);
   const image = ogImage || defaultOgImage(lang);
@@ -231,8 +287,31 @@ ${LANGS.filter((l) => l !== lang).map((l) => `  <meta property="og:locale:altern
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css?v=${ASSET_VERSION}" />
   <script>document.documentElement.classList.add('js')</script>
-${[jsonLd, breadcrumbs(lang, page, crumbs)].filter(Boolean).map((data) => `\n  <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/^/gm, '  ')}\n  </script>`).join('')}${extraHead}
+${[jsonLd, faq, breadcrumbs(lang, page, crumbs)].filter(Boolean).map((data) => `\n  <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, '\\u003c').replace(/^/gm, '  ')}\n  </script>`).join('')}${extraHead}
 </head>`;
+}
+
+/** Tekst widoczny po usunięciu znaczników HTML (encje rozwinięte, odstępy sklejone). */
+export const plainText = (html) => html
+  .replace(/<\/?(?:p|li|ul|ol|br|div|pre|h\d|t[rdh]|section)\b[^>]*>/g, ' ').replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+  .replace(/\s+/g, ' ').trim();
+
+/**
+ * Pytania i odpowiedzi strony (schema.org FAQPage) zbierane z widocznych bloków <div class="faq …">,
+ * więc dane strukturalne zawsze zgadzają się z treścią. Google nie pokazuje już dla nich osobnego wyniku
+ * (od 7.05.2026); zostają jako tani opis treści dla innych wyszukiwarek — patrz GEO.md.
+ */
+export function faqPage(body, lang, page) {
+  const items = [];
+  for (const [, block] of body.matchAll(/<div class="faq(?: [^"]*)?">((?:\s*<details[^>]*>[\s\S]*?<\/details>)+)/g)) {
+    for (const [, question, answer] of block.matchAll(/<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)) {
+      items.push({ '@type': 'Question', name: plainText(question), acceptedAnswer: { '@type': 'Answer', text: plainText(answer) } });
+    }
+  }
+  if (!items.length) return null;
+  const url = absolute(ROUTES[page][lang]);
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${url}#faqpage`, url, inLanguage: lang, mainEntity: items };
 }
 
 /** Okruszki (schema.org BreadcrumbList) dla podstron: Strona główna › podstrona. */
@@ -400,5 +479,5 @@ function cookieBanner(lang) {
 
 /** Cała strona: head + nawigacja + treść + stopka. */
 export function layout({ body, footerNote, scripts, ...meta }) {
-  return `${head(meta)}\n${nav(meta)}\n${body.trim()}\n${footer({ ...meta, note: footerNote, scripts })}`;
+  return `${head({ ...meta, faq: faqPage(body, meta.lang, meta.page) })}\n${nav(meta)}\n${body.trim()}\n${footer({ ...meta, note: footerNote, scripts })}`;
 }

@@ -1039,6 +1039,129 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/de/designs.html#faqpage",
+    "url": "https://limecontrol.eu/de/designs.html",
+    "inLanguage": "de",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Was ist der Unterschied zwischen einer Designvorlage und einer Umfragevorlage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eine Designvorlage (Theme) bestimmt das Aussehen: Farben, Schriften, Buttons und Abstände. Eine Umfragevorlage ist ein fertiger Fragebogen mit Fragen und Logik in einer .lss-Datei. Auf dieser Seite finden Sie Designvorlagen, die Fragebögen stehen bei den Umfragevorlagen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gibt es ein dunkles Design für LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, zwei: Midnight (marineblauer Hintergrund, himmelblauer Akzent und gelber Fokusrahmen) und Gaming (fast schwarzer Hintergrund mit Neon-Limette). Beide haben dunkle native Formularelemente, und ihr Kontrast wird nach denselben Schwellen der WCAG 2.2 AA geprüft wie bei den hellen Designs. Sie sind immer dunkel und richten sich nicht nach der Geräteeinstellung der Befragten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mit welchen LimeSurvey-Versionen funktionieren die Designvorlagen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mit LimeSurvey 6.x und 7.x; für jede Version gibt es ein eigenes ZIP. Version 1.4.0 wurde mit LimeSurvey 7.10.0 und 6.15.12 getestet. Voraussetzung ist die mitgelieferte Designvorlage Fruity TwentyThree, auf der unsere Designs aufbauen. LimeSurvey 5.x und älter werden nicht unterstützt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "LimeSurvey meldet: „Ein bereits vorhandene Theme kann nicht importiert werden!“",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ein Design mit diesem Namen liegt bereits auf dem Server (das Verzeichnis bleibt auch nach der Deinstallation). Löschen Sie das Verzeichnis upload/themes/survey/lc_… oder aktualisieren Sie die Dateien manuell — siehe „Auf eine neue Version aktualisieren“."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Das Design hat einen seltsamen Namen wie lc_medical_1 oder funktioniert nach dem Import nicht",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ihr Browser hat der heruntergeladenen Datei „(1)“ angehängt. Entfernen Sie dieses Design, benennen Sie die Datei zurück in lc_medical.zip um und importieren Sie sie erneut. Der Dateiname muss dem Namen in config.xml entsprechen (lc_medical, lc_professional, lc_social, lc_marketing, lc_eco, lc_minimalist, lc_cati, lc_capi, lc_editorial, lc_civic, lc_product, lc_studio, lc_logistics, lc_finance, lc_hospitality, lc_midnight, lc_gaming, lc_school, lc_beauty, lc_jewelry, lc_review, lc_variants)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ich habe LimeSurvey von 6 auf 7 aktualisiert — was ist mit dem Design?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ersetzen Sie die Designdateien durch die Variante 7.x (per FTP in upload/themes/survey/lc_…), nutzen Sie dann Zurücksetzen neben dem Design unter Konfiguration → Designvorlagen, um die neue Optionsliste zu laden, und leeren Sie den Asset-Cache. Die Logo-Einstellungen müssen danach neu gewählt werden."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Fehler erscheinen in einem Pop-up statt neben der Frage",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Designs zeigen Meldungen standardmäßig auf der Seite. Verhält sich Ihre Umfrage anders, setzen Sie Designvorlage-Optionen → Einfache Optionen → Zeige Popups auf Auf Seite."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "LimeSurvey meldet: „Sie können die Designvorlage 'lc_medical' nicht importieren, weil 'fruity_twentythree' nicht installiert ist.“",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Designs erweitern das eingebaute Design Fruity TwentyThree aus LimeSurvey 6 und 7. Installieren Sie es unter Konfiguration → Designvorlagen oder aktualisieren Sie LimeSurvey. Versionen 5.x und älter werden nicht unterstützt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Die Umfrage sieht nach CSS-Änderungen gleich aus",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LimeSurvey cacht Designdateien. Klicken Sie unter Konfiguration → Global → Generell neben „Asset-Cache leeren“ auf Jetzt leeren und laden Sie die Umfrageseite ohne Browser-Cache neu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie schalte ich die Tastenkürzel im CATI-Design ab?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Interviewer schalten sie mit der Schaltfläche „Tastenkürzel“ in der Navigationsleiste ab (die Wahl merkt sich der Browser). Um sie dauerhaft zu deaktivieren, entfernen Sie die Zeile --lc-hotkeys: 1; aus css/lc-theme.css."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Können Befragte einzelne Teile eines Produktbilds bewerten?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, mit dem kostenlosen Plugin LimeControlImageRating. Sie markieren Punkte im Bild, die Antworten speichert eine gewöhnliche Matrixfrage. Ein LimeControl-Design ist dafür nicht nötig. Ohne Plugin zeigt das Design Product Review das Bild neben der Skala, aber ohne Punkte."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Laden die Designs Schriften von Google Fonts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Designs mit eigener Typografie enthalten die Schriftdateien im Paket — der Browser lädt sie von Ihrem LimeSurvey-Server, die IP-Adressen der Befragten gehen also nicht an Dritte. Die übrigen Designs nutzen Systemschriften. Die Schriften stehen unter der SIL Open Font License 1.1 (fonts/OFL-*.txt im Paket)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Darf ich die Designs kommerziell nutzen und verändern?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Die Designs stehen unter GPL-2.0-or-later (wie LimeSurvey) — Sie dürfen sie ändern, umbranden und in kommerziellen Projekten einsetzen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funktionieren die Designs mit LimeControl?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja — das Design ist eine Umfrageeinstellung auf der LimeSurvey-Seite. In der App LimeControl können Sie einer Umfrage ein installiertes Design zuweisen."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {

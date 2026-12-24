@@ -2,11 +2,17 @@
 {
   "slug": "limesurvey-docker-server",
   "title": "LimeSurvey server in Docker, step by step (HTTPS and backups)",
+  "updated": "2026-12-24",
   "description": "Run your own LimeSurvey 7 server in Docker: MariaDB, HTTPS with Let's Encrypt, daily backups and updates — all from a single install.sh script.",
   "lead": "Your own survey server does not have to mean hours of setup. Here is how to run LimeSurvey 7 in Docker containers in a few minutes — with an HTTPS certificate, a hardened admin panel and a daily backup.",
   "tags": ["Docker", "Server", "Security"]
 }
 -->
+<section id="in-short">
+  <h2>In short</h2>
+  <p>You need a server with Ubuntu 22.04, 24.04 or Debian 12 and a domain that points to it. Download the free <a href="{{STACK_URL}}" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> kit, run <code>sudo ./install.sh</code> and answer the wizard's questions. You get LimeSurvey 7.10.0 on PHP 8.3 with a MariaDB 11.4 database, an HTTPS certificate and a daily backup (versions as of 24 December 2026). The kit is made by LimeControl; it is not an official image from LimeSurvey GmbH.</p>
+</section>
+
 <section id="why-docker">
   <h2>Why run LimeSurvey in Docker</h2>
   <p>A classic LimeSurvey installation means a web server, PHP with the right extensions, a database and a certificate configured by hand — each of which you then have to keep up to date. Docker puts them in separate containers described by one file, so:</p>
@@ -58,6 +64,7 @@ sudo ./install.sh</pre>
 <section id="operations">
   <h2>Day-to-day: backups, logs, updates</h2>
   <p>Running <code>sudo ./install.sh</code> again opens a management menu: service status, on-demand backup, restore from a dated list, logs, configuration changes and updates. When updating LimeSurvey the menu suggests the latest version, takes a backup first and refuses to downgrade.</p>
+  <p>Planning to add plugins? Check the <a href="{{plugins}}#list">plugin table</a> first for the LimeSurvey release each one requires. Our CATI plugin, for example, needs 7.11, so a fresh 7.10.0 installation has to be updated before you add it.</p>
   <p>If you prefer commands:</p>
 <pre>docker compose ps                    <span class="c"># service status</span>
 docker compose logs -f limesurvey    <span class="c"># application logs</span></pre>

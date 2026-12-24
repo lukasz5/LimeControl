@@ -25,7 +25,7 @@ const copy = {
     version: 'Version', install: 'Aktivieren Sie das Plugin im Plugin-Manager. Importieren Sie anschließend die benötigten Designs unter Fragendesigns.',
     choice: 'Auswahl je Eintrag', matrix: 'Tabelle aus früheren Antworten', followup: 'Anschlussfrage',
     plugin: 'Plugin', download: 'Plugin herunterladen', source: 'Quellcode', pending: 'Veröffentlichung in Vorbereitung',
-    demo: 'Interaktive Demo des Release-Kandidaten 0.2.1 (auf Polnisch)', fieldwork: 'Arbeiten vor Ort', equipment: 'Einsatzbereitschaft der Geräte für den Unterricht',
+    demo: 'Interaktive Demo des Release-Kandidaten 0.2.1 (auf Englisch)', fieldwork: 'Arbeiten vor Ort', equipment: 'Einsatzbereitschaft der Geräte für den Unterricht',
     tested: 'Getestete LimeSurvey-CE-Versionen', sums: 'SHA-256-Prüfsummen', checksumFile: 'SHA256SUMS herunterladen'
   }
 };
@@ -34,8 +34,9 @@ export function downloadPanel(release, lang) {
   const s = copy[lang];
   const published = release.status === 'published';
   const themes = ['choice','matrix','followup'];
-  const demoPath = lang === 'en' ? '/pytania-json/en/' : '/pytania-json/';
-  const demoLanguage = lang === 'en' ? 'en' : 'pl';
+  // Demo jest po polsku i angielsku; niemieckim czytelnikom bliżej do angielskiego.
+  const demoLanguage = lang === 'pl' ? 'pl' : 'en';
+  const demoPath = demoLanguage === 'en' ? '/pytania-json/en/' : '/pytania-json/';
   const assets = ['plugin', ...themes];
   if (published && (!release.qualifiedOn.length || !assets.every(key => /^[a-f0-9]{64}$/.test(release.assets[key]?.sha256)))) {
     throw new Error('A published JSON Questions release must list tested versions and all four SHA-256 checksums');

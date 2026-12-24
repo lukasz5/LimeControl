@@ -53,6 +53,7 @@
         "operatingSystem": "iOS, Android, Web",
         "url": "https://limecontrol.eu/de/",
         "softwareVersion": "{{VERSION}}",
+        "softwareRequirements": "LimeSurvey 3.x–7.x mit aktivierter JSON-RPC-Schnittstelle; mindestens {{IOS_MIN}} oder {{ANDROID_MIN}} oder ein aktueller Browser",
         "inLanguage": [
           "pl",
           "en",
@@ -114,7 +115,7 @@
             <li>Kostenlos und Open Source</li>
             <li>LimeSurvey 3.x – 7.x</li>
             <li>iOS, Android und Browser</li>
-            <li>App auf Englisch und Polnisch</li>
+            <li>App auf Deutsch, Englisch und Polnisch</li>
           </ul>
         </div>
 
@@ -134,13 +135,38 @@
       </div>
     </section>
 
+    <!-- AUF EINEN BLICK -->
+    <section id="auf-einen-blick" style="padding-top:0;scroll-margin-top:100px">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Auf einen Blick</span>
+          <h2 id="auf-einen-blick-h">Was ist LimeControl, und welchen Teil brauchen Sie?</h2>
+          <p>LimeControl ist ein unabhängiges Paket kostenloser Werkzeuge für alle, die Umfragen mit LimeSurvey durchführen. Es ergänzt Ihr LimeSurvey und ersetzt es nicht. Entwickelt wird es von <a href="{{AUTHOR_URL}}" rel="noopener">strefabadan.pl</a> aus Gdańsk (Polen); die LimeSurvey GmbH, der Hersteller von LimeSurvey, ist nicht beteiligt. Jeder Teil funktioniert für sich: Sie können nur ein Design oder nur die App nutzen.</p>
+        </div>
+        <div class="table-wrap" role="region" aria-labelledby="auf-einen-blick-h" tabindex="0">
+          <table style="min-width:680px">
+            <thead><tr><th>Was Sie vorhaben</th><th>Werkzeug</th><th>LimeSurvey-Version</th><th>Was Sie brauchen</th></tr></thead>
+            <tbody>
+              <tr><td>Umfragen vom Smartphone, Tablet oder im Browser verwalten</td><td><a href="{{docs}}">LimeControl-App</a></td><td>3.x–7.x</td><td>In LimeSurvey aktivierte JSON-RPC-Schnittstelle und ein LimeSurvey-Konto. Auf Smartphone oder Tablet mindestens {{IOS_MIN}} oder {{ANDROID_MIN}}, am Computer ein aktueller Browser.</td></tr>
+              <tr><td>Das Aussehen einer Umfrage ändern</td><td><a href="{{themes}}">{{THEME_COUNT}} Umfrage-Designs</a></td><td>6.x und 7.x</td><td>Berechtigung zum Import von Designs in LimeSurvey.</td></tr>
+              <tr><td>Mit einem fertigen Fragebogen starten</td><td><a href="{{templates}}">{{TEMPLATE_COUNT}} Umfragevorlagen</a> (Englisch und Polnisch)</td><td>6.x und 7.x</td><td>Berechtigung zum Anlegen von Umfragen.</td></tr>
+              <tr><td>Funktionen ergänzen, z.&nbsp;B. CATI-Telefoninterviews, Datenexport oder eine QR-Speisekarte</td><td><a href="{{plugins}}">Plugins</a></td><td>6.x und 7.x, die Mindestversion hängt vom Plugin ab</td><td>LimeSurvey auf dem eigenen Server und die Berechtigung, Plugins zu installieren. Drei Plugins brauchen zusätzlich ein kostenpflichtiges StrefaAnkiet-Konto.</td></tr>
+              <tr><td>Einen eigenen Umfrageserver aufsetzen</td><td><a href="{{docs}}#own-limesurvey">Docker-Kit mit LimeSurvey</a></td><td>installiert 7.x</td><td>Ein Server mit Ubuntu 22.04, 24.04 oder Debian 12 und eine Domain.</td></tr>
+              <tr><td>Die App selbst betreiben, ohne Google-Konto</td><td><a href="{{docs}}#self-hosting">Docker-Kit mit LimeControl</a></td><td>3.x–7.x</td><td>Ein Server mit Docker und ein Reverse Proxy mit HTTPS-Zertifikat.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small-note">Alle Werkzeuge in der Tabelle sind kostenlos. Sie zahlen nur für <a href="#kostenlos-und-kostenpflichtig">separate Dienste</a>, wenn Sie diese nutzen.</p>
+      </div>
+    </section>
+
     <!-- APP: echte Screens -->
     <section id="app" class="section-soft app-showcase">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Die App ansehen</span>
           <h2>Echte Screens aus LimeControl</h2>
-          <p>So sieht die App auf iPhone und Android aus — mit Daten aus der Demo-Instanz. Im Browser und als PWA funktioniert sie genauso. Die Oberfläche ist auf Englisch und Polnisch verfügbar.</p>
+          <p>So sieht die App auf iPhone und Android aus — mit Daten aus der Demo-Instanz. Im Browser und als PWA funktioniert sie genauso. Die Oberfläche gibt es auch auf Deutsch, die Screenshots zeigen die englische.</p>
         </div>
       </div>
       <div class="shots-wrap">
@@ -161,6 +187,7 @@
           <h2>Auf Smartphone, Tablet und im Browser</h2>
           <p class="muted">Die kostenlose mobile App verbindet sich direkt mit Ihrem Server — ohne Konto, ohne Registrierung und ohne Umweg über Dritte. Serverprofile bleiben auf dem Gerät, ein Passwort liegt nur auf Wunsch im Schlüsselbund hinter Biometrie, Exporte landen im Teilen-Menü des Systems.</p>
           {{STORE_BUTTONS}}
+          {{STORE_VERSION_SHORT}}
           <p class="muted small-note">Lieber nichts installieren? <a href="{{APP_URL}}">LimeControl im Browser öffnen</a> und als PWA zum Startbildschirm hinzufügen.</p>
         </div>
       </div>
@@ -500,12 +527,16 @@
             <p>Dienste. Ein <a href="{{plugins}}">StrefaAnkiet-Konto</a> liefert, was Software allein nicht kann: verwalteten Versand über Amazon SES, VoIP-Telefonie für CATI-Interviews, Interviewer im Feld sowie Analysen und Berichte. Separat bieten wir <a href="#hosting">Einrichtung und Betreuung von Umfrageservern</a> an. Die kostenlosen Werkzeuge funktionieren ohne jeden dieser Dienste.</p>
           </details>
           <details>
+            <summary>Ist LimeControl eine offizielle LimeSurvey-App?</summary>
+            <p>Nein. LimeControl ist ein unabhängiges Projekt von strefabadan.pl und steht in keiner Verbindung zur LimeSurvey GmbH. Die App spricht mit LimeSurvey über RemoteControl 2, die dokumentierte API, die zu LimeSurvey selbst gehört.</p>
+          </details>
+          <details>
             <summary>Ist LimeControl Open Source?</summary>
             <p>Ja. Der Code der App, der Umfrage-Designs und der Deployment-Kits liegt auf <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHub</a> unter GPL-2.0-or-later, die Umfragevorlagen stehen unter CC0. Auch unsere <a href="{{plugins}}">Plugins für LimeSurvey</a> sind Open Source. Fehlerberichte und Pull Requests sind willkommen. Inhalt und Gestaltung dieser Website gehören nicht zum Open-Source-Code.</p>
           </details>
           <details>
             <summary>Gibt es die App auf Deutsch?</summary>
-            <p>Die Oberfläche der App ist derzeit auf Englisch und Polnisch verfügbar, ebenso die Umfragevorlagen. Die Umfrage-Designs bringen dagegen deutsche Texte für Befragte mit (z.&nbsp;B. Fehlermeldungen und Navigation), und Ihre Umfragen selbst können in jeder von LimeSurvey unterstützten Sprache laufen.</p>
+            <p>Ja, die App gibt es ab Version 1.2 auf Deutsch, Englisch und Polnisch.{{STORE_GERMAN_NOTE}} Die Umfrage-Designs enthalten Texte für Befragte (z.&nbsp;B. Fehlermeldungen und Navigation) auf Deutsch, Englisch, Französisch, Spanisch, Ukrainisch und Polnisch. Die Umfragevorlagen gibt es nur auf Englisch und Polnisch; Deutsch fügen Sie nach dem Import in LimeSurvey als weitere Sprache hinzu. In welchen Sprachen das Panel der Plugins läuft, zeigt die <a href="{{plugins}}#liste">Plugin-Tabelle</a>. Ihre eigenen Umfragen können in jeder von LimeSurvey unterstützten Sprache laufen.</p>
           </details>
           <details>
             <summary>Kann ich LimeControl auf meinem eigenen Server betreiben?</summary>
@@ -525,11 +556,15 @@
           </details>
           <details>
             <summary>Funktioniert es mit LimeSurvey Cloud und mit einem selbst gehosteten Server?</summary>
-            <p>Ja — mit jeder Instanz 3.x–7.x, die JSON-RPC aktiviert hat und über HTTPS erreichbar ist. Für Server ohne CORS-Header gibt es den Modus Server-Relay.</p>
+            <p>Mit einem selbst gehosteten Server ja: mit jeder Instanz 3.x–7.x, die JSON-RPC aktiviert hat und über HTTPS erreichbar ist. In der LimeSurvey Cloud brauchen Sie einen Tarif mit RemoteControl-API. Die <a href="https://www.limesurvey.org/pricing" target="_blank" rel="noopener">Preisliste von LimeSurvey</a> führt sie in den kostenpflichtigen Tarifen auf (Stand: 24. Dezember 2026). Eigene Plugins können Sie in der Cloud nicht hochladen. Für Server ohne CORS-Header gibt es den Modus Server-Relay.</p>
           </details>
           <details>
             <summary>Unterstützt LimeControl CATI- und CAPI-Studien?</summary>
             <p>Die kostenlosen Werkzeuge umfassen Interviewer-Designs, Interviewgerüste und die CAPI-Interview-Schleife in der App. Das kostenlose <a href="{{plugins}}#LimeControlCati">CATI-Plugin für LimeSurvey</a> (Pilotversion) ergänzt eine Anrufwarteschlange und Rückrufe über Ihre eigene Telefonie. CAPI-Zuteilungen, verwaltete VoIP-Telefonie und modusübergreifende Quoten bietet ein kostenpflichtiges StrefaAnkiet-Konto.</p>
+          </details>
+          <details>
+            <summary>Kann man Umfragen in der App offline ausfüllen?</summary>
+            <p>Nein. LimeControl dient zur Verwaltung von Umfragen. Ein in der App gestartetes Interview öffnet die Umfrage auf dem LimeSurvey-Server und braucht deshalb eine Verbindung. Ohne Netz sehen Sie nur die zuletzt geladene Umfrageliste (ab Version 1.2). Für Feldinterviews ohne Netz gibt es eine eigene Interviewer-App auf der kostenpflichtigen Plattform <a href="{{plugins}}#strefaankiet">StrefaAnkiet</a>.</p>
           </details>
           <details>
             <summary>Wie importiere ich eine Umfragevorlage?</summary>

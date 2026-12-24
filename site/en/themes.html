@@ -1039,6 +1039,129 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/en/themes.html#faqpage",
+    "url": "https://limecontrol.eu/en/themes.html",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between a theme and a survey template in LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A theme controls how a survey looks: colours, fonts, buttons and spacing. Older LimeSurvey versions called it a template, and many people still search for it under that name. A survey template is a ready-made questionnaire with questions and logic in an .lss file. This page has the themes; the questionnaires are in the survey templates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a dark theme for LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, two: Midnight (a navy background, a sky-blue accent and a yellow focus ring) and Gaming (a near-black background with neon lime). Both have dark native form controls, and their contrast is checked against the same WCAG 2.2 AA thresholds as the light themes. They are always dark and do not follow the respondent’s device setting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which LimeSurvey versions do the themes work with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LimeSurvey 6.x and 7.x, each with its own ZIP file. Version 1.4.0 was tested on LimeSurvey 7.10.0 and 6.15.12. You need the built-in Fruity TwentyThree theme, which our themes extend. LimeSurvey 5.x and older are not supported."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "LimeSurvey says “Can not import a theme that already exists!”",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A theme with this name is already on the server (the directory stays even after uninstalling). Delete the upload/themes/survey/lc_… directory or update the files manually — see “Updating to a new version”."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "The theme has an odd name such as lc_medical_1, or does not work after import",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your browser added “(1)” to the downloaded file. Remove that theme, rename the file back to lc_medical.zip and import it again. The file name must match the name in config.xml (lc_medical, lc_professional, lc_social, lc_marketing, lc_eco, lc_minimalist, lc_cati, lc_capi, lc_editorial, lc_civic, lc_product, lc_studio, lc_logistics, lc_finance, lc_hospitality, lc_midnight, lc_gaming, lc_school, lc_beauty, lc_jewelry, lc_review, lc_variants)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I upgraded LimeSurvey from 6 to 7 — what about the theme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Replace the theme files with the 7.x variant (over FTP in upload/themes/survey/lc_…), then use Reset next to the theme in Configuration → Themes to load the new list of options, and clear the assets cache. The logo settings then have to be chosen again."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Errors appear in a popup instead of next to the question",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The themes show messages on the page by default. If your survey behaves differently, set Theme options → Simple options → Show popups to On page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "LimeSurvey says “You can’t import the theme 'lc_medical' because 'fruity_twentythree' is not installed.”",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The themes extend the built-in Fruity TwentyThree theme available in LimeSurvey 6 and 7. Install it in Configuration → Themes or update LimeSurvey. Versions 5.x and older are not supported."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "The survey looks the same after CSS changes",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LimeSurvey caches theme files. Click Clear now next to “Clear assets cache” in Configuration → Global → General and reload the survey page bypassing the browser cache."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I switch off keyboard shortcuts in the CATI theme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Interviewers switch them off with the “Shortcuts” button in the navigation bar (the choice is remembered in the browser). To disable them permanently, remove the line --lc-hotkeys: 1; from css/lc-theme.css."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can respondents rate individual parts of a product picture?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, with the free LimeControlImageRating plugin. You mark points on the picture, and an ordinary Array question stores the answers. The plugin does not need a LimeControl theme. Without it, the Product Review theme shows the picture next to the scale, but without points."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the themes load fonts from Google Fonts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Themes with their own typography carry the font files inside the package — the browser loads them from your LimeSurvey server, so respondents' IP addresses are not sent to third parties. The other themes use system fonts. The fonts are licensed under the SIL Open Font License 1.1 (fonts/OFL-*.txt in the package)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "May I use the themes commercially and modify them?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The themes are licensed under GPL-2.0-or-later (like LimeSurvey) — you may change them, rebrand them and use them in commercial projects."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the themes work with LimeControl?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — a theme is a survey setting on the LimeSurvey side. In the LimeControl app you can assign an installed theme to a survey."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {

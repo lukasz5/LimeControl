@@ -2,11 +2,17 @@
 {
   "slug": "serwer-limesurvey-docker",
   "title": "Serwer LimeSurvey w Dockerze krok po kroku (HTTPS i backup)",
+  "updated": "2026-12-24",
   "description": "Jak uruchomić własny serwer LimeSurvey 7 w Dockerze: MariaDB, HTTPS z Let's Encrypt, codzienny backup i aktualizacje — jednym skryptem install.sh.",
   "lead": "Własny serwer ankiet nie musi oznaczać godzin konfiguracji. Pokażemy, jak w kilkanaście minut postawić LimeSurvey 7 w kontenerach Docker — z certyfikatem HTTPS, zabezpieczonym panelem i codzienną kopią zapasową.",
   "tags": ["Docker", "Serwer", "Bezpieczeństwo"]
 }
 -->
+<section id="w-skrocie">
+  <h2>W skrócie</h2>
+  <p>Potrzebujesz serwera z Ubuntu 22.04, 24.04 lub Debianem 12 i domeny, która na niego wskazuje. Pobierasz darmowy zestaw <a href="{{STACK_URL}}" target="_blank" rel="noopener"><code>limesurvey-stack</code></a>, uruchamiasz <code>sudo ./install.sh</code> i odpowiadasz na pytania kreatora. Dostajesz LimeSurvey 7.10.0 na PHP 8.3 z bazą MariaDB 11.4, certyfikatem HTTPS i codzienną kopią zapasową (wersje według stanu na 24 grudnia 2026). To zestaw LimeControl, a nie oficjalny obraz LimeSurvey GmbH.</p>
+</section>
+
 <section id="dlaczego-docker">
   <h2>Dlaczego LimeSurvey w Dockerze</h2>
   <p>Klasyczna instalacja LimeSurvey to serwer WWW, PHP z odpowiednimi rozszerzeniami, baza danych i ręczna konfiguracja certyfikatu. Każdy z tych elementów trzeba potem aktualizować. Docker zamyka je w osobnych kontenerach opisanych jednym plikiem, więc:</p>
@@ -58,6 +64,7 @@ sudo ./install.sh</pre>
 <section id="obsluga">
   <h2>Codzienna obsługa: backup, logi, aktualizacje</h2>
   <p>Ponowne uruchomienie <code>sudo ./install.sh</code> otwiera menu zarządzania. Znajdziesz w nim stan usług, backup na żądanie, odtwarzanie kopii z listy dat, podgląd logów, zmianę konfiguracji i aktualizację. Przy aktualizacji LimeSurvey menu podpowiada najnowszą wersję, najpierw robi kopię zapasową i nie pozwala cofnąć wersji.</p>
+  <p>Chcesz dodać wtyczki? Najpierw sprawdź w <a href="{{plugins}}#lista">tabeli wtyczek</a>, jakiego wydania LimeSurvey wymagają. Nasza wtyczka CATI potrzebuje na przykład wersji 7.11, więc po instalacji 7.10.0 trzeba zrobić aktualizację.</p>
   <p>Jeśli wolisz polecenia:</p>
 <pre>docker compose ps                    <span class="c"># stan usług</span>
 docker compose logs -f limesurvey    <span class="c"># logi aplikacji</span></pre>

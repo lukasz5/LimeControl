@@ -3,7 +3,20 @@
   "title": "LimeSurvey API (RemoteControl 2): enable, test and use it",
   "description": "Enable the LimeSurvey RemoteControl 2 JSON-RPC API step by step, test it with curl, browse its methods, fix CORS and run LimeSurvey in Docker.",
   "ogTitle": "LimeControl documentation",
-  "ogDescription": "LimeSurvey setup, app features, CATI/CAPI interviews and running LimeControl on your own server."
+  "ogDescription": "LimeSurvey setup, app features, CATI/CAPI interviews and running LimeControl on your own server.",
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://limecontrol.eu/en/docs.html#article",
+    "url": "https://limecontrol.eu/en/docs.html",
+    "headline": "LimeControl — the guide",
+    "description": "Enable the LimeSurvey RemoteControl 2 JSON-RPC API step by step, test it with curl, browse its methods, fix CORS and run LimeSurvey in Docker.",
+    "inLanguage": "en",
+    "dateModified": "{{PAGE_DATE}}",
+    "about": { "@type": "Thing", "name": "LimeControl", "url": "https://limecontrol.eu/" },
+    "author": { "@type": "Organization", "name": "strefabadan.pl", "url": "https://strefabadan.pl" },
+    "publisher": { "@type": "Organization", "@id": "https://limecontrol.eu/#organization", "name": "LimeControl", "url": "https://limecontrol.eu/" }
+  }
 }
 -->
   <div class="container docs">
@@ -12,6 +25,7 @@
       <ul>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#which-version">Which version to choose</a></li>
         <li><a href="#install">Installing on a phone</a></li>
       </ul>
       <p>Setup</p>
@@ -57,7 +71,7 @@
         <div class="callout">
           <p><strong>Requirements:</strong> LimeSurvey 3.x, 5.x, 6.x or 7.x with the JSON-RPC interface enabled, and a LimeSurvey account with the right permissions. In the <a href="{{APP_URL}}">app.limecontrol.eu</a> service you sign in with a Google account; a <a href="#self-hosting">self-hosted installation</a> uses an access key.</p>
         </div>
-        <p>The app is part of an open-source toolkit that also includes <a href="{{themes}}">survey themes</a>, <a href="{{templates}}">survey templates</a> and <a href="#own-limesurvey">deployment kits</a>. App version described in this guide: <strong>{{VERSION}}</strong>.</p>
+        <p>The app is part of an open-source toolkit that also includes <a href="{{themes}}">survey themes</a>, <a href="{{templates}}">survey templates</a> and <a href="#own-limesurvey">deployment kits</a>. App version described in this guide: <strong>{{VERSION}}</strong>. Last changed: <time datetime="{{PAGE_DATE}}">{{PAGE_DATE_TEXT}}</time>.</p>
       </section>
 
       <section id="quick-start">
@@ -72,6 +86,26 @@
         <p>If you get a connection error, check the <strong>RPC log</strong> panel and the <a href="#cors">CORS and HTTPS</a> section.</p>
       </section>
 
+      <section id="which-version">
+        <h2 id="which-version-h">Browser, phone or your own server?</h2>
+        <p>The phone is the quickest start: the mobile app needs no account and no CORS headers. The browser version syncs profiles between devices and has the scheduler ready. Choose your own server if you do not want to use a Google account, or if LimeSurvey runs on an internal network.</p>
+        <div class="table-wrap" role="region" aria-labelledby="which-version-h" tabindex="0">
+          <table style="min-width:680px">
+            <thead><tr><th></th><th>Browser (app.limecontrol.eu)</th><th>Mobile app</th><th>Your own server</th></tr></thead>
+            <tbody>
+              <tr><td>Sign-in</td><td>Google account</td><td>no account</td><td>access key</td></tr>
+              <tr><td>Instance profiles</td><td>Cloud Firestore, synced between devices</td><td>on the device only</td><td>browser storage, without passwords</td></tr>
+              <tr><td>LimeSurvey password</td><td>not stored</td><td>not stored, unless you switch on the keychain with biometrics</td><td>not stored</td></tr>
+              <tr><td>Scheduler</td><td>works right away on the service's server</td><td>after you connect your own LimeControl server</td><td>runs in your container</td></tr>
+              <tr><td>CORS headers in LimeSurvey</td><td>needed, unless you use the relay</td><td>not needed</td><td>needed, unless you use the relay</td></tr>
+              <tr><td>RPC relay</td><td>public addresses only</td><td>not needed</td><td>private networks too</td></tr>
+              <tr><td>Requirements</td><td>a current browser</td><td>at least {{IOS_MIN}} or {{ANDROID_MIN}}</td><td>Docker and a reverse proxy with HTTPS</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The app is free in all three versions. The password a scheduled job needs is stored encrypted and deleted once the job has run or been cancelled (<a href="#scheduler">Scheduler</a>).</p>
+      </section>
+
       <section id="install">
         <h2>Installing on a phone</h2>
         <p><strong>Mobile app:</strong> the free LimeControl app for iPhone, iPad and Android. {{MOBILE_AVAILABILITY}} See <a href="#mobile-app">Mobile app</a> for details.</p>
@@ -82,7 +116,7 @@
           <li><strong>Desktop (Chrome, Edge):</strong> the install icon in the address bar.</li>
         </ul>
         <p>When the device goes offline, the app shows an offline indicator. Survey operations need access to the LimeSurvey server.</p>
-        <p>You can switch the interface language (English or Polish) in the app header; the choice is remembered on the device.</p>
+        <p>You can switch the interface language (English, Polish or German) in the app header; the choice is remembered on the device.</p>
       </section>
 
       <section id="limesurvey-setup">
@@ -358,12 +392,14 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
       <section id="mobile-app">
         <h2>Mobile app</h2>
         <p>LimeControl for iOS (iPhone and iPad) and Android is the same app in a native shell — free and open source. {{MOBILE_AVAILABILITY}}</p>
+        {{STORE_VERSION_NOTE}}
         <ul>
           <li><strong>No account.</strong> You do not sign in with a Google account or an access key. Server profiles are stored on the device only.</li>
           <li><strong>Password with biometrics.</strong> Tick “Remember the password on this device” and the password goes into the system keychain. Next time, Face ID, Touch ID or a fingerprint is enough to connect. Without this option the app does not store the password. Remove it with “Forget password” on the profile card; when the password changes on the server, the app removes the outdated one by itself.</li>
           <li><strong>QR code and links.</strong> In the browser version, click the QR code icon on the profile card; in the app, tap “Scan QR code” on the <strong>Instances</strong> tab. The code holds the server address and user name, never the password. Links <code>limecontrol://open?server=…&amp;user=…&amp;sid=…</code> open the app on the given server and, with <code>sid</code>, on a specific survey.</li>
           <li><strong>Offline list.</strong> Pull the survey list down to refresh it. The last downloaded list (titles, status, dates) is visible before you connect and without internet access.</li>
           <li><strong>Tablets.</strong> From the width of an iPad in portrait, the survey list and details sit side by side.</li>
+          <li><strong>Language.</strong> The app is available in English, Polish and German; it follows the device language, and you can change it in the header.</li>
           <li><strong>Direct connection.</strong> The app connects to the LimeSurvey server from the device, without CORS headers and without the relay.</li>
           <li><strong>Sharing and export.</strong> The survey link and the result files go to the system share sheet — save them on the device or send them on.</li>
           <li><strong>Encryption.</strong> On Android the server has to be reachable over HTTPS. On iOS an unencrypted connection is allowed only to addresses on the local network.</li>
@@ -377,17 +413,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
       <section id="self-hosting">
         <h2>LimeControl on your own server</h2>
         <p>You can run the app yourself in a Docker container — without a Google account and without Firebase. You sign in with an <strong>access key</strong>, the instance profiles are saved in the browser, and the scheduler and the relay run in your container.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th></th><th>The app.limecontrol.eu service</th><th>Self-hosted installation</th></tr></thead>
-            <tbody>
-              <tr><td>Sign-in</td><td>Google account</td><td>access key</td></tr>
-              <tr><td>Instance profiles</td><td>Cloud Firestore, synced between devices</td><td>browser storage, without passwords</td></tr>
-              <tr><td>Scheduler</td><td>the service's server</td><td>your container, passwords encrypted in the data volume</td></tr>
-              <tr><td>RPC relay</td><td>public addresses only</td><td>private networks too</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p>The table <a href="#which-version">Browser, phone or your own server?</a> shows how a self-hosted installation differs from the service and the mobile app.</p>
         <h3>Quick start</h3>
 <pre>git clone {{GITHUB_URL}}.git
 cd LimeControl/deploy/selfhost

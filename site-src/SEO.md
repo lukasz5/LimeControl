@@ -1,6 +1,7 @@
 # Strategia SEO limecontrol.eu
 
 Dokument wewnętrzny (nie jest publikowany na stronie). Stan na 10 grudnia 2026.
+Widoczność w wyszukiwaniu AI (ChatGPT, Perplexity, AI Overviews…): [`GEO.md`](./GEO.md).
 
 ## 1. Punkt wyjścia — Search Console, 19 listopada – 7 grudnia 2026
 
@@ -165,6 +166,14 @@ Następny przegląd danych: **24.12.2026**.
   wtyczek i motywów w instrukcji LimeSurvey (decyzja właściciela).
 - Do czasu, aż mapa witryny zacznie działać: w dniu publikacji każdego artykułu *Sprawdzenie adresu URL →
   Poproś o zindeksowanie* (przynajmniej wersja EN).
+
+### Zmiany z 24.12.2026
+
+- **Wyszukiwanie AI**: audyt, wdrożenie i pomiar opisuje [`GEO.md`](./GEO.md). Na stronie doszły: sekcja „Czym jest LimeControl”,
+  tabela wersji aplikacji w dokumentacji, nowe pytania w FAQ, `llms.txt` oraz `FAQPage` i `TechArticle` w JSON-LD.
+- **Poprawione fakty**: języki aplikacji, wersja w sklepach, LimeSurvey Cloud. Tytuły i opisy stron bez zmian, pomiar CTR trwa.
+- **`PAGE_DATES`** obejmuje też stronę główną, dokumentację i szablony. Długość tytułu i opisu `check.mjs` nadal sprawdza tylko
+  na stronach motywów, wtyczek i menu (`LENGTH_CHECKED`). Pozostałe skrócić po przeglądzie 7.01.
 
 ## 8. Rozpoznawalność marki (plan od 11.12.2026)
 

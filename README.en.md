@@ -12,7 +12,7 @@ survey templates and ready-made deployments.
 | --- | --- | --- |
 | **App** | A PWA (React + Express) for the RemoteControl 2 API: surveys, scheduler, participants, statistics, export | `src/`, `server.ts`, `server/` |
 | **Survey themes** | 22 WCAG 2.2 AA themes for LimeSurvey 6 and 7, including CATI and CAPI interviewer themes, and the plugins LimeControlBranding (header and footer logos) and LimeControlImageRating (rating elements of a picture) | [`limesurvey-themes/`](./limesurvey-themes/) |
-| **Survey templates** | 12 questionnaires in English and Polish in `.lss` format, including CATI and CAPI interview skeletons | [`survey-templates/`](./survey-templates/) |
+| **Survey templates** | 25 questionnaires in English and Polish in `.lss` format, including CATI and CAPI interview skeletons | [`survey-templates/`](./survey-templates/) |
 | **CRM and e-commerce** | Team CRM, PDF quotes, customer feedback, product-quality reporting, connectors for WooCommerce, PrestaShop, Shopify, Shoper and OpenCart 4 | [Packages and installation](./limesurvey-plugins/suite/README.md) |
 | **Deployments** | LimeControl in your own Docker container (no Firebase) and the production service deployment | [`deploy/`](./deploy/) |
 | **Mobile app** | iOS and Android (Capacitor) — the same app with no account and no CORS restrictions | [`mobile/`](./mobile/) |
@@ -77,7 +77,7 @@ Without a `firebase-applet-config.json` file the app starts in local mode and pr
 - **Statistics and export** — summaries in charts, a two-survey comparison, CSV / XLS / JSON export, a column
   inspector (`get_fieldmap`, SGQA and LimeSurvey 7).
 - **StrefaAnkiet connector (beta)** — read-only CATI/CAPI fieldwork status of the study linked to a survey.
-- **PWA** — installs on the home screen, offline indicator, interface in English and Polish.
+- **PWA** — installs on the home screen, offline indicator, interface in English, Polish and German.
 
 Full description: [documentation](https://limecontrol.eu/en/docs.html) ([po polsku](https://limecontrol.eu/docs.html)).
 

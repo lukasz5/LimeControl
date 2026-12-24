@@ -471,6 +471,73 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/wtyczki.html#faqpage",
+    "url": "https://limecontrol.eu/wtyczki.html",
+    "inLanguage": "pl",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Jak zainstalować wtyczkę w LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pobierz plik ZIP i nie rozpakowuj go. W LimeSurvey CE otwórz Konfiguracja → Wtyczki, kliknij Prześlij i zainstaluj, wskaż plik i potwierdź, a potem aktywuj wtyczkę na liście. Potrzebujesz globalnego uprawnienia „Ustawienia i wtyczki” z prawem aktualizacji. Jeśli nie widzisz przycisku, wgrywanie wtyczek mógł wyłączyć administrator serwera. Przy pytaniach zależnych JSON zaimportuj jeszcze motywy pytań."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy wtyczki działają w LimeSurvey Cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "W LimeSurvey Cloud nie wgrasz własnej wtyczki. Według instrukcji LimeSurvey wtyczki innych autorów są tam możliwe tylko w planie Corporate. Nasze paczki sprawdzamy na LimeSurvey Community Edition na własnym serwerze."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Z którą wersją LimeSurvey działają?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Z LimeSurvey CE 6 i 7, ale od różnych wydań. Pakiet StrefaAnkiet działa od 6.0 i 7.10, ocena elementów na zdjęciu i logotypy od 6.0 i 7.0, opinie klientów, pytania zależne i CRM od 6.15.12 i 7.11, menu z zamówieniami od 6.15 i 7.10, a CATI, Elections i Campaigns od 6.17 i 7.11. Starsze wydania LimeSurvey odmówią instalacji. Wydania, na których testowaliśmy, podaje tabela."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy wtyczki są naprawdę darmowe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak. Kod jest na licencji GPL-2.0 lub nowszej: możesz go używać także komercyjnie, zmieniać i przekazywać dalej na warunkach tej licencji. Płatne jest konto StrefaAnkiet, którego potrzebują trzy wtyczki, a przy CATI połączenia rozlicza Twój operator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy w LimeSurvey można prowadzić wywiady telefoniczne (CATI)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak, z wtyczką CATI. Koordynator wybiera próbę z uczestników ankiety, a ankieter pobiera sprawę, dzwoni i zapisuje odpowiedzi w zwykłym kwestionariuszu. Rozmowy idą przez Twój softphone, Twilio albo DIDWW. To wydanie pilotażowe 0.1.0, więc przed badaniem wykonaj próbne połączenia u swojego operatora."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy LimeSurvey można połączyć z CRM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wtyczka CRM dodaje firmy, kontakty, szanse sprzedaży i sprawy do samego panelu LimeSurvey, a zapytanie z formularza trafia do wskazanego zespołu. Jeśli masz już inny CRM, odpowiedzi pobierzesz przez API RemoteControl 2."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Co wtyczki zmieniają w bazie LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wtyczki z pakietu StrefaAnkiet, ocena elementów na zdjęciu i logotypy nie dodają własnych tabel. Punkty na zdjęciu zapisują się w atrybucie pytania, a obraz w plikach ankiety. CRM z rozszerzeniem, CATI, opinie klientów, menu z zamówieniami, Elections i Campaigns zakładają własne tabele w tej samej bazie. Przed instalacją i aktualizacją zrób kopię zapasową bazy."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {
