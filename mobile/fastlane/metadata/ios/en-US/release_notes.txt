@@ -5,3 +5,8 @@ Version 1.2:
 • Pull to refresh, and the last survey list is available offline.
 • On iPad, the survey list and details sit side by side.
 • New interface language: German.
+• Reminders about survey deadlines and about people who have not responded yet.
+• Notifications about new responses checked in the background (you turn them on for each server).
+• Home Screen widget with response counts for pinned surveys.
+• One-button connection to the limecontrol.eu server, no account needed, for scheduling jobs.
+• 25 survey templates in the library.
