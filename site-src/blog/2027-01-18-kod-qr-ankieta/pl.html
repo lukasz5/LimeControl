@@ -1,0 +1,83 @@
+<!--meta
+{
+  "slug": "kod-qr-do-ankiety-limesurvey",
+  "title": "Kod QR do ankiety: plakat, ulotka i wydarzenie",
+  "description": "Jak zrobić kod QR do ankiety w LimeSurvey: krótki link, pobranie kodu, rozmiar do druku, źródło odpowiedzi w adresie i test przed wydrukiem.",
+  "lead": "Kod QR do ankiety skraca drogę od plakatu do pierwszego pytania do jednego ruchu telefonem. Zrobisz go za darmo w kilka minut. Trudniejsze jest to, czego nie widać: rozmiar w druku, śledzenie, skąd przyszły odpowiedzi, i ankieta, która dobrze działa na telefonie. Pokazujemy cały proces na przykładzie LimeSurvey.",
+  "tags": ["Kod QR", "Wydarzenia", "Aplikacja"]
+}
+-->
+<section id="link">
+  <h2>Krok 1: przygotuj link do ankiety</h2>
+  <p>Kod QR to zapisany w obrazku adres. Im krótszy adres, tym prostszy i łatwiejszy do zeskanowania kod.</p>
+  <ul>
+    <li>Ustaw w ankiecie <strong>alias</strong>, np. <code>opinia</code>. Zastąpi numer ankiety w adresie, a link da się przepisać z plakatu ręcznie.</li>
+    <li>Użyj adresu HTTPS we własnej domenie. Respondent widzi go po zeskanowaniu i decyduje, czy mu ufa.</li>
+    <li>Do plakatu użyj ankiety <strong>otwartej</strong>. Imienne linki z tokenami nadają się do listów, nie do jednego wspólnego kodu.</li>
+    <li>Nie zmieniaj aliasu po wydrukowaniu. Kod dalej prowadziłby pod stary adres.</li>
+  </ul>
+  <div class="callout warn"><p>Uważaj na „dynamiczne” kody z darmowych generatorów. Prowadzą przez cudzy serwer, który może przestać działać po okresie próbnym. Kod z bezpośrednim adresem ankiety nie wygasa.</p></div>
+</section>
+
+<section id="utworzenie">
+  <h2>Krok 2: utwórz kod QR</h2>
+  <p>Masz trzy darmowe sposoby:</p>
+  <ol>
+    <li><strong>W LimeSurvey.</strong> Po aktywacji ankiety panel pokazuje link do udostępnienia i kod QR z przyciskiem <strong>Pobierz kod QR</strong>.</li>
+    <li><strong>W LimeControl.</strong> W szczegółach ankiety otwórz kartę <strong>Link, tryb CAPI i motyw</strong>, wybierz język i kliknij <strong>Kod QR</strong>. Kod powstaje na Twoim urządzeniu, bez wysyłania adresu do zewnętrznej usługi. Możesz go od razu pokazać na ekranie telefonu.</li>
+    <li><strong>W terminalu.</strong> Program <code>qrencode</code> zapisze kod jako grafikę wektorową, najlepszą do druku:</li>
+  </ol>
+  <pre><code>qrencode -t SVG -l M -o ankieta.svg "https://ankiety.example.com/opinia?lang=pl"</code></pre>
+  <p>Dokładną postać adresu skopiuj z panelu lub aplikacji, bo zależy od konfiguracji serwera.</p>
+</section>
+
+<section id="zrodlo">
+  <h2>Krok 3: sprawdź, skąd przychodzą odpowiedzi</h2>
+  <p>Jeden kod na plakatach, ulotkach i stolikach nie powie Ci, co zadziałało. Dodaj do adresu parametr:</p>
+  <ol>
+    <li>Dodaj w ankiecie pytanie „krótki tekst”, np. o kodzie <code>SRC</code>, i włącz w jego ustawieniach <strong>Zawsze ukrywaj to pytanie</strong>.</li>
+    <li>W ustawieniach ankiety otwórz <em>Integracja z panelem</em>, dodaj parametr URL <code>src</code> i jako <strong>pytanie docelowe</strong> wskaż to ukryte pytanie. Bez niego wartość nie zapisze się w odpowiedziach.</li>
+    <li>Przygotuj osobny link dla każdego miejsca: <code>…?src=plakat</code>, <code>…?src=ulotka</code>, <code>…?src=stoisko</code>. Jeśli adres ma już znak zapytania, dopisz <code>&amp;src=plakat</code>.</li>
+    <li>Z każdego linku zrób osobny kod.</li>
+    <li>Wypełnij ankietę próbnie i sprawdź, czy wartość pojawiła się w odpowiedzi na ukryte pytanie.</li>
+  </ol>
+  <p>Kody w LimeSurvey i LimeControl zawierają zwykły link do ankiety. Do adresów z parametrem użyj więc sposobu z terminala. W <a href="{{post:eksport-wynikow}}">eksporcie wyników</a> porównasz potem miejsca.</p>
+</section>
+
+<section id="druk">
+  <h2>Krok 4: rozmiar i druk kodu QR</h2>
+  <p>Praktyczna zasada: bok kodu to co najmniej jedna dziesiąta odległości, z której ktoś go skanuje.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Miejsce</th><th>Odległość</th><th>Bok kodu</th></tr></thead>
+    <tbody>
+      <tr><td>Ulotka, paragon</td><td>do 25 cm</td><td>co najmniej 2,5 cm</td></tr>
+      <tr><td>Stojak na stoliku</td><td>ok. 50 cm</td><td>5 cm</td></tr>
+      <tr><td>Plakat na korytarzu</td><td>ok. 1,5 m</td><td>15 cm</td></tr>
+      <tr><td>Slajd na sali</td><td>ok. 10 m</td><td>1 m na ekranie</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Ciemny kod na jasnym tle, nie odwrotnie.</li>
+    <li>Wokół zostaw pusty margines szerokości czterech modułów, czyli najmniejszych kwadracików.</li>
+    <li>Do druku używaj SVG lub PDF. Zrzut ekranu wystarczy na slajd.</li>
+    <li>Unikaj błyszczącej folii i zagięć papieru. Nie wieszaj plakatu tam, gdzie nie ma zasięgu.</li>
+  </ul>
+</section>
+
+<section id="zacheta">
+  <h2>Krok 5: napisz, po co skanować</h2>
+  <p>Sam kod nic nie mówi. Dodaj obok trzy informacje: czego dotyczy ankieta, ile trwa i co z niej wyniknie. Na przykład: „Oceń warsztaty. 4 pytania, 1 minuta. Na tej podstawie wybierzemy kolejne tematy”. Pod kodem wydrukuj krótki adres dla osób, które nie chcą lub nie mogą skanować.</p>
+  <p>Ankieta z kodu QR jest wypełniana na telefonie, często na stojąco. Najlepiej sprawdza się 3–5 pytań, <a href="{{themes}}">czytelny motyw</a> i jedno pytanie otwarte na końcu. Gotowe wzory, np. ocenę wydarzenia, znajdziesz wśród <a href="{{templates}}">szablonów ankiet</a>.</p>
+</section>
+
+<section id="test">
+  <h2>Lista kontrolna przed drukiem</h2>
+  <ul>
+    <li>Ankieta jest aktywna, a data zakończenia przypada po wydarzeniu. Pomoże <a href="{{post:harmonogram-ankiety}}">poradnik o harmonogramie</a>.</li>
+    <li>Kod działa na iPhonie i Androidzie, przez sieć komórkową, a nie tylko w firmowym Wi-Fi.</li>
+    <li>Próbny wydruk w docelowym rozmiarze skanuje się z docelowej odległości.</li>
+    <li>Każde miejsce ma właściwą wartość parametru <code>src</code>.</li>
+    <li>Próbne odpowiedzi są usunięte.</li>
+  </ul>
+  <p>Na stoisku możesz też postawić tablet. Pętla wywiadów w LimeControl po każdej odpowiedzi wraca na początek ankiety. Prowadzisz lokal? Zobacz, jak na kodach QR działa <a href="{{post:menu-qr-restauracja}}">menu w restauracji</a>.</p>
+</section>

@@ -1,0 +1,89 @@
+<!--meta
+{
+  "slug": "schedule-limesurvey-survey-start-end-date",
+  "title": "Schedule a LimeSurvey survey: start and expiry date",
+  "description": "Set a start and expiry date in LimeSurvey 6 and 7, avoid the time zone trap, and schedule survey activation, closing, invitations and reminders.",
+  "lead": "The survey should open on Monday at 8:00 and close on Friday at 16:00, and you would rather not be at your desk for either. You can schedule a LimeSurvey survey in two ways: with dates in the admin panel, or with a job in the app that a server runs for you. Here is how both work and when to use which.",
+  "tags": ["Scheduling", "Activation", "App"]
+}
+-->
+<section id="terms">
+  <h2>Activate, start, expire, deactivate: the difference</h2>
+  <p>These four are easy to mix up, and they do very different things:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Term</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Activation</td><td>LimeSurvey creates the response table and starts saving answers. You can no longer freely change the question structure.</td></tr>
+      <tr><td>Start date</td><td>The active survey waits. Anyone who opens it early sees a message that it has not started yet.</td></tr>
+      <tr><td>Expiry date</td><td>The survey stops accepting answers. Everything collected so far stays where it is.</td></tr>
+      <tr><td>Deactivation</td><td>The response table is moved to an archive. This is not the normal way to end a survey.</td></tr>
+    </tbody>
+  </table></div>
+  <p>So to close a survey at a set time, use the expiry date rather than deactivation.</p>
+</section>
+
+<section id="panel-dates">
+  <h2>Option 1: start and expiry date in the admin panel</h2>
+  <ol>
+    <li>Open the survey and go to <em>Settings → Publication &amp; access</em>.</li>
+    <li>Fill in <strong>Start date/time</strong> and <strong>Expiry date/time</strong>, then save.</li>
+    <li>Activate the survey. You can do this days ahead, because respondents only get in once the start time has passed.</li>
+    <li>Open the link in a private window. You should see the message that the survey has not started yet.</li>
+  </ol>
+  <p>This is enough for most projects. It needs no extra tools and works whether or not anyone is logged in.</p>
+  <div class="callout"><p>LimeSurvey checks the expiry date every time a survey page loads. Someone halfway through at 16:00 cannot continue. Announce 16:00 in the invitation and set 16:30 in the survey.</p></div>
+</section>
+
+<section id="time-zone">
+  <h2>The time zone trap</h2>
+  <p>If a survey opens an hour or two early or late, the time zone is usually to blame.</p>
+  <ul>
+    <li><strong>LimeSurvey 6</strong> compares the dates with server time. Correct any offset in <em>Configuration → Global settings</em>, in the <strong>Time difference (in hours)</strong> field. The server time and the corrected time are shown next to it.</li>
+    <li><strong>LimeSurvey 7</strong> stores dates in UTC and converts them for display. Choose a <strong>Default time zone</strong> such as Europe/London in the global settings; otherwise the panel shows UTC. Each user can also set a personal time zone.</li>
+  </ul>
+  <p>Take extra care when fieldwork runs across a daylight saving change, and check the closing time again afterwards.</p>
+</section>
+
+<section id="scheduler">
+  <h2>Option 2: a scheduled job in LimeControl</h2>
+  <p>Dates in the panel will not send invitations, and they will not activate a survey you are still editing. That is what the <strong>Schedule</strong> tab in the app is for. The LimeControl server runs the job, so your phone can be switched off.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Operation</th><th>When it helps</th></tr></thead>
+    <tbody>
+      <tr><td>Activate the survey</td><td>go live at a set time, optionally with the participant table and an expiry date</td></tr>
+      <tr><td>Close the survey</td><td>end fieldwork without opening the admin panel</td></tr>
+      <tr><td>Send invitations</td><td>send in the morning, when people read their e-mail</td></tr>
+      <tr><td>Send reminders</td><td>once or every few days, only to people who have not answered</td></tr>
+    </tbody>
+  </table></div>
+  <ol>
+    <li>Connect to your survey server in the <strong>Instances</strong> tab. For LimeSurvey 7, pick version 7.x in the profile so that dates are sent in UTC.</li>
+    <li>In <strong>Schedule</strong>, choose the survey, the operation and the <strong>date and time to run</strong>.</li>
+    <li>Enter the LimeSurvey account password for this job and tap <strong>Schedule on the server</strong>.</li>
+    <li>Check the status afterwards. Every job keeps a log of its steps and explains any error.</li>
+  </ol>
+  <p>The password is stored encrypted in the queue and, by default, removed once the job has run. In the mobile app the scheduler needs a connection to the limecontrol.eu server or to your own LimeControl server. See the <a href="{{docs}}#scheduler">scheduler documentation</a> for details.</p>
+</section>
+
+<section id="example">
+  <h2>Example: a one-week employee survey</h2>
+  <ul>
+    <li><strong>Thursday:</strong> test the survey, import participants and check e-mail delivery with our <a href="{{post:zaproszenia-email}}">guide to invitations</a>.</li>
+    <li><strong>Monday 8:00:</strong> an “Activate the survey” job with the participant table and expiry on Friday at 16:30.</li>
+    <li><strong>Monday 8:15:</strong> a “Send invitations” job. The 15-minute gap lets you confirm that activation worked.</li>
+    <li><strong>Wednesday 9:00:</strong> a “Send reminders” job with at least two days since the last message.</li>
+  </ul>
+  <p>Is the survey ready early? You can activate it on Thursday and set the start date to Monday 8:00. Then you only need to schedule the invitations and reminders.</p>
+</section>
+
+<section id="checklist">
+  <h2>Checklist before you go live</h2>
+  <ul>
+    <li>Every language version is complete and the survey has been tested on a phone.</li>
+    <li>The time zone in the global settings is correct.</li>
+    <li>The expiry time leaves a margin after the deadline you announced.</li>
+    <li>The account used for the job may activate the survey and send messages.</li>
+    <li>A trial job on a copy of the survey, started with <strong>Run now</strong>, finished successfully.</li>
+  </ul>
+  <p>Prefer your own script? The <a href="{{post:api-remotecontrol}}">RemoteControl 2 API</a> offers the same operations: <code>activate_survey</code>, <code>set_survey_properties</code> and <code>invite_participants</code>.</p>
+</section>

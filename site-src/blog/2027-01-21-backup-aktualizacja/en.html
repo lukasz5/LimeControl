@@ -1,0 +1,105 @@
+<!--meta
+{
+  "slug": "upgrade-limesurvey-6-to-7-backup",
+  "title": "Upgrade LimeSurvey 6 to 7: backup and step-by-step guide",
+  "description": "Upgrade LimeSurvey 6 to 7 without losing data: back up the database, files and keys, check PHP, test on a copy, update plugins and themes, roll back.",
+  "lead": "Upgrading LimeSurvey 6 to 7 changes the database structure, so there is no one-click way back. With a full backup and a trial run on a copy, though, it is calm and predictable work. Here is what to copy, what to check first, how to upgrade, and how to return to version 6 if something goes wrong.",
+  "tags": ["Upgrade", "Backup", "LimeSurvey 7"]
+}
+-->
+<section id="changes">
+  <h2>What changes in LimeSurvey 7</h2>
+  <p>Surveys, responses, participants, access codes and links are kept, and active surveys stay active. These areas need attention:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Area</th><th>Change</th><th>Who is affected</th></tr></thead>
+    <tbody>
+      <tr><td>Database</td><td>response tables are renamed, e.g. <code>responses_123456</code> instead of <code>survey_123456</code></td><td>reports that read the database directly</td></tr>
+      <tr><td>Field names</td><td>based on the question ID, e.g. <code>Q89</code> instead of <code>123456X7X89</code></td><td>custom JavaScript, CSS and scripts</td></tr>
+      <tr><td>Dates</td><td>stored in UTC</td><td>integrations and schedules</td></tr>
+      <tr><td>API</td><td>RemoteControl 2 errors now include codes</td><td>scripts that compare error text</td></tr>
+      <tr><td>Plugins</td><td>those not compatible with version 7 are deactivated</td><td>installations with add-ons</td></tr>
+      <tr><td>URLs</td><td>the new editor needs the <code>path</code> URL format</td><td>servers still using <code>get</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="requirements">
+  <h2>Step 1: check the server requirements</h2>
+  <ul>
+    <li><strong>PHP:</strong> choose 8.3. The vendor recommends it, and LimeSurvey 6 runs on it too, so you can switch PHP before the upgrade. The minimum has already risen during the 7.x series; current releases need PHP 8.2.</li>
+    <li><strong>Database:</strong> MySQL 8.0, MariaDB 10.3.38, PostgreSQL 14 or MSSQL 2019, or newer.</li>
+    <li><strong>Disk space:</strong> enough for a copy of the database and files, ideally twice over.</li>
+  </ul>
+  <p>For exact values, check <code>docs/release_notes.txt</code> in the release you download and the <a href="https://www.limesurvey.org/manual/Upgrade_from_version_6_to_7">official 6 to 7 upgrade instructions</a>.</p>
+</section>
+
+<section id="backup">
+  <h2>Step 2: make a full LimeSurvey backup</h2>
+  <p>The database alone is not enough. You need three things: the database, the files and the encryption keys. On a server with MariaDB or MySQL, in the LimeSurvey directory:</p>
+  <pre><code># database
+mariadb-dump --single-transaction -u USER -p DATABASE | gzip &gt; ~/ls-db-$(date +%F).sql.gz
+
+# the whole application directory: uploads, plugins, configuration and keys
+tar -czf ~/ls-files-$(date +%F).tar.gz .
+
+# can the archives be read?
+gzip -t ~/ls-db-*.sql.gz &amp;&amp; tar -tzf ~/ls-files-*.tar.gz &gt; /dev/null &amp;&amp; echo OK</code></pre>
+  <p>On MySQL, use <code>mysqldump</code> with the same options. Move the copies to another machine or off-site storage, and protect them as carefully as the responses themselves.</p>
+  <div class="callout warn"><p><code>application/config/security.php</code> holds the encryption keys. Without it, encrypted data cannot be read even if you have the whole database. Make sure it is in the archive.</p></div>
+</section>
+
+<section id="trial">
+  <h2>Step 3: test the upgrade on a copy</h2>
+  <p>A backup nobody has restored is only a hope. Restore it on a separate machine or a test subdomain and do your first upgrade there. Point <code>config.php</code> on the copy to its own database and disable outgoing mail, so that test reminders never reach real people.</p>
+  <p>Check these first:</p>
+  <ul>
+    <li>login and the survey list,</li>
+    <li>one active survey, completed from start to finish,</li>
+    <li>the number of responses before and after,</li>
+    <li>exports and any scripts that use them,</li>
+    <li>every plugin and every custom theme.</li>
+  </ul>
+  <p>Note how long the migration took, and use that to plan your downtime.</p>
+</section>
+
+<section id="upgrade">
+  <h2>Step 4: upgrade from 6 to 7</h2>
+  <p>You can upgrade LimeSurvey CE from the panel with ComfortUpdate, a paid service with a trial key, or by hand. Bring your installation to the latest 6.x release first. The manual route:</p>
+  <ol>
+    <li>Tell your users and switch on <strong>Maintenance mode</strong> in the global settings.</li>
+    <li>Make a fresh backup once maintenance mode is on.</li>
+    <li>Set aside the files you keep: <code>config.php</code>, <code>security.php</code> and <code>allowed_hosts.php</code> from <code>application/config/</code>, the whole <code>upload/</code> directory and any plugins you added by hand to <code>plugins/</code>.</li>
+    <li>Delete the old application files, unpack LimeSurvey 7 and put the kept files back. Use the new <code>.htaccess</code>, because the one from version 6 does not work with the new editor.</li>
+    <li>Set the URL format to <code>path</code> in <code>config.php</code> and empty <code>tmp/runtime/</code>.</li>
+    <li>Open the admin panel and confirm the database upgrade, or run it in a terminal. Do not interrupt it:</li>
+  </ol>
+  <pre><code>php application/commands/console.php updatedb</code></pre>
+  <p>Finally, check the version number in the footer, re-enable plugins one at a time, and only then switch maintenance mode off.</p>
+</section>
+
+<section id="after">
+  <h2>Step 5: themes, plugins and time zone</h2>
+  <ul>
+    <li><strong>Themes:</strong> compatible ones stay, incompatible ones are uninstalled. LimeControl themes come in separate packages for 6.x and 7.x, so replace yours with the <a href="{{themes}}">package for LimeSurvey 7</a>. Our <a href="{{post:motyw-ankiety}}">theme guide</a> explains how.</li>
+    <li><strong>Time zone:</strong> set the default time zone in the global settings and check the dates of active surveys. See the <a href="{{post:harmonogram-ankiety}}">scheduling guide</a>.</li>
+    <li><strong>LimeControl:</strong> choose LimeSurvey 7.x in the server profile so that dates are sent in UTC.</li>
+    <li><strong>Scripts:</strong> update field and table names. Reading data through the <a href="{{post:api-remotecontrol}}">API</a> is safer than querying the database.</li>
+  </ul>
+</section>
+
+<section id="rollback">
+  <h2>If something goes wrong: roll back to version 6</h2>
+  <p>Never run version 6 files on a database that version 7 has changed. Going back means restoring everything:</p>
+  <ol>
+    <li>Keep a copy of the failed state and the logs for diagnosis.</li>
+    <li>Restore the old files from the archive, including <code>security.php</code>.</li>
+    <li>Create an empty database and load the dump made before the upgrade.</li>
+    <li>Check login and one survey, then switch maintenance mode off.</li>
+  </ol>
+  <p>Responses collected after the upgrade will be lost, so reopen surveys only once your tests are done.</p>
+</section>
+
+<section id="docker">
+  <h2>Later updates are easier with Docker</h2>
+  <p>Our free <a href="{{STACK_URL}}">Docker stack</a> installs LimeSurvey 7 from the start, saves the database, files and keys every day with checksums, and runs updates from a menu: it makes a backup, downloads the new version and migrates the database on start. Our <a href="{{post:limesurvey-docker}}">LimeSurvey Docker guide</a> covers the setup. Still copy the <code>backups/</code> directory off the server.</p>
+</section>

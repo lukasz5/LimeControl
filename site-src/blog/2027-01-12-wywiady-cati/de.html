@@ -1,0 +1,84 @@
+<!--meta
+{
+  "slug": "limesurvey-cati-telefoninterviews",
+  "title": "CATI mit LimeSurvey: Telefoninterviews Schritt für Schritt",
+  "description": "Telefoninterviews (CATI) mit LimeSurvey führen: Gesprächsleitfaden, Interviewer-Bildschirm mit Tastenkürzeln, Kontaktergebnis, Rückrufe und Warteschlange.",
+  "lead": "Telefoninterviews (CATI) lassen sich mit LimeSurvey ohne eigenes System führen: Interviewer lesen die Fragen vom Bildschirm ab und erfassen die Antworten sofort. Sie brauchen einen Leitfaden, einen bequemen Bildschirm, eine Nummernliste und eine Lösung für Rückrufe. So setzen Sie das aus kostenlosen Bausteinen zusammen, und hier liegen die Grenzen.",
+  "tags": ["CATI", "Interviews", "Plugins"]
+}
+-->
+<section id="voraussetzungen">
+  <h2>Was Sie für CATI mit LimeSurvey brauchen</h2>
+  <p>CATI steht für computergestützte Telefoninterviews: Der Fragebogen führt durch das Gespräch. LimeSurvey selbst liefert Fragen, Logik, Quoten und Export. Der Rest kommt dazu:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Baustein</th><th>Quelle</th></tr></thead>
+    <tbody>
+      <tr><td>Leitfaden und Kontaktergebnis</td><td>kostenloses <a href="{{templates}}#wywiad-cati">CATI-Interviewgerüst</a> (Polnisch und Englisch)</td></tr>
+      <tr><td>Interviewer-Bildschirm</td><td>kostenloses <a href="{{themes}}#cati">Design LimeControl CATI</a></td></tr>
+      <tr><td>Nummernliste</td><td>Teilnehmertabelle in LimeSurvey</td></tr>
+      <tr><td>Warteschlange und Rückrufe</td><td>eine Tabelle bei kleinen Stichproben oder das <a href="{{plugins}}#LimeControlCati">CATI-Plugin</a></td></tr>
+      <tr><td>Telefon</td><td>normales Telefon, Softphone oder VoIP-Dienst</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="leitfaden">
+  <h2>Schritt 1: der Gesprächsleitfaden</h2>
+  <p>Importieren Sie das Interviewgerüst wie jede andere <code>.lss</code>-Datei, siehe <a href="{{post:import-szablonu}}">Anleitung zum Vorlagenimport</a>. Es enthält:</p>
+  <ul>
+    <li>eine Begrüßung zum Vorlesen,</li>
+    <li>das Kontaktergebnis: Interview jetzt, Rückruf, Ablehnung, falsche Nummer oder nicht zur Zielgruppe gehörig,</li>
+    <li>Rückruftermin und Ablehnungsgrund, die nur bei Bedarf erscheinen,</li>
+    <li>Einwilligung, Fragenblock, Soziodemografie und Verabschiedung.</li>
+  </ul>
+  <p>Das Gerüst liegt auf Polnisch und Englisch vor. Fügen Sie Deutsch als Umfragesprache hinzu, übersetzen Sie die Texte und ersetzen Sie die Angaben in eckigen Klammern. Schreiben Sie für das Ohr: kurze Sätze, ein Gedanke pro Frage und eine Skala, die man sich beim Zuhören merken kann. Mehr als fünf Antworten sind selten sinnvoll.</p>
+  <div class="callout"><p>Trennen Sie, was vorgelesen wird, von dem, was nur angekreuzt wird. Geben Sie solchen Fragen in den Anzeigeeinstellungen die CSS-Klasse <code>lc-interviewer</code>. LimeControl-Designs heben sie dann als Interviewerhinweis hervor.</p></div>
+</section>
+
+<section id="bildschirm">
+  <h2>Schritt 2: Bildschirm und Tastenkürzel</h2>
+  <p>Am Telefon zählt das Tempo. Das Design LimeControl CATI hat ein breites, kompaktes Layout, fixierte Navigationsschaltflächen und lässt sich mit der Tastatur bedienen:</p>
+  <ul>
+    <li><kbd>1</kbd>–<kbd>9</kbd> und <kbd>0</kbd> wählen die Antworten der Reihe nach,</li>
+    <li><kbd>Strg</kbd>+<kbd>Enter</kbd> geht weiter,</li>
+    <li><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Enter</kbd> geht zurück.</li>
+  </ul>
+  <p>In Matrixfragen springt der Fokus von selbst in die nächste Zeile. Eine ganze Bewertungsreihe geben Sie so nur mit Ziffern ein. Installiert wird das Design wie jedes andere: <a href="{{post:motyw-ankiety}}">Anleitung Schritt für Schritt</a>.</p>
+</section>
+
+<section id="stichprobe">
+  <h2>Schritt 3: Rufnummern und Stichprobe</h2>
+  <ol>
+    <li>Legen Sie die Teilnehmertabelle an und ergänzen Sie ein Telefonfeld. Das Gerüst sieht außerdem Kontaktstatus, Rückruftermin und Notiz vor.</li>
+    <li>Importieren Sie eine CSV-Datei in UTF-8. Speichern Sie Nummern mit Ländervorwahl, z. B. <code>+49…</code>, und achten Sie darauf, dass die Tabellenkalkulation sie nicht in Zahlen umwandelt.</li>
+    <li>Erzeugen Sie Zugangsschlüssel. So hat jede Person einen eigenen Link. Damit sich abgebrochene Interviews später beenden lassen, schalten Sie in den Teilnehmereinstellungen die <strong>teilnehmerbasierte Antwortspeicherung</strong> ein und anonymisieren Sie die Umfrage nicht.</li>
+    <li>Soll die Stichprobe strukturiert sein, etwa nach Alter oder Region, richten Sie in der Umfrage <em>Quoten</em> ein.</li>
+  </ol>
+  <p>Erheben Sie nur Daten, die Sie wirklich brauchen. Klären Sie vorab, woher die Nummern stammen, was Sie auf Nachfrage antworten und wie Sie festhalten, dass jemand keine weiteren Anrufe wünscht.</p>
+</section>
+
+<section id="warteschlange">
+  <h2>Schritt 4: Warteschlange und Rückrufe</h2>
+  <p>Bei einigen Dutzend Gesprächen und einer einzigen Interviewerin oder einem Interviewer genügen die Teilnehmerliste und die Frage nach dem Kontaktergebnis. Im Team stellt sich die Frage: Wer ruft wen an, und wer denkt an den Rückruf am Dienstag um 17:00 Uhr?</p>
+  <p>Das kostenlose CATI-Plugin für LimeSurvey ergänzt die Umfrage um eine Warteschlange:</p>
+  <ul>
+    <li>Die Koordination wählt die Stichprobe aus den Teilnehmern und die Konten des Teams.</li>
+    <li>Interviewer übernehmen einen Fall, rufen an und öffnen den Fragebogen.</li>
+    <li>Kontaktergebnis und Rückruftermin werden im Plugin erfasst.</li>
+    <li>Begonnene Interviews lassen sich fortsetzen, auch nach Übergabe an eine andere Person.</li>
+  </ul>
+  <p>Sie telefonieren mit Ihrem Softphone oder über Twilio bzw. DIDWW. Es gelten die Tarife des Anbieters.</p>
+  <div class="callout warn"><p>Das Plugin ist eine <strong>Pilotversion (0.1.0)</strong>. Wir haben es lokal mit LimeSurvey CE 6.17.19 und 7.11.0 geprüft. Echte Anrufe und Ton müssen Sie vor Beginn der Erhebung mit Ihrem Anbieter testen. Gespräche zeichnet das Plugin nicht auf.</p></div>
+  <p>Mit dem Plugin erfassen Sie das Kontaktergebnis dort. Entfernen Sie dann die entsprechende Frage aus dem Gerüst, damit nichts doppelt eingetragen wird.</p>
+</section>
+
+<section id="pilot">
+  <h2>Schritt 5: Pretest und Qualitätskontrolle</h2>
+  <ul>
+    <li>Führen Sie 5–10 Probeinterviews und messen Sie die Zeit. Vorlesen dauert länger als das Ausfüllen im Browser.</li>
+    <li>Fragen Sie, bei welchen Fragen Befragte um Wiederholung bitten, und kürzen Sie diese.</li>
+    <li>Schalten Sie die Zeitmessung ein. Ein Interview, das nur halb so lang wie der Durchschnitt dauert, sollten Sie prüfen.</li>
+    <li>Zählen Sie täglich Interviews, Ablehnungen und vereinbarte Rückrufe. Sinkt die Quote, passt oft die Anrufzeit nicht.</li>
+  </ul>
+  <p>Zum Schluss exportieren Sie die Daten in eine Tabelle oder nach SPSS, siehe <a href="{{post:eksport-wynikow}}">Anleitung zum Datenexport</a>. Sie befragen auch persönlich vor Ort? Die Dokumentation beschreibt den <a href="{{docs}}#interviews">CAPI-Modus</a>.</p>
+</section>

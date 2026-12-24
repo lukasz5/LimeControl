@@ -1,0 +1,89 @@
+<!--meta
+{
+  "slug": "harmonogram-ankiety-limesurvey",
+  "title": "Harmonogram ankiety w LimeSurvey: start i koniec o godzinie",
+  "description": "Jak ustawić datę rozpoczęcia i zakończenia ankiety w LimeSurvey 6 i 7, uniknąć błędu strefy czasowej i zaplanować aktywację, zamknięcie i zaproszenia.",
+  "lead": "Ankieta ma ruszyć w poniedziałek o 8:00 i zamknąć się w piątek o 16:00, a Ty nie chcesz wtedy siedzieć przy komputerze. Harmonogram ankiety w LimeSurvey ustawisz na dwa sposoby: datami w panelu albo zadaniem w aplikacji, które wykona serwer. Pokazujemy oba i wyjaśniamy, kiedy który wybrać.",
+  "tags": ["Harmonogram", "Aktywacja", "Aplikacja"]
+}
+-->
+<section id="pojecia">
+  <h2>Aktywacja, start, wygaśnięcie i dezaktywacja</h2>
+  <p>Te cztery pojęcia łatwo pomylić, a skutki są różne:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Pojęcie</th><th>Co się dzieje</th></tr></thead>
+    <tbody>
+      <tr><td>Aktywacja</td><td>LimeSurvey tworzy tabelę odpowiedzi i zaczyna je zapisywać. Struktury pytań nie można już swobodnie zmieniać.</td></tr>
+      <tr><td>Data rozpoczęcia</td><td>Aktywna ankieta czeka. Kto wejdzie wcześniej, zobaczy komunikat, że badanie jeszcze się nie zaczęło.</td></tr>
+      <tr><td>Data zakończenia</td><td>Ankieta wygasa: nowych odpowiedzi nie przyjmuje, a zebrane zostają na miejscu.</td></tr>
+      <tr><td>Dezaktywacja</td><td>Tabela odpowiedzi trafia do archiwum. To nie jest sposób na zwykłe zakończenie badania.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Do zamknięcia ankiety o określonej godzinie używaj więc daty zakończenia, a nie dezaktywacji.</p>
+</section>
+
+<section id="daty-w-panelu">
+  <h2>Sposób 1: daty rozpoczęcia i zakończenia w panelu</h2>
+  <ol>
+    <li>Otwórz ankietę i wejdź w <em>Ustawienia → Publikacja i dostęp</em>.</li>
+    <li>Wpisz <strong>datę/czas rozpoczęcia</strong> i <strong>datę/czas zakończenia</strong>, a potem zapisz.</li>
+    <li>Aktywuj ankietę. Możesz to zrobić kilka dni wcześniej — respondenci i tak wejdą dopiero o ustalonej godzinie.</li>
+    <li>Otwórz link w oknie prywatnym. Powinien pojawić się komunikat, że badanie jeszcze się nie zaczęło.</li>
+  </ol>
+  <p>Ten sposób wystarcza w większości badań: nie wymaga dodatkowych narzędzi i działa także wtedy, gdy nikt nie jest zalogowany.</p>
+  <div class="callout"><p>LimeSurvey sprawdza datę zakończenia przy każdym otwarciu strony ankiety. Osoba, która o 16:00 jest w połowie, nie przejdzie dalej. Podaj w zaproszeniu godzinę 16:00, a w ustawieniach wpisz 16:30.</p></div>
+</section>
+
+<section id="strefa-czasowa">
+  <h2>Pułapka: strefa czasowa</h2>
+  <p>Gdy ankieta otwiera się o godzinę lub dwie za wcześnie albo za późno, winna jest zwykle strefa czasowa.</p>
+  <ul>
+    <li><strong>LimeSurvey 6</strong> porównuje daty z czasem serwera. Różnicę korygujesz w <em>Konfiguracja → Ustawienia globalne</em>, w polu <strong>Różnica czasu (w godzinach)</strong>. Obok widać czas serwera i czas po korekcie.</li>
+    <li><strong>LimeSurvey 7</strong> przechowuje daty w UTC i przelicza je przy wyświetlaniu. W ustawieniach globalnych wybierz <strong>domyślną strefę czasową</strong>, np. Europe/Warsaw, bo bez tego panel pokazuje UTC. Każdy użytkownik może też mieć w profilu własną strefę.</li>
+  </ul>
+  <p>Zwróć uwagę na badania trwające przez ostatnią niedzielę marca lub października, gdy zmienia się czas. Po zmianie sprawdź godzinę zakończenia jeszcze raz.</p>
+</section>
+
+<section id="harmonogram-aplikacja">
+  <h2>Sposób 2: zadanie w harmonogramie LimeControl</h2>
+  <p>Daty w panelu nie wyślą zaproszeń ani nie aktywują ankiety, nad którą jeszcze pracujesz. Do tego służy zakładka <strong>Harmonogram</strong> w aplikacji. Zadanie wykonuje serwer LimeControl, więc telefon może być wyłączony.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Operacja</th><th>Kiedy się przydaje</th></tr></thead>
+    <tbody>
+      <tr><td>Aktywuj ankietę</td><td>start o wyznaczonej godzinie, opcjonalnie z tabelą uczestników i datą wygaśnięcia</td></tr>
+      <tr><td>Zamknij ankietę</td><td>koniec badania bez wchodzenia do panelu</td></tr>
+      <tr><td>Wyślij zaproszenia</td><td>wysyłka rano, gdy ludzie czytają pocztę</td></tr>
+      <tr><td>Wyślij przypomnienia</td><td>jednorazowo albo co kilka dni, tylko do osób bez odpowiedzi</td></tr>
+    </tbody>
+  </table></div>
+  <ol>
+    <li>Połącz się z serwerem ankiet w zakładce <strong>Instancje</strong>. Przy LimeSurvey 7 wybierz w profilu wersję 7.x, żeby daty trafiały do serwera w UTC.</li>
+    <li>W <strong>Harmonogramie</strong> wybierz ankietę, operację oraz <strong>datę i godzinę wykonania</strong>.</li>
+    <li>Podaj hasło konta LimeSurvey dla zadania i kliknij <strong>Zaplanuj na serwerze</strong>.</li>
+    <li>Po wykonaniu sprawdź status. Każde zadanie ma zapis kolejnych kroków, a błąd jest opisany.</li>
+  </ol>
+  <p>Hasło jest zapisane w kolejce w postaci zaszyfrowanej i domyślnie znika z niej po wykonaniu zadania. W aplikacji mobilnej harmonogram wymaga połączenia z serwerem limecontrol.eu lub własnym serwerem LimeControl. Szczegóły opisuje <a href="{{docs}}#harmonogram">dokumentacja harmonogramu</a>.</p>
+</section>
+
+<section id="przyklad">
+  <h2>Przykład: tygodniowe badanie pracowników</h2>
+  <ul>
+    <li><strong>Czwartek:</strong> test ankiety, import uczestników, sprawdzenie poczty według <a href="{{post:zaproszenia-email}}">poradnika o zaproszeniach</a>.</li>
+    <li><strong>Poniedziałek 8:00:</strong> zadanie „Aktywuj ankietę” z tabelą uczestników i wygaśnięciem w piątek o 16:30.</li>
+    <li><strong>Poniedziałek 8:15:</strong> zadanie „Wyślij zaproszenia”. Kwadrans zapasu pozwala sprawdzić, czy aktywacja się udała.</li>
+    <li><strong>Środa 9:00:</strong> zadanie „Wyślij przypomnienia” z odstępem co najmniej dwóch dni od ostatniej wiadomości.</li>
+  </ul>
+  <p>Ankieta jest gotowa wcześniej? Możesz ją aktywować już w czwartek i ustawić datę rozpoczęcia na poniedziałek 8:00. Wtedy zaplanuj tylko zaproszenia i przypomnienia.</p>
+</section>
+
+<section id="lista">
+  <h2>Lista kontrolna przed startem</h2>
+  <ul>
+    <li>Ankieta ma wypełnione wszystkie wersje językowe i przeszła test na telefonie.</li>
+    <li>Strefa czasowa w ustawieniach globalnych jest poprawna.</li>
+    <li>Data zakończenia ma zapas względem godziny podanej respondentom.</li>
+    <li>Konto użyte w zadaniu ma uprawnienia do aktywacji ankiety i wysyłki wiadomości.</li>
+    <li>Próbne zadanie na kopii ankiety, uruchomione przyciskiem <strong>Uruchom teraz</strong>, zakończyło się powodzeniem.</li>
+  </ul>
+  <p>Wolisz własny skrypt? Te same operacje udostępnia <a href="{{post:api-remotecontrol}}">API RemoteControl 2</a>: <code>activate_survey</code>, <code>set_survey_properties</code> i <code>invite_participants</code>.</p>
+</section>
