@@ -2,7 +2,7 @@ LimeControl is a free app for managing surveys on your own survey server — str
 
 WHAT YOU CAN DO
 • Activate and close surveys, set start and end dates, copy surveys.
-• Import ready-made questionnaires from a library of 12 templates in English and Polish: NPS, CSAT, employee engagement, evaluations, CATI and CAPI interviews.
+• Import ready-made questionnaires from a library of 25 templates in English and Polish: NPS, CSAT, employee engagement, evaluations, CATI and CAPI interviews.
 • Check response and participant summaries in charts and compare two surveys.
 • Manage participants: add respondents, send invitations and reminders, edit email texts with a preview.
 • Export responses to CSV, Excel or JSON — save the file on your device or share it.

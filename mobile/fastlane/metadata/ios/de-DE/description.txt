@@ -2,7 +2,7 @@ LimeControl ist eine kostenlose App zur Verwaltung von Umfragen auf Ihrem eigene
 
 WAS SIE TUN KÖNNEN
 • Umfragen aktivieren und schließen, Start- und Enddaten festlegen, Umfragen kopieren.
-• Fertige Fragebögen aus einer Bibliothek mit 12 Vorlagen auf Englisch und Polnisch importieren: NPS, CSAT, Mitarbeiterengagement, Evaluationen, CATI- und CAPI-Interviews.
+• Fertige Fragebögen aus einer Bibliothek mit 25 Vorlagen auf Englisch und Polnisch importieren: NPS, CSAT, Mitarbeiterengagement, Evaluationen, CATI- und CAPI-Interviews.
 • Zusammenfassungen von Antworten und Teilnehmern in Diagrammen ansehen und zwei Umfragen vergleichen.
 • Teilnehmer verwalten: Befragte hinzufügen, Einladungen und Erinnerungen versenden, E-Mail-Texte mit Vorschau bearbeiten.
 • Antworten als CSV, Excel oder JSON exportieren — die Datei auf dem Gerät speichern oder teilen.

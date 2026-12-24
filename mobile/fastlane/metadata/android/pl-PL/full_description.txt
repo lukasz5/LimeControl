@@ -2,7 +2,7 @@ LimeControl to darmowa aplikacja do zarządzania ankietami na własnym serwerze 
 
 CO MOŻESZ ZROBIĆ
 • Aktywuj i zamykaj ankiety, ustawiaj daty rozpoczęcia i zakończenia, kopiuj ankiety.
-• Importuj gotowe kwestionariusze z biblioteki 12 szablonów po polsku i angielsku: NPS, CSAT, zaangażowanie pracowników, ewaluacje, wywiady CATI i CAPI.
+• Importuj gotowe kwestionariusze z biblioteki 25 szablonów po polsku i angielsku: NPS, CSAT, zaangażowanie pracowników, ewaluacje, wywiady CATI i CAPI.
 • Sprawdzaj podsumowanie odpowiedzi i uczestników na wykresach i porównuj dwie ankiety.
 • Zarządzaj uczestnikami: dodawaj respondentów, wysyłaj zaproszenia i przypomnienia, edytuj treść e-maili z podglądem.
 • Eksportuj odpowiedzi do CSV, Excela lub JSON — zapisz plik na urządzeniu albo udostępnij go dalej.
