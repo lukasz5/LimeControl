@@ -40,6 +40,13 @@ The survey themes and the survey templates carry their own version numbers, note
   Version 1.6: background checks for new responses. Version 1.7: the limecontrol.eu server connection and
   device key. Version 1.8: the home screen widget.
 
+**LimeControlMcp plugin 0.1.0** (2026-12-25)
+- New free plugin (GPL-2.0-or-later) that adds a read-only MCP server to LimeSurvey CE 6.15+ and 7.10+, so AI
+  assistants and agents can read survey structure, statistics and, when allowed, single responses. Access uses
+  tokens limited to chosen surveys instead of an administrator password. Source:
+  [limecontrol-mcp](https://github.com/lukasz5/limecontrol-mcp); package and guides in `site/mcp/`, card and
+  question on the plugins page in Polish, English and German.
+
 **Website: free QR menu and ordering plugin**
 - LimeControl Menu & Orders 0.1.1 (GPL-2.0-or-later), a free plugin for LimeSurvey: pages `/menu-qr/`,
   `/en/qr-code-ordering/` and `/de/qr-bestellsystem/` with the ZIP, its SHA-256, an example survey and guides,
