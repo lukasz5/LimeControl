@@ -1,0 +1,89 @@
+<!--meta
+{
+  "slug": "limesurvey-umfrage-zeitplan-start-ende",
+  "title": "LimeSurvey-Umfrage zeitlich planen: Start und Ablaufdatum",
+  "description": "Start- und Enddatum in LimeSurvey 6 und 7 setzen, Zeitzonenfehler vermeiden und Aktivierung, Schließung, Einladungen und Erinnerungen zeitlich planen.",
+  "lead": "Die Umfrage soll am Montag um 8:00 Uhr öffnen und am Freitag um 16:00 Uhr schließen, ohne dass Sie dafür am Rechner sitzen. Eine LimeSurvey-Umfrage planen Sie auf zwei Wegen: mit Datumsangaben im Admin-Bereich oder mit einem Auftrag in der App, den ein Server ausführt. Wir zeigen beide und erklären, wann welcher passt.",
+  "tags": ["Zeitplan", "Aktivierung", "App"]
+}
+-->
+<section id="begriffe">
+  <h2>Aktivieren, starten, ablaufen, deaktivieren</h2>
+  <p>Diese vier Begriffe werden leicht verwechselt, haben aber sehr unterschiedliche Folgen:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Begriff</th><th>Was passiert</th></tr></thead>
+    <tbody>
+      <tr><td>Aktivierung</td><td>LimeSurvey legt die Antworttabelle an und speichert Antworten. Die Fragenstruktur lässt sich nicht mehr frei ändern.</td></tr>
+      <tr><td>Startdatum</td><td>Die aktive Umfrage wartet. Wer sie vorher öffnet, sieht den Hinweis, dass sie noch nicht aktiv ist.</td></tr>
+      <tr><td>Enddatum</td><td>Die Umfrage nimmt keine Antworten mehr an. Alle gesammelten Daten bleiben erhalten.</td></tr>
+      <tr><td>Deaktivierung</td><td>Die Antworttabelle wandert ins Archiv. Das ist nicht der übliche Weg, eine Umfrage zu beenden.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Um eine Umfrage zu einer festen Uhrzeit zu schließen, verwenden Sie also das Enddatum und nicht die Deaktivierung.</p>
+</section>
+
+<section id="daten-im-panel">
+  <h2>Weg 1: Start- und Enddatum im Admin-Bereich</h2>
+  <ol>
+    <li>Öffnen Sie die Umfrage und gehen Sie zu <em>Einstellungen → Veröffentlichung &amp; Zugriff</em>.</li>
+    <li>Tragen Sie <strong>Start-Datum/Zeit</strong> und <strong>End-Datum/Zeit</strong> ein und speichern Sie.</li>
+    <li>Aktivieren Sie die Umfrage. Das geht auch Tage vorher, denn Befragte kommen erst ab der Startzeit hinein.</li>
+    <li>Öffnen Sie den Link in einem privaten Fenster. Es sollte der Hinweis erscheinen, dass die Umfrage noch nicht aktiv ist.</li>
+  </ol>
+  <p>Für die meisten Projekte genügt das. Sie brauchen kein weiteres Werkzeug, und niemand muss angemeldet sein.</p>
+  <div class="callout"><p>LimeSurvey prüft das Enddatum bei jedem Laden einer Umfrageseite. Wer um 16:00 Uhr erst zur Hälfte fertig ist, kommt nicht weiter. Nennen Sie in der Einladung 16:00 Uhr und stellen Sie in der Umfrage 16:30 Uhr ein.</p></div>
+</section>
+
+<section id="zeitzone">
+  <h2>Typischer Fehler: die Zeitzone</h2>
+  <p>Öffnet eine Umfrage ein oder zwei Stunden zu früh oder zu spät, liegt es meist an der Zeitzone.</p>
+  <ul>
+    <li><strong>LimeSurvey 6</strong> vergleicht die Angaben mit der Serverzeit. Eine Abweichung korrigieren Sie unter <em>Konfiguration → Globale Einstellungen</em> im Feld <strong>Zeitdifferenz (in Stunden)</strong>. Daneben stehen Serverzeit und korrigierte Zeit.</li>
+    <li><strong>LimeSurvey 7</strong> speichert Zeitangaben in UTC und rechnet sie für die Anzeige um. Wählen Sie in den globalen Einstellungen eine <strong>Standardzeitzone</strong>, z. B. Europe/Berlin, sonst zeigt der Admin-Bereich UTC. Zusätzlich kann jede Person eine eigene Zeitzone einstellen.</li>
+  </ul>
+  <p>Achten Sie besonders auf Erhebungen, die über die Zeitumstellung laufen, und prüfen Sie das Enddatum danach noch einmal.</p>
+</section>
+
+<section id="planer">
+  <h2>Weg 2: ein Auftrag im Zeitplan von LimeControl</h2>
+  <p>Datumsangaben verschicken keine Einladungen und aktivieren keine Umfrage, an der Sie noch arbeiten. Dafür gibt es in der App den Bereich <strong>Zeitplan</strong>. Den Auftrag führt der LimeControl-Server aus, Ihr Telefon kann also ausgeschaltet sein.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Vorgang</th><th>Wann er hilft</th></tr></thead>
+    <tbody>
+      <tr><td>Umfrage aktivieren</td><td>Start zur festen Uhrzeit, auf Wunsch mit Teilnehmertabelle und Ablaufdatum</td></tr>
+      <tr><td>Umfrage schließen</td><td>Ende der Erhebung ohne Umweg über den Admin-Bereich</td></tr>
+      <tr><td>Einladungen senden</td><td>Versand am Morgen, wenn E-Mails gelesen werden</td></tr>
+      <tr><td>Erinnerungen senden</td><td>einmalig oder alle paar Tage, nur an Personen ohne Antwort</td></tr>
+    </tbody>
+  </table></div>
+  <ol>
+    <li>Verbinden Sie sich im Bereich <strong>Instanzen</strong> mit Ihrem Umfrageserver. Bei LimeSurvey 7 wählen Sie im Profil die Version 7.x, damit Zeitangaben in UTC übertragen werden.</li>
+    <li>Wählen Sie im <strong>Zeitplan</strong> Umfrage, Vorgang sowie <strong>Datum und Uhrzeit der Ausführung</strong>.</li>
+    <li>Geben Sie das Passwort des LimeSurvey-Kontos für diesen Auftrag ein und tippen Sie auf <strong>Auf dem Server planen</strong>.</li>
+    <li>Prüfen Sie danach den Status. Jeder Auftrag protokolliert seine Schritte und erklärt Fehler.</li>
+  </ol>
+  <p>Das Passwort liegt verschlüsselt in der Warteschlange und wird standardmäßig nach der Ausführung entfernt. In der mobilen App braucht der Zeitplan eine Verbindung zum Server limecontrol.eu oder zu Ihrem eigenen LimeControl-Server. Details stehen in der <a href="{{docs}}#scheduler">Dokumentation</a>.</p>
+</section>
+
+<section id="beispiel">
+  <h2>Beispiel: Mitarbeiterbefragung über eine Woche</h2>
+  <ul>
+    <li><strong>Donnerstag:</strong> Umfrage testen, Teilnehmer importieren und den Mailversand mit unserer <a href="{{post:zaproszenia-email}}">Anleitung zu Einladungen</a> prüfen.</li>
+    <li><strong>Montag, 8:00 Uhr:</strong> Auftrag „Umfrage aktivieren“ mit Teilnehmertabelle und Ablauf am Freitag um 16:30 Uhr.</li>
+    <li><strong>Montag, 8:15 Uhr:</strong> Auftrag „Einladungen senden“. In der Viertelstunde dazwischen können Sie die Aktivierung kontrollieren.</li>
+    <li><strong>Mittwoch, 9:00 Uhr:</strong> Auftrag „Erinnerungen senden“ mit mindestens zwei Tagen Abstand zur letzten Nachricht.</li>
+  </ul>
+  <p>Ist die Umfrage früher fertig? Dann aktivieren Sie sie schon am Donnerstag und setzen das Startdatum auf Montag, 8:00 Uhr. Planen müssen Sie dann nur noch Einladungen und Erinnerungen.</p>
+</section>
+
+<section id="checkliste">
+  <h2>Checkliste vor dem Start</h2>
+  <ul>
+    <li>Alle Sprachversionen sind vollständig, und die Umfrage wurde auf dem Smartphone getestet.</li>
+    <li>Die Zeitzone in den globalen Einstellungen stimmt.</li>
+    <li>Das Enddatum lässt etwas Luft nach der angekündigten Frist.</li>
+    <li>Das verwendete Konto darf die Umfrage aktivieren und Nachrichten versenden.</li>
+    <li>Ein Probeauftrag an einer Kopie der Umfrage, gestartet mit <strong>Jetzt ausführen</strong>, war erfolgreich.</li>
+  </ul>
+  <p>Lieber ein eigenes Skript? Die <a href="{{post:api-remotecontrol}}">RemoteControl-2-API</a> bietet dieselben Funktionen: <code>activate_survey</code>, <code>set_survey_properties</code> und <code>invite_participants</code>.</p>
+</section>

@@ -1,0 +1,84 @@
+<!--meta
+{
+  "slug": "limesurvey-cati-telephone-interviews",
+  "title": "CATI in LimeSurvey: run telephone interviews step by step",
+  "description": "How to run CATI telephone interviews in LimeSurvey: call script, interviewer screen with keyboard shortcuts, call outcomes, callbacks and a call queue.",
+  "lead": "You can run CATI telephone interviews in LimeSurvey without a separate system: the interviewer reads the questions from the screen and records the answers straight away. You need a script, a comfortable screen, a list of numbers and a way to handle callbacks. Here is how to put that together from free parts, and where the limits are.",
+  "tags": ["CATI", "Interviews", "Plugins"]
+}
+-->
+<section id="what-you-need">
+  <h2>What you need for CATI in LimeSurvey</h2>
+  <p>CATI stands for computer-assisted telephone interviewing: the questionnaire guides the interviewer through the call. LimeSurvey itself provides questions, logic, quotas and export. The rest you add:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Part</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>Call script and call outcome</td><td>the free <a href="{{templates}}#wywiad-cati">CATI interview skeleton</a></td></tr>
+      <tr><td>Interviewer screen</td><td>the free <a href="{{themes}}#cati">LimeControl CATI theme</a></td></tr>
+      <tr><td>List of numbers</td><td>the LimeSurvey participant table</td></tr>
+      <tr><td>Call queue and callbacks</td><td>a spreadsheet for small samples, or the <a href="{{plugins}}#LimeControlCati">CATI plugin</a></td></tr>
+      <tr><td>Phone</td><td>an ordinary phone, a softphone or a VoIP service</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="script">
+  <h2>Step 1: the call script</h2>
+  <p>Import the interview skeleton like any other <code>.lss</code> file; our <a href="{{post:import-szablonu}}">template import guide</a> shows how. It contains:</p>
+  <ul>
+    <li>an introduction to read out,</li>
+    <li>the call outcome: interview now, callback, refusal, wrong number or not eligible,</li>
+    <li>the callback time and reason for refusal, shown only when needed,</li>
+    <li>consent, a question block, demographics and a closing text.</li>
+  </ul>
+  <p>Replace the text in square brackets, such as the company name and topic. Write questions for the ear: short, one idea per sentence, with a scale people can remember after hearing it once. Five options is a sensible maximum.</p>
+  <div class="callout"><p>Separate what the interviewer reads out from what they only record. Give those questions the CSS class <code>lc-interviewer</code> in the display settings, and LimeControl themes will highlight them as interviewer instructions.</p></div>
+</section>
+
+<section id="screen">
+  <h2>Step 2: interviewer screen and keyboard shortcuts</h2>
+  <p>Pace matters on the phone. The LimeControl CATI theme has a wide, compact layout, sticky navigation buttons and keyboard control:</p>
+  <ul>
+    <li><kbd>1</kbd>–<kbd>9</kbd> and <kbd>0</kbd> pick the answers in order,</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> goes to the next page,</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> goes back.</li>
+  </ul>
+  <p>In arrays the focus moves to the next row by itself, so you can enter a whole battery of ratings with number keys. Install it like any other theme: <a href="{{post:motyw-ankiety}}">step-by-step instructions</a>.</p>
+</section>
+
+<section id="sample">
+  <h2>Step 3: phone numbers and sample</h2>
+  <ol>
+    <li>Create the participant table and add a phone field. The skeleton also provides contact status, callback time and a note.</li>
+    <li>Import a UTF-8 CSV file. Store numbers with the country code, e.g. <code>+44…</code>, and make sure your spreadsheet does not turn them into plain numbers.</li>
+    <li>Generate access codes. Each person then has their own link. To finish interrupted interviews later, turn on <strong>participant-based response persistence</strong> in the participant settings and do not anonymise the survey.</li>
+    <li>If the sample needs a structure, for example by age or region, set up <em>Quotas</em> in the survey.</li>
+  </ol>
+  <p>Collect only the data the study needs. Decide in advance where your numbers come from, what to tell people who ask, and how to record that someone does not want further calls.</p>
+</section>
+
+<section id="queue">
+  <h2>Step 4: call queue and callbacks</h2>
+  <p>For a few dozen calls and one interviewer, the participant list and the call outcome question from the skeleton are enough. With a team, a new problem appears: who calls whom, and who remembers the callback on Tuesday at 17:00?</p>
+  <p>The free CATI plugin for LimeSurvey adds a queue panel to the survey:</p>
+  <ul>
+    <li>a coordinator selects the sample from the participants and assigns team accounts,</li>
+    <li>an interviewer claims a case, calls and opens the questionnaire,</li>
+    <li>the outcome and callback time are recorded in the panel,</li>
+    <li>a started interview can be resumed, even after the case is handed to a colleague.</li>
+  </ul>
+  <p>Call from your own softphone, or through Twilio or DIDWW. Your carrier's charges apply.</p>
+  <div class="callout warn"><p>The plugin is a <strong>pilot release (0.1.0)</strong>. We tested it locally on LimeSurvey CE 6.17.19 and 7.11.0, but real calls and audio must be tested with your own carrier. Do that before fieldwork starts. The plugin does not record calls.</p></div>
+  <p>With the plugin, call outcomes are recorded in its panel, so remove the outcome question from the skeleton to avoid entering it twice.</p>
+</section>
+
+<section id="pilot">
+  <h2>Step 5: pilot and quality checks</h2>
+  <ul>
+    <li>Run 5–10 trial calls and time them. Reading aloud takes longer than filling in a web form.</li>
+    <li>Ask interviewers which questions people want repeated, and shorten those.</li>
+    <li>Turn on timings. An interview half as long as the average deserves a second look.</li>
+    <li>Count interviews, refusals and agreed callbacks every day. A drop often means you are calling at the wrong time.</li>
+  </ul>
+  <p>When you are done, export the data to a spreadsheet or SPSS with our <a href="{{post:eksport-wynikow}}">guide to exporting results</a>. Interviewing face to face as well? The documentation covers <a href="{{docs}}#interviews">CAPI mode</a>.</p>
+</section>

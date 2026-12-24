@@ -1,0 +1,83 @@
+<!--meta
+{
+  "slug": "qr-code-fuer-umfrage-limesurvey",
+  "title": "QR-Code für Umfragen: Plakat, Flyer und Veranstaltung",
+  "description": "QR-Code für eine LimeSurvey-Umfrage erstellen: kurzer Link, kostenloser Download, Druckgröße, Herkunft der Antworten und Checkliste vor dem Druck.",
+  "lead": "Ein QR-Code führt vom Plakat mit einem Handgriff zur ersten Frage Ihrer Umfrage. Erstellt ist er kostenlos in wenigen Minuten. Schwieriger ist, was man nicht sieht: die Druckgröße, die Herkunft der Antworten und eine Umfrage, die auf dem Smartphone gut funktioniert. Wir zeigen den ganzen Ablauf am Beispiel von LimeSurvey.",
+  "tags": ["QR-Code", "Veranstaltungen", "App"]
+}
+-->
+<section id="link">
+  <h2>Schritt 1: den Umfragelink vorbereiten</h2>
+  <p>Ein QR-Code ist nichts anderes als eine Adresse in Bildform. Je kürzer sie ist, desto einfacher und besser lesbar wird der Code.</p>
+  <ul>
+    <li>Vergeben Sie einen <strong>Umfrage-Alias</strong>, z. B. <code>feedback</code>. Er ersetzt die Umfragenummer, und der Link lässt sich vom Plakat abtippen.</li>
+    <li>Nutzen Sie eine HTTPS-Adresse unter Ihrer eigenen Domain. Sie erscheint nach dem Scannen und entscheidet über das Vertrauen.</li>
+    <li>Für ein Plakat eignet sich eine <strong>offene</strong> Umfrage. Persönliche Links mit Zugangsschlüssel passen zu Briefen, nicht zu einem gemeinsamen Code.</li>
+    <li>Ändern Sie den Alias nach dem Druck nicht mehr. Der Code würde weiter auf die alte Adresse zeigen.</li>
+  </ul>
+  <div class="callout warn"><p>Vorsicht bei „dynamischen“ Codes aus kostenlosen Generatoren. Sie leiten über einen fremden Server, der nach der Testphase ausfallen kann. Ein Code mit der direkten Umfrageadresse läuft nicht ab.</p></div>
+</section>
+
+<section id="erstellen">
+  <h2>Schritt 2: den QR-Code erstellen</h2>
+  <p>Drei kostenlose Wege:</p>
+  <ol>
+    <li><strong>In LimeSurvey.</strong> Nach der Aktivierung zeigt der Admin-Bereich den Link zum Teilen und einen QR-Code mit der Schaltfläche <strong>QR-Code herunterladen</strong>.</li>
+    <li><strong>In LimeControl.</strong> Öffnen Sie in den Umfragedetails die Karte <strong>Link, CAPI-Modus und Design</strong>, wählen Sie die Sprache und tippen Sie auf <strong>QR-Code</strong>. Er entsteht auf Ihrem Gerät, die Adresse geht an keinen externen Dienst. Sie können ihn sofort auf dem Smartphone zeigen.</li>
+    <li><strong>Im Terminal.</strong> Das Programm <code>qrencode</code> speichert den Code als Vektorgrafik, ideal für den Druck:</li>
+  </ol>
+  <pre><code>qrencode -t SVG -l M -o umfrage.svg "https://umfragen.example.com/feedback?lang=de"</code></pre>
+  <p>Kopieren Sie die genaue Adresse aus dem Admin-Bereich oder der App, denn ihre Form hängt von der Serverkonfiguration ab.</p>
+</section>
+
+<section id="herkunft">
+  <h2>Schritt 3: die Herkunft der Antworten erfassen</h2>
+  <p>Ein einziger Code auf Plakaten, Flyern und Tischen verrät nicht, was gewirkt hat. Ergänzen Sie die Adresse um einen Parameter:</p>
+  <ol>
+    <li>Fügen Sie der Umfrage eine Frage vom Typ „Kurzer freier Text“ hinzu, z. B. mit dem Code <code>SRC</code>, und schalten Sie in ihren Einstellungen <strong>Diese Frage immer verstecken</strong> ein.</li>
+    <li>Öffnen Sie in den Umfrageeinstellungen <em>Panel-Integration</em>, legen Sie den URL-Parameter <code>src</code> an und wählen Sie die versteckte Frage als <strong>Zielfrage</strong>. Ohne Zielfrage wird der Wert nicht mit den Antworten gespeichert.</li>
+    <li>Bereiten Sie für jeden Ort einen Link vor: <code>…?src=plakat</code>, <code>…?src=flyer</code>, <code>…?src=stand</code>. Enthält die Adresse schon ein Fragezeichen, hängen Sie <code>&amp;src=plakat</code> an.</li>
+    <li>Erstellen Sie für jeden Link einen eigenen Code.</li>
+    <li>Senden Sie eine Testantwort ab und prüfen Sie, ob der Wert in der versteckten Frage steht.</li>
+  </ol>
+  <p>Die Codes in LimeSurvey und LimeControl enthalten den einfachen Umfragelink. Für Adressen mit Parameter nehmen Sie daher den Weg über das Terminal. Im <a href="{{post:eksport-wynikow}}">Datenexport</a> vergleichen Sie später die Orte.</p>
+</section>
+
+<section id="druck">
+  <h2>Schritt 4: Größe und Druck des QR-Codes</h2>
+  <p>Als Faustregel gilt: Die Kantenlänge beträgt mindestens ein Zehntel der Scan-Entfernung.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ort</th><th>Entfernung</th><th>Kantenlänge</th></tr></thead>
+    <tbody>
+      <tr><td>Flyer, Kassenbon</td><td>bis 25 cm</td><td>mindestens 2,5 cm</td></tr>
+      <tr><td>Tischaufsteller</td><td>ca. 50 cm</td><td>5 cm</td></tr>
+      <tr><td>Plakat im Flur</td><td>ca. 1,5 m</td><td>15 cm</td></tr>
+      <tr><td>Folie im Saal</td><td>ca. 10 m</td><td>1 m auf der Leinwand</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Dunkler Code auf hellem Grund, nicht umgekehrt.</li>
+    <li>Lassen Sie rundum einen Rand von vier Modulen frei, also vier der kleinsten Quadrate.</li>
+    <li>Für den Druck SVG oder PDF verwenden. Für eine Folie genügt ein Screenshot.</li>
+    <li>Vermeiden Sie glänzende Folie, Knicke und Orte ohne Mobilfunkempfang.</li>
+  </ul>
+</section>
+
+<section id="anreiz">
+  <h2>Schritt 5: sagen, warum sich das Scannen lohnt</h2>
+  <p>Ein Code allein sagt nichts. Nennen Sie Thema, Dauer und Nutzen, zum Beispiel: „Bewerten Sie den Workshop. 4 Fragen, 1 Minute. Ihre Antworten bestimmen die nächsten Themen.“ Drucken Sie die kurze Adresse darunter, für alle, die nicht scannen können oder möchten.</p>
+  <p>Eine Umfrage per QR-Code wird am Smartphone ausgefüllt, oft im Stehen. Gut funktionieren drei bis fünf Fragen, ein <a href="{{themes}}">gut lesbares Design</a> und eine offene Frage am Ende. Fertige Beispiele, etwa zur Veranstaltungsbewertung, finden Sie bei den <a href="{{templates}}">Umfragevorlagen</a>.</p>
+</section>
+
+<section id="checkliste">
+  <h2>Checkliste vor dem Druck</h2>
+  <ul>
+    <li>Die Umfrage ist aktiv und läuft erst nach der Veranstaltung ab, siehe <a href="{{post:harmonogram-ankiety}}">Anleitung zum Zeitplan</a>.</li>
+    <li>Der Code funktioniert auf iPhone und Android, auch über Mobilfunk und nicht nur im Firmen-WLAN.</li>
+    <li>Ein Probedruck in Endgröße lässt sich aus der echten Entfernung scannen.</li>
+    <li>Jeder Ort hat den richtigen Wert für <code>src</code>.</li>
+    <li>Testantworten sind gelöscht.</li>
+  </ul>
+  <p>Am Stand können Sie auch ein Tablet aufstellen: Die Interviewschleife in LimeControl springt nach jeder Antwort zum Anfang zurück. Sie führen ein Lokal? So funktioniert eine <a href="{{post:menu-qr-restauracja}}">Speisekarte per QR-Code</a>.</p>
+</section>

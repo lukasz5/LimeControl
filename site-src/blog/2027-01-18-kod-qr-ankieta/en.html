@@ -1,0 +1,83 @@
+<!--meta
+{
+  "slug": "qr-code-for-survey-limesurvey",
+  "title": "QR code for a survey: posters, flyers and events",
+  "description": "Create a QR code for a LimeSurvey survey: short link, free download, print size, tracking where answers come from, and a checklist before you print.",
+  "lead": "A QR code takes people from a poster to the first survey question in one move. Making one is free and takes minutes. The harder parts are less visible: print size, knowing where the answers came from, and a survey that works well on a phone. Here is the whole process, using LimeSurvey as the example.",
+  "tags": ["QR code", "Events", "App"]
+}
+-->
+<section id="link">
+  <h2>Step 1: prepare the survey link</h2>
+  <p>A QR code is simply an address stored as an image. The shorter the address, the simpler the code and the easier it is to scan.</p>
+  <ul>
+    <li>Set a <strong>survey alias</strong> such as <code>feedback</code>. It replaces the survey number in the address, and people can type the link from the poster.</li>
+    <li>Use an HTTPS address on your own domain. People see it after scanning and decide whether to trust it.</li>
+    <li>For a poster, use an <strong>open</strong> survey. Personal links with access codes suit letters, not one shared QR code.</li>
+    <li>Do not change the alias after printing, or the code will still point to the old address.</li>
+  </ul>
+  <div class="callout warn"><p>Be careful with “dynamic” codes from free generators. They route people through someone else's server, which may stop working when a trial ends. A code with the direct survey address does not expire.</p></div>
+</section>
+
+<section id="create">
+  <h2>Step 2: create the QR code</h2>
+  <p>There are three free ways:</p>
+  <ol>
+    <li><strong>In LimeSurvey.</strong> After you activate a survey, the panel shows the sharing link and a QR code with a <strong>Download QR code</strong> button.</li>
+    <li><strong>In LimeControl.</strong> In the survey details, open the <strong>Link, CAPI mode and theme</strong> card, choose the language and tap <strong>QR code</strong>. It is generated on your device, so the address is not sent to an outside service. You can show it on your phone screen straight away.</li>
+    <li><strong>In a terminal.</strong> The <code>qrencode</code> program saves the code as a vector image, which is best for print:</li>
+  </ol>
+  <pre><code>qrencode -t SVG -l M -o survey.svg "https://surveys.example.com/feedback?lang=en"</code></pre>
+  <p>Copy the exact address from the panel or the app, because its form depends on your server configuration.</p>
+</section>
+
+<section id="source">
+  <h2>Step 3: track where answers come from</h2>
+  <p>One code on posters, flyers and tables will not tell you what worked. Add a parameter to the address:</p>
+  <ol>
+    <li>Add a short text question to the survey, for example with the code <code>SRC</code>, and turn on <strong>Always hide this question</strong> in its settings.</li>
+    <li>In the survey settings, open <em>Panel integration</em>, add the URL parameter <code>src</code> and choose the hidden question as its <strong>target question</strong>. Without a target, the value is not saved with the responses.</li>
+    <li>Prepare one link per place: <code>…?src=poster</code>, <code>…?src=flyer</code>, <code>…?src=booth</code>. If the address already has a question mark, append <code>&amp;src=poster</code>.</li>
+    <li>Create a separate code for each link.</li>
+    <li>Submit a test response and check that the hidden question contains the value.</li>
+  </ol>
+  <p>The codes in LimeSurvey and LimeControl contain the plain survey link, so use the terminal method for links with a parameter. You can compare the places later in your <a href="{{post:eksport-wynikow}}">exported results</a>.</p>
+</section>
+
+<section id="print">
+  <h2>Step 4: QR code size and printing</h2>
+  <p>A useful rule of thumb: the side of the code should be at least one tenth of the scanning distance.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Place</th><th>Distance</th><th>Side of the code</th></tr></thead>
+    <tbody>
+      <tr><td>Flyer, receipt</td><td>up to 25 cm</td><td>at least 2.5 cm</td></tr>
+      <tr><td>Table stand</td><td>about 50 cm</td><td>5 cm</td></tr>
+      <tr><td>Corridor poster</td><td>about 1.5 m</td><td>15 cm</td></tr>
+      <tr><td>Slide in a lecture room</td><td>about 10 m</td><td>1 m on the screen</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Print a dark code on a light background, not the reverse.</li>
+    <li>Leave an empty margin of four modules (the smallest squares) on every side.</li>
+    <li>Use SVG or PDF for print. A screenshot is fine for a slide.</li>
+    <li>Avoid glossy laminate and folds, and do not hang posters where there is no mobile signal.</li>
+  </ul>
+</section>
+
+<section id="reason">
+  <h2>Step 5: give people a reason to scan</h2>
+  <p>A code on its own says nothing. Add three facts: what the survey is about, how long it takes and what will come of it. For example: “Rate the workshop. 4 questions, 1 minute. Your answers decide the next topics.” Print the short address below the code for people who cannot or do not want to scan.</p>
+  <p>A QR code survey is filled in on a phone, often standing up. Three to five questions, a <a href="{{themes}}">readable theme</a> and one open question at the end work best. You will find ready-made examples, such as event feedback, in our <a href="{{templates}}">survey templates</a>.</p>
+</section>
+
+<section id="checklist">
+  <h2>Checklist before printing</h2>
+  <ul>
+    <li>The survey is active and expires after the event. See our <a href="{{post:harmonogram-ankiety}}">scheduling guide</a>.</li>
+    <li>The code works on iPhone and Android, over mobile data and not only on office Wi-Fi.</li>
+    <li>A test print at final size scans from the real distance.</li>
+    <li>Each place has the right <code>src</code> value.</li>
+    <li>Test responses have been deleted.</li>
+  </ul>
+  <p>At a booth you can also set up a tablet: the interview loop in LimeControl returns to the start after each response. Running a café or restaurant? See how QR codes power a <a href="{{post:menu-qr-restauracja}}">table menu</a>.</p>
+</section>

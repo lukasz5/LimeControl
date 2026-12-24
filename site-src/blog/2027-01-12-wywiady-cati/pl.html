@@ -1,0 +1,84 @@
+<!--meta
+{
+  "slug": "wywiady-telefoniczne-cati-limesurvey",
+  "title": "Wywiady telefoniczne CATI w LimeSurvey krok po kroku",
+  "description": "Jak prowadzić wywiady telefoniczne CATI w LimeSurvey: skrypt rozmowy, ekran ankietera ze skrótami, wynik kontaktu, oddzwonienia i kolejka rozmów.",
+  "lead": "Wywiady telefoniczne CATI poprowadzisz w LimeSurvey bez osobnego systemu: ankieter czyta pytania z ekranu i od razu zapisuje odpowiedzi. Potrzebujesz skryptu, wygodnego ekranu, listy numerów i sposobu na oddzwonienia. Pokazujemy, jak złożyć to z darmowych elementów i gdzie są granice takiego rozwiązania.",
+  "tags": ["CATI", "Wywiady", "Wtyczki"]
+}
+-->
+<section id="co-potrzebne">
+  <h2>Co jest potrzebne do CATI w LimeSurvey</h2>
+  <p>CATI (computer-assisted telephone interviewing) to wywiad telefoniczny, w którym kwestionariusz prowadzi ankietera przez rozmowę. Sam LimeSurvey daje pytania, logikę, kwoty i eksport. Resztę trzeba dołożyć:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Element</th><th>Skąd</th></tr></thead>
+    <tbody>
+      <tr><td>Skrypt rozmowy i wynik kontaktu</td><td>darmowy <a href="{{templates}}#wywiad-cati">szkielet wywiadu CATI</a></td></tr>
+      <tr><td>Ekran ankietera</td><td>darmowy <a href="{{themes}}#cati">motyw LimeControl CATI</a></td></tr>
+      <tr><td>Lista numerów</td><td>tabela uczestników LimeSurvey</td></tr>
+      <tr><td>Kolejka rozmów i oddzwonienia</td><td>arkusz przy małej próbie albo <a href="{{plugins}}#LimeControlCati">wtyczka CATI</a></td></tr>
+      <tr><td>Telefon</td><td>zwykły aparat, softphone lub usługa VoIP</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="skrypt">
+  <h2>Krok 1: skrypt rozmowy</h2>
+  <p>Zaimportuj szkielet wywiadu tak jak każdy inny plik <code>.lss</code> — sposób opisuje <a href="{{post:import-szablonu}}">poradnik o imporcie szablonu</a>. Znajdziesz w nim:</p>
+  <ul>
+    <li>powitanie do odczytania na głos,</li>
+    <li>pytanie o wynik kontaktu: rozmowa teraz, oddzwonienie, odmowa, zły numer albo brak spełnienia kryteriów,</li>
+    <li>termin oddzwonienia i powód odmowy, widoczne tylko wtedy, gdy są potrzebne,</li>
+    <li>zgodę na udział, blok pytań, metryczkę i zakończenie.</li>
+  </ul>
+  <p>Uzupełnij teksty w nawiasach kwadratowych, np. nazwę firmy i temat badania. Pytania pisz tak, żeby dobrze brzmiały: krótko, z jedną myślą w zdaniu i skalą, którą da się zapamiętać ze słuchu. Pięć opcji to rozsądne maksimum.</p>
+  <div class="callout"><p>Oddziel to, co ankieter czyta, od tego, co tylko zaznacza. Pytaniu nadaj w ustawieniach wyświetlania klasę CSS <code>lc-interviewer</code>, a motywy LimeControl wyróżnią je jako wskazówkę dla ankietera.</p></div>
+</section>
+
+<section id="ekran">
+  <h2>Krok 2: ekran ankietera i skróty klawiszowe</h2>
+  <p>Podczas rozmowy liczy się tempo. Motyw LimeControl CATI ma szeroki, zwarty układ, przyklejone przyciski nawigacji i obsługę z klawiatury:</p>
+  <ul>
+    <li><kbd>1</kbd>–<kbd>9</kbd> i <kbd>0</kbd> wybierają kolejne odpowiedzi,</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> przechodzi dalej,</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> wraca.</li>
+  </ul>
+  <p>W tabelach fokus sam przechodzi do następnego wiersza, więc całą baterię ocen wpiszesz samymi cyframi. Motyw instalujesz jak każdy inny: <a href="{{post:motyw-ankiety}}">instrukcja krok po kroku</a>.</p>
+</section>
+
+<section id="proba">
+  <h2>Krok 3: numery i próba</h2>
+  <ol>
+    <li>Utwórz tabelę uczestników i dodaj pole na telefon. Szkielet przewiduje też status kontaktu, termin oddzwonienia i notatkę.</li>
+    <li>Zaimportuj plik CSV w kodowaniu UTF-8. Numery zapisz z prefiksem kraju, np. <code>+48…</code>, i pilnuj, żeby arkusz nie zamienił ich na liczby.</li>
+    <li>Wygeneruj tokeny. Każda osoba ma wtedy własny link. Żeby dało się dokończyć przerwany wywiad, włącz w ustawieniach uczestników <strong>zapamiętywanie odpowiedzi uczestnika</strong> i nie anonimizuj ankiety.</li>
+    <li>Jeśli badanie ma mieć strukturę, np. według wieku lub regionu, ustaw w ankiecie <em>Kwoty</em>.</li>
+  </ol>
+  <p>Zbieraj tylko dane potrzebne w badaniu. Ustal też z góry, skąd masz numery, co powiesz osobie, która o to zapyta, i jak odnotujesz sprzeciw wobec dalszych telefonów.</p>
+</section>
+
+<section id="kolejka">
+  <h2>Krok 4: kolejka rozmów i oddzwonienia</h2>
+  <p>Przy kilkudziesięciu rozmowach i jednym ankieterze wystarczy lista uczestników i pytanie o wynik kontaktu ze szkieletu. Przy zespole pojawia się problem: kto dzwoni do kogo i kto pamięta o oddzwonieniu we wtorek o 17:00.</p>
+  <p>Darmowa wtyczka CATI dla LimeSurvey dodaje w ankiecie panel z kolejką:</p>
+  <ul>
+    <li>koordynator wybiera próbę z uczestników i konta zespołu,</li>
+    <li>ankieter pobiera sprawę, dzwoni i otwiera kwestionariusz,</li>
+    <li>wynik kontaktu i termin oddzwonienia zapisuje w panelu,</li>
+    <li>rozpoczęty wywiad można wznowić, także po przekazaniu sprawy innej osobie.</li>
+  </ul>
+  <p>Dzwonisz z własnego softphone'u albo przez Twilio lub DIDWW. Koszt połączeń wynika z umowy z operatorem.</p>
+  <div class="callout warn"><p>Wtyczka ma status <strong>pilotażu (0.1.0)</strong>. Sprawdziliśmy ją lokalnie na LimeSurvey CE 6.17.19 i 7.11.0, ale prawdziwe połączenia i dźwięk musisz przetestować u swojego operatora. Zrób to przed startem badania. Wtyczka nie nagrywa rozmów.</p></div>
+  <p>Z wtyczką wynik kontaktu zapisujesz w jej panelu, więc pytanie o kontakt ze szkieletu usuń, żeby nie notować tego dwa razy.</p>
+</section>
+
+<section id="pilotaz">
+  <h2>Krok 5: pilotaż i kontrola jakości</h2>
+  <ul>
+    <li>Przeprowadź 5–10 próbnych rozmów i zmierz czas. Czytanie na głos trwa dłużej niż wypełnianie w przeglądarce.</li>
+    <li>Zapytaj ankieterów, przy których pytaniach rozmówcy proszą o powtórzenie. Te pytania skróć.</li>
+    <li>Włącz zapisywanie czasów. Wywiad dwa razy krótszy od średniej warto sprawdzić.</li>
+    <li>Codziennie licz rozmowy, odmowy i umówione oddzwonienia. Spadek zwykle oznacza złą porę dzwonienia.</li>
+  </ul>
+  <p>Po zakończeniu wyeksportuj dane do arkusza lub SPSS według <a href="{{post:eksport-wynikow}}">poradnika o eksporcie wyników</a>. Prowadzisz też wywiady w terenie? W dokumentacji jest <a href="{{docs}}#wywiady">opis trybu CAPI</a>.</p>
+</section>

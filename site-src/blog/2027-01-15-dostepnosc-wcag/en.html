@@ -1,0 +1,85 @@
+<!--meta
+{
+  "slug": "limesurvey-accessibility-wcag-2-2",
+  "title": "LimeSurvey accessibility: a practical WCAG 2.2 guide",
+  "description": "Make an accessible survey in LimeSurvey to WCAG 2.2 AA: theme, contrast, question types, alt text, error messages and a 15-minute keyboard test.",
+  "lead": "Survey accessibility is about more than colour contrast. Some people use a keyboard, some a screen reader, and some a phone in bright sunlight. This guide shows how to build a LimeSurvey survey to WCAG 2.2 AA: what the theme takes care of, what depends on your questions, and how to check it in 15 minutes.",
+  "tags": ["Accessibility", "WCAG", "Themes"]
+}
+-->
+<section id="who">
+  <h2>Who needs an accessible survey</h2>
+  <p>In the European Union, accessibility rules cover public sector websites and apps and, since 28 June 2025, a range of consumer products and services such as e-commerce and banking. A survey may be part of such a site or service. If these rules apply to your organisation, confirm your exact duties with a lawyer or your accessibility lead.</p>
+  <p>The usual benchmark is WCAG. Version 2.2 at level AA keeps nearly everything from 2.1 and adds criteria that matter for forms, including a minimum target size and an alternative to dragging.</p>
+  <p>There is a practical reason too: if some people cannot complete your survey, their views are missing from your results.</p>
+</section>
+
+<section id="theme">
+  <h2>Step 1: a theme that stays out of the way</h2>
+  <p>The theme controls the look and behaviour shared by all questions. Look for:</p>
+  <ul>
+    <li>text contrast of at least 4.5:1, and at least 3:1 for field borders and focus,</li>
+    <li>a clear outline around the element that has keyboard focus,</li>
+    <li>large answer fields: WCAG 2.2 AA generally asks for 24 × 24 px, while 44 × 44 px is comfortable,</li>
+    <li>errors marked with text and a border, not colour alone,</li>
+    <li>a layout that needs no sideways scrolling at 400% zoom.</li>
+  </ul>
+  <p>The free <a href="{{themes}}">LimeControl themes</a> for LimeSurvey 6 and 7 were designed for these requirements: the contrast of each palette is checked when the package is built, fields are at least 44 px high, and every page starts with a “Skip to questions” link. See our <a href="{{post:motyw-ankiety}}">theme installation guide</a>.</p>
+  <p>Switching to brand colours? Check the contrast again. The <a href="{{post:logo-kolory-marki}}">LimeControlBranding plugin</a> corrects a brand colour that is too light.</p>
+  <div class="callout warn"><p>A theme alone does not make a survey WCAG compliant. It cannot fix an image without a description, an unclear question or a table with twelve columns.</p></div>
+</section>
+
+<section id="question-types">
+  <h2>Step 2: choose question types that work for everyone</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Instead of</th><th>Try</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>a large rating array</td><td>several short arrays or separate list questions</td><td>screen readers lose context, phones run out of space</td></tr>
+      <tr><td>drag-and-drop ranking</td><td>choosing the top three from a list</td><td>not everyone can drag items</td></tr>
+      <tr><td>a slider</td><td>a list of options or a number field</td><td>setting an exact value can be hard</td></tr>
+      <tr><td>answers as images only</td><td>an image with a caption</td><td>blind respondents need the name too</td></tr>
+    </tbody>
+  </table></div>
+  <p>If you must use ranking, check that it can be completed without a mouse in your LimeSurvey version and theme.</p>
+</section>
+
+<section id="content">
+  <h2>Step 3: wording, images and language</h2>
+  <ul>
+    <li><strong>Questions:</strong> short sentences, one topic per question, no in-house abbreviations.</li>
+    <li><strong>Instructions:</strong> avoid “click the green button on the right”. Use the button's name.</li>
+    <li><strong>Images:</strong> fill in the alt text in the editor and describe what matters for the answer. Leave it empty for decoration.</li>
+    <li><strong>Video and audio:</strong> add captions or a transcript, and do not autoplay.</li>
+    <li><strong>Links:</strong> “Privacy policy” rather than “click here”.</li>
+    <li><strong>Language:</strong> set the correct survey language, because it tells a screen reader how to pronounce the text.</li>
+  </ul>
+  <p>Create headings with a heading style, not bold text. Clean up anything pasted from Word, which often brings its own colours and font sizes.</p>
+</section>
+
+<section id="settings">
+  <h2>Step 4: survey settings</h2>
+  <ul>
+    <li><strong>Mandatory questions:</strong> use them only where a missing answer breaks the study. For sensitive topics, add “Prefer not to say”.</li>
+    <li><strong>Time limits</strong> exclude some people. Unless timing is the point of the study, leave them out.</li>
+    <li><strong>Long surveys:</strong> split them into groups and let people save and finish later.</li>
+    <li><strong>CAPTCHA</strong> can be a barrier. With a known list of respondents, personal links work better.</li>
+    <li><strong>Format hints</strong> belong next to the question (“Enter the year, four digits”), not only in the error message.</li>
+  </ul>
+</section>
+
+<section id="test">
+  <h2>Step 5: a 15-minute accessibility test</h2>
+  <ol>
+    <li><strong>Keyboard:</strong> complete the survey with <kbd>Tab</kbd>, the arrow keys, <kbd>Space</kbd> and <kbd>Enter</kbd>. You should always see where you are.</li>
+    <li><strong>Errors:</strong> skip a mandatory question and continue. Does the message say what to fix?</li>
+    <li><strong>Zoom:</strong> set the browser to 400%. No text should be cut off.</li>
+    <li><strong>Screen reader:</strong> turn on NVDA on Windows or VoiceOver on an iPhone and answer three questions with your eyes closed.</li>
+    <li><strong>Automated check:</strong> run Lighthouse or axe on every survey page. These tools find only some of the problems.</li>
+  </ol>
+  <p>A trial with someone who uses assistive technology every day will tell you the most.</p>
+</section>
+
+<section id="alternative">
+  <h2>Offer another way to take part</h2>
+  <p>On the welcome screen, give an e-mail address or phone number for people who cannot complete the survey online, and offer a call. An interviewer can ask the same questions by phone; our <a href="{{post:wywiady-cati}}">CATI guide</a> explains how.</p>
+</section>

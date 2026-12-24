@@ -1,0 +1,85 @@
+<!--meta
+{
+  "slug": "limesurvey-barrierefreie-umfrage-wcag",
+  "title": "Barrierefreie Umfrage mit LimeSurvey nach WCAG 2.2",
+  "description": "Barrierefreie Umfragen mit LimeSurvey nach WCAG 2.2 AA: Design, Kontrast, Fragetypen, Alternativtexte, Fehlermeldungen und ein Test in 15 Minuten.",
+  "lead": "Eine barrierefreie Umfrage braucht mehr als guten Farbkontrast. Manche Menschen nutzen die Tastatur, andere einen Screenreader, wieder andere ein Smartphone in der Sonne. So bereiten Sie eine Umfrage in LimeSurvey nach WCAG 2.2 AA vor: was das Design übernimmt, was von Ihren Fragen abhängt und wie Sie das in 15 Minuten prüfen.",
+  "tags": ["Barrierefreiheit", "WCAG", "Designs"]
+}
+-->
+<section id="fuer-wen">
+  <h2>Für wen Barrierefreiheit Pflicht ist</h2>
+  <p>In der EU gelten Vorgaben für Websites und Apps öffentlicher Stellen und seit dem 28. Juni 2025 auch für bestimmte Produkte und Dienstleistungen für Verbraucher, etwa im Onlinehandel und Bankwesen. In Deutschland regelt das unter anderem das Barrierefreiheitsstärkungsgesetz (BFSG). Eine Umfrage kann Teil eines solchen Angebots sein. Ob und in welchem Umfang Sie betroffen sind, klären Sie am besten rechtlich ab.</p>
+  <p>Als Maßstab dienen die WCAG. Version 2.2 auf Stufe AA enthält fast alles aus 2.1 und ergänzt Kriterien, die für Formulare wichtig sind, darunter eine Mindestgröße für Bedienelemente und eine Alternative zum Ziehen.</p>
+  <p>Dazu kommt ein praktischer Grund: Wer Ihre Umfrage nicht ausfüllen kann, fehlt in den Ergebnissen.</p>
+</section>
+
+<section id="design">
+  <h2>Schritt 1: ein Design, das nicht im Weg steht</h2>
+  <p>Das Design bestimmt Aussehen und Verhalten aller Fragen. Achten Sie auf:</p>
+  <ul>
+    <li>Textkontrast von mindestens 4,5:1, bei Feldrahmen und Fokus mindestens 3:1,</li>
+    <li>einen deutlichen Rahmen um das Element mit Tastaturfokus,</li>
+    <li>große Antwortfelder: WCAG 2.2 AA verlangt grundsätzlich 24 × 24 px, bequem sind 44 × 44 px,</li>
+    <li>Fehler, die mit Text und Rahmen markiert sind, nicht nur farblich,</li>
+    <li>ein Layout, das bei 400 % Zoom ohne seitliches Scrollen auskommt.</li>
+  </ul>
+  <p>Die kostenlosen <a href="{{themes}}">LimeControl-Designs</a> für LimeSurvey 6 und 7 wurden dafür entwickelt: Der Kontrast jeder Palette wird beim Erstellen des Pakets geprüft, Felder sind mindestens 44 px hoch, und jede Seite beginnt mit dem Link „Zu den Fragen springen“. Die Installation beschreibt <a href="{{post:motyw-ankiety}}">diese Anleitung</a>.</p>
+  <p>Sie verwenden Ihre Hausfarben? Dann prüfen Sie den Kontrast erneut. Das <a href="{{post:logo-kolory-marki}}">Plugin LimeControlBranding</a> korrigiert eine zu helle Markenfarbe automatisch.</p>
+  <div class="callout warn"><p>Ein Design allein macht keine Umfrage WCAG-konform. Es behebt weder ein Bild ohne Beschreibung noch eine unklare Frage oder eine Matrix mit zwölf Spalten.</p></div>
+</section>
+
+<section id="fragetypen">
+  <h2>Schritt 2: Fragetypen, die für alle funktionieren</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Statt</th><th>Besser</th><th>Warum</th></tr></thead>
+    <tbody>
+      <tr><td>großer Bewertungsmatrix</td><td>mehrere kurze Matrixfragen oder einzelne Listenfragen</td><td>Screenreader verlieren den Zusammenhang, Smartphones den Platz</td></tr>
+      <tr><td>Rangfolge per Ziehen</td><td>die drei wichtigsten Punkte aus einer Liste wählen</td><td>nicht alle können Elemente ziehen</td></tr>
+      <tr><td>Schieberegler</td><td>Auswahlliste oder Zahlenfeld</td><td>ein genauer Wert ist oft schwer einzustellen</td></tr>
+      <tr><td>Antworten nur als Bild</td><td>Bild mit Beschriftung</td><td>auch blinde Menschen brauchen die Bezeichnung</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ist eine Rangfolge nötig, prüfen Sie, ob sie sich in Ihrer LimeSurvey-Version und mit Ihrem Design ohne Maus ausfüllen lässt.</p>
+</section>
+
+<section id="inhalt">
+  <h2>Schritt 3: Texte, Bilder und Sprache</h2>
+  <ul>
+    <li><strong>Fragen:</strong> kurze Sätze, ein Thema pro Frage, keine internen Abkürzungen.</li>
+    <li><strong>Hinweise:</strong> nicht „Klicken Sie rechts auf die grüne Schaltfläche“, sondern die Schaltfläche beim Namen nennen.</li>
+    <li><strong>Bilder:</strong> Tragen Sie im Editor einen Alternativtext ein, der das für die Antwort Wichtige beschreibt. Bei Schmuckbildern bleibt er leer.</li>
+    <li><strong>Video und Ton:</strong> Untertitel oder Transkript anbieten und nicht automatisch abspielen.</li>
+    <li><strong>Links:</strong> „Datenschutzerklärung“ statt „hier klicken“.</li>
+    <li><strong>Sprache:</strong> Stellen Sie die richtige Umfragesprache ein. Danach richtet sich die Aussprache des Screenreaders.</li>
+  </ul>
+  <p>Überschriften legen Sie mit der passenden Formatvorlage an, nicht mit Fettdruck. Text aus Word sollten Sie bereinigen, denn er bringt oft eigene Farben und Schriftgrößen mit.</p>
+</section>
+
+<section id="einstellungen">
+  <h2>Schritt 4: Einstellungen der Umfrage</h2>
+  <ul>
+    <li><strong>Pflichtfragen</strong> nur dort, wo eine fehlende Antwort die Auswertung verhindert. Bei sensiblen Themen „Keine Angabe“ anbieten.</li>
+    <li><strong>Zeitlimits</strong> schließen Menschen aus. Verzichten Sie darauf, wenn die Zeit nicht selbst untersucht wird.</li>
+    <li><strong>Lange Umfragen</strong> in Gruppen teilen und das Speichern und spätere Fortsetzen erlauben.</li>
+    <li><strong>CAPTCHA</strong> kann eine Hürde sein. Bei bekanntem Teilnehmerkreis sind persönliche Links besser.</li>
+    <li><strong>Formathinweise</strong> gehören zur Frage („Jahr vierstellig eingeben“) und nicht erst in die Fehlermeldung.</li>
+  </ul>
+</section>
+
+<section id="test">
+  <h2>Schritt 5: Barrierefreiheit in 15 Minuten testen</h2>
+  <ol>
+    <li><strong>Tastatur:</strong> Füllen Sie die Umfrage mit <kbd>Tab</kbd>, Pfeiltasten, <kbd>Leertaste</kbd> und <kbd>Enter</kbd> aus. Sie müssen immer sehen, wo Sie sind.</li>
+    <li><strong>Fehler:</strong> Lassen Sie eine Pflichtfrage aus. Sagt die Meldung, was zu tun ist?</li>
+    <li><strong>Zoom:</strong> Stellen Sie den Browser auf 400 %. Es darf kein Text abgeschnitten werden.</li>
+    <li><strong>Screenreader:</strong> Schalten Sie NVDA unter Windows oder VoiceOver auf dem iPhone ein und beantworten Sie drei Fragen mit geschlossenen Augen.</li>
+    <li><strong>Automatische Prüfung:</strong> Lassen Sie Lighthouse oder axe auf jeder Umfrageseite laufen. Solche Werkzeuge finden nur einen Teil der Probleme.</li>
+  </ol>
+  <p>Am meisten erfahren Sie, wenn jemand testet, der täglich mit assistiven Technologien arbeitet.</p>
+</section>
+
+<section id="alternative">
+  <h2>Bieten Sie einen zweiten Weg an</h2>
+  <p>Nennen Sie auf der Startseite eine E-Mail-Adresse oder Telefonnummer für alle, die die Umfrage nicht online ausfüllen können, und bieten Sie ein Gespräch an. Dieselben Fragen lassen sich telefonisch stellen, wie unsere <a href="{{post:wywiady-cati}}">Anleitung zu CATI-Interviews</a> zeigt.</p>
+</section>

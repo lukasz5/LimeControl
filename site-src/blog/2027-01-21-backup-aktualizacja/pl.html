@@ -1,0 +1,105 @@
+<!--meta
+{
+  "slug": "aktualizacja-limesurvey-6-do-7-backup",
+  "title": "Aktualizacja LimeSurvey 6 do 7: backup i kolejne kroki",
+  "description": "Aktualizacja LimeSurvey 6 do 7 bez utraty danych: backup bazy, plików i kluczy, wymagania PHP, próba na kopii, wtyczki, motywy i powrót do starej wersji.",
+  "lead": "Aktualizacja LimeSurvey 6 do 7 zmienia strukturę bazy, więc nie cofniesz jej jednym kliknięciem. Z pełnym backupem i próbą na kopii to jednak spokojna, przewidywalna praca. Pokazujemy, co skopiować, co sprawdzić przed startem, jak przejść przez aktualizację i jak wrócić, gdy coś pójdzie nie tak.",
+  "tags": ["Aktualizacja", "Backup", "LimeSurvey 7"]
+}
+-->
+<section id="co-sie-zmienia">
+  <h2>Co się zmienia w LimeSurvey 7</h2>
+  <p>Ankiety, odpowiedzi, uczestnicy, tokeny i linki zostają, a aktywne ankiety pozostają aktywne. Uwagi wymagają te obszary:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Obszar</th><th>Zmiana</th><th>Kogo dotyczy</th></tr></thead>
+    <tbody>
+      <tr><td>Baza</td><td>tabele odpowiedzi mają nowe nazwy, np. <code>responses_123456</code> zamiast <code>survey_123456</code></td><td>raporty czytające bazę wprost</td></tr>
+      <tr><td>Nazwy pól</td><td>oparte na ID pytania, np. <code>Q89</code> zamiast <code>123456X7X89</code></td><td>własny JavaScript, CSS i skrypty</td></tr>
+      <tr><td>Daty</td><td>zapisywane w UTC</td><td>integracje i harmonogramy</td></tr>
+      <tr><td>API</td><td>błędy RemoteControl 2 mają dodatkowe kody</td><td>skrypty porównujące treść błędu</td></tr>
+      <tr><td>Wtyczki</td><td>niezgodne z wersją 7 zostają wyłączone</td><td>instalacje z dodatkami</td></tr>
+      <tr><td>Adresy</td><td>nowy edytor wymaga formatu URL <code>path</code></td><td>serwery ze starym formatem <code>get</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="wymagania">
+  <h2>Krok 1: sprawdź wymagania serwera</h2>
+  <ul>
+    <li><strong>PHP:</strong> wybierz 8.3. To wersja zalecana przez producenta, a działa na niej także LimeSurvey 6, więc PHP zmienisz przed aktualizacją. Minimum rosło już w trakcie serii 7.x; bieżące wydania wymagają PHP 8.2.</li>
+    <li><strong>Baza:</strong> MySQL 8.0, MariaDB 10.3.38, PostgreSQL 14 lub MSSQL 2019 albo nowsze.</li>
+    <li><strong>Miejsce na dysku:</strong> na kopię bazy i plików, najlepiej z podwójnym zapasem.</li>
+  </ul>
+  <p>Dokładne wartości dla wybranego wydania sprawdź w pliku <code>docs/release_notes.txt</code> w paczce i w <a href="https://www.limesurvey.org/manual/Upgrade_from_version_6_to_7">oficjalnej instrukcji przejścia z 6 na 7</a>.</p>
+</section>
+
+<section id="backup">
+  <h2>Krok 2: pełny backup LimeSurvey</h2>
+  <p>Sama baza nie wystarczy. Potrzebujesz trzech rzeczy: bazy, plików i kluczy szyfrowania. Na serwerze z MariaDB lub MySQL, w katalogu LimeSurvey:</p>
+  <pre><code># baza danych
+mariadb-dump --single-transaction -u UZYTKOWNIK -p BAZA | gzip &gt; ~/ls-baza-$(date +%F).sql.gz
+
+# cały katalog aplikacji: upload, wtyczki, konfiguracja i klucze
+tar -czf ~/ls-pliki-$(date +%F).tar.gz .
+
+# czy archiwa dają się odczytać
+gzip -t ~/ls-baza-*.sql.gz &amp;&amp; tar -tzf ~/ls-pliki-*.tar.gz &gt; /dev/null &amp;&amp; echo OK</code></pre>
+  <p>W MySQL użyj polecenia <code>mysqldump</code> z tymi samymi opcjami. Kopie przenieś na inny komputer lub do magazynu poza serwerem i chroń je jak same odpowiedzi.</p>
+  <div class="callout warn"><p>Plik <code>application/config/security.php</code> zawiera klucze szyfrowania. Bez niego zaszyfrowanych danych nie odczytasz, nawet mając całą bazę. Sprawdź, że jest w archiwum.</p></div>
+</section>
+
+<section id="proba">
+  <h2>Krok 3: próba na kopii</h2>
+  <p>Backup, którego nikt nie odtworzył, jest tylko nadzieją. Odtwórz go na osobnej maszynie lub w subdomenie testowej i tam przeprowadź pierwszą aktualizację. Na kopii ustaw w <code>config.php</code> osobną bazę i wyłącz wysyłkę poczty, żeby testowe przypomnienia nie trafiły do prawdziwych osób.</p>
+  <p>Sprawdź przede wszystkim:</p>
+  <ul>
+    <li>logowanie i listę ankiet,</li>
+    <li>jedną aktywną ankietę wypełnioną od początku do końca,</li>
+    <li>liczbę odpowiedzi przed aktualizacją i po niej,</li>
+    <li>eksport wyników i skrypty, które z niego korzystają,</li>
+    <li>każdą wtyczkę i każdy własny motyw.</li>
+  </ul>
+  <p>Zapisz, ile trwała migracja. Na tej podstawie zaplanujesz przerwę.</p>
+</section>
+
+<section id="aktualizacja">
+  <h2>Krok 4: aktualizacja z 6 do 7</h2>
+  <p>LimeSurvey CE zaktualizujesz płatną usługą ComfortUpdate z panelu (dostępny jest klucz próbny) albo ręcznie. Najpierw doprowadź instalację do najnowszego wydania 6.x. Wersja ręczna:</p>
+  <ol>
+    <li>Uprzedź użytkowników i włącz <strong>tryb konserwacji</strong> w ustawieniach globalnych.</li>
+    <li>Zrób świeży backup, już po włączeniu trybu konserwacji.</li>
+    <li>Odłóż na bok pliki, które zostają: <code>config.php</code>, <code>security.php</code> i <code>allowed_hosts.php</code> z katalogu <code>application/config/</code>, cały <code>upload/</code> oraz ręcznie dodane <code>plugins/</code>.</li>
+    <li>Usuń stare pliki aplikacji, rozpakuj LimeSurvey 7 i przywróć odłożone. Użyj nowego pliku <code>.htaccess</code>, bo ten z wersji 6 nie współpracuje z nowym edytorem.</li>
+    <li>Ustaw w <code>config.php</code> format adresów <code>path</code> i opróżnij <code>tmp/runtime/</code>.</li>
+    <li>Otwórz panel i potwierdź aktualizację bazy albo uruchom ją w terminalu. Nie przerywaj jej:</li>
+  </ol>
+  <pre><code>php application/commands/console.php updatedb</code></pre>
+  <p>Na koniec sprawdź numer wersji w stopce, włączaj wtyczki po jednej i dopiero wtedy wyłącz tryb konserwacji.</p>
+</section>
+
+<section id="po-aktualizacji">
+  <h2>Krok 5: motywy, wtyczki i strefa czasowa</h2>
+  <ul>
+    <li><strong>Motywy:</strong> zgodne pozostają, niezgodne są odinstalowane. Motywy LimeControl mają osobne paczki dla 6.x i 7.x, więc podmień je na <a href="{{themes}}">paczkę dla LimeSurvey 7</a>. Sposób opisuje <a href="{{post:motyw-ankiety}}">poradnik o motywach</a>.</li>
+    <li><strong>Strefa czasowa:</strong> ustaw domyślną strefę w ustawieniach globalnych i sprawdź daty aktywnych ankiet. Więcej w <a href="{{post:harmonogram-ankiety}}">poradniku o harmonogramie</a>.</li>
+    <li><strong>LimeControl:</strong> w profilu serwera wybierz wersję LimeSurvey 7.x, żeby daty były wysyłane w UTC.</li>
+    <li><strong>Skrypty:</strong> popraw nazwy pól i tabel. Bezpieczniej pobierać dane przez <a href="{{post:api-remotecontrol}}">API</a> niż wprost z bazy.</li>
+  </ul>
+</section>
+
+<section id="powrot">
+  <h2>Gdy coś pójdzie nie tak: powrót do wersji 6</h2>
+  <p>Nie uruchamiaj plików wersji 6 na bazie zmienionej przez wersję 7. Powrót to odtworzenie całości:</p>
+  <ol>
+    <li>Zachowaj kopię nieudanego stanu i logi, przydadzą się do diagnozy.</li>
+    <li>Przywróć stare pliki z archiwum razem z <code>security.php</code>.</li>
+    <li>Utwórz pustą bazę i wczytaj do niej zrzut sprzed aktualizacji.</li>
+    <li>Sprawdź logowanie i jedną ankietę, a potem wyłącz tryb konserwacji.</li>
+  </ol>
+  <p>Odpowiedzi zebrane po aktualizacji przepadną, dlatego ankiety otwieraj dopiero po testach.</p>
+</section>
+
+<section id="docker">
+  <h2>Kolejne aktualizacje łatwiej w Dockerze</h2>
+  <p>Nasz darmowy <a href="{{STACK_URL}}">zestaw Docker</a> instaluje od razu LimeSurvey 7, codziennie zapisuje bazę, pliki i klucze z sumami kontrolnymi, a aktualizację prowadzi z menu: robi backup, pobiera nową wersję i migruje bazę przy starcie. Uruchomienie opisuje <a href="{{post:limesurvey-docker}}">poradnik o LimeSurvey w Dockerze</a>. Kopie z katalogu <code>backups/</code> i tak przenoś poza serwer.</p>
+</section>

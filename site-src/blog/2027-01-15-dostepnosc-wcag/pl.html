@@ -1,0 +1,85 @@
+<!--meta
+{
+  "slug": "dostepnosc-ankiety-wcag-limesurvey",
+  "title": "Dostępność ankiety: WCAG 2.2 w LimeSurvey w praktyce",
+  "description": "Jak przygotować dostępną ankietę w LimeSurvey zgodnie z WCAG 2.2 AA: motyw, kontrast, typy pytań, teksty alternatywne, błędy i test klawiaturą.",
+  "lead": "Dostępność ankiety to nie tylko kontrast kolorów. Ktoś wypełnia ją klawiaturą, ktoś z czytnikiem ekranu, a ktoś na telefonie w pełnym słońcu. Pokazujemy, jak przygotować ankietę w LimeSurvey pod WCAG 2.2 AA: co załatwia motyw, co zależy od Twoich pytań i jak to sprawdzić w kwadrans.",
+  "tags": ["Dostępność", "WCAG", "Motywy"]
+}
+-->
+<section id="kogo-dotyczy">
+  <h2>Kogo dotyczy dostępność cyfrowa ankiet</h2>
+  <p>W Unii Europejskiej wymagania dostępności obejmują strony i aplikacje podmiotów publicznych, a od 28 czerwca 2025 r. także część produktów i usług dla konsumentów, m.in. handel elektroniczny i bankowość. Ankieta bywa elementem takiej strony lub usługi. Jeśli Twoja organizacja podlega tym przepisom, zakres obowiązków potwierdź z prawnikiem lub koordynatorem dostępności.</p>
+  <p>Punktem odniesienia są wytyczne WCAG. Wersja 2.2 na poziomie AA zawiera prawie wszystko, co wersja 2.1, i dodaje kilka kryteriów ważnych dla formularzy, m.in. minimalną wielkość celu dotykowego i alternatywę dla przeciągania.</p>
+  <p>Jest też powód praktyczny: jeśli części osób nie da się wypełnić ankiety, w wynikach brakuje ich głosu.</p>
+</section>
+
+<section id="motyw">
+  <h2>Krok 1: motyw, który nie przeszkadza</h2>
+  <p>Motyw odpowiada za wygląd i zachowanie wspólne dla wszystkich pytań. Szukaj w nim:</p>
+  <ul>
+    <li>kontrastu tekstu co najmniej 4,5:1, a obramowań pól i fokusu co najmniej 3:1,</li>
+    <li>wyraźnej ramki wokół elementu, na którym stoi klawiatura,</li>
+    <li>dużych pól odpowiedzi: WCAG 2.2 AA wymaga zasadniczo 24 × 24 px, a wygodne jest 44 × 44 px,</li>
+    <li>błędów oznaczonych tekstem i ramką, a nie samym kolorem,</li>
+    <li>układu, który przy powiększeniu do 400% nie wymaga przewijania w bok.</li>
+  </ul>
+  <p>Darmowe <a href="{{themes}}">motywy LimeControl</a> dla LimeSurvey 6 i 7 powstały pod te wymagania: kontrast każdej palety jest sprawdzany przy budowaniu paczki, pola mają co najmniej 44 px, a na początku strony jest link „Przejdź do pytań”. Instalację opisuje <a href="{{post:motyw-ankiety}}">osobny poradnik</a>.</p>
+  <p>Zmieniasz kolory na firmowe? Policz kontrast od nowa. <a href="{{post:logo-kolory-marki}}">Wtyczka LimeControlBranding</a> sama koryguje zbyt jasny kolor marki.</p>
+  <div class="callout warn"><p>Sam motyw nie czyni ankiety zgodną z WCAG. Nie naprawi obrazka bez opisu, niejasnego pytania ani tabeli z dwunastoma kolumnami.</p></div>
+</section>
+
+<section id="typy-pytan">
+  <h2>Krok 2: wybierz typy pytań, które działają dla wszystkich</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Zamiast</th><th>Lepiej</th><th>Dlaczego</th></tr></thead>
+    <tbody>
+      <tr><td>duża tabela ocen</td><td>kilka krótkich tabel albo osobne pytania z listą</td><td>czytnik ekranu gubi kontekst, a telefon miejsce</td></tr>
+      <tr><td>ranking z przeciąganiem</td><td>wybór trzech najważniejszych z listy</td><td>nie każdy może przeciągać elementy</td></tr>
+      <tr><td>suwak</td><td>lista opcji lub pole liczbowe</td><td>precyzyjne ustawienie bywa trudne</td></tr>
+      <tr><td>odpowiedzi jako same zdjęcia</td><td>zdjęcie z podpisem</td><td>nazwa jest potrzebna także osobom niewidomym</td></tr>
+    </tbody>
+  </table></div>
+  <p>Jeżeli ranking jest konieczny, sprawdź, czy w Twojej wersji LimeSurvey i motywie da się go wypełnić bez myszy.</p>
+</section>
+
+<section id="tresc">
+  <h2>Krok 3: treść pytań, obrazy i język</h2>
+  <ul>
+    <li><strong>Pytania:</strong> krótkie zdania, jedna sprawa w jednym pytaniu, bez skrótów znanych tylko w firmie.</li>
+    <li><strong>Instrukcje:</strong> nie pisz „kliknij zielony przycisk po prawej”. Podaj nazwę przycisku.</li>
+    <li><strong>Obrazy:</strong> w edytorze uzupełnij tekst alternatywny. Opisz to, co jest ważne dla odpowiedzi. Ozdobnik zostaw z pustym opisem.</li>
+    <li><strong>Wideo i dźwięk:</strong> dodaj napisy lub transkrypcję i nie włączaj odtwarzania automatycznie.</li>
+    <li><strong>Linki:</strong> „Polityka prywatności” zamiast „kliknij tutaj”.</li>
+    <li><strong>Język:</strong> ustaw właściwy język ankiety. Od niego zależy, jak czytnik ekranu wymawia tekst.</li>
+  </ul>
+  <p>Nagłówki rób stylem nagłówka, a nie pogrubieniem. Tekst wklejony z Worda oczyść z formatowania, bo często niesie własne kolory i rozmiary.</p>
+</section>
+
+<section id="ustawienia">
+  <h2>Krok 4: ustawienia ankiety</h2>
+  <ul>
+    <li><strong>Pytania obowiązkowe</strong> oznaczaj tylko tam, gdzie brak odpowiedzi psuje badanie. Przy pytaniach wrażliwych dodaj „Wolę nie odpowiadać”.</li>
+    <li><strong>Limit czasu</strong> na odpowiedź wyklucza część osób. Jeżeli nie jest istotą badania, zrezygnuj z niego.</li>
+    <li><strong>Długie ankiety</strong> dziel na grupy i pozwól zapisać postęp oraz dokończyć później.</li>
+    <li><strong>CAPTCHA</strong> bywa barierą. Przy zamkniętej liście respondentów lepsze są imienne linki.</li>
+    <li><strong>Podpowiedzi formatu</strong> pisz przy pytaniu, np. „Podaj rok, cztery cyfry”, a nie dopiero w komunikacie o błędzie.</li>
+  </ul>
+</section>
+
+<section id="test">
+  <h2>Krok 5: test dostępności w 15 minut</h2>
+  <ol>
+    <li><strong>Klawiatura:</strong> przejdź całą ankietę klawiszami <kbd>Tab</kbd>, strzałkami, <kbd>Spacja</kbd> i <kbd>Enter</kbd>. Zawsze musisz widzieć, gdzie jesteś.</li>
+    <li><strong>Błąd:</strong> pomiń pytanie obowiązkowe i przejdź dalej. Czy komunikat mówi, co poprawić?</li>
+    <li><strong>Powiększenie:</strong> ustaw w przeglądarce 400%. Tekst nie powinien się ucinać.</li>
+    <li><strong>Czytnik ekranu:</strong> włącz NVDA w Windows albo VoiceOver na iPhonie i odpowiedz na trzy pytania z zamkniętymi oczami.</li>
+    <li><strong>Automat:</strong> uruchom Lighthouse lub axe w przeglądarce na każdej stronie ankiety. Takie narzędzia znajdują tylko część problemów.</li>
+  </ol>
+  <p>Najwięcej powie Ci jednak próba z osobą, która na co dzień korzysta z technologii wspomagających.</p>
+</section>
+
+<section id="alternatywa">
+  <h2>Podaj inną drogę kontaktu</h2>
+  <p>Na ekranie powitalnym wpisz adres e-mail lub telefon dla osób, które nie mogą wypełnić ankiety online, i zaproponuj rozmowę. Te same pytania ankieter może zadać przez telefon, co opisuje <a href="{{post:wywiady-cati}}">poradnik o wywiadach CATI</a>.</p>
+</section>

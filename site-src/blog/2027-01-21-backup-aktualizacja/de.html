@@ -1,0 +1,105 @@
+<!--meta
+{
+  "slug": "limesurvey-update-6-auf-7-backup",
+  "title": "LimeSurvey-Update von 6 auf 7: Backup und Anleitung",
+  "description": "LimeSurvey von 6 auf 7 aktualisieren ohne Datenverlust: Backup von Datenbank, Dateien und Schlüsseln, PHP prüfen, Testlauf, Plugins, Designs, Rückweg.",
+  "lead": "Das LimeSurvey-Update von 6 auf 7 ändert die Datenbankstruktur und lässt sich nicht per Klick zurücknehmen. Mit vollständigem Backup und einem Testlauf an einer Kopie bleibt es trotzdem gut planbar. Wir zeigen, was Sie sichern, was Sie vorher prüfen, wie das Update abläuft und wie Sie notfalls zu Version 6 zurückkehren.",
+  "tags": ["Update", "Backup", "LimeSurvey 7"]
+}
+-->
+<section id="aenderungen">
+  <h2>Was sich in LimeSurvey 7 ändert</h2>
+  <p>Umfragen, Antworten, Teilnehmer, Zugangsschlüssel und Links bleiben erhalten, aktive Umfragen bleiben aktiv. Diese Bereiche brauchen Aufmerksamkeit:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Bereich</th><th>Änderung</th><th>Wen es betrifft</th></tr></thead>
+    <tbody>
+      <tr><td>Datenbank</td><td>Antworttabellen heißen anders, z. B. <code>responses_123456</code> statt <code>survey_123456</code></td><td>Berichte mit direktem Datenbankzugriff</td></tr>
+      <tr><td>Feldnamen</td><td>beruhen auf der Fragen-ID, z. B. <code>Q89</code> statt <code>123456X7X89</code></td><td>eigenes JavaScript, CSS und Skripte</td></tr>
+      <tr><td>Zeitangaben</td><td>werden in UTC gespeichert</td><td>Integrationen und Zeitpläne</td></tr>
+      <tr><td>API</td><td>Fehler in RemoteControl 2 enthalten zusätzliche Codes</td><td>Skripte, die Fehlertexte vergleichen</td></tr>
+      <tr><td>Plugins</td><td>nicht mit Version 7 kompatible werden deaktiviert</td><td>Installationen mit Erweiterungen</td></tr>
+      <tr><td>Adressen</td><td>der neue Editor braucht das URL-Format <code>path</code></td><td>Server mit dem alten Format <code>get</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="voraussetzungen">
+  <h2>Schritt 1: Voraussetzungen des Servers prüfen</h2>
+  <ul>
+    <li><strong>PHP:</strong> Nehmen Sie 8.3. Der Hersteller empfiehlt diese Version, und auch LimeSurvey 6 läuft damit, Sie können PHP also vorab umstellen. Die Mindestversion ist innerhalb der 7.x-Reihe bereits gestiegen; aktuelle Ausgaben verlangen PHP 8.2.</li>
+    <li><strong>Datenbank:</strong> MySQL 8.0, MariaDB 10.3.38, PostgreSQL 14 oder MSSQL 2019 bzw. neuer.</li>
+    <li><strong>Speicherplatz:</strong> genug für eine Kopie von Datenbank und Dateien, am besten doppelt.</li>
+  </ul>
+  <p>Die genauen Werte stehen in <code>docs/release_notes.txt</code> im jeweiligen Paket und in der <a href="https://www.limesurvey.org/manual/Upgrade_from_version_6_to_7">offiziellen Anleitung zum Wechsel von 6 auf 7</a>.</p>
+</section>
+
+<section id="backup">
+  <h2>Schritt 2: vollständiges LimeSurvey-Backup</h2>
+  <p>Die Datenbank allein genügt nicht. Sie brauchen drei Dinge: Datenbank, Dateien und Schlüssel. Auf einem Server mit MariaDB oder MySQL, im LimeSurvey-Verzeichnis:</p>
+  <pre><code># Datenbank
+mariadb-dump --single-transaction -u BENUTZER -p DATENBANK | gzip &gt; ~/ls-db-$(date +%F).sql.gz
+
+# gesamtes Verzeichnis: Uploads, Plugins, Konfiguration und Schlüssel
+tar -czf ~/ls-dateien-$(date +%F).tar.gz .
+
+# sind die Archive lesbar?
+gzip -t ~/ls-db-*.sql.gz &amp;&amp; tar -tzf ~/ls-dateien-*.tar.gz &gt; /dev/null &amp;&amp; echo OK</code></pre>
+  <p>Unter MySQL verwenden Sie <code>mysqldump</code> mit denselben Optionen. Legen Sie die Kopien auf einem anderen System ab und schützen Sie sie so sorgfältig wie die Antworten selbst.</p>
+  <div class="callout warn"><p><code>application/config/security.php</code> enthält die Schlüssel. Ohne diese Datei bleiben verschlüsselte Daten unlesbar, selbst mit vollständiger Datenbank. Prüfen Sie, ob sie im Archiv liegt.</p></div>
+</section>
+
+<section id="testlauf">
+  <h2>Schritt 3: Testlauf an einer Kopie</h2>
+  <p>Ein Backup, das nie zurückgespielt wurde, ist nur eine Hoffnung. Stellen Sie es auf einem separaten System oder unter einer Test-Subdomain wieder her und führen Sie dort das erste Update durch. Tragen Sie in der <code>config.php</code> der Kopie eine eigene Datenbank ein und schalten Sie den Mailversand ab, damit keine Testerinnerung echte Personen erreicht.</p>
+  <p>Prüfen Sie vor allem:</p>
+  <ul>
+    <li>Anmeldung und Umfrageliste,</li>
+    <li>eine aktive Umfrage vom Anfang bis zum Ende,</li>
+    <li>die Anzahl der Antworten vorher und nachher,</li>
+    <li>Exporte und Skripte, die darauf aufbauen,</li>
+    <li>jedes Plugin und jedes eigene Design.</li>
+  </ul>
+  <p>Notieren Sie die Dauer der Migration. Danach planen Sie das Wartungsfenster.</p>
+</section>
+
+<section id="update">
+  <h2>Schritt 4: das Update von 6 auf 7</h2>
+  <p>LimeSurvey CE aktualisieren Sie entweder aus dem Admin-Bereich mit ComfortUpdate, einem kostenpflichtigen Dienst mit Testschlüssel, oder von Hand. Bringen Sie die Installation zuerst auf die neueste 6.x-Version. So geht es manuell:</p>
+  <ol>
+    <li>Informieren Sie die Nutzer und schalten Sie in den globalen Einstellungen den <strong>Wartungsmodus</strong> ein.</li>
+    <li>Erstellen Sie danach ein frisches Backup.</li>
+    <li>Legen Sie beiseite, was bleibt: <code>config.php</code>, <code>security.php</code> und <code>allowed_hosts.php</code> aus <code>application/config/</code>, das gesamte Verzeichnis <code>upload/</code> und von Hand ergänzte Plugins aus <code>plugins/</code>.</li>
+    <li>Löschen Sie die alten Programmdateien, entpacken Sie LimeSurvey 7 und legen Sie die gesicherten Dateien zurück. Verwenden Sie die neue <code>.htaccess</code>, denn die aus Version 6 funktioniert nicht mit dem neuen Editor.</li>
+    <li>Stellen Sie in der <code>config.php</code> das URL-Format <code>path</code> ein und leeren Sie <code>tmp/runtime/</code>.</li>
+    <li>Öffnen Sie den Admin-Bereich und bestätigen Sie das Datenbank-Update, oder starten Sie es im Terminal. Unterbrechen Sie es nicht:</li>
+  </ol>
+  <pre><code>php application/commands/console.php updatedb</code></pre>
+  <p>Prüfen Sie zum Schluss die Versionsnummer in der Fußzeile, aktivieren Sie Plugins einzeln und beenden Sie erst dann den Wartungsmodus.</p>
+</section>
+
+<section id="danach">
+  <h2>Schritt 5: Designs, Plugins und Zeitzone</h2>
+  <ul>
+    <li><strong>Designs:</strong> Kompatible bleiben, inkompatible werden deinstalliert. LimeControl-Designs gibt es getrennt für 6.x und 7.x. Ersetzen Sie Ihres durch das <a href="{{themes}}">Paket für LimeSurvey 7</a>, wie in der <a href="{{post:motyw-ankiety}}">Design-Anleitung</a> beschrieben.</li>
+    <li><strong>Zeitzone:</strong> Stellen Sie in den globalen Einstellungen die Standardzeitzone ein und prüfen Sie die Daten aktiver Umfragen. Mehr dazu in der <a href="{{post:harmonogram-ankiety}}">Anleitung zum Zeitplan</a>.</li>
+    <li><strong>LimeControl:</strong> Wählen Sie im Serverprofil LimeSurvey 7.x, damit Zeitangaben in UTC gesendet werden.</li>
+    <li><strong>Skripte:</strong> Passen Sie Feld- und Tabellennamen an. Der Zugriff über die <a href="{{post:api-remotecontrol}}">API</a> ist sicherer als direkte Datenbankabfragen.</li>
+  </ul>
+</section>
+
+<section id="rueckweg">
+  <h2>Wenn etwas schiefgeht: zurück zu Version 6</h2>
+  <p>Starten Sie nie Dateien der Version 6 mit einer Datenbank, die Version 7 bereits geändert hat. Zurück geht es nur mit einer vollständigen Wiederherstellung:</p>
+  <ol>
+    <li>Sichern Sie den fehlerhaften Zustand und die Logs für die Diagnose.</li>
+    <li>Stellen Sie die alten Dateien samt <code>security.php</code> aus dem Archiv wieder her.</li>
+    <li>Legen Sie eine leere Datenbank an und spielen Sie die Sicherung von vor dem Update ein.</li>
+    <li>Prüfen Sie Anmeldung und eine Umfrage und beenden Sie dann den Wartungsmodus.</li>
+  </ol>
+  <p>Antworten, die nach dem Update eingegangen sind, gehen dabei verloren. Öffnen Sie Umfragen deshalb erst nach den Tests.</p>
+</section>
+
+<section id="docker">
+  <h2>Künftige Updates einfacher mit Docker</h2>
+  <p>Unser kostenloses <a href="{{STACK_URL}}">Docker-Paket</a> installiert gleich LimeSurvey 7, sichert täglich Datenbank, Dateien und Schlüssel mit Prüfsummen und führt Updates über ein Menü aus: Backup erstellen, neue Version laden, Datenbank beim Start migrieren. Die Einrichtung zeigt unsere <a href="{{post:limesurvey-docker}}">Docker-Anleitung</a>. Kopieren Sie das Verzeichnis <code>backups/</code> trotzdem auf ein anderes System.</p>
+</section>
