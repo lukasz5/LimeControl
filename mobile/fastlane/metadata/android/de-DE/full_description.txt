@@ -16,7 +16,7 @@ WAS SIE TUN KÖNNEN
 DATENSCHUTZ
 • Kein Konto und keine Registrierung. Serverprofile werden nur auf Ihrem Gerät gespeichert.
 • Das Serverpasswort können Sie im Schlüsselspeicher des Geräts ablegen und per Fingerabdruck oder Gesicht entsperren. Ohne Ihre Zustimmung wird das Passwort nicht gespeichert.
-• Die App verbindet sich direkt mit Ihrem Server. Wir erheben keine Daten; es gibt keine Werbung und kein Tracking.
+• Die App verbindet sich direkt mit Ihrem Server. Es gibt keine Werbung und kein Tracking. Daten erhalten wir nur, wenn Sie die App mit dem Server limecontrol.eu verbinden, und nutzen sie nur zur Ausführung Ihrer geplanten Aufträge.
 
 VORAUSSETZUNGEN
 • Ein LimeSurvey-Server 3.x, 5.x, 6.x oder 7.x mit aktivierter JSON-RPC-Schnittstelle, erreichbar über HTTPS.

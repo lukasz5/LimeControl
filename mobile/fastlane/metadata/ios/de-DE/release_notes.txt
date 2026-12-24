@@ -5,3 +5,8 @@ Version 1.2:
 • Aktualisieren durch Herunterziehen, die letzte Umfrageliste auch offline.
 • Auf dem iPad stehen Umfrageliste und Details nebeneinander.
 • Neue Sprache der Oberfläche: Deutsch.
+• Erinnerungen an Umfragetermine und an Personen, die noch nicht geantwortet haben.
+• Mitteilungen über neue Antworten, die im Hintergrund geprüft werden (pro Server einschaltbar).
+• Widget für den Home-Bildschirm mit den Antwortzahlen angehefteter Umfragen.
+• Verbindung mit dem Server limecontrol.eu per Knopfdruck, ohne Konto, zum Planen von Aufträgen.
+• 25 Umfragevorlagen in der Bibliothek.

@@ -5,3 +5,8 @@ Wersja 1.2:
 • Odświeżanie listy gestem pociągnięcia i ostatnia lista ankiet dostępna bez sieci.
 • Na iPadzie lista i szczegóły ankiety obok siebie.
 • Nowy język interfejsu: niemiecki.
+• Przypomnienia o terminach ankiet i o osobach, które jeszcze nie odpowiedziały.
+• Powiadomienia o nowych odpowiedziach sprawdzanych w tle (włączasz je osobno dla każdego serwera).
+• Widżet na ekranie początkowym z liczbą odpowiedzi w przypiętych ankietach.
+• Połączenie z serwerem limecontrol.eu jednym przyciskiem, bez konta — do planowania zadań.
+• 25 szablonów ankiet w bibliotece.

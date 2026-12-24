@@ -16,7 +16,7 @@ WHAT YOU CAN DO
 PRIVACY
 • No account and no registration. Server profiles are stored on your device only.
 • You can keep the server password in the device keychain and unlock it with Face ID or Touch ID. Without your consent the password is not stored.
-• The app connects directly to your server. We collect no data; there are no ads and no tracking.
+• The app connects directly to your server. There are no ads and no tracking. We receive data only if you connect the app to the limecontrol.eu server, and use it only to run your scheduled jobs.
 
 REQUIREMENTS
 • A LimeSurvey 3.x, 5.x, 6.x or 7.x server with the JSON-RPC interface enabled, reachable over HTTPS.
