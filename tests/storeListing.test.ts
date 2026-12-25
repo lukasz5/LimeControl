@@ -85,3 +85,16 @@ test('obie wersje językowe mają ten sam zestaw plików, a adresy prowadzą do 
     }
   }
 });
+
+test('liczba szablonów w opisach zgadza się z biblioteką aplikacji', () => {
+  const count = fs.readdirSync(path.resolve('public', 'szablony-ankiet')).filter((name) => name.endsWith('.lss')).length;
+  const texts = [
+    ...IOS_LOCALES.map((locale) => [`ios/${locale}`, read('ios', locale, 'description.txt')]),
+    ...ANDROID_LOCALES.map((locale) => [`android/${locale}`, read('android', locale, 'full_description.txt')]),
+    ['review-notes.md', fs.readFileSync(path.resolve('mobile', 'store', 'review-notes.md'), 'utf8')],
+  ];
+  for (const [name, text] of texts) {
+    const found = text.match(/(\d+) (?:szablonów|templates|Vorlagen|ready-made questionnaires)/);
+    assert.equal(Number(found?.[1]), count, `${name}: liczba szablonów`);
+  }
+});

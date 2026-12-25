@@ -49,8 +49,8 @@ export const GA_MEASUREMENT_ID = 'G-C03RCY4KMD';
 export const GSC_VERIFICATION = 'CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0';
 /** Data ostatniej istotnej zmiany treści stron (dateModified i <lastmod> w sitemap.xml). Zmieniaj tylko razem z treścią. */
 export const PAGE_DATES = {
-  home: '2026-12-24', docs: '2026-12-24', templates: '2026-12-24',
-  themes: '2026-12-23', plugins: '2026-12-23', menuOrders: '2026-12-23',
+  home: '2026-12-25', docs: '2026-12-24', templates: '2026-12-24',
+  themes: '2026-12-23', plugins: '2026-12-25', menuOrders: '2026-12-23',
 };
 
 /** Domyślny obrazek podglądu linku (1200×630) dla podstron bez własnego (generuje site-src/og-image.mjs). */

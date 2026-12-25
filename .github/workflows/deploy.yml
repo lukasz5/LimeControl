@@ -181,6 +181,10 @@ jobs:
           done
           (cd "$RUNNER_TEMP" && curl -fsS "$site/menu-orders/SHA256SUMS" -o SHA256SUMS \
             && curl -fsSO "$site/menu-orders/$(cut -d' ' -f3 SHA256SUMS)" && sha256sum -c SHA256SUMS)
+          (cd "$RUNNER_TEMP" && curl -fsS "$site/mcp/SHA256SUMS" -o SHA256SUMS \
+            && curl -fsSO "$site/mcp/$(cut -d' ' -f3 SHA256SUMS)" && sha256sum -c SHA256SUMS)
+          (cd "$RUNNER_TEMP" && curl -fsS "$site/participants-export/SHA256SUMS" -o SHA256SUMS \
+            && curl -fsSO "$site/participants-export/$(cut -d' ' -f3 SHA256SUMS)" && sha256sum -c SHA256SUMS)
           docker rm -f app site
 
       - name: Configure SSH

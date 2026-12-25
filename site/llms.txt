@@ -24,6 +24,7 @@
 
 ## Guides in English
 
+- [How to export LimeSurvey responses to CSV, Excel and SPSS](https://limecontrol.eu/en/blog/export-limesurvey-responses-csv-excel-spss.html): Export LimeSurvey responses to CSV, Excel, SPSS and R: which options to pick, fixing CSV encoding in Excel, and automatic exports via the API and LimeControl.
 - [LimeSurvey server in Docker, step by step (HTTPS and backups)](https://limecontrol.eu/en/blog/limesurvey-docker-server.html): Run your own LimeSurvey 7 server in Docker: MariaDB, HTTPS with Let's Encrypt, daily backups and updates — all from a single install.sh script.
 - [LimeSurvey mobile app: manage surveys on iPhone and Android](https://limecontrol.eu/en/blog/limesurvey-mobile-app.html): Manage LimeSurvey surveys from your phone: connect a server, unlock with Face ID, scan a QR code, activate surveys, check statistics and export responses.
 - [How to create a free QR code menu for your restaurant](https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html): How to create a QR code menu with table ordering: a server from a free Docker kit, a plugin for LimeSurvey, printed table codes and a trial run.
@@ -47,6 +48,7 @@
 
 ## Poradniki po polsku
 
+- [Eksport wyników LimeSurvey do CSV, Excela i SPSS](https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html): Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl.
 - [Serwer LimeSurvey w Dockerze krok po kroku (HTTPS i backup)](https://limecontrol.eu/blog/serwer-limesurvey-docker.html): Jak uruchomić własny serwer LimeSurvey 7 w Dockerze: MariaDB, HTTPS z Let's Encrypt, codzienny backup i aktualizacje — jednym skryptem install.sh.
 - [Aplikacja mobilna do LimeSurvey: ankiety na iPhonie i Androidzie](https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html): Jak zarządzać ankietami LimeSurvey z telefonu: podłączenie serwera, Face ID, kod QR, aktywacja ankiet, statystyki i eksport wyników w darmowej aplikacji.
 - [Jak zrobić menu QR w restauracji za darmo, krok po kroku](https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html): Jak zrobić menu QR z zamawianiem do stolika: serwer z darmowego zestawu Docker, wtyczka dla LimeSurvey, kody QR na stoliki i próba przed otwarciem.
@@ -70,6 +72,7 @@
 
 ## Anleitungen auf Deutsch
 
+- [LimeSurvey-Antworten nach CSV, Excel und SPSS exportieren](https://limecontrol.eu/de/blog/limesurvey-export-csv-excel-spss.html): LimeSurvey-Ergebnisse nach CSV, Excel, SPSS und R exportieren: die richtigen Optionen, Umlaute in Excel und automatischer Export per API und mit der LimeControl-App.
 - [LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)](https://limecontrol.eu/de/blog/limesurvey-docker-server.html): So betreiben Sie LimeSurvey 7 in Docker: MariaDB, HTTPS mit Let's Encrypt, tägliches Backup und Updates — alles mit einem einzigen install.sh-Skript.
 - [LimeSurvey-App: Umfragen auf iPhone und Android verwalten](https://limecontrol.eu/de/blog/limesurvey-app-iphone-android.html): LimeSurvey-Umfragen vom Smartphone verwalten: Server verbinden, Face ID, QR-Code, Umfragen aktivieren, Statistiken prüfen und Antworten exportieren.
 - [QR-Code-Speisekarte kostenlos erstellen: Anleitung](https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html): QR-Code-Speisekarte mit Bestellung am Tisch erstellen: Server mit kostenlosem Docker-Kit, Plugin für LimeSurvey, Tischcodes drucken und Probelauf.

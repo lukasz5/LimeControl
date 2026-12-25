@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pl" data-ga="G-C03RCY4KMD">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Eksport wyników LimeSurvey do CSV, Excela i SPSS</title>
+  <meta name="description" content="Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="google-site-verification" content="CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0" />
+  <link rel="canonical" href="https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html" />
+  <link rel="alternate" hreflang="pl" href="https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html" />
+  <link rel="alternate" hreflang="en" href="https://limecontrol.eu/en/blog/export-limesurvey-responses-csv-excel-spss.html" />
+  <link rel="alternate" hreflang="de" href="https://limecontrol.eu/de/blog/limesurvey-export-csv-excel-spss.html" />
+  <link rel="alternate" hreflang="x-default" href="https://limecontrol.eu/en/blog/export-limesurvey-responses-csv-excel-spss.html" />
+  <meta name="theme-color" content="#1b5e36" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LimeControl" />
+  <meta property="og:url" content="https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html" />
+  <meta property="og:title" content="Eksport wyników LimeSurvey do CSV, Excela i SPSS" />
+  <meta property="og:description" content="Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl." />
+  <meta property="og:image" content="https://limecontrol.eu/assets/og/pl.png?v=14" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LimeControl — aplikacja do zarządzania ankietami LimeSurvey" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css?v=14" />
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Eksport wyników LimeSurvey do CSV, Excela i SPSS",
+    "description": "Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl.",
+    "inLanguage": "pl",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html"
+    },
+    "url": "https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html",
+    "image": "https://limecontrol.eu/assets/og/pl.png?v=14",
+    "keywords": "Eksport, Excel, SPSS",
+    "author": {
+      "@type": "Organization",
+      "name": "strefabadan.pl",
+      "url": "https://strefabadan.pl"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://limecontrol.eu/#organization",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://limecontrol.eu/apple-touch-icon.png"
+      }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "LimeControl",
+        "item": "https://limecontrol.eu/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog i poradniki",
+        "item": "https://limecontrol.eu/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Eksport wyników LimeSurvey do CSV, Excela i SPSS",
+        "item": "https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html"
+      }
+    ]
+  }
+  </script>
+  <meta property="article:published_time" content="2026-12-25" />
+  <link rel="alternate" type="application/atom+xml" title="Blog LimeControl — poradniki LimeSurvey" href="/blog/feed.xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+
+  <header class="nav">
+    <div class="container">
+      <a class="nav-logo" href="/" aria-label="LimeControl — strona główna">
+        <img class="logo-light" src="/assets/logo.svg?v=14" alt="LimeControl" width="106" height="34" />
+        <img class="logo-dark" src="/assets/logo-dark.svg?v=14" alt="LimeControl" width="106" height="34" />
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-label-open="Menu" data-label-close="Zamknij menu">
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#funkcje">Funkcje</a></li>
+        <li><a href="/szablony.html">Motywy</a></li>
+        <li><a href="/ankiety.html">Szablony</a></li>
+        <li><a href="/wtyczki.html">Wtyczki</a></li>
+        <li><a href="/#hosting">Hosting i wdrożenia</a></li>
+        <li><a href="/docs.html">Dokumentacja</a></li>
+        <li><a href="/blog/" aria-current="page">Poradniki</a></li>
+        <li><a class="nav-gh" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Kod źródłowy LimeControl na GitHubie"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+        <li class="lang-menu">
+          <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list" aria-label="Język: Polski"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>PL</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="lang-list" id="lang-list" aria-label="Język">
+            <li><a href="/blog/eksport-wynikow-limesurvey-csv-excel-spss.html" hreflang="pl" lang="pl" aria-current="true"><b>PL</b><span>Polski</span></a></li>
+            <li><a href="/en/blog/export-limesurvey-responses-csv-excel-spss.html" hreflang="en" lang="en" aria-label="English version"><b>EN</b><span>English</span></a></li>
+            <li><a href="/de/blog/limesurvey-export-csv-excel-spss.html" hreflang="de" lang="de" aria-label="Deutsche Version"><b>DE</b><span>Deutsch</span></a></li>
+          </ul>
+        </li>
+        <li><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">Otwórz aplikację</a></li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"></div>
+  </header>
+
+<div class="container docs post">
+    <nav class="docs-nav" aria-label="W tym poradniku">
+      <p>W tym poradniku</p>
+      <ul>
+        <li><a href="#formaty">Który format wybrać</a></li>
+        <li><a href="#panel">Eksport z panelu LimeSurvey krok po kroku</a></li>
+        <li><a href="#opcje">Opcje, które zmieniają wynik</a></li>
+        <li><a href="#excel">CSV w Excelu: polskie znaki i jedna kolumna</a></li>
+        <li><a href="#spss">Eksport do SPSS i R</a></li>
+        <li><a href="#api">Automatyczny eksport przez API</a></li>
+        <li><a href="#limecontrol">Eksport jednym kliknięciem w LimeControl</a></li>
+      </ul>
+      <p><a class="post-back" href="/blog/">← Wszystkie poradniki</a></p>
+    </nav>
+
+    <main id="main" class="prose">
+      <article>
+        <header class="post-header">
+          <nav class="crumbs" aria-label="breadcrumb"><a href="/">LimeControl</a> › <a href="/blog/">Blog i poradniki</a></nav>
+          <h1>Eksport wyników LimeSurvey do CSV, Excela i SPSS</h1>
+          <p class="lead-docs">Wyniki pobierzesz w LimeSurvey z widoku Odpowiedzi → Eksport, jako CSV, Excel, SPSS, R i w kilku innych formatach. Do analiz wybierz kody pytań i odpowiedzi. Jeśli plik ma się od razu otworzyć w Excelu, wybierz format Excel, a unikniesz krzaczków zamiast polskich znaków. Niżej opisujemy wszystkie opcje, eksport do SPSS i automatyczne pobieranie przez API.</p>
+          <p class="post-meta">Autor: <a href="https://strefabadan.pl" rel="author noopener">strefabadan.pl</a> · Opublikowano <time datetime="2026-12-25">25 grudnia 2026</time> · 4 min czytania</p>
+        </header>
+
+<section id="formaty">
+  <h2>Który format wybrać</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Format</th><th>Kiedy się przydaje</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CSV</strong></td><td>Uniwersalny: Excel, Arkusze Google, Python (pandas), bazy danych. Najlepszy do dalszej obróbki i automatyzacji.</td></tr>
+        <tr><td><strong>Excel</strong></td><td>Gotowy arkusz bez problemów z kodowaniem i separatorem — dla osób, które od razu chcą filtrować i liczyć.</td></tr>
+        <tr><td><strong>SPSS</strong></td><td>Plik danych i plik składni z etykietami pytań i odpowiedzi. Standard w badaniach społecznych i rynkowych.</td></tr>
+        <tr><td><strong>R</strong></td><td>Jak SPSS: dane plus skrypt, który nadaje etykiety i typy zmiennych.</td></tr>
+        <tr><td><strong>Stata, PDF, Word, HTML</strong></td><td>Stata do analiz ekonometrycznych; PDF, Word i HTML do wydruku lub przejrzenia pojedynczych odpowiedzi.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Eksport działa tylko dla ankiety, która była aktywowana — dopiero aktywacja tworzy tabelę odpowiedzi. Konto musi mieć uprawnienie do eksportu odpowiedzi w danej ankiecie.</p>
+</section>
+
+<section id="panel">
+  <h2>Eksport z panelu LimeSurvey krok po kroku</h2>
+  <ol>
+    <li>Otwórz ankietę i przejdź do <strong>Odpowiedzi</strong> (widok odpowiedzi i statystyk).</li>
+    <li>Z menu <strong>Eksport</strong> wybierz eksport odpowiedzi.</li>
+    <li>Wybierz <strong>format</strong> (CSV, Excel, PDF, Word, HTML, Stata, R).</li>
+    <li>Ustaw <strong>stan ukończenia</strong>: wszystkie, tylko ukończone albo tylko nieukończone odpowiedzi.</li>
+    <li>Wybierz <strong>nagłówki</strong> i <strong>odpowiedzi</strong> (opisane niżej) oraz — w razie potrzeby — kolumny i zakres ID.</li>
+    <li>Kliknij <strong>Eksportuj</strong> i zapisz plik.</li>
+  </ol>
+  <p>Dokładne nazwy pozycji zależą od wersji LimeSurvey i języka panelu, ale układ strony eksportu jest w wersjach 5, 6 i 7 taki sam.</p>
+</section>
+
+<section id="opcje">
+  <h2>Opcje, które zmieniają wynik</h2>
+  <ul>
+    <li><strong>Nagłówki kolumn</strong> — <em>kod pytania</em> (np. <code>Q1</code>, <code>NPS</code>) jest krótki i stabilny, idealny do skryptów; <em>pełna treść pytania</em> jest czytelna dla ludzi, ale długa. Do analiz wybieraj kody — treść pytań i tak znajdziesz w strukturze ankiety.</li>
+    <li><strong>Odpowiedzi</strong> — <em>kody odpowiedzi</em> (<code>A1</code>, <code>5</code>) albo <em>pełne odpowiedzi</em> („Zdecydowanie się zgadzam”). Do liczenia średnich i NPS potrzebujesz kodów; do raportu dla zarządu — pełnych odpowiedzi.</li>
+    <li><strong>Konwersja Tak/Nie</strong> — pytania typu Tak/Nie i pola wyboru wielokrotnego możesz zamienić na <code>1</code> i <code>0</code>, co ułatwia sumowanie.</li>
+    <li><strong>Stan ukończenia</strong> — „nieukończone” to osoby, które przerwały ankietę. Przydają się do analizy porzuceń, ale zwykle nie wchodzą do wyników.</li>
+    <li><strong>Kolumny</strong> — możesz pominąć np. adres IP, znaczniki czasu czy dane z tabeli uczestników, jeśli plik trafi do osób, które nie powinny ich widzieć.</li>
+  </ul>
+</section>
+
+<section id="excel">
+  <h2>CSV w Excelu: polskie znaki i jedna kolumna</h2>
+  <p>Dwa najczęstsze problemy po dwukrotnym kliknięciu pliku CSV:</p>
+  <ul>
+    <li><strong>Krzaczki zamiast „ą”, „ł”, „ż”</strong> — LimeSurvey zapisuje CSV w UTF-8, a Excel bywa, że czyta go jako Windows-1250. Zamiast otwierać plik bezpośrednio, użyj <strong>Dane → Z pliku tekstowego/CSV</strong> i wybierz kodowanie <em>65001: Unicode (UTF-8)</em>.</li>
+    <li><strong>Wszystko w jednej kolumnie</strong> — polski Excel oczekuje średnika, a plik ma przecinki. W tym samym oknie importu wskaż przecinek jako separator albo od razu wybierz w LimeSurvey format <strong>Excel</strong>.</li>
+  </ul>
+  <div class="callout"><p><strong>Wskazówka:</strong> jeśli wyniki mają trafić do Arkuszy Google, CSV w UTF-8 importuje się tam bez żadnych ustawień: <em>Plik → Importuj</em>.</p></div>
+</section>
+
+<section id="spss">
+  <h2>Eksport do SPSS i R</h2>
+  <p>SPSS ma w menu eksportu osobną pozycję. Wynikiem są dwa pliki:</p>
+  <ul>
+    <li><code>.dat</code> — same dane,</li>
+    <li><code>.sps</code> — składnia, która wczytuje dane i nadaje zmiennym etykiety pytań oraz wartościom etykiety odpowiedzi.</li>
+  </ul>
+  <p>Zapisz oba pliki w jednym katalogu, otwórz <code>.sps</code> w SPSS, popraw w poleceniu <code>FILE=</code> ścieżkę do pliku <code>.dat</code> (jeśli trzeba) i uruchom całą składnię. Dostajesz gotowy zbiór z etykietami — bez ręcznego opisywania zmiennych. Eksport do R działa tak samo: plik danych plus skrypt, który je wczytuje i ustawia etykiety.</p>
+  <p>Przy eksporcie do SPSS wybierz też wersję programu — starsze wersje mają krótsze limity długości nazw zmiennych i etykiet.</p>
+</section>
+
+<section id="api">
+  <h2>Automatyczny eksport przez API</h2>
+  <p>Gdy wyniki mają codziennie trafiać do arkusza lub hurtowni danych, klikanie w panelu się nie sprawdzi. Metoda <code>export_responses</code> API RemoteControl 2 zwraca ten sam plik co panel, zakodowany w Base64:</p>
+<pre><span class="c"># klucz sesji, ID ankiety, format, język, stan, nagłówki, odpowiedzi</span>
+rpc("export_responses", key, 123456, "csv", "pl", "complete", "code", "short")</pre>
+  <ul>
+    <li>format: <code>csv</code>, <code>xls</code>, <code>json</code>, <code>pdf</code> lub <code>doc</code>,</li>
+    <li>stan: <code>all</code>, <code>complete</code> albo <code>incomplete</code>,</li>
+    <li>nagłówki: <code>code</code>, <code>abbreviated</code> lub <code>full</code>; odpowiedzi: <code>short</code> (kody) lub <code>long</code> (pełne).</li>
+  </ul>
+  <p>Funkcję <code>rpc()</code>, włączenie API i obsługę błędów opisaliśmy w poradniku <a href="/blog/api-limesurvey-remotecontrol-2.html">API LimeSurvey krok po kroku</a>. Taki skrypt uruchomiony z crona codziennie rano daje zawsze aktualny plik z wynikami.</p>
+</section>
+
+<section id="limecontrol">
+  <h2>Eksport jednym kliknięciem w LimeControl</h2>
+  <p>W aplikacji <a href="https://app.limecontrol.eu">LimeControl</a> eksport jest na ekranie ankiety — także na telefonie:</p>
+  <ol>
+    <li>Połącz się ze swoim serwerem LimeSurvey i wybierz ankietę z listy.</li>
+    <li>W karcie <strong>Eksport odpowiedzi (export_responses)</strong> ustaw <strong>Format pliku</strong>: CSV, Excel (.xls) albo JSON.</li>
+    <li>W polu <strong>Zakres odpowiedzi</strong> wybierz <strong>Wszystkie odpowiedzi</strong>, <strong>Tylko ukończone</strong> lub <strong>Tylko nieukończone</strong>.</li>
+    <li>Kliknij <strong>Pobierz wyniki</strong>. Dla CSV i JSON aplikacja pokazuje też podgląd pierwszych wierszy.</li>
+  </ol>
+  <p>Przycisk działa dla aktywnych ankiet. Aplikacja eksportuje pełną treść pytań i odpowiedzi, więc plik od razu nadaje się do przejrzenia. Do analiz statystycznych z kodami zmiennych użyj panelu LimeSurvey albo API. Jak zacząć, opisuje sekcja <a href="/docs.html#szybki-start">Szybki start</a> w dokumentacji.</p>
+</section>
+
+        <aside class="callout post-cta">
+          <p><strong>Wypróbuj LimeControl na swoich ankietach</strong></p>
+          <p>Darmowa aplikacja open source dla LimeSurvey 3.x–7.x — w przeglądarce, na iOS i Androidzie.</p>
+          <p class="post-cta-actions"><a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">Otwórz aplikację</a> <a class="btn btn-ghost btn-sm" href="/docs.html">Dokumentacja</a></p>
+        </aside>
+      </article>
+
+      <section class="post-related" aria-labelledby="related-h">
+        <h2 id="related-h">Przeczytaj też</h2>
+        <div class="grid grid-2">
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-22">22 grudnia 2026</time> · 3 min czytania</p>
+          <h3><a href="/blog/serwer-limesurvey-docker.html">Serwer LimeSurvey w Dockerze krok po kroku (HTTPS i backup)</a></h3>
+          <p>Jak uruchomić własny serwer LimeSurvey 7 w Dockerze: MariaDB, HTTPS z Let's Encrypt, codzienny backup i aktualizacje — jednym skryptem install.sh.</p>
+          <ul class="post-tags"><li>Docker</li><li>Serwer</li><li>Bezpieczeństwo</li></ul>
+          <a class="post-more" href="/blog/serwer-limesurvey-docker.html" aria-hidden="true" tabindex="-1">Czytaj dalej <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card post-card">
+          <p class="post-meta"><time datetime="2026-12-19">19 grudnia 2026</time> · 2 min czytania</p>
+          <h3><a href="/blog/aplikacja-mobilna-limesurvey.html">Aplikacja mobilna do LimeSurvey: ankiety na iPhonie i Androidzie</a></h3>
+          <p>Jak zarządzać ankietami LimeSurvey z telefonu: podłączenie serwera, Face ID, kod QR, aktywacja ankiet, statystyki i eksport wyników w darmowej aplikacji.</p>
+          <ul class="post-tags"><li>Aplikacja mobilna</li><li>iOS</li><li>Android</li></ul>
+          <a class="post-more" href="/blog/aplikacja-mobilna-limesurvey.html" aria-hidden="true" tabindex="-1">Czytaj dalej <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LimeControl — strona główna">
+          <img class="logo-light" src="/assets/logo.svg?v=14" alt="LimeControl" width="88" height="28" loading="lazy" />
+          <img class="logo-dark" src="/assets/logo-dark.svg?v=14" alt="LimeControl" width="88" height="28" loading="lazy" />
+        </a>
+        <p>Otwarta aplikacja do zarządzania ankietami LimeSurvey — w przeglądarce i na urządzeniach mobilnych.</p>
+        <div class="footer-actions">
+          <a class="btn btn-primary btn-sm" href="https://app.limecontrol.eu">Otwórz aplikację</a>
+          <a class="footer-icon" href="https://github.com/lukasz5/LimeControl" target="_blank" rel="noopener" aria-label="Kod źródłowy LimeControl na GitHubie"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        </div>
+      </div>
+        <nav class="footer-col" aria-label="Produkt">
+          <h2>Produkt</h2>
+          <ul>
+            <li><a href="/#funkcje">Funkcje</a></li>
+            <li><a href="https://app.limecontrol.eu">Aplikacja</a></li>
+            <li><a href="/#hosting">Hosting i wdrożenia</a></li>
+            <li><a href="/docs.html">Dokumentacja</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Zasoby">
+          <h2>Zasoby</h2>
+          <ul>
+            <li><a href="/szablony.html">Motywy ankiet</a></li>
+            <li><a href="/ankiety.html">Szablony ankiet</a></li>
+            <li><a href="/wtyczki.html">Wtyczki dla LimeSurvey</a></li>
+            <li><a href="/blog/">Blog i poradniki</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Projekt">
+          <h2>Projekt</h2>
+          <ul>
+            <li><a href="https://github.com/lukasz5/LimeControl" rel="noopener">GitHub</a></li>
+            <li><a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a></li>
+            <li><a href="https://www.paypal.com/biz/profile/strefabadan" target="_blank" rel="noopener noreferrer">Postaw mi kawę</a></li>
+            <li><a href="/prywatnosc.html">Prywatność</a></li>
+            <li><button type="button" class="link-btn" data-cookie-settings>Ustawienia cookie</button></li>
+          </ul>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> LimeControl · Made with ♥ by <a href="https://strefabadan.pl" rel="noopener">strefabadan.pl</a>.</p>
+      <ul class="footer-langs" aria-label="Język">
+        <li><a href="/blog/eksport-wynikow-limesurvey-csv-excel-spss.html" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
+        <li><a href="/en/blog/export-limesurvey-responses-csv-excel-spss.html" hreflang="en" lang="en">English</a></li>
+        <li><a href="/de/blog/limesurvey-export-csv-excel-spss.html" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </div>
+    <div class="container footer-legal">
+      <p>Aplikacja, motywy, wtyczki i wdrożenia są otwartym oprogramowaniem; treść i wygląd tej strony — wszelkie prawa zastrzeżone. LimeSurvey jest zastrzeżonym znakiem towarowym LimeSurvey GmbH. LimeControl oraz usługi strefabadan.pl są niezależnymi projektami i nie są powiązane z LimeSurvey GmbH.</p>
+    </div>
+  </footer>
+
+
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Zgoda na pliki cookie" hidden>
+    <p>Chcemy używać plików cookie Google Analytics, żeby wiedzieć, które treści są przydatne. Ustawimy je tylko za Twoją zgodą — możesz ją w każdej chwili wycofać w stopce strony. <a href="/prywatnosc.html#cookies">Polityka prywatności</a></p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-consent="denied">Odrzucam</button>
+      <button type="button" class="btn btn-primary btn-sm" data-consent="granted">Akceptuję</button>
+    </div>
+  </div>
+
+  <a class="to-top" href="#main" aria-label="Wróć na górę strony"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <script src="/assets/site.js?v=14" defer></script>
+</body>
+</html>

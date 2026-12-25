@@ -50,7 +50,7 @@ WHAT TO LOOK AT
   summary and charts, the public link with a QR code, CAPI (interviewer) mode, the survey theme,
   activation and expiry controls, and the export of responses to CSV, Excel or JSON
   (saved through the system share sheet).
-- "Template library" button on the "Surveys" tab: 12 ready-made questionnaires that can be
+- "Template library" button on the "Surveys" tab: 25 ready-made questionnaires that can be
   imported into the server.
 - "Participants" tab: choose the NPS survey to see the participant list, add a participant and
   send invitations or reminders.
