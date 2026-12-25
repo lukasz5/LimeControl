@@ -7,8 +7,8 @@
 - W aplikacji / in the app: **Ankiety → Biblioteka szablonów** (**Surveys → Template library**)
 - Licencja / licence: **CC0 1.0** ([LICENSE](./LICENSE)) — bez ograniczeń, także komercyjnie / no restrictions, commercial use included
 
-Sprawdzone importem i pełnym przejściem ankiety na LimeSurvey 6.15.12 i 7.10.0.
-Tested by importing and completing every survey on LimeSurvey 6.15.12 and 7.10.0.
+Sprawdzone importem i pełnym przejściem ankiety na LimeSurvey 6.15.12 i 7.10.0; na 7.16.0 importem, aktywacją i otwarciem ankiety.
+Tested by importing and completing every survey on LimeSurvey 6.15.12 and 7.10.0; on 7.16.0 by importing, activating and opening them.
 
 ## Struktura / layout
 

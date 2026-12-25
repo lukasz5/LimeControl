@@ -8,7 +8,7 @@ Darmowa wtyczka, która dodaje do LimeSurvey Community Edition serwer [MCP](http
 - **Domyślnie tylko odczyt.** Za zgodą zapisaną w tokenie AI tworzy i edytuje nieaktywne ankiety. Żadne narzędzie nie aktywuje ankiety, nie wysyła zaproszeń i niczego nie usuwa.
 - **Bez dodatkowych usług.** Serwer jest wtyczką: nie potrzebuje Node.js, Pythona ani Dockera. RemoteControl może pozostać wyłączony.
 
-Wersja 0.2.0 to wczesne wydanie. Przeszła testy automatyczne na czystych instalacjach LimeSurvey 6.15.12 i 7.10.0 z MariaDB i PostgreSQL (PHP 8.3). Nie była jeszcze używana produkcyjnie.
+Wersja 0.2.0 to wczesne wydanie. Przeszła testy automatyczne na czystych instalacjach LimeSurvey 6.15.12, 7.10.0 i 7.16.0 z MariaDB i PostgreSQL (PHP 8.3). Nie była jeszcze używana produkcyjnie.
 
 ## Instalacja
 

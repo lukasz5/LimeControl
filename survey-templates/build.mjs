@@ -25,7 +25,7 @@ const REPO = join(ROOT, '..');
 const SITE = join(REPO, 'site', 'ankiety');
 const APP = join(REPO, 'public', 'szablony-ankiet');
 const VERSION = '1.0.0';
-const TESTED_ON = ['6.15.12', '7.10.0'];
+const TESTED_ON = ['6.15.12', '7.10.0', '7.16.0'];
 const MODES = ['cawi', 'cati', 'capi'];
 /** Stała data plików w archiwum — dzięki niej ZIP jest powtarzalny bit w bit. */
 const FIXED_MTIME = new Date('2026-01-01T00:00:00Z');

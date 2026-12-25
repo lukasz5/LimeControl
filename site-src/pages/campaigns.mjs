@@ -17,7 +17,7 @@ const copy = {
     download: 'Pobierz wtyczkę', seeEditions: 'Porównaj trzy edycje zbiórki', release: 'Opis wydania na GitHubie',
     workflow: 'Co ułatwia wtyczka w codziennej pracy?',
     useCase: 'Fundacja prowadząca bezpłatne porady może sprawdzić, czy po akcji informacyjnej więcej badanych zna godziny dyżurów i ile konsultacji przypada na dzień otwarcia.',
-    scope: 'Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19 i 7.11.0.',
+    scope: 'Wtyczkę zainstalujesz z pliku ZIP w menedżerze wtyczek LimeSurvey. Wersję sprawdzono w Community Edition 6.17.19, 7.11.0 i 7.16.0.',
     steps: [
       ['Sprawdź, kto za co odpowiada i na kiedy', 'Załóż kampanię, wpisz wydarzenia do kalendarza, przydziel zadania i określ terminy. Przy każdym działaniu zapisz koszt planowany, a po rozliczeniu rzeczywisty.'],
       ['Sprawdź, jak zmienia się korzystanie z usługi', 'Do etapów ex ante, mid-term i ex post podłącz odrębne ankiety. Zdefiniuj wspólny wskaźnik i wczytaj tygodniowy rejestr CSV. Przed zapisem zobaczysz nowe i poprawione wpisy.'],
@@ -47,7 +47,7 @@ const copy = {
     download: 'Download the plugin', seeEditions: 'Compare three annual collections', release: 'Release on GitHub',
     workflow: 'How does the plugin help with day-to-day work?',
     useCase: 'A charity offering free advice can check whether more respondents know its opening hours after a publicity campaign and how many consultations it delivers per day open.',
-    scope: 'Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19 and 7.11.0.',
+    scope: 'Install the ZIP using the LimeSurvey plugin manager. This release was tested on Community Edition 6.17.19, 7.11.0 and 7.16.0.',
     steps: [
       ['See who is responsible and what is due', 'Create a campaign, schedule events and assign tasks and deadlines. Record the planned cost of each activity and add the actual amount when it is known.'],
       ['Track changes in service use', 'Link separate surveys for the ex ante, mid-term and ex post stages. Define one indicator for all three and import weekly service records from CSV. Preview new and corrected rows before saving.'],
@@ -77,7 +77,7 @@ const copy = {
     download: 'Plugin herunterladen', seeEditions: 'Drei Sammelaktionen im Vergleich', release: 'Version auf GitHub',
     workflow: 'Wie hilft das Plugin im Arbeitsalltag?',
     useCase: 'Ein Verein mit kostenloser Beratung kann prüfen, ob nach einer Informationskampagne mehr Befragte die Sprechzeiten kennen und wie viele Beratungen pro Öffnungstag stattfinden.',
-    scope: 'Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19 und 7.11.0 getestet.',
+    scope: 'Installieren Sie die ZIP-Datei über die Plugin-Verwaltung in LimeSurvey. Diese Version wurde mit der Community Edition 6.17.19, 7.11.0 und 7.16.0 getestet.',
     steps: [
       ['Zuständigkeiten und Fristen überblicken', 'Legen Sie eine Kampagne an, tragen Sie Termine ein und weisen Sie Aufgaben und Fristen zu. Erfassen Sie für jede Maßnahme die geplanten Kosten und später die tatsächlichen Ausgaben.'],
       ['Sehen, wie sich die Nutzung verändert', 'Verknüpfen Sie für Ex-ante-, Zwischen- und Ex-post-Erhebung jeweils eine eigene Umfrage. Legen Sie eine gemeinsame Kennzahl fest und importieren Sie die Wochenwerte als CSV. Neue und korrigierte Einträge sind vor dem Speichern sichtbar.'],

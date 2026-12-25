@@ -231,7 +231,7 @@ export function renderElectionPoland(lang) {
         <ul class="er-files">${files.map(([file, label, type]) => `<li><a href="${esc(release.directory + file)}" download>${esc(label)}<span>${type} ↓</span></a></li>`).join('')}</ul>
         <p><a href="${esc(release.guide.url)}" hreflang="en">${esc(release.guide.label[lang])}</a> · <a href="${esc(release.repository)}">${esc(t.source)}</a></p>
         <p class="er-meta">ZIP · ${zipSize} MiB · SHA-256<br><samp>${release.sha256.match(/.{8}/g).map(esc).join('<wbr>')}</samp></p>
-        <p class="er-meta">v${esc(release.version)} · ${esc(t.licence)} GPL-2.0-or-later<br>${esc(t.tested)} · LimeSurvey CE 6.17.19 / 7.11.0</p>
+        <p class="er-meta">v${esc(release.version)} · ${esc(t.licence)} GPL-2.0-or-later<br>${esc(t.tested)} · LimeSurvey CE 6.17.19 / 7.11.0 / 7.16.0</p>
       </div></section>
     </div>
   </main>`;

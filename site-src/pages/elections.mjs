@@ -78,7 +78,7 @@ const copy = {
 const coordination = {
   pl: {
     category: 'Planer kampanii wyborczej', moduleName: 'Moduł Polska', explore: 'Jak sztab współpracuje z centralą',
-    status: `Wersja ${electionRelease.version}`, statusNote: 'Pakiet zawiera mapy wyborcze i planer dla centrali. Instalator sprawdziliśmy na LimeSurvey CE 6.17.19 i 7.11.0.',
+    status: `Wersja ${electionRelease.version}`, statusNote: 'Pakiet zawiera mapy wyborcze i planer dla centrali. Instalator sprawdziliśmy na LimeSurvey CE 6.17.19, 7.11.0 i 7.16.0.',
     mapTitle: 'Wynik wyborów i trasa sztabu', mapAlt: 'Polska podzielona na 85 okręgów sejmikowych. Przykładowa trasa prowadzi z Gdańska przez Warszawę do Łodzi.',
     vote: 'Udział KO w ważnych głosach do sejmików w 2024 r.', routeKey: 'Przykładowa trasa i przystanki', eventKey: 'Wydarzenie w Warszawie', sources: 'Wyniki PKW', boundaries: 'Granice GUGiK',
     map: 'Co wydarzyło się w tym okręgu?', mapBody: 'Kliknij okręg, wybierz listę lub kandydata i ustaw daty kampanii. Obok historycznego wyniku zobaczysz wydarzenia i trasy, które miały tam przystanek. W mazowieckim okręgu nr 1 KO zdobyła 131 121 z 261 250 ważnych głosów (50,19%). Pokazana trasa i wydarzenie są przykładowe.',
@@ -88,7 +88,7 @@ const coordination = {
   },
   en: {
     category: 'Election campaign planner', moduleName: 'Poland module', explore: 'How teams work with headquarters',
-    status: `Version ${electionRelease.version}`, statusNote: 'The download includes election maps and the headquarters planner. We tested the installer on LimeSurvey CE 6.17.19 and 7.11.0.',
+    status: `Version ${electionRelease.version}`, statusNote: 'The download includes election maps and the headquarters planner. We tested the installer on LimeSurvey CE 6.17.19, 7.11.0 and 7.16.0.',
     mapTitle: 'Election results and a campaign route', mapAlt: 'Poland’s 85 regional assembly constituencies. A sample route connects Gdańsk, Warsaw and Łódź.',
     vote: 'Civic Coalition share of valid votes in the 2024 regional assembly elections', routeKey: 'Sample route and stops', eventKey: 'Event in Warsaw', sources: 'PKW results', boundaries: 'GUGiK boundaries',
     map: 'Which events took place in this constituency?', mapBody: 'Select a constituency and a party list or candidate, then set the campaign dates. The map shows the historical result alongside events and routes that stopped there. Civic Coalition received 131,121 of 261,250 valid votes (50.19%) in Mazowieckie constituency 1. The route and event shown here are examples.',
@@ -98,7 +98,7 @@ const coordination = {
   },
   de: {
     category: 'Planer für den Wahlkampf', moduleName: 'Modul Polen', explore: 'Zusammenarbeit mit der Zentrale',
-    status: `Version ${electionRelease.version}`, statusNote: 'Das Paket enthält Wahlkarten und den Planer für die Zentrale. Die Installation wurde mit LimeSurvey CE 6.17.19 und 7.11.0 geprüft.',
+    status: `Version ${electionRelease.version}`, statusNote: 'Das Paket enthält Wahlkarten und den Planer für die Zentrale. Die Installation wurde mit LimeSurvey CE 6.17.19, 7.11.0 und 7.16.0 geprüft.',
     mapTitle: 'Wahlergebnis und Wahlkampfroute', mapAlt: 'Polen mit den 85 Wahlkreisen für die Regionalparlamente. Eine Beispielroute verbindet Gdańsk, Warschau und Łódź.',
     vote: 'Anteil der Bürgerkoalition an den gültigen Stimmen bei den polnischen Regionalwahlen 2024', routeKey: 'Beispielroute mit Stationen', eventKey: 'Veranstaltung in Warschau', sources: 'Ergebnisse der PKW', boundaries: 'Grenzen des GUGiK',
     map: 'Welche Termine lagen in diesem Wahlkreis?', mapBody: 'Wählen Sie einen Wahlkreis, eine Liste oder eine Person und den Zeitraum des Wahlkampfs. Neben dem früheren Ergebnis sehen Sie Termine und Routen mit einem Halt im Wahlkreis. Im masowischen Wahlkreis 1 erhielt die Bürgerkoalition 131.121 von 261.250 gültigen Stimmen (50,19 %). Die gezeigte Route und die Veranstaltung sind Beispiele.',
