@@ -38,6 +38,6 @@ Przy `softphone` wystarczy obsługa `tel:`. Dla pozostałych profili skopiuj str
 
 Przed użyciem na prawdziwej próbie sprawdź ze swoim operatorem połączenie wychodzące, przychodzące, audio w obu kierunkach oraz sygnał zajętości lub brak odpowiedzi. Samo otwarcie aplikacji telefonicznej nie potwierdza odebrania rozmowy.
 
-**Status pilotażu 0.1.0.** W LimeSurvey CE 6.17.19 i 7.11.0 lokalnie sprawdzono instalację i aktualizację ZIP, import ćwiczenia, wznowienie po przekazaniu sprawy i zapis jednej ukończonej odpowiedzi. Test endpointów HTTP używa fikcyjnych danych i podpisów operatorów. Rzeczywiste rozmowy i audio pozostają do sprawdzenia na koncie operatora.
+**Status pilotażu 0.1.0.** W LimeSurvey CE 6.17.19, 7.11.0 i 7.16.0 lokalnie sprawdzono instalację i aktualizację ZIP, import ćwiczenia, wznowienie po przekazaniu sprawy i zapis jednej ukończonej odpowiedzi. Test endpointów HTTP używa fikcyjnych danych i podpisów operatorów. Rzeczywiste rozmowy i audio pozostają do sprawdzenia na koncie operatora.
 
 [Twilio Voice SDK](https://www.twilio.com/docs/voice/sdks) · [Twilio BYOC](https://www.twilio.com/docs/voice/bring-your-own-carrier-byoc) · [DIDWW phone.systems](https://doc.didww.com/phone-systems/app/additional-resources/integration-protocols.html) · [Zdarzenia DIDWW](https://doc.didww.com/phone-systems/Settings/webhooks/webhook-event-reference.html)

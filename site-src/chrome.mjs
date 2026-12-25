@@ -88,6 +88,9 @@ export const url = (page, lang, anchor) => `${ROUTES[page][lang]}${anchor ? `#${
 export const homeUrl = (lang, anchor) => url('home', lang, HOME_ANCHORS[anchor]?.[lang] ?? anchor);
 export const absolute = (path) => `${SITE_URL}${path}`;
 
+/** Lista do zdania: „a, b i c” — `and` to spójnik ze spacjami, np. ' i ', ' and ', ' und '. */
+export const listWith = (items, and) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')}${and}${items.at(-1)}`;
+
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const T = {

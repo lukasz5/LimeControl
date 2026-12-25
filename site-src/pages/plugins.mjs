@@ -43,7 +43,7 @@ const SUITE_DOWNLOAD_ID = 'pobierz-strefaankiet';
 const PLUGINS = [
   {
     ...cati,
-    version: catiRelease, testedOn: ['6.17.19', '7.11.0'], min: ['6.17', '7.11'], ui: ['pl', 'en', 'de'], zip: catiZip, pilot: true,
+    version: catiRelease, testedOn: ['6.17.19', '7.11.0', '7.16.0'], min: ['6.17', '7.11'], ui: ['pl', 'en', 'de'], zip: catiZip, pilot: true,
     purpose: { pl: 'Kolejka wywiadów telefonicznych i oddzwonienia przez własną telefonię', en: 'Telephone interview queue and callbacks through your own phone service', de: 'Warteschlange für Telefoninterviews und Rückrufe über die eigene Telefonie' },
   },
   {
@@ -197,7 +197,7 @@ const PLUGINS = [
   },
   {
     id: 'LimeControlImageRating',
-    version: imageRatingVersion, testedOn: ['6.15.12', '7.10.0'], min: ['6.0', '7.0'], ui: ['pl', 'en', 'de'], zip: imageRatingZip,
+    version: imageRatingVersion, testedOn: ['6.15.12', '7.10.0', '7.16.0'], min: ['6.0', '7.0'], ui: ['pl', 'en', 'de'], zip: imageRatingZip,
     purpose: { pl: 'Ocena poszczególnych elementów na zdjęciu produktu', en: 'Rating individual elements of a product picture', de: 'Bewertung einzelner Elemente auf einem Produktbild' },
     group: 'open',
     kind: 'plugin',
@@ -227,7 +227,7 @@ const PLUGINS = [
   },
   {
     id: 'LimeControlCampaigns',
-    version: campaignsVersion, testedOn: ['6.17.19', '7.11.0'], min: ['6.17', '7.11'], ui: ['pl', 'en', 'de'], zip: campaignsInstaller,
+    version: campaignsVersion, testedOn: ['6.17.19', '7.11.0', '7.16.0'], min: ['6.17', '7.11'], ui: ['pl', 'en', 'de'], zip: campaignsInstaller,
     purpose: { pl: 'Plan, budżet i pomiar efektów kampanii społecznej', en: 'Plan, budget and results of a community campaign', de: 'Planung, Budget und Wirkungsmessung gesellschaftlicher Kampagnen' },
     group: 'open',
     kind: 'plugin',
@@ -306,7 +306,7 @@ const PLUGINS = [
   },
   {
     id: 'LimeControlElectionPolls',
-    version: electionRelease.version, testedOn: ['6.17.19', '7.11.0'], min: ['6.17', '7.11'], ui: ['pl'], zip: `${electionRelease.directory}${electionRelease.zip}`,
+    version: electionRelease.version, testedOn: ['6.17.19', '7.11.0', '7.16.0'], min: ['6.17', '7.11'], ui: ['pl'], zip: `${electionRelease.directory}${electionRelease.zip}`,
     purpose: { pl: 'Kalendarz, zadania, budżet i trasy kampanii wyborczej', en: 'Calendar, tasks, budget and routes for an election campaign', de: 'Kalender, Aufgaben, Budget und Routen für den Wahlkampf' },
     group: 'open',
     kind: 'plugin',

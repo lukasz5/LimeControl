@@ -8,7 +8,7 @@ Ein kostenloses Plugin, das die LimeSurvey Community Edition um einen [MCP](http
 - **Standardmäßig nur Lesezugriff.** Mit einer Erlaubnis im Token kann die KI inaktive Umfragen anlegen und bearbeiten. Kein Werkzeug aktiviert eine Umfrage, versendet Einladungen oder löscht etwas.
 - **Kein zusätzlicher Dienst.** Der Server ist ein Plugin: kein Node.js, Python oder Docker. RemoteControl kann ausgeschaltet bleiben.
 
-Version 0.2.0 ist eine frühe Veröffentlichung. Sie hat automatische Tests auf frischen Installationen von LimeSurvey 6.15.12 und 7.10.0 mit MariaDB und PostgreSQL bestanden (PHP 8.3). Produktiv wurde sie noch nicht eingesetzt.
+Version 0.2.0 ist eine frühe Veröffentlichung. Sie hat automatische Tests auf frischen Installationen von LimeSurvey 6.15.12, 7.10.0 und 7.16.0 mit MariaDB und PostgreSQL bestanden (PHP 8.3). Produktiv wurde sie noch nicht eingesetzt.
 
 ## Installation
 

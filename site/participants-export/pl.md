@@ -32,6 +32,6 @@ W CSV wartości zaczynające się od `=`, `+`, `-` lub `@` dostają apostrof, ab
 
 ## Zgodność
 
-Wersja 1.0.0 przeszła testy na LimeSurvey 6.5.1, 6.15.12 i 7.10.0 z PHP 8.3, a 6.15.12 i 7.10.0 zarówno na MariaDB, jak i PostgreSQL. Instaluje się od LimeSurvey 6.5 w serii 6 i od 7.10 w serii 7. Wersji pomiędzy nie sprawdzono osobno. LimeSurvey 6.5.1 nie obsługuje PHP 8.3, dlatego w testowej kopii tej wersji poprawiono jedno przestarzałe wywołanie; na serwerze używaj wersji PHP, którą wspiera Twoje LimeSurvey.
+Wersja 1.0.0 przeszła testy na LimeSurvey 6.5.1, 6.15.12, 7.10.0 i 7.16.0 z PHP 8.3, a 6.15.12, 7.10.0 i 7.16.0 zarówno na MariaDB, jak i PostgreSQL. Instaluje się od LimeSurvey 6.5 w serii 6 i od 7.10 w serii 7. Wersji pomiędzy nie sprawdzono osobno. LimeSurvey 6.5.1 nie obsługuje PHP 8.3, dlatego w testowej kopii tej wersji poprawiono jedno przestarzałe wywołanie; na serwerze używaj wersji PHP, którą wspiera Twoje LimeSurvey.
 
 Licencja: GPL-2.0-or-later.
