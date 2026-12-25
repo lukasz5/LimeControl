@@ -5,9 +5,20 @@
   <link rel="self" type="application/atom+xml" href="https://limecontrol.eu/blog/feed.xml" />
   <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/" />
   <id>https://limecontrol.eu/blog/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
   <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
+  <entry>
+    <title>Eksport wyników LimeSurvey do CSV, Excela i SPSS</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html" />
+    <id>https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html</id>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <summary>Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl.</summary>
+    <category term="Eksport" />
+    <category term="Excel" />
+    <category term="SPSS" />
+  </entry>
   <entry>
     <title>Serwer LimeSurvey w Dockerze krok po kroku (HTTPS i backup)</title>
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/serwer-limesurvey-docker.html" />
