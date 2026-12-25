@@ -24,7 +24,7 @@
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/serwer-limesurvey-docker.html" />
     <id>https://limecontrol.eu/blog/serwer-limesurvey-docker.html</id>
     <published>2026-12-22T00:00:00Z</published>
-    <updated>2026-12-22T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <summary>Jak uruchomić własny serwer LimeSurvey 7 w Dockerze: MariaDB, HTTPS z Let's Encrypt, codzienny backup i aktualizacje — jednym skryptem install.sh.</summary>
     <category term="Docker" />
     <category term="Serwer" />
@@ -35,7 +35,7 @@
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html" />
     <id>https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html</id>
     <published>2026-12-19T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
+    <updated>2026-12-25T00:00:00Z</updated>
     <summary>Jak zarządzać ankietami LimeSurvey z telefonu: podłączenie serwera, Face ID, kod QR, aktywacja ankiet, statystyki i eksport wyników w darmowej aplikacji.</summary>
     <category term="Aplikacja mobilna" />
     <category term="iOS" />
@@ -57,7 +57,7 @@
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html" />
     <id>https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html</id>
     <published>2026-12-16T00:00:00Z</published>
-    <updated>2026-12-16T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <summary>Trzy sposoby importu pliku .lss do LimeSurvey: w panelu, w aplikacji LimeControl i przez API. Plus darmowe szablony ankiet NPS, CSAT, HR i CATI do pobrania.</summary>
     <category term="Szablony ankiet" />
     <category term="Import" />
@@ -68,7 +68,7 @@
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html" />
     <id>https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html</id>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-18T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <summary>Instalacja motywu ankiety w LimeSurvey 6 i 7 krok po kroku: plik ZIP, przypisanie do ankiety, logo, motyw domyślny, aktualizacja i najczęstsze problemy.</summary>
     <category term="Motywy ankiet" />
     <category term="Wygląd" />
@@ -79,7 +79,7 @@
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html" />
     <id>https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html</id>
     <published>2026-12-10T00:00:00Z</published>
-    <updated>2026-12-10T00:00:00Z</updated>
+    <updated>2026-12-24T00:00:00Z</updated>
     <summary>Jak włączyć API RemoteControl 2 w LimeSurvey, sprawdzić je poleceniem curl, pobrać wyniki ankiety w Pythonie i rozwiązać najczęstsze błędy JSON-RPC.</summary>
     <category term="API" />
     <category term="JSON-RPC" />

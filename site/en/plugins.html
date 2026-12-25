@@ -521,6 +521,89 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/en/plugins.html#faqpage",
+    "url": "https://limecontrol.eu/en/plugins.html",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I install a plugin in LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download the ZIP file and do not unpack it. In LimeSurvey CE open Configuration → Plugins, click Upload & install, choose the file and confirm, then activate the plugin in the list. You need the global permission “Settings & Plugins” with update rights. If the button is missing, the server administrator may have disabled plugin uploads. For the dependent JSON questions, also import the question themes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the plugins work on LimeSurvey Cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You cannot upload your own plugins to LimeSurvey Cloud. According to the LimeSurvey manual, third-party plugins are only possible there with the Corporate plan. We test our packages on a self-hosted LimeSurvey Community Edition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which LimeSurvey versions are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LimeSurvey CE 6 and 7, with different minimum releases. The StrefaAnkiet suite needs 6.0 or 7.10; image rating and branding 6.0 or 7.0; participant export 6.5 or 7.10; shop feedback, dependent questions and the CRM 6.15.12 or 7.11; menu ordering and the AI connection 6.15 or 7.10; CATI, Elections and Campaigns 6.17 or 7.11. LimeSurvey refuses to install a plugin on an older release. The table shows the releases we tested."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the plugins really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The code is licensed under GPL-2.0-or-later: you may use it commercially, change it and pass it on under the terms of that licence. What costs money is the StrefaAnkiet account that three plugins need, and with CATI your carrier bills the calls."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can LimeSurvey run telephone interviews (CATI)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, with the CATI plugin. A coordinator draws the sample from the survey participants; the interviewer claims a case, calls and enters answers in the regular questionnaire. Calls go through your softphone, Twilio or DIDWW. This is pilot release 0.1.0, so make test calls with your carrier before the study starts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use LimeSurvey with a CRM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The CRM plugin adds companies, contacts, opportunities and cases to the LimeSurvey admin panel itself, and an inquiry form sends requests to the assigned team. The CRM panel itself is currently in Polish only. If you already have another CRM, you can fetch responses through the RemoteControl 2 API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I export participants of many LimeSurvey surveys to one file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Install the participant export plugin, open Participant export in the top menu, select the surveys and download an Excel or CSV file. Without the plugin you can export each list separately and combine the files in Excel, or fetch them with a script through the RemoteControl 2 API. The file contains personal data and, unless you clear that column, survey access codes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I connect LimeSurvey to an AI system?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Install the LimeControl MCP plugin, create a token for the surveys you choose, and enter the server address and the token in your MCP client. The AI assistant or agent can then read the survey structure and statistics, and single responses only if you allow it. With a separate consent it can also prepare a draft survey, which a person reviews and activates. The data the token opens is sent to the AI system you connect, so check first where that system processes it. To activate surveys and send invitations from another system, use the RemoteControl 2 API built into LimeSurvey."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do the plugins change in the LimeSurvey database?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The StrefaAnkiet suite, participant export, image rating and branding add no tables of their own. Image rating keeps its points in a question attribute and the picture among the survey files. The CRM and its add-on, CATI, shop feedback, menu ordering, the AI connection, Elections and Campaigns create their own tables in the same database. Back up the database before you install or update a plugin."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {

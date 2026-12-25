@@ -85,6 +85,97 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/en/qr-code-ordering/#faqpage",
+    "url": "https://limecontrol.eu/en/qr-code-ordering/",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is it really free, or are there order limits and commissions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The plugin is free under the GPL-2.0-or-later licence, with no order limit, subscription or commission. You only pay for your own server running LimeSurvey."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do guests need to install an app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The QR code opens a page in the phone’s browser. Guests do not create an account and do not have to give personal data."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I have to reprint the QR codes when the menu or prices change?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The code opens the survey with the table number, and guests see the current menu each time they scan it. You need new codes only if you change the site address, the survey or the table names. If you accept only signed codes, you also need to reprint them after uninstalling and reinstalling the plugin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do guests pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The same way as now: at the bar or to the waiter. This version has no online payments and does not replace a cash register or POS."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can the menu show allergens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Each item can be marked with the 14 allergens listed in EU Regulation 1169/2011, plus labels for vegetarian, vegan, gluten-free, lactose-free and alcohol, and a spiciness level. The venue is responsible for the accuracy of this information."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can someone order for another table?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can accept table numbers only from signed QR codes. Then nobody can change the number in the address. If you also require a table number, eat-in orders work only after scanning a code. A signature does not expire and does not stop someone who has a photo of the code, so staff should confirm unusual orders."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What data does the plugin store?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The items, the table and the notes typed by the guest. They are in the survey response and in one extra table with the staff list. The plugin removes entries older than a set number of days (90 by default) from that list when you open the board and when the next order arrives. If you encrypt the question, the items and notes are encrypted in both places. Nothing goes to external services except the notification e-mails, if you set them up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the menu accessible to people with disabilities?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The guest view is designed to WCAG 2.2 AA and passes our automated tests, including keyboard use. Manual screen reader testing is still to come."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "May I modify the plugin and use it commercially?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the GPL allows it. The source code is in the ZIP package and in the GitHub repository, where you can also report a bug or propose a change."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to the orders if I deactivate the plugin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The responses stay in LimeSurvey. Disconnect the menu from the question in the editor first; the plugin reminds you and refuses to be deactivated before that."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {

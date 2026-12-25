@@ -12,7 +12,7 @@ szablony ankiet i gotowe wdrożenia.
 | --- | --- | --- |
 | **Aplikacja** | PWA (React + Express) dla API RemoteControl 2: ankiety, harmonogram, uczestnicy, statystyki, eksport | `src/`, `server.ts`, `server/` |
 | **Motywy ankiet** | 22 motywy WCAG 2.2 AA dla LimeSurvey 6 i 7, w tym motywy ankietera CATI i CAPI, oraz wtyczki LimeControlBranding (logotypy w nagłówku i stopce) i LimeControlImageRating (ocena elementów na zdjęciu) | [`limesurvey-themes/`](./limesurvey-themes/) |
-| **Szablony ankiet** | 12 kwestionariuszy PL/EN w formacie `.lss`, w tym szkielety wywiadów CATI i CAPI | [`survey-templates/`](./survey-templates/) |
+| **Szablony ankiet** | 25 kwestionariuszy PL/EN w formacie `.lss`, w tym szkielety wywiadów CATI i CAPI | [`survey-templates/`](./survey-templates/) |
 | **CRM i e-commerce** | CRM dla zespołów, oferty PDF, opinie klientów, raporty jakości i konektory WooCommerce, PrestaShop, Shopify, Shoper i OpenCart 4 | [Pakiety i instalacja](./limesurvey-plugins/suite/README.md) |
 | **Wdrożenia** | LimeControl we własnym kontenerze Docker (bez Firebase) i wdrożenie usługi produkcyjnej | [`deploy/`](./deploy/) |
 | **Aplikacja mobilna** | iOS i Android (Capacitor) — ta sama aplikacja bez konta i bez ograniczeń CORS | [`mobile/`](./mobile/) |
@@ -76,7 +76,7 @@ Bez pliku `firebase-applet-config.json` aplikacja startuje w trybie lokalnym, a 
 - **Statystyki i eksport** — podsumowania na wykresach, porównanie dwóch ankiet, eksport CSV / XLS / JSON,
   inspektor kolumn (`get_fieldmap`, SGQA i LimeSurvey 7).
 - **Łącznik StrefaAnkiet (beta)** — stan realizacji CATI/CAPI badania powiązanego z ankietą, tylko do odczytu.
-- **PWA** — instalacja na ekranie głównym, wskaźnik trybu offline, interfejs po polsku i angielsku.
+- **PWA** — instalacja na ekranie głównym, wskaźnik trybu offline, interfejs po polsku, angielsku i niemiecku.
 
 Pełny opis: [dokumentacja](https://limecontrol.eu/docs.html) ([English](https://limecontrol.eu/en/docs.html)).
 

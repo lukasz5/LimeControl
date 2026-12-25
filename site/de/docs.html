@@ -40,6 +40,34 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://limecontrol.eu/de/docs.html#article",
+    "url": "https://limecontrol.eu/de/docs.html",
+    "headline": "LimeControl — die Anleitung",
+    "description": "RemoteControl-2-API (JSON-RPC) in LimeSurvey aktivieren und testen, ihre Methoden, LimeSurvey in Docker und die Anleitung zur LimeControl-App.",
+    "inLanguage": "de",
+    "dateModified": "2026-12-25",
+    "about": {
+      "@type": "Thing",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "strefabadan.pl",
+      "url": "https://strefabadan.pl"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://limecontrol.eu/#organization",
+      "name": "LimeControl",
+      "url": "https://limecontrol.eu/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {
@@ -99,6 +127,7 @@
       <ul>
         <li><a href="#introduction">Einführung</a></li>
         <li><a href="#quick-start">Schnellstart</a></li>
+        <li><a href="#which-version">Welche Version passt</a></li>
         <li><a href="#install">Installation auf dem Smartphone</a></li>
       </ul>
       <p>Einrichtung</p>
@@ -145,9 +174,9 @@
           <p><strong>Voraussetzungen:</strong> LimeSurvey 3.x, 5.x, 6.x oder 7.x mit aktivierter JSON-RPC-Schnittstelle und ein LimeSurvey-Konto mit den passenden Berechtigungen. Im Dienst <a href="https://app.limecontrol.eu">app.limecontrol.eu</a> melden Sie sich mit einem Google-Konto an; eine <a href="#self-hosting">selbst gehostete Installation</a> nutzt einen Zugangsschlüssel.</p>
         </div>
         <div class="callout">
-          <p><strong>Sprache der App:</strong> Die Oberfläche von LimeControl gibt es auf Englisch und Polnisch. Bezeichnungen von Schaltflächen und Tabs stehen in dieser Anleitung daher auf Englisch, so wie Sie sie in der App sehen (z.&nbsp;B. <strong>Instances</strong>, <strong>Surveys</strong>).</p>
+          <p><strong>Sprache der App:</strong> Die Oberfläche von LimeControl gibt es auf Deutsch, Englisch und Polnisch. Diese Anleitung nennt Schaltflächen und Tabs meist auf Englisch (z.&nbsp;B. <strong>Instances</strong>, <strong>Surveys</strong>). In der deutschen Oberfläche stehen sie an derselben Stelle mit deutscher Bezeichnung (<strong>Instanzen</strong>, <strong>Umfragen</strong>).</p>
         </div>
-        <p>Die App gehört zu einem Open-Source-Werkzeugkasten, der außerdem <a href="/de/designs.html">Umfrage-Designs</a>, <a href="/de/vorlagen.html">Umfragevorlagen</a> und <a href="#own-limesurvey">Deployment-Kits</a> umfasst. In dieser Anleitung beschriebene App-Version: <strong>1.2.0</strong>.</p>
+        <p>Die App gehört zu einem Open-Source-Werkzeugkasten, der außerdem <a href="/de/designs.html">Umfrage-Designs</a>, <a href="/de/vorlagen.html">Umfragevorlagen</a> und <a href="#own-limesurvey">Deployment-Kits</a> umfasst. In dieser Anleitung beschriebene App-Version: <strong>1.2.0</strong>. Letzte Änderung: <time datetime="2026-12-25">25. Dezember 2026</time>.</p>
       </section>
 
       <section id="quick-start">
@@ -162,6 +191,26 @@
         <p>Bei einem Verbindungsfehler prüfen Sie das Panel <strong>RPC log</strong> und den Abschnitt <a href="#cors">CORS und HTTPS</a>.</p>
       </section>
 
+      <section id="which-version">
+        <h2 id="which-version-h">Browser, Smartphone oder eigener Server?</h2>
+        <p>Am schnellsten starten Sie auf dem Smartphone: Die mobile App braucht weder ein Konto noch CORS-Header. Die Browserversion synchronisiert Profile zwischen Geräten und bringt den Zeitplaner fertig mit. Den eigenen Server wählen Sie, wenn Sie kein Google-Konto nutzen möchten oder LimeSurvey in einem internen Netz läuft.</p>
+        <div class="table-wrap" role="region" aria-labelledby="which-version-h" tabindex="0">
+          <table style="min-width:680px">
+            <thead><tr><th></th><th>Browser (app.limecontrol.eu)</th><th>Mobile App</th><th>Eigener Server</th></tr></thead>
+            <tbody>
+              <tr><td>Anmeldung</td><td>Google-Konto</td><td>ohne Konto</td><td>Zugangsschlüssel</td></tr>
+              <tr><td>Instanzprofile</td><td>Cloud Firestore, zwischen Geräten synchronisiert</td><td>nur auf dem Gerät</td><td>Browserspeicher, ohne Passwörter</td></tr>
+              <tr><td>LimeSurvey-Passwort</td><td>wird nicht gespeichert</td><td>wird nicht gespeichert, außer Sie aktivieren den Schlüsselbund mit Biometrie</td><td>wird nicht gespeichert</td></tr>
+              <tr><td>Zeitplaner</td><td>sofort auf dem Server des Dienstes verfügbar</td><td>nach Verbindung mit Ihrem eigenen LimeControl-Server</td><td>läuft in Ihrem Container</td></tr>
+              <tr><td>CORS-Header in LimeSurvey</td><td>nötig, außer Sie nutzen das Relay</td><td>nicht nötig</td><td>nötig, außer Sie nutzen das Relay</td></tr>
+              <tr><td>RPC-Relay</td><td>nur öffentliche Adressen</td><td>nicht nötig</td><td>auch private Netze</td></tr>
+              <tr><td>Voraussetzungen</td><td>ein aktueller Browser</td><td>mindestens iOS 15 oder Android 8.0</td><td>Docker und ein Reverse Proxy mit HTTPS</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Die App ist in allen drei Versionen kostenlos. Das Passwort für einen geplanten Auftrag wird verschlüsselt gespeichert und nach der Ausführung oder dem Abbruch gelöscht (<a href="#scheduler">Zeitplaner</a>).</p>
+      </section>
+
       <section id="install">
         <h2>Installation auf dem Smartphone</h2>
         <p><strong>Mobile App:</strong> die kostenlose App LimeControl für iPhone, iPad und Android. Kostenlos erhältlich: <a href="https://apps.apple.com/app/id6836539897" target="_blank" rel="noopener">App Store</a> und <a href="https://play.google.com/store/apps/details?id=eu.limecontrol.app" target="_blank" rel="noopener">Google Play</a>. Details im Abschnitt <a href="#mobile-app">Mobile App</a>.</p>
@@ -172,7 +221,7 @@
           <li><strong>Desktop (Chrome, Edge):</strong> das Installationssymbol in der Adressleiste.</li>
         </ul>
         <p>Ist das Gerät offline, zeigt die App einen Offline-Hinweis. Umfrageoperationen brauchen Zugriff auf den LimeSurvey-Server.</p>
-        <p>Die Oberflächensprache (Englisch oder Polnisch) wechseln Sie im Kopfbereich der App; die Wahl wird auf dem Gerät gespeichert.</p>
+        <p>Die Oberflächensprache (Deutsch, Englisch oder Polnisch) wechseln Sie im Kopfbereich der App; die Wahl wird auf dem Gerät gespeichert.</p>
       </section>
 
       <section id="limesurvey-setup">
@@ -449,6 +498,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
       <section id="mobile-app">
         <h2>Mobile App</h2>
         <p>LimeControl für iOS (iPhone und iPad) und Android ist dieselbe App in einer nativen Hülle — kostenlos und Open Source. Kostenlos erhältlich: <a href="https://apps.apple.com/app/id6836539897" target="_blank" rel="noopener">App Store</a> und <a href="https://play.google.com/store/apps/details?id=eu.limecontrol.app" target="_blank" rel="noopener">Google Play</a>.</p>
+        <div class="callout"><p><strong>Ältere Version im Store (Stand: 25. Dezember 2026):</strong> App Store 1.1.0. Das Entsperren des Passworts per Biometrie, der Scan des Profil-QR-Codes, <code>limecontrol://</code>-Links, die Umfrageliste ohne Netz, die Tablet-Ansicht und die deutsche Oberfläche kommen dort mit Version 1.2.0. Google Play hat bereits Version 1.2.0. Die Browserversion hat bereits den Stand 1.2.0.</p></div>
         <ul>
           <li><strong>Kein Konto.</strong> Sie melden sich weder mit einem Google-Konto noch mit einem Zugangsschlüssel an. Serverprofile werden nur auf dem Gerät gespeichert.</li>
           <li><strong>Passwort mit Biometrie.</strong> Aktivieren Sie „Passwort auf diesem Gerät merken“, dann landet das Passwort im Schlüsselbund des Systems. Beim nächsten Verbinden genügen Face ID, Touch ID oder ein Fingerabdruck. Ohne diese Option speichert die App das Passwort nicht. Sie entfernen es mit „Passwort vergessen“ auf der Profilkarte; ändert sich das Passwort auf dem Server, entfernt die App das veraltete selbst.</li>
@@ -469,17 +519,7 @@ add_header Access-Control-Allow-Headers "Content-Type, Accept" always;</pre>
       <section id="self-hosting">
         <h2>LimeControl auf dem eigenen Server</h2>
         <p>Sie können die App selbst in einem Docker-Container betreiben — ohne Google-Konto und ohne Firebase. Sie melden sich mit einem <strong>Zugangsschlüssel</strong> an, die Instanzprofile werden im Browser gespeichert, und Zeitplaner und Relay laufen in Ihrem Container.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th></th><th>Dienst app.limecontrol.eu</th><th>Selbst gehostete Installation</th></tr></thead>
-            <tbody>
-              <tr><td>Anmeldung</td><td>Google-Konto</td><td>Zugangsschlüssel</td></tr>
-              <tr><td>Instanzprofile</td><td>Cloud Firestore, zwischen Geräten synchronisiert</td><td>Browserspeicher, ohne Passwörter</td></tr>
-              <tr><td>Zeitplaner</td><td>Server des Dienstes</td><td>Ihr Container, Passwörter verschlüsselt im Datenvolume</td></tr>
-              <tr><td>RPC-Relay</td><td>nur öffentliche Adressen</td><td>auch private Netze</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p>Wie sich die eigene Installation vom Dienst und von der mobilen App unterscheidet, zeigt die Tabelle <a href="#which-version">Browser, Smartphone oder eigener Server?</a></p>
         <h3>Schnellstart</h3>
 <pre>git clone https://github.com/lukasz5/LimeControl.git
 cd LimeControl/deploy/selfhost
@@ -601,7 +641,7 @@ sudo ./install.sh</pre>
           <a class="post-more" href="/de/blog/limesurvey-export-csv-excel-spss.html" aria-hidden="true" tabindex="-1">Weiterlesen <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="card post-card">
-          <p class="post-meta"><time datetime="2026-12-22">22. Dezember 2026</time> · 2 Min. Lesezeit</p>
+          <p class="post-meta"><time datetime="2026-12-22">22. Dezember 2026</time> · 3 Min. Lesezeit</p>
           <h3><a href="/de/blog/limesurvey-docker-server.html">LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)</a></h3>
           <p>So betreiben Sie LimeSurvey 7 in Docker: MariaDB, HTTPS mit Let's Encrypt, tägliches Backup und Updates — alles mit einem einzigen install.sh-Skript.</p>
           <ul class="post-tags"><li>Docker</li><li>Server</li><li>Sicherheit</li></ul>

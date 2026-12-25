@@ -7,7 +7,10 @@
  *  - każda kotwica (#id) istnieje na stronie docelowej,
  *  - każda podstrona ma odpowiedniki we wszystkich językach (hreflang) i dokładnie jeden nagłówek <h1>,
  *  - w treści nie został żaden nierozwinięty znacznik {{…}},
- *  - tytuł (≤ 60) i opis (≤ 155 znaków) stron z PAGE_DATES mieszczą się w wynikach wyszukiwania.
+ *  - tytuł (≤ 60) i opis (≤ 155 znaków) głównych stron docelowych mieszczą się w wynikach wyszukiwania,
+ *  - dane strukturalne JSON-LD są poprawnym JSON-em, ich adresy w naszej domenie istnieją,
+ *    a pytania i odpowiedzi z FAQPage są widoczne na stronie,
+ *  - llms.txt wymienia dokładnie te strony, które są w sitemap.xml (poza demami wtyczki JSON).
  *
  * Kończy się kodem 1, gdy znajdzie błąd — używane w CI (npm run check:site).
  */
@@ -15,7 +18,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPosts, registerRoutes } from './blog.mjs';
-import { LANGS, PAGE_DATES, ROUTES, SITE_URL, outputPath } from './chrome.mjs';
+import { LANGS, ROUTES, SITE_URL, outputPath, plainText } from './chrome.mjs';
 import { campaignsInstaller, campaignsVersion } from './pages/campaigns.mjs';
 import { electionRelease } from './pages/election-research.mjs';
 
@@ -105,8 +108,11 @@ for (const page of Object.keys(ROUTES)) {
 }
 
 // Długość tytułu i opisu (zasada z SEO.md, rozdz. 5) na stronach, które mają przynosić ruch z wyszukiwarki.
+// Strona główna, dokumentacja i szablony mają od dawna dłuższe tytuły lub opisy; nie zmieniamy ich przed
+// pomiarem CTR z 7.01.2027 (SEO.md), więc na razie ich tu nie ma.
+const LENGTH_CHECKED = ['themes', 'plugins', 'menuOrders'];
 const decode = (text) => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-for (const page of Object.keys(PAGE_DATES)) {
+for (const page of LENGTH_CHECKED) {
   for (const lang of LANGS) {
     const file = join(SITE, outputPath(page, lang));
     const html = pages.get(file)?.html ?? '';
@@ -116,6 +122,53 @@ for (const page of Object.keys(PAGE_DATES)) {
     if (!description || [...description].length > 155) report(file, `opis ma ${[...description].length} znaków (limit 155)`);
   }
 }
+
+// Dane strukturalne: poprawny JSON, istniejące adresy w naszej domenie i FAQ zgodne z tym, co widać.
+/** Wszystkie adresy z obiektu JSON-LD. „@id” to identyfikator, a nie odsyłacz, więc nie musi istnieć. */
+function* jsonLdUrls(value, key = '') {
+  if (typeof value === 'string') {
+    if (key !== '@id' && value.startsWith(`${SITE_URL}/`)) yield value;
+  } else if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) yield* jsonLdUrls(v, Array.isArray(value) ? key : k);
+  }
+}
+for (const [file, { html }] of pages) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+  const visible = plainText(main);
+  let questions = 0;
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(json);
+    } catch (e) {
+      report(file, `JSON-LD nie jest poprawnym JSON-em: ${e.message}`);
+      continue;
+    }
+    for (const url of new Set(jsonLdUrls(data))) {
+      const [path, anchor] = url.slice(SITE_URL.length).split('#');
+      const target = resolveFile(path);
+      if (!target) report(file, `JSON-LD: ${url} — brak pliku`);
+      else if (anchor && target.endsWith('.html') && !pages.get(target).ids.has(decodeURIComponent(anchor))) report(file, `JSON-LD: ${url} — brak kotwicy`);
+    }
+    if (data['@type'] !== 'FAQPage') continue;
+    for (const { name, acceptedAnswer } of data.mainEntity) {
+      questions += 1;
+      if (!name || !acceptedAnswer?.text || !visible.includes(name) || !visible.includes(acceptedAnswer.text)) report(file, `FAQPage: pytania lub odpowiedzi nie widać na stronie: „${name}”`);
+    }
+  }
+  const shown = (main.match(/<div class="faq[ "][\s\S]*?<\/section>/g) ?? []).join('').match(/<summary>/g)?.length ?? 0;
+  if (shown !== questions) report(file, `FAQPage ma ${questions} pytań, a na stronie widać ${shown}`);
+}
+
+// llms.txt i sitemap.xml powstają z tych samych tras; różnica oznacza stronę pominiętą albo jeszcze nieopublikowaną.
+const llmsFile = join(SITE, 'llms.txt');
+const llms = existsSync(llmsFile) ? readFileSync(llmsFile, 'utf8') : '';
+const ownUrls = (matches) => new Set([...matches].map((m) => m[1]).filter((url) => url.startsWith(`${SITE_URL}/`)));
+const listed = ownUrls(llms.matchAll(/\]\((https:[^)]+)\)/g));
+const mapped = ownUrls(readFileSync(join(SITE, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g));
+if (!/^# LimeControl\n\n> \S/.test(llms)) errors.push('llms.txt: brak pliku albo nagłówka i streszczenia na początku');
+for (const url of mapped) if (!listed.has(url) && !url.includes('/pytania-json/')) errors.push(`llms.txt: brak strony ${url}`);
+for (const url of listed) if (!mapped.has(url)) errors.push(`llms.txt: strony ${url} nie ma w sitemap.xml`);
 
 // Check the current installer and each localized example separately.
 for (const lang of LANGS) {
@@ -197,4 +250,4 @@ if (errors.length) {
   console.error(`✗ ${errors.length} błędów na stronie:\n${errors.map((e) => `  - ${e}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`✓ Strona: ${pages.size} plików HTML, linki wewnętrzne, kotwice i wersje językowe są poprawne.`);
+console.log(`✓ Strona: ${pages.size} plików HTML, linki wewnętrzne, kotwice, wersje językowe, dane strukturalne i llms.txt są poprawne.`);

@@ -1,0 +1,90 @@
+# LimeControl
+
+> Free, open-source tools for LimeSurvey: an app for iOS, Android and the browser that manages surveys through the RemoteControl 2 API, plus survey themes, survey templates, plugins and Docker kits. LimeControl is an independent project by strefabadan.pl (Poland) and is not affiliated with LimeSurvey GmbH.
+
+- Requirements: the app works with LimeSurvey 3.x–7.x once the JSON-RPC interface is enabled. The themes and plugins are for LimeSurvey 6 and 7.
+- Price: all of these tools are free. The app, the themes and the plugins are licensed under GPL-2.0-or-later, the survey templates under CC0 1.0.
+- Paid services are separate and optional: a StrefaAnkiet account, and deployment and maintenance of survey servers.
+- The app manages surveys that live on your own LimeSurvey. It does not replace LimeSurvey, host surveys or collect responses offline.
+- The site is available in English, Polish and German; every page below exists in all three languages.
+
+## Pages in English
+
+- [Free LimeSurvey app for iOS & Android — LimeControl](https://limecontrol.eu/en/): Manage LimeSurvey from your phone: activate surveys, track responses, send invitations. Plus 22 free WCAG themes, 25 survey templates and a Docker server.
+- [Free themes for LimeSurvey to download: 22 WCAG 2.2 designs](https://limecontrol.eu/en/themes.html): 22 free survey themes for LimeSurvey 6 and 7: healthcare, HR, public sector, dark, CATI/CAPI. WCAG 2.2 AA contrast, ready-made ZIP files, GPL licence.
+- [Free survey templates and examples for LimeSurvey — LimeControl](https://limecontrol.eu/en/templates.html): 25 free EN/PL survey templates and example surveys for LimeSurvey 6 and 7: NPS, CSAT, HR, e-commerce, courier, banking, finance, insurance claims, CATI and CAPI.
+- [Free plugins for LimeSurvey: download CATI, export, QR menu](https://limecontrol.eu/en/plugins.html): GPL plugins for LimeSurvey 6 and 7: CATI phone interviews, response export, dependent questions, QR menu ordering, shop feedback. Most need no account.
+- [LimeControl Campaigns – surveys and campaign costs](https://limecontrol.eu/en/campaigns/): Free GPL plugin for municipalities and NGOs: campaign calendar, tasks and budget next to your LimeSurvey results. See a sample report in PDF and CSV.
+- [LimeControl Elections – election campaign planner](https://limecontrol.eu/en/elections/): Choose a country and campaign area, schedule events and tasks, set a budget and look up official election results in 29 country archives.
+- [LimeControl Elections – campaign planner | Poland module](https://limecontrol.eu/en/elections/poland/): Plan committee events, assign tasks and compare actual spending with the budget. See a worked debate budget and a pilot for campaign teams.
+- [Open-source QR code ordering system for cafés & restaurants](https://limecontrol.eu/en/qr-code-ordering/): Free GPL plugin for LimeSurvey: guests scan the QR code on their table and order in the browser. Runs on your own server. No commission, no subscription.
+- [LimeSurvey API (RemoteControl 2): enable, test and use it](https://limecontrol.eu/en/docs.html): Enable the LimeSurvey RemoteControl 2 JSON-RPC API step by step, test it with curl, browse its methods, fix CORS and run LimeSurvey in Docker.
+- [LimeControl privacy policy — website, web app and mobile app](https://limecontrol.eu/en/privacy.html): What data LimeControl processes: the website, app.limecontrol.eu and the mobile app. No ads, statistics only with consent; survey data stays on your server.
+- [LimeControl blog — step-by-step LimeSurvey guides](https://limecontrol.eu/en/blog/): Practical guides: the RemoteControl 2 API, LimeSurvey in Docker, the mobile app, survey themes and templates, CATI/CAPI interviews and exporting results.
+
+## Guides in English
+
+- [How to export LimeSurvey responses to CSV, Excel and SPSS](https://limecontrol.eu/en/blog/export-limesurvey-responses-csv-excel-spss.html): Export LimeSurvey responses to CSV, Excel, SPSS and R: which options to pick, fixing CSV encoding in Excel, and automatic exports via the API and LimeControl.
+- [LimeSurvey server in Docker, step by step (HTTPS and backups)](https://limecontrol.eu/en/blog/limesurvey-docker-server.html): Run your own LimeSurvey 7 server in Docker: MariaDB, HTTPS with Let's Encrypt, daily backups and updates — all from a single install.sh script.
+- [LimeSurvey mobile app: manage surveys on iPhone and Android](https://limecontrol.eu/en/blog/limesurvey-mobile-app.html): Manage LimeSurvey surveys from your phone: connect a server, unlock with Face ID, scan a QR code, activate surveys, check statistics and export responses.
+- [How to create a free QR code menu for your restaurant](https://limecontrol.eu/en/blog/how-to-create-qr-code-menu-restaurant.html): How to create a QR code menu with table ordering: a server from a free Docker kit, a plugin for LimeSurvey, printed table codes and a trial run.
+- [How to import a ready-made survey template into LimeSurvey (.lss)](https://limecontrol.eu/en/blog/import-limesurvey-survey-template.html): Three ways to import an .lss file into LimeSurvey: the admin panel, the LimeControl app and the API. Plus free NPS, CSAT, HR and CATI survey templates.
+- [How to install a theme in LimeSurvey 6 and 7, step by step](https://limecontrol.eu/en/blog/install-limesurvey-survey-theme.html): Install a survey theme in LimeSurvey 6 and 7 step by step: the ZIP file, assigning it to a survey, adding a logo, the default theme, updates and common issues.
+- [LimeSurvey API (RemoteControl 2): enable, test and examples](https://limecontrol.eu/en/blog/limesurvey-api-remotecontrol-2.html): How to enable the LimeSurvey RemoteControl 2 API, test it with curl, export survey responses with Python and fix the most common JSON-RPC errors.
+
+## Strony po polsku
+
+- [LimeControl — aplikacja mobilna dla LimeSurvey, motywy i szablony](https://limecontrol.eu/): Darmowe narzędzia open source dla LimeSurvey: aplikacja na iOS, Androida i web, 22 motywy WCAG 2.2, 25 szablonów ankiet, wtyczki CATI/CAPI i serwer LimeSurvey w Dockerze.
+- [22 darmowe motywy ankiet dla LimeSurvey 6 i 7 do pobrania](https://limecontrol.eu/szablony.html): 22 darmowe motywy, czyli szablony wyglądu ankiety, dla LimeSurvey 6 i 7: medyczny, dla urzędów, ciemny, CATI/CAPI. Kontrast WCAG 2.2 AA, pliki ZIP.
+- [Darmowe szablony i przykładowe ankiety dla LimeSurvey — LimeControl](https://limecontrol.eu/ankiety.html): 25 darmowych szablonów i przykładowych ankiet PL/EN dla LimeSurvey 6 i 7: NPS, CSAT, HR, e-commerce, kurierzy, banki, finanse, zgłoszenie szkody, CATI i CAPI.
+- [Darmowe wtyczki dla LimeSurvey: pobierz CRM, CATI i inne](https://limecontrol.eu/wtyczki.html): Wtyczki GPL dla LimeSurvey 6 i 7: CRM, wywiady CATI, eksport odpowiedzi, menu z zamówieniami, opinie klientów. Pobierz ZIP, większość działa bez konta.
+- [LimeControl Campaigns – ankiety i koszty kampanii](https://limecontrol.eu/campaigns/): Darmowa wtyczka GPL dla gmin i NGO: kalendarz, zadania i budżet kampanii społecznej oraz wyniki ankiet z LimeSurvey. Zobacz przykład w PDF i CSV.
+- [LimeControl Elections – planer kampanii wyborczej](https://limecontrol.eu/elections/): Wybierz kraj i obszar kampanii, zaplanuj wydarzenia, zadania i budżet. Sprawdź oficjalne wyniki wyborów w archiwach 29 krajów.
+- [LimeControl Elections – planer kampanii | Moduł Polska](https://limecontrol.eu/elections/poland/): Zaplanuj wydarzenia komitetu, przydziel zadania i porównaj wydatki z budżetem. Zobacz rozliczenie debaty w planerze kampanii i zakres pilotażu dla komitetu.
+- [Menu QR dla restauracji z zamawianiem – darmowe, open source](https://limecontrol.eu/menu-qr/): Darmowa wtyczka open source dla LimeSurvey: gość skanuje kod QR na stoliku i zamawia z telefonu. Na Twoim serwerze, bez prowizji i abonamentu.
+- [API LimeSurvey (RemoteControl 2) i LimeControl — dokumentacja](https://limecontrol.eu/docs.html): Jak włączyć i przetestować API RemoteControl 2 (JSON-RPC) w LimeSurvey, lista metod, LimeSurvey w Dockerze oraz przewodnik po aplikacji LimeControl.
+- [Polityka prywatności LimeControl — strona i aplikacje](https://limecontrol.eu/prywatnosc.html): Jakie dane przetwarza LimeControl: strona, app.limecontrol.eu i aplikacja mobilna. Bez reklam, statystyki tylko za zgodą; dane ankiet zostają na Twoim serwerze.
+- [Blog LimeControl — poradniki LimeSurvey krok po kroku](https://limecontrol.eu/blog/): Praktyczne poradniki: API RemoteControl 2, LimeSurvey w Dockerze, aplikacja mobilna, motywy, szablony ankiet, wywiady CATI/CAPI i eksport wyników.
+
+## Poradniki po polsku
+
+- [Eksport wyników LimeSurvey do CSV, Excela i SPSS](https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html): Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl.
+- [Serwer LimeSurvey w Dockerze krok po kroku (HTTPS i backup)](https://limecontrol.eu/blog/serwer-limesurvey-docker.html): Jak uruchomić własny serwer LimeSurvey 7 w Dockerze: MariaDB, HTTPS z Let's Encrypt, codzienny backup i aktualizacje — jednym skryptem install.sh.
+- [Aplikacja mobilna do LimeSurvey: ankiety na iPhonie i Androidzie](https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html): Jak zarządzać ankietami LimeSurvey z telefonu: podłączenie serwera, Face ID, kod QR, aktywacja ankiet, statystyki i eksport wyników w darmowej aplikacji.
+- [Jak zrobić menu QR w restauracji za darmo, krok po kroku](https://limecontrol.eu/blog/jak-zrobic-menu-qr-w-restauracji.html): Jak zrobić menu QR z zamawianiem do stolika: serwer z darmowego zestawu Docker, wtyczka dla LimeSurvey, kody QR na stoliki i próba przed otwarciem.
+- [Jak zaimportować gotowy szablon ankiety do LimeSurvey (.lss)](https://limecontrol.eu/blog/import-szablonu-ankiety-limesurvey.html): Trzy sposoby importu pliku .lss do LimeSurvey: w panelu, w aplikacji LimeControl i przez API. Plus darmowe szablony ankiet NPS, CSAT, HR i CATI do pobrania.
+- [Jak zainstalować motyw ankiety w LimeSurvey 6 i 7](https://limecontrol.eu/blog/motyw-ankiety-limesurvey-instalacja.html): Instalacja motywu ankiety w LimeSurvey 6 i 7 krok po kroku: plik ZIP, przypisanie do ankiety, logo, motyw domyślny, aktualizacja i najczęstsze problemy.
+- [API LimeSurvey (RemoteControl 2): włączenie, test i przykłady](https://limecontrol.eu/blog/api-limesurvey-remotecontrol-2.html): Jak włączyć API RemoteControl 2 w LimeSurvey, sprawdzić je poleceniem curl, pobrać wyniki ankiety w Pythonie i rozwiązać najczęstsze błędy JSON-RPC.
+
+## Seiten auf Deutsch
+
+- [LimeControl — mobile App für LimeSurvey, Designs und Vorlagen](https://limecontrol.eu/de/): Kostenlose Open-Source-Tools für LimeSurvey: App für iOS, Android und Web, 22 WCAG-2.2-Designs, 25 Umfragevorlagen, CATI/CAPI-Plugins und LimeSurvey-Server mit Docker.
+- [Designvorlagen für LimeSurvey: 22 kostenlose Umfrage-Designs](https://limecontrol.eu/de/designs.html): 22 kostenlose Designvorlagen (Themes) für LimeSurvey 6 und 7: Gesundheit, Behörden, dunkles Design, CATI/CAPI. Kontraste nach WCAG 2.2 AA, ZIP-Download.
+- [Kostenlose Umfragevorlagen und Beispiele für LimeSurvey — LimeControl](https://limecontrol.eu/de/vorlagen.html): 25 kostenlose Umfragevorlagen und Beispielumfragen (EN/PL) für LimeSurvey 6 und 7: NPS, CSAT, HR, E-Commerce, Paketdienste, Banken, Finanzen, Schadenmeldung, CATI, CAPI.
+- [Plugins für LimeSurvey kostenlos herunterladen: CATI & mehr](https://limecontrol.eu/de/plugins.html): GPL-Plugins für LimeSurvey 6 und 7: CATI-Interviews, Antwortexport, abhängige Fragen, QR-Speisekarte und Shop-Feedback. ZIP-Download, meist ohne Konto.
+- [LimeControl Campaigns – Befragungen und Kampagnenkosten](https://limecontrol.eu/de/campaigns/): Kostenloses GPL-Plugin für Kommunen und NGOs: Termine, Aufgaben und Budget einer Kampagne, dazu Umfrageergebnisse aus LimeSurvey. Mit PDF-Beispiel.
+- [LimeControl Elections – Wahlkampfplaner für Wahlkomitees](https://limecontrol.eu/de/elections/): Wählen Sie Land und Wahlkampfgebiet, planen Sie Veranstaltungen, Aufgaben und Budget. Rufen Sie amtliche Wahlergebnisse in 29 Länderarchiven ab.
+- [LimeControl Elections – Wahlkampfplaner | Modul Polen](https://limecontrol.eu/de/elections/poland/): Veranstaltungen planen, Aufgaben verteilen und Ausgaben mit dem Budget vergleichen. Sehen Sie die Abrechnung einer Debatte und das Pilotangebot für Wahlkomitees.
+- [Kostenloses QR-Code-Bestellsystem für Café und Restaurant](https://limecontrol.eu/de/qr-bestellsystem/): Open-Source-Plugin für LimeSurvey: digitale Speisekarte mit Bestellung per QR-Code am Tisch. Auf Ihrem eigenen Server, ohne Provision und ohne Abo.
+- [LimeSurvey-API (RemoteControl 2) einrichten — LimeControl-Doku](https://limecontrol.eu/de/docs.html): RemoteControl-2-API (JSON-RPC) in LimeSurvey aktivieren und testen, ihre Methoden, LimeSurvey in Docker und die Anleitung zur LimeControl-App.
+- [LimeControl-Datenschutzerklärung — Website und Apps](https://limecontrol.eu/de/datenschutz.html): Welche Daten LimeControl verarbeitet: Website, app.limecontrol.eu und mobile App. Keine Werbung, Statistik nur mit Einwilligung; Umfragedaten bleiben bei Ihnen.
+- [LimeControl-Blog — LimeSurvey-Anleitungen Schritt für Schritt](https://limecontrol.eu/de/blog/): Praxisnahe Anleitungen: RemoteControl-2-API, LimeSurvey mit Docker, die mobile App, Umfrage-Designs und -Vorlagen, CATI/CAPI-Interviews und Datenexport.
+
+## Anleitungen auf Deutsch
+
+- [LimeSurvey-Antworten nach CSV, Excel und SPSS exportieren](https://limecontrol.eu/de/blog/limesurvey-export-csv-excel-spss.html): LimeSurvey-Ergebnisse nach CSV, Excel, SPSS und R exportieren: die richtigen Optionen, Umlaute in Excel und automatischer Export per API und mit der LimeControl-App.
+- [LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)](https://limecontrol.eu/de/blog/limesurvey-docker-server.html): So betreiben Sie LimeSurvey 7 in Docker: MariaDB, HTTPS mit Let's Encrypt, tägliches Backup und Updates — alles mit einem einzigen install.sh-Skript.
+- [LimeSurvey-App: Umfragen auf iPhone und Android verwalten](https://limecontrol.eu/de/blog/limesurvey-app-iphone-android.html): LimeSurvey-Umfragen vom Smartphone verwalten: Server verbinden, Face ID, QR-Code, Umfragen aktivieren, Statistiken prüfen und Antworten exportieren.
+- [QR-Code-Speisekarte kostenlos erstellen: Anleitung](https://limecontrol.eu/de/blog/qr-code-speisekarte-erstellen.html): QR-Code-Speisekarte mit Bestellung am Tisch erstellen: Server mit kostenlosem Docker-Kit, Plugin für LimeSurvey, Tischcodes drucken und Probelauf.
+- [Fertige Umfragevorlage in LimeSurvey importieren (.lss)](https://limecontrol.eu/de/blog/limesurvey-umfragevorlage-importieren.html): Drei Wege, eine .lss-Datei in LimeSurvey zu importieren: im Admin-Panel, in der App LimeControl und per API. Dazu kostenlose Vorlagen für NPS, CSAT, HR und CATI.
+- [Designvorlage in LimeSurvey 6 und 7 installieren: Anleitung](https://limecontrol.eu/de/blog/limesurvey-design-installieren.html): Ein Umfrage-Design in LimeSurvey 6 und 7 installieren: ZIP-Datei, Zuweisung zur Umfrage, Logo, Standarddesign, Updates und typische Probleme — Schritt für Schritt.
+- [LimeSurvey-API (RemoteControl 2): aktivieren, testen, Beispiele](https://limecontrol.eu/de/blog/limesurvey-api-remotecontrol-2.html): So aktivieren Sie die RemoteControl-2-API in LimeSurvey, testen sie mit curl, exportieren Antworten mit Python und beheben typische JSON-RPC-Fehler.
+
+## Apps, source code and author
+
+- [LimeControl in the browser](https://app.limecontrol.eu): the web app, sign-in with a Google account
+- [App Store](https://apps.apple.com/app/id6836539897): LimeControl for iPhone and iPad, no account needed
+- [Google Play](https://play.google.com/store/apps/details?id=eu.limecontrol.app): LimeControl for Android, no account needed
+- [Source code](https://github.com/lukasz5/LimeControl): the app, survey themes, survey templates and the self-hosting kit
+- [limesurvey-stack](https://github.com/lukasz5/limesurvey-stack): Docker kit that installs LimeSurvey 7 with HTTPS and daily backups
+- [strefabadan.pl](https://strefabadan.pl): the author of LimeControl

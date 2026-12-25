@@ -1,6 +1,6 @@
 // Podstrony z szablonami ankiet: site/ankiety.html (PL), site/en/templates.html (EN) i site/de/vorlagen.html (DE).
 // Katalog szablonów pochodzi z survey-templates/build.mjs.
-import { APP_URL, GITHUB_URL, ROUTES, absolute, esc, layout, outputPath } from '../chrome.mjs';
+import { APP_URL, GITHUB_URL, PAGE_DATES, ROUTES, SITE_URL, absolute, esc, layout, outputPath } from '../chrome.mjs';
 import { TEMPLATES_DE, categoryLabel, localized } from './data.de.mjs';
 
 const templateText = (t, field, lang) => localized(t, field, lang, TEMPLATES_DE, 'Vorlage');
@@ -74,7 +74,9 @@ const S = {
     faqTitle: 'Pytania i odpowiedzi',
     faq: [
       ['Czy mogę zmieniać szablony i&nbsp;używać ich komercyjnie?', 'Tak. Szablony są udostępnione na licencji CC0&nbsp;1.0 — możesz je kopiować, zmieniać i&nbsp;wykorzystywać w&nbsp;dowolnym celu, bez podawania źródła. Kwestionariusz SUS pochodzi od Johna Brooke’a (1986) i&nbsp;jest powszechnie dostępny do użytku.'],
+      ['Czym jest plik .lss i&nbsp;czy import nadpisze moje ankiety?', 'Plik <code>.lss</code> to struktura ankiety w&nbsp;formacie XML: grupy, pytania, odpowiedzi, warunki, tłumaczenia, ustawienia i&nbsp;treści e-maili. Nie zawiera odpowiedzi respondentów. Import tworzy nową, nieaktywną ankietę z&nbsp;własnym numerem i&nbsp;nie zmienia istniejących.'],
       ['Z&nbsp;jakimi wersjami LimeSurvey działają?', 'Sprawdziliśmy je na LimeSurvey 6.15.12 i&nbsp;7.10.0. Pliki mają format struktury ankiety używany od LimeSurvey&nbsp;4, więc powinny zaimportować się także w&nbsp;wersjach 4 i&nbsp;5 — tych jednak nie testowaliśmy.'],
+      ['Czy szablony są też w&nbsp;innych językach?', 'Nie, każdy ma polski i&nbsp;angielski. Inny język dodasz po imporcie: w&nbsp;<em>Ustawienia ankiety → Ogólne</em> dopisz go do dodatkowych języków, a&nbsp;teksty przetłumacz w&nbsp;LimeSurvey (<a href="https://www.limesurvey.org/manual/Quick-translation/pl" target="_blank" rel="noopener">instrukcja LimeSurvey</a>). Logika, kody i&nbsp;skale zostają bez zmian.'],
       ['Potrzebuję tylko jednego języka. Jak usunąć drugi?', 'Po imporcie otwórz <em>Ustawienia ankiety → Ogólne</em> i&nbsp;usuń język z&nbsp;listy „Dodatkowe języki”. Aby zmienić język bazowy, skopiuj ankietę i&nbsp;wybierz nowy język bazowy w&nbsp;ustawieniach kopii.'],
       ['Ankieta po imporcie nie ma motywu LimeControl', `Szablon wskazuje sugerowany motyw (np. <code>lc_medical</code>). Jeśli nie jest zainstalowany, LimeSurvey użyje motywu domyślnego. <a href="${ROUTES.themes.pl}">Pobierz motywy</a>, zainstaluj i&nbsp;wybierz motyw w&nbsp;ustawieniach ankiety albo w&nbsp;LimeControl.`],
       ['Jak działa dodawanie zdjęć w&nbsp;formularzu szkody?', 'Pytanie „Przesyłanie plików” przyjmuje do 10 zdjęć lub dokumentów (JPG, PNG, HEIC, PDF, do 10&nbsp;MB każdy), a&nbsp;do każdego pliku można dodać tytuł i&nbsp;opis. Na telefonie przycisk przesyłania pozwala zrobić zdjęcie aparatem albo wybrać je z&nbsp;galerii. Pliki zapisują się na serwerze LimeSurvey razem z&nbsp;odpowiedzią, w&nbsp;aktywnej ankiecie. Limity zmienisz w&nbsp;atrybutach pytania — sprawdź też, czy ustawienia PHP serwera (<code>upload_max_filesize</code>, <code>post_max_size</code>) pozwalają na pliki tej wielkości.'],
@@ -144,7 +146,9 @@ const S = {
     faqTitle: 'Questions and answers',
     faq: [
       ['May I modify the templates and use them commercially?', 'Yes. The templates are released under CC0&nbsp;1.0 — you may copy, change and use them for any purpose, without attribution. The SUS questionnaire was created by John Brooke (1986) and is freely available for use.'],
+      ['What is an .lss file, and will the import overwrite my surveys?', 'An <code>.lss</code> file holds the structure of a survey as XML: groups, questions, answers, conditions, translations, settings and email texts. It contains no responses. The import creates a new, inactive survey with its own ID and leaves your existing surveys unchanged.'],
       ['Which LimeSurvey versions do they work with?', 'We tested them on LimeSurvey 6.15.12 and 7.10.0. The files use the survey structure format introduced in LimeSurvey&nbsp;4, so they should also import in versions 4 and 5 — but we have not tested those.'],
+      ['Are the templates available in other languages?', 'No, each one comes in English and Polish. To add a language after the import, open <em>Survey settings → General</em>, put it on the list of additional languages and translate the texts in LimeSurvey (<a href="https://www.limesurvey.org/manual/Quick-translation" target="_blank" rel="noopener">LimeSurvey manual</a>). The logic, codes and scales stay as they are.'],
       ['I only need one language. How do I remove the other?', 'After importing, open <em>Survey settings → General</em> and remove the language from “Additional languages”. To change the base language, copy the survey and choose a new base language in the copy’s settings.'],
       ['The imported survey does not use a LimeControl theme', `The template names a suggested theme (e.g. <code>lc_medical</code>). If it is not installed, LimeSurvey uses the default theme. <a href="${ROUTES.themes.en}">Download the themes</a>, install them and select the theme in the survey settings or in LimeControl.`],
       ['How does adding photos to the claim form work?', 'The file upload question accepts up to 10 photos or documents (JPG, PNG, HEIC, PDF, up to 10&nbsp;MB each), and respondents can add a title and a description to each file. On a phone the upload button lets them take a photo with the camera or pick one from the gallery. Files are stored on the LimeSurvey server with the response, in an active survey. You can change the limits in the question attributes — also check that the server’s PHP settings (<code>upload_max_filesize</code>, <code>post_max_size</code>) allow files of that size.'],
@@ -214,8 +218,9 @@ const S = {
     faqTitle: 'Fragen und Antworten',
     faq: [
       ['Darf ich die Vorlagen ändern und kommerziell nutzen?', 'Ja. Die Vorlagen stehen unter CC0&nbsp;1.0 — Sie dürfen sie kopieren, ändern und für jeden Zweck nutzen, ohne Quellenangabe. Der SUS-Fragebogen stammt von John Brooke (1986) und ist frei nutzbar.'],
+      ['Was ist eine .lss-Datei, und überschreibt der Import meine Umfragen?', 'Eine <code>.lss</code>-Datei enthält die Struktur einer Umfrage als XML: Gruppen, Fragen, Antworten, Bedingungen, Übersetzungen, Einstellungen und E-Mail-Texte. Antworten von Befragten sind nicht enthalten. Der Import legt eine neue, inaktive Umfrage mit eigener ID an und lässt vorhandene Umfragen unverändert.'],
       ['Mit welchen LimeSurvey-Versionen funktionieren sie?', 'Getestet haben wir sie mit LimeSurvey 6.15.12 und 7.10.0. Die Dateien nutzen das seit LimeSurvey&nbsp;4 verwendete Strukturformat und sollten sich daher auch in den Versionen 4 und 5 importieren lassen — diese haben wir aber nicht getestet.'],
-      ['Gibt es die Vorlagen auf Deutsch?', 'Noch nicht — die Vorlagen enthalten Englisch und Polnisch. Fügen Sie nach dem Import unter <em>Umfrageeinstellungen → Allgemein</em> Deutsch als zusätzliche Sprache hinzu und übersetzen Sie die Texte in LimeSurvey; Logik, Codes und Skalen bleiben dabei erhalten.'],
+      ['Gibt es die Vorlagen auf Deutsch?', 'Noch nicht — die Vorlagen enthalten Englisch und Polnisch. Fügen Sie nach dem Import unter <em>Umfrageeinstellungen → Allgemein</em> Deutsch als zusätzliche Sprache hinzu und übersetzen Sie die Texte in LimeSurvey (<a href="https://www.limesurvey.org/manual/Quick-translation/de" target="_blank" rel="noopener">LimeSurvey-Handbuch</a>); Logik, Codes und Skalen bleiben dabei erhalten.'],
       ['Ich brauche nur eine Sprache. Wie entferne ich die andere?', 'Öffnen Sie nach dem Import <em>Umfrageeinstellungen → Allgemein</em> und entfernen Sie die Sprache aus „Zusätzliche Sprachen“. Um die Basissprache zu ändern, kopieren Sie die Umfrage und wählen in den Einstellungen der Kopie eine neue Basissprache.'],
       ['Die importierte Umfrage nutzt kein LimeControl-Design', `Die Vorlage nennt ein vorgeschlagenes Design (z.&nbsp;B. <code>lc_medical</code>). Ist es nicht installiert, verwendet LimeSurvey das Standarddesign. <a href="${ROUTES.themes.de}">Designs herunterladen</a>, installieren und das Design in den Umfrageeinstellungen oder in LimeControl wählen.`],
       ['Wie funktioniert das Hinzufügen von Fotos in der Schadenmeldung?', 'Die Datei-Upload-Frage nimmt bis zu 10 Fotos oder Dokumente an (JPG, PNG, HEIC, PDF, je bis 10&nbsp;MB), und zu jeder Datei lassen sich Titel und Beschreibung ergänzen. Auf dem Smartphone öffnet die Upload-Schaltfläche die Kamera oder die Galerie. Die Dateien werden mit der Antwort auf dem LimeSurvey-Server gespeichert, in einer aktiven Umfrage. Die Grenzen ändern Sie in den Frageattributen — prüfen Sie außerdem, ob die PHP-Einstellungen des Servers (<code>upload_max_filesize</code>, <code>post_max_size</code>) Dateien dieser Größe erlauben.'],
@@ -388,21 +393,33 @@ ${catalog.templates.map((t) => card(t, catalog, lang)).join('\n')}
     ogImage: catalog.templates.some((t) => t.preview) ? `/ankiety/img/${catalog.templates.find((t) => t.preview).id}.jpg` : undefined,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: s.listName,
-      itemListElement: catalog.templates.map((t, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'DigitalDocument',
-          name: templateText(t, 'title', lang),
-          description: templateText(t, 'summary', lang),
-          inLanguage: t.languages,
-          license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-          url: absolute(`${ROUTES.templates[lang]}#${t.id}`),
-          encodingFormat: 'application/xml',
-        },
-      })),
+      '@type': 'CollectionPage',
+      '@id': `${absolute(ROUTES.templates[lang])}#webpage`,
+      url: absolute(ROUTES.templates[lang]),
+      name: s.title,
+      description: s.description(catalog.templates.length),
+      inLanguage: lang,
+      dateModified: PAGE_DATES.templates,
+      isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'LimeControl', url: `${SITE_URL}/` },
+      publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'LimeControl', url: `${SITE_URL}/` },
+      mainEntity: {
+        '@type': 'ItemList',
+        name: s.listName,
+        numberOfItems: catalog.templates.length,
+        itemListElement: catalog.templates.map((t, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'DigitalDocument',
+            name: templateText(t, 'title', lang),
+            description: templateText(t, 'summary', lang),
+            inLanguage: t.languages,
+            license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+            url: absolute(`${ROUTES.templates[lang]}#${t.id}`),
+            encodingFormat: 'application/xml',
+          },
+        })),
+      },
     },
     body,
     footerNote: s.footerNote(catalog.version),

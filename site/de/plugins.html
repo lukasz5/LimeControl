@@ -521,6 +521,89 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/de/plugins.html#faqpage",
+    "url": "https://limecontrol.eu/de/plugins.html",
+    "inLanguage": "de",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie installiere ich ein Plugin in LimeSurvey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Laden Sie die ZIP-Datei herunter und entpacken Sie sie nicht. Öffnen Sie in LimeSurvey CE Konfiguration → Plugins, klicken Sie auf Hochladen & installieren, wählen Sie die Datei und bestätigen Sie. Aktivieren Sie das Plugin anschließend in der Liste. Sie brauchen die globale Berechtigung „Einstellungen & Plugins“ mit Aktualisierungsrecht. Fehlt die Schaltfläche, hat die Serveradministration das Hochladen von Plugins möglicherweise deaktiviert. Für die abhängigen JSON-Fragen importieren Sie zusätzlich die Fragendesigns."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funktionieren die Plugins in der LimeSurvey Cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In der LimeSurvey Cloud können Sie keine eigenen Plugins hochladen. Laut LimeSurvey-Handbuch sind Plugins von Drittanbietern dort nur im Corporate-Tarif möglich. Wir testen unsere Pakete mit einer selbst gehosteten LimeSurvey Community Edition."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welche LimeSurvey-Versionen werden unterstützt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LimeSurvey CE 6 und 7, mit unterschiedlichen Mindestversionen. Das StrefaAnkiet-Paket benötigt 6.0 oder 7.10, Bildbewertung und Logos 6.0 oder 7.0, der Teilnehmerexport 6.5 oder 7.10, Shop-Feedback, abhängige Fragen und CRM 6.15.12 oder 7.11, die Speisekarte und die KI-Anbindung 6.15 oder 7.10, CATI, Elections und Campaigns 6.17 oder 7.11. Ältere Versionen verweigern die Installation. Die getesteten Versionen stehen in der Tabelle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Sind die Plugins wirklich kostenlos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Der Code steht unter der Lizenz GPL-2.0 oder neuer: Sie dürfen ihn auch kommerziell nutzen, ändern und zu den Bedingungen dieser Lizenz weitergeben. Kostenpflichtig ist das StrefaAnkiet-Konto, das drei Plugins benötigen; bei CATI rechnet Ihr Telefonanbieter die Gespräche ab."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Sind mit LimeSurvey Telefoninterviews (CATI) möglich?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, mit dem CATI-Plugin. Die Koordination stellt die Stichprobe aus den Umfrageteilnehmenden zusammen; Interviewer übernehmen einen Fall, rufen an und erfassen die Antworten im normalen Fragebogen. Telefoniert wird über Ihr Softphone, Twilio oder DIDWW. Es handelt sich um die Pilotversion 0.1.0: Führen Sie vor der Studie Testanrufe mit Ihrem Anbieter durch."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Lässt sich LimeSurvey mit einem CRM verbinden?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Das CRM-Plugin ergänzt Firmen, Kontakte, Verkaufschancen und Fälle direkt im LimeSurvey-Admin-Panel; Anfragen aus einem Formular gehen an das zugewiesene Team. Die Oberfläche des CRM gibt es derzeit nur auf Polnisch. Nutzen Sie bereits ein anderes CRM, rufen Sie Antworten über die RemoteControl-2-API ab."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie exportiere ich Teilnehmer mehrerer LimeSurvey-Umfragen in eine Datei?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Installieren Sie das Plugin für den Teilnehmerexport, öffnen Sie Teilnehmerexport im oberen Menü, wählen Sie die Umfragen aus und laden Sie eine Excel- oder CSV-Datei herunter. Ohne das Plugin exportieren Sie jede Liste einzeln und führen die Dateien in Excel zusammen, oder Sie rufen sie per Skript über die RemoteControl-2-API ab. Die Datei enthält personenbezogene Daten und, wenn Sie diese Spalte nicht abwählen, Zugangscodes zu den Umfragen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie verbinde ich LimeSurvey mit einem KI-System?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Installieren Sie das Plugin LimeControl MCP, erstellen Sie ein Token für die gewünschten Umfragen und tragen Sie Serveradresse und Token in Ihrem MCP-Client ein. Der KI-Assistent oder KI-Agent liest dann Struktur und Statistiken der Umfrage, einzelne Antworten nur, wenn Sie es erlauben. Mit gesonderter Erlaubnis bereitet er auch einen Umfrageentwurf vor, den ein Mensch prüft und aktiviert. Die freigegebenen Daten gehen an das angebundene KI-System; prüfen Sie daher vorher, wo es sie verarbeitet. Zum Aktivieren von Umfragen und zum Versand von Einladungen aus einem anderen System dient die in LimeSurvey enthaltene API RemoteControl 2."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Was ändern die Plugins an der LimeSurvey-Datenbank?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Plugins des StrefaAnkiet-Pakets, der Teilnehmerexport, die Bildbewertung und das Logo-Plugin legen keine eigenen Tabellen an. Die Punkte der Bildbewertung stehen in einem Frageattribut, das Bild liegt bei den Umfragedateien. CRM samt Erweiterung, CATI, Shop-Feedback, Speisekarte, KI-Anbindung, Elections und Campaigns legen eigene Tabellen in derselben Datenbank an. Sichern Sie die Datenbank vor jeder Installation und jedem Update."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {
@@ -799,10 +882,10 @@
                 <dl><dt>Plugin</dt><dd><code>50664970d60d89305c78739c3104f98b95c39b3497441f94b6d80197e0375e20</code></dd><dt>Auswahl je Eintrag</dt><dd><code>c9fcd2b0256da9e4fe0fa649d231546216ecb985c9cedcef27331b2b88734166</code></dd><dt>Tabelle aus früheren Antworten</dt><dd><code>0a55f4ffcb434ab831c3d058f5f33a9a35675d5190d1079e62c5f8f710f94676</code></dd><dt>Anschlussfrage</dt><dd><code>1b3997ec4d705ccd5ffc77de32175e32f7a7165e7139252c81d7aa6b28e3d05d</code></dd></dl>
                 <a href="https://github.com/lukasz5/limecontrol-plugin-json-questions/releases/download/v0.1.1/SHA256SUMS">SHA256SUMS herunterladen</a>
               </details>
-              <p class="pcard-version">Interaktive Demo des Release-Kandidaten 0.2.1 (auf Polnisch)</p>
+              <p class="pcard-version">Interaktive Demo des Release-Kandidaten 0.2.1 (auf Englisch)</p>
               <ul>
-                <li><a href="/pytania-json/?example=fieldwork" hreflang="pl">Arbeiten vor Ort</a></li>
-                <li><a href="/pytania-json/?example=equipment" hreflang="pl">Einsatzbereitschaft der Geräte für den Unterricht</a></li>
+                <li><a href="/pytania-json/en/?example=fieldwork" hreflang="en">Arbeiten vor Ort</a></li>
+                <li><a href="/pytania-json/en/?example=equipment" hreflang="en">Einsatzbereitschaft der Geräte für den Unterricht</a></li>
               </ul>
             </div>
           </article>
