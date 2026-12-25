@@ -56,9 +56,9 @@ export const participantsExportCard = {
 };
 
 const S = {
-  pl: { h: 'Wersja', tested: 'Sprawdzone na LimeSurvey CE', license: 'Licencja GPL-2.0 lub nowsza', button: 'Pobierz wtyczkę', guide: 'Instrukcja (PL)', french: 'Instrukcja po francusku', sums: 'Suma kontrolna SHA-256', allSums: 'Plik SHA256SUMS' },
-  en: { h: 'Version', tested: 'Tested on LimeSurvey CE', license: 'GPL-2.0-or-later licence', button: 'Download the plugin', guide: 'Guide (EN)', french: 'Guide in French', sums: 'SHA-256 checksum', allSums: 'SHA256SUMS file' },
-  de: { h: 'Version', tested: 'Getestet mit LimeSurvey CE', license: 'Lizenz GPL-2.0 oder neuer', button: 'Plugin herunterladen', guide: 'Anleitung (DE)', french: 'Anleitung auf Französisch', sums: 'SHA-256-Prüfsumme', allSums: 'Datei SHA256SUMS' },
+  pl: { h: 'Wersja', tested: 'Sprawdzone na LimeSurvey CE', license: 'Licencja GPL-2.0 lub nowsza', button: 'Pobierz wtyczkę', guide: 'Instrukcja (PL)', french: 'Instrukcja po francusku', source: 'Kod na GitHubie', sums: 'Suma kontrolna SHA-256', allSums: 'Plik SHA256SUMS' },
+  en: { h: 'Version', tested: 'Tested on LimeSurvey CE', license: 'GPL-2.0-or-later licence', button: 'Download the plugin', guide: 'Guide (EN)', french: 'Guide in French', source: 'Code on GitHub', sums: 'SHA-256 checksum', allSums: 'SHA256SUMS file' },
+  de: { h: 'Version', tested: 'Getestet mit LimeSurvey CE', license: 'Lizenz GPL-2.0 oder neuer', button: 'Plugin herunterladen', guide: 'Anleitung (DE)', french: 'Anleitung auf Französisch', source: 'Code auf GitHub', sums: 'SHA-256-Prüfsumme', allSums: 'Datei SHA256SUMS' },
 };
 
 /** Panel pobierania na karcie. */
@@ -70,7 +70,8 @@ export function participantsExportPanel(lang) {
               <p>${s.tested} ${r.qualifiedOn.map(esc).join(', ')} · PHP ${esc(r.php)} · ${s.license}</p>
               <div class="hero-cta"><a class="btn btn-primary" href="${participantsExportZip}" download>${s.button} (ZIP)</a>
                 <a class="btn btn-ghost" href="${guideUrl(lang)}">${s.guide}</a>
-                <a class="btn btn-ghost" href="${guideUrl('fr')}" hreflang="fr">${s.french}</a></div>
+                <a class="btn btn-ghost" href="${guideUrl('fr')}" hreflang="fr">${s.french}</a>
+                <a class="btn btn-ghost" href="${r.repository}">${s.source}</a></div>
               <details><summary>${s.sums}</summary>
                 <dl><dt>${esc(r.file)}</dt><dd><code>${esc(r.sha256)}</code></dd></dl>
                 <a href="${sumsUrl}">${s.allSums}</a>
