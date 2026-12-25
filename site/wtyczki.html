@@ -123,15 +123,15 @@
             "name": "Połączenie z systemami AI (serwer MCP)",
             "alternateName": "LimeControlMcp",
             "url": "https://limecontrol.eu/wtyczki.html#LimeControlMcp",
-            "description": "Asystent lub agent AI, także wewnętrzny, odczytuje ankiety i statystyki prosto z LimeSurvey. Dostaje własny token zamiast hasła administratora.",
-            "version": "0.1.0",
+            "description": "Asystent lub agent AI, także wewnętrzny, odczytuje ankiety i statystyki prosto z LimeSurvey, a za Twoją zgodą przygotowuje szkice ankiet. Dostaje własny token zamiast hasła administratora.",
+            "version": "0.2.0",
             "programmingLanguage": "PHP",
             "runtimePlatform": "LimeSurvey Community Edition 6.15+, 7.10+",
             "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
             "isAccessibleForFree": true,
             "encoding": {
               "@type": "MediaObject",
-              "contentUrl": "https://limecontrol.eu/mcp/LimeControlMcp-0.1.0.zip",
+              "contentUrl": "https://limecontrol.eu/mcp/LimeControlMcp-0.2.0.zip",
               "encodingFormat": "application/zip"
             },
             "publisher": {
@@ -587,7 +587,7 @@
         "name": "Jak połączyć LimeSurvey z systemem AI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Zainstaluj wtyczkę LimeControl MCP, utwórz token dla wybranych ankiet i wpisz adres serwera oraz token w kliencie MCP. Asystent lub agent AI odczyta strukturę ankiety i statystyki, a pojedyncze odpowiedzi tylko wtedy, gdy na to pozwolisz. Niczego nie zmieni w ankiecie. Dane, które token udostępnia, trafiają do podłączonego systemu AI, dlatego najpierw sprawdź, gdzie je przetwarza. Do zapisu, na przykład tworzenia ankiet, służy wbudowane w LimeSurvey API RemoteControl 2."
+          "text": "Zainstaluj wtyczkę LimeControl MCP, utwórz token dla wybranych ankiet i wpisz adres serwera oraz token w kliencie MCP. Asystent lub agent AI odczyta strukturę ankiety i statystyki, a pojedyncze odpowiedzi tylko wtedy, gdy na to pozwolisz. Za osobną zgodą przygotuje też szkic ankiety, który sprawdza i aktywuje człowiek. Dane, które token udostępnia, trafiają do podłączonego systemu AI, dlatego najpierw sprawdź, gdzie je przetwarza. Do aktywacji ankiet i wysyłki zaproszeń z zewnętrznego systemu służy wbudowane w LimeSurvey API RemoteControl 2."
         }
       },
       {
@@ -694,7 +694,7 @@
             <tbody>
               <tr><th scope="row"><a href="#LimeControlCati">CATI dla LimeSurvey: wywiady telefoniczne</a><code class="pname">LimeControlCati</code></th><td>Kolejka wywiadów telefonicznych i oddzwonienia przez własną telefonię</td><td>0.1.0 (pilotaż)</td><td>od 6.17 lub od 7.11<span class="plugin-tested">sprawdzona na 6.17.19, 7.11.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="/cati/LimeControlCati-0.1.0.zip" download aria-label="Pobierz LimeControlCati (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="/menu-qr/">Menu QR i zamówienia do stolika</a><code class="pname">LimeControlMenuOrders</code></th><td>Menu pod kodem QR i zamówienia z telefonu gościa</td><td>0.1.2</td><td>od 6.15 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="/menu-orders/LimeControlMenuOrders-0.1.2.zip" download aria-label="Pobierz LimeControlMenuOrders (ZIP)">ZIP</a></td></tr>
-              <tr><th scope="row"><a href="#LimeControlMcp">Połączenie z systemami AI (serwer MCP)</a><code class="pname">LimeControlMcp</code></th><td>Odczyt ankiet, statystyk i odpowiedzi przez asystentów i agentów AI (MCP)</td><td>0.1.0</td><td>od 6.15 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="/mcp/LimeControlMcp-0.1.0.zip" download aria-label="Pobierz LimeControlMcp (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#LimeControlMcp">Połączenie z systemami AI (serwer MCP)</a><code class="pname">LimeControlMcp</code></th><td>Odczyt ankiet i wyników oraz szkice ankiet dla asystentów i agentów AI (MCP)</td><td>0.2.0</td><td>od 6.15 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN, DE</td><td>nie</td><td><a href="/mcp/LimeControlMcp-0.2.0.zip" download aria-label="Pobierz LimeControlMcp (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="#LimeControlParticipantsExport">Eksport uczestników wielu ankiet</a><code class="pname">LimeControlParticipantsExport</code></th><td>Uczestnicy wielu ankiet w jednym pliku Excel lub CSV</td><td>1.0.0</td><td>od 6.5 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN, FR, DE</td><td>nie</td><td><a href="/participants-export/LimeControlParticipantsExport-1.0.0.zip" download aria-label="Pobierz LimeControlParticipantsExport (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="#StrefaResponseExport">Eksport odpowiedzi do JSON</a><code class="pname">StrefaResponseExport</code></th><td>Zakodowane odpowiedzi w JSON, bez tokenów i adresów IP</td><td>1.0.1</td><td>od 6.0 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>nie</td><td><a href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download aria-label="Pobierz StrefaResponseExport (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="#StrefaSurveyExchange">Eksport kwestionariusza do LSS i JSON</a><code class="pname">StrefaSurveyExchange</code></th><td>Kwestionariusz jako plik .lss lub JSON z raportem różnic</td><td>1.0.1</td><td>od 6.0 lub od 7.10<span class="plugin-tested">sprawdzona na 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>nie</td><td><a href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download aria-label="Pobierz StrefaSurveyExchange (ZIP)">ZIP</a></td></tr>
@@ -771,21 +771,21 @@
             <span class="status is-free">Wtyczka dla LimeSurvey</span>
             <h3>Połączenie z systemami AI (serwer MCP)</h3>
             <code class="pname">LimeControlMcp</code>
-            <p>Asystent lub agent AI, także wewnętrzny, odczytuje ankiety i statystyki prosto z LimeSurvey. Dostaje własny token zamiast hasła administratora.</p>
+            <p>Asystent lub agent AI, także wewnętrzny, odczytuje ankiety i statystyki prosto z LimeSurvey, a za Twoją zgodą przygotowuje szkice ankiet. Dostaje własny token zamiast hasła administratora.</p>
             <ul>
-              <li>Tylko odczyt, wyłącznie z ankiet wskazanych w tokenie</li>
-              <li>Cztery poziomy dostępu: od samej struktury po odpowiedzi z tekstami</li>
+              <li>Token otwiera tylko wskazane ankiety, na jednym z czterech poziomów odczytu</li>
+              <li>Szkice za osobną zgodą; ankietę zawsze aktywuje człowiek</li>
               <li>Nie zwraca kodów uczestników, adresów IP, plików ani pytań szyfrowanych</li>
             </ul>
             <p class="pcard-foot"><span>Środowisko</span> LimeSurvey CE 6.15+ lub 7.10+; klient MCP z własnym nagłówkiem HTTP, bez OAuth</p></div>
             <div class="pcard-downloads">
-              <p class="pcard-version">Wersja 0.1.0 (wczesne wydanie)</p>
+              <p class="pcard-version">Wersja 0.2.0 (wczesne wydanie)</p>
               <p>Sprawdzone na LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.3 · Licencja GPL-2.0 lub nowsza</p>
-              <div class="hero-cta"><a class="btn btn-primary" href="/mcp/LimeControlMcp-0.1.0.zip" download>Pobierz wtyczkę (ZIP)</a>
+              <div class="hero-cta"><a class="btn btn-primary" href="/mcp/LimeControlMcp-0.2.0.zip" download>Pobierz wtyczkę (ZIP)</a>
                 <a class="btn btn-ghost" href="/mcp/pl.md">Instrukcja (PL)</a>
                 <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-mcp">Kod na GitHubie</a></div>
               <details><summary>Suma kontrolna SHA-256</summary>
-                <dl><dt>LimeControlMcp-0.1.0.zip</dt><dd><code>9d84003785ccdeeabb661bd3a5553a51582843a92b1dbfa6bb40f96cfd5e1fe3</code></dd></dl>
+                <dl><dt>LimeControlMcp-0.2.0.zip</dt><dd><code>cbcea74d1d4a61b20a6183eda9ee3542cd7be24be44b495e48385ca0a5cb7455</code></dd></dl>
                 <a href="/mcp/SHA256SUMS">Plik SHA256SUMS</a>
               </details>
             </div>
@@ -1160,7 +1160,7 @@
           </details>
           <details>
             <summary>Jak połączyć LimeSurvey z systemem AI?</summary>
-            <p>Zainstaluj <a href="#LimeControlMcp">wtyczkę LimeControl MCP</a>, utwórz token dla wybranych ankiet i wpisz adres serwera oraz token w kliencie MCP. Asystent lub agent AI odczyta strukturę ankiety i statystyki, a pojedyncze odpowiedzi tylko wtedy, gdy na to pozwolisz. Niczego nie zmieni w ankiecie. Dane, które token udostępnia, trafiają do podłączonego systemu AI, dlatego najpierw sprawdź, gdzie je przetwarza. Do zapisu, na przykład tworzenia ankiet, służy wbudowane w LimeSurvey <a href="https://www.limesurvey.org/manual/RemoteControl_2_API" rel="noopener">API RemoteControl 2</a>.</p>
+            <p>Zainstaluj <a href="#LimeControlMcp">wtyczkę LimeControl MCP</a>, utwórz token dla wybranych ankiet i wpisz adres serwera oraz token w kliencie MCP. Asystent lub agent AI odczyta strukturę ankiety i statystyki, a pojedyncze odpowiedzi tylko wtedy, gdy na to pozwolisz. Za osobną zgodą przygotuje też szkic ankiety, który sprawdza i aktywuje człowiek. Dane, które token udostępnia, trafiają do podłączonego systemu AI, dlatego najpierw sprawdź, gdzie je przetwarza. Do aktywacji ankiet i wysyłki zaproszeń z zewnętrznego systemu służy wbudowane w LimeSurvey <a href="https://www.limesurvey.org/manual/RemoteControl_2_API" rel="noopener">API RemoteControl 2</a>.</p>
           </details>
           <details>
             <summary>Co wtyczki zmieniają w bazie LimeSurvey?</summary>

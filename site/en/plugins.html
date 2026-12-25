@@ -123,15 +123,15 @@
             "name": "Connection to AI systems (MCP server)",
             "alternateName": "LimeControlMcp",
             "url": "https://limecontrol.eu/en/plugins.html#LimeControlMcp",
-            "description": "An AI assistant or agent, including an internal one, reads surveys and statistics straight from LimeSurvey. It gets its own token instead of an administrator password.",
-            "version": "0.1.0",
+            "description": "An AI assistant or agent, including an internal one, reads surveys and statistics straight from LimeSurvey and, with your consent, prepares draft surveys. It gets its own token instead of an administrator password.",
+            "version": "0.2.0",
             "programmingLanguage": "PHP",
             "runtimePlatform": "LimeSurvey Community Edition 6.15+, 7.10+",
             "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
             "isAccessibleForFree": true,
             "encoding": {
               "@type": "MediaObject",
-              "contentUrl": "https://limecontrol.eu/mcp/LimeControlMcp-0.1.0.zip",
+              "contentUrl": "https://limecontrol.eu/mcp/LimeControlMcp-0.2.0.zip",
               "encodingFormat": "application/zip"
             },
             "publisher": {
@@ -587,7 +587,7 @@
         "name": "How do I connect LimeSurvey to an AI system?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Install the LimeControl MCP plugin, create a token for the surveys you choose, and enter the server address and the token in your MCP client. The AI assistant or agent can then read the survey structure and statistics, and single responses only if you allow it. It cannot change the survey. The data the token opens is sent to the AI system you connect, so check first where that system processes it. For writing, such as creating surveys, use the RemoteControl 2 API built into LimeSurvey."
+          "text": "Install the LimeControl MCP plugin, create a token for the surveys you choose, and enter the server address and the token in your MCP client. The AI assistant or agent can then read the survey structure and statistics, and single responses only if you allow it. With a separate consent it can also prepare a draft survey, which a person reviews and activates. The data the token opens is sent to the AI system you connect, so check first where that system processes it. To activate surveys and send invitations from another system, use the RemoteControl 2 API built into LimeSurvey."
         }
       },
       {
@@ -694,7 +694,7 @@
             <tbody>
               <tr><th scope="row"><a href="#LimeControlCati">CATI for LimeSurvey: telephone interviews</a><code class="pname">LimeControlCati</code></th><td>Telephone interview queue and callbacks through your own phone service</td><td>0.1.0 (pilot)</td><td>6.17+ or 7.11+<span class="plugin-tested">tested on 6.17.19, 7.11.0</span></td><td>PL, EN, DE</td><td>no</td><td><a href="/cati/LimeControlCati-0.1.0.zip" download aria-label="Download LimeControlCati (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="/en/qr-code-ordering/">QR code menu and table ordering</a><code class="pname">LimeControlMenuOrders</code></th><td>A menu behind a QR code and orders from the guest’s phone</td><td>0.1.2</td><td>6.15+ or 7.10+<span class="plugin-tested">tested on 6.15.12, 7.10.0</span></td><td>PL, EN, DE</td><td>no</td><td><a href="/menu-orders/LimeControlMenuOrders-0.1.2.zip" download aria-label="Download LimeControlMenuOrders (ZIP)">ZIP</a></td></tr>
-              <tr><th scope="row"><a href="#LimeControlMcp">Connection to AI systems (MCP server)</a><code class="pname">LimeControlMcp</code></th><td>Surveys, statistics and responses for AI assistants and agents (MCP)</td><td>0.1.0</td><td>6.15+ or 7.10+<span class="plugin-tested">tested on 6.15.12, 7.10.0</span></td><td>PL, EN, DE</td><td>no</td><td><a href="/mcp/LimeControlMcp-0.1.0.zip" download aria-label="Download LimeControlMcp (ZIP)">ZIP</a></td></tr>
+              <tr><th scope="row"><a href="#LimeControlMcp">Connection to AI systems (MCP server)</a><code class="pname">LimeControlMcp</code></th><td>Survey results and draft surveys for AI assistants and agents (MCP)</td><td>0.2.0</td><td>6.15+ or 7.10+<span class="plugin-tested">tested on 6.15.12, 7.10.0</span></td><td>PL, EN, DE</td><td>no</td><td><a href="/mcp/LimeControlMcp-0.2.0.zip" download aria-label="Download LimeControlMcp (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="#LimeControlParticipantsExport">Participant export from many surveys</a><code class="pname">LimeControlParticipantsExport</code></th><td>Participants of many surveys in one Excel or CSV file</td><td>1.0.0</td><td>6.5+ or 7.10+<span class="plugin-tested">tested on 6.15.12, 7.10.0</span></td><td>PL, EN, FR, DE</td><td>no</td><td><a href="/participants-export/LimeControlParticipantsExport-1.0.0.zip" download aria-label="Download LimeControlParticipantsExport (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="#StrefaResponseExport">Response export to JSON</a><code class="pname">StrefaResponseExport</code></th><td>Coded responses as JSON, without tokens or IP addresses</td><td>1.0.1</td><td>6.0+ or 7.10+<span class="plugin-tested">tested on 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>no</td><td><a href="/strefaankiet/StrefaResponseExport-1.0.1.zip" download aria-label="Download StrefaResponseExport (ZIP)">ZIP</a></td></tr>
               <tr><th scope="row"><a href="#StrefaSurveyExchange">Questionnaire export to LSS and JSON</a><code class="pname">StrefaSurveyExchange</code></th><td>A questionnaire as .lss or JSON with a difference report</td><td>1.0.1</td><td>6.0+ or 7.10+<span class="plugin-tested">tested on 6.15.12, 7.10.0</span></td><td>PL, EN</td><td>no</td><td><a href="/strefaankiet/StrefaSurveyExchange-1.0.1.zip" download aria-label="Download StrefaSurveyExchange (ZIP)">ZIP</a></td></tr>
@@ -771,21 +771,21 @@
             <span class="status is-free">Plugin for LimeSurvey</span>
             <h3>Connection to AI systems (MCP server)</h3>
             <code class="pname">LimeControlMcp</code>
-            <p>An AI assistant or agent, including an internal one, reads surveys and statistics straight from LimeSurvey. It gets its own token instead of an administrator password.</p>
+            <p>An AI assistant or agent, including an internal one, reads surveys and statistics straight from LimeSurvey and, with your consent, prepares draft surveys. It gets its own token instead of an administrator password.</p>
             <ul>
-              <li>Read-only, and only for the surveys selected in the token</li>
-              <li>Four access levels, from structure alone to responses with texts</li>
+              <li>A token opens only the selected surveys, at one of four reading levels</li>
+              <li>Drafts need a separate consent; a person always activates the survey</li>
               <li>Never returns participant codes, IP addresses, files or encrypted questions</li>
             </ul>
             <p class="pcard-foot"><span>Environment</span> LimeSurvey CE 6.15+ or 7.10+; an MCP client with custom HTTP headers, no OAuth</p></div>
             <div class="pcard-downloads">
-              <p class="pcard-version">Version 0.1.0 (early release)</p>
+              <p class="pcard-version">Version 0.2.0 (early release)</p>
               <p>Tested on LimeSurvey CE 6.15.12, 7.10.0 · PHP 8.3 · GPL-2.0-or-later licence</p>
-              <div class="hero-cta"><a class="btn btn-primary" href="/mcp/LimeControlMcp-0.1.0.zip" download>Download the plugin (ZIP)</a>
+              <div class="hero-cta"><a class="btn btn-primary" href="/mcp/LimeControlMcp-0.2.0.zip" download>Download the plugin (ZIP)</a>
                 <a class="btn btn-ghost" href="/mcp/en.md">Guide (EN)</a>
                 <a class="btn btn-ghost" href="https://github.com/lukasz5/limecontrol-mcp">Code on GitHub</a></div>
               <details><summary>SHA-256 checksum</summary>
-                <dl><dt>LimeControlMcp-0.1.0.zip</dt><dd><code>9d84003785ccdeeabb661bd3a5553a51582843a92b1dbfa6bb40f96cfd5e1fe3</code></dd></dl>
+                <dl><dt>LimeControlMcp-0.2.0.zip</dt><dd><code>cbcea74d1d4a61b20a6183eda9ee3542cd7be24be44b495e48385ca0a5cb7455</code></dd></dl>
                 <a href="/mcp/SHA256SUMS">SHA256SUMS file</a>
               </details>
             </div>
@@ -1160,7 +1160,7 @@
           </details>
           <details>
             <summary>How do I connect LimeSurvey to an AI system?</summary>
-            <p>Install the <a href="#LimeControlMcp">LimeControl MCP plugin</a>, create a token for the surveys you choose, and enter the server address and the token in your MCP client. The AI assistant or agent can then read the survey structure and statistics, and single responses only if you allow it. It cannot change the survey. The data the token opens is sent to the AI system you connect, so check first where that system processes it. For writing, such as creating surveys, use the <a href="https://www.limesurvey.org/manual/RemoteControl_2_API" rel="noopener">RemoteControl 2 API</a> built into LimeSurvey.</p>
+            <p>Install the <a href="#LimeControlMcp">LimeControl MCP plugin</a>, create a token for the surveys you choose, and enter the server address and the token in your MCP client. The AI assistant or agent can then read the survey structure and statistics, and single responses only if you allow it. With a separate consent it can also prepare a draft survey, which a person reviews and activates. The data the token opens is sent to the AI system you connect, so check first where that system processes it. To activate surveys and send invitations from another system, use the <a href="https://www.limesurvey.org/manual/RemoteControl_2_API" rel="noopener">RemoteControl 2 API</a> built into LimeSurvey.</p>
           </details>
           <details>
             <summary>What do the plugins change in the LimeSurvey database?</summary>

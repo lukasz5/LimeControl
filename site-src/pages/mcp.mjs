@@ -1,4 +1,4 @@
-// Karta wtyczki LimeControl MCP (LimeControlMcp) w katalogu wtyczek: odczyt ankiet i statystyk przez systemy AI.
+// Karta wtyczki LimeControl MCP (LimeControlMcp) w katalogu wtyczek: odczyt ankiet i statystyk oraz szkice ankiet przez systemy AI.
 // Pliki do pobrania leżą w site/mcp/: ZIP, SHA256SUMS, pl.md, en.md, de.md i zrzut panelu.
 // Przy nowym wydaniu: podmień te pliki, potem zaktualizuj releases/mcp.json.
 import { createHash } from 'node:crypto';
@@ -38,14 +38,14 @@ export const mcpCard = {
     de: 'Anbindung an KI-Systeme (MCP-Server)',
   },
   lead: {
-    pl: 'Asystent lub agent AI, także wewnętrzny, odczytuje ankiety i statystyki prosto z LimeSurvey. Dostaje własny token zamiast hasła administratora.',
-    en: 'An AI assistant or agent, including an internal one, reads surveys and statistics straight from LimeSurvey. It gets its own token instead of an administrator password.',
-    de: 'Ein KI-Assistent oder KI-Agent, auch ein interner, liest Umfragen und Statistiken direkt aus LimeSurvey. Er erhält ein eigenes Token statt eines Administratorpassworts.',
+    pl: 'Asystent lub agent AI, także wewnętrzny, odczytuje ankiety i statystyki prosto z LimeSurvey, a za Twoją zgodą przygotowuje szkice ankiet. Dostaje własny token zamiast hasła administratora.',
+    en: 'An AI assistant or agent, including an internal one, reads surveys and statistics straight from LimeSurvey and, with your consent, prepares draft surveys. It gets its own token instead of an administrator password.',
+    de: 'Ein KI-Assistent oder KI-Agent, auch ein interner, liest Umfragen und Statistiken direkt aus LimeSurvey und bereitet mit Ihrer Erlaubnis Umfrageentwürfe vor. Er erhält ein eigenes Token statt eines Administratorpassworts.',
   },
   points: {
-    pl: ['Tylko odczyt, wyłącznie z ankiet wskazanych w tokenie', 'Cztery poziomy dostępu: od samej struktury po odpowiedzi z tekstami', 'Nie zwraca kodów uczestników, adresów IP, plików ani pytań szyfrowanych'],
-    en: ['Read-only, and only for the surveys selected in the token', 'Four access levels, from structure alone to responses with texts', 'Never returns participant codes, IP addresses, files or encrypted questions'],
-    de: ['Nur lesend und nur für die im Token ausgewählten Umfragen', 'Vier Zugriffsstufen: von der reinen Struktur bis zu Antworten mit Texten', 'Gibt nie Teilnehmercodes, IP-Adressen, Dateien oder verschlüsselte Fragen zurück'],
+    pl: ['Token otwiera tylko wskazane ankiety, na jednym z czterech poziomów odczytu', 'Szkice za osobną zgodą; ankietę zawsze aktywuje człowiek', 'Nie zwraca kodów uczestników, adresów IP, plików ani pytań szyfrowanych'],
+    en: ['A token opens only the selected surveys, at one of four reading levels', 'Drafts need a separate consent; a person always activates the survey', 'Never returns participant codes, IP addresses, files or encrypted questions'],
+    de: ['Ein Token öffnet nur ausgewählte Umfragen auf einer von vier Lesestufen', 'Entwürfe nur mit gesonderter Erlaubnis; aktiviert wird immer von einem Menschen', 'Gibt nie Teilnehmercodes, IP-Adressen, Dateien oder verschlüsselte Fragen zurück'],
   },
   where: {
     pl: 'LimeSurvey CE 6.15+ lub 7.10+; klient MCP z własnym nagłówkiem HTTP, bez OAuth',
