@@ -1,0 +1,130 @@
+<!--meta
+{
+  "slug": "limesurvey-macos-docker-localhost",
+  "title": "LimeSurvey na Macu: lokalna instalacja w Dockerze",
+  "description": "LimeSurvey na localhost w macOS: gotowy compose.yaml z MariaDB i testową pocztą, API, własna wtyczka z dysku, aktualizacja, reset i typowe błędy.",
+  "lead": "Chcesz sprawdzić ankietę, motyw albo wtyczkę bez ruszania serwera? Uruchom LimeSurvey na Macu, w Dockerze, pod adresem localhost. Wystarczy jeden plik, a całość usuniesz jednym poleceniem.",
+  "tags": ["Docker", "macOS", "Testy"]
+}
+-->
+<section id="kiedy">
+  <h2>Kiedy przydaje się LimeSurvey na localhost</h2>
+  <p>Lokalna instalacja to miejsce do prób: nowy motyw, wtyczka, skrypt korzystający z API albo aktualizacja, której nie chcesz zaczynać od produkcji. Działa tylko na Twoim komputerze, więc respondenci jej nie otworzą. Do prawdziwych badań potrzebujesz serwera z domeną i HTTPS, a ten opisuje <a href="{{post:limesurvey-docker}}">poradnik o serwerze LimeSurvey w Dockerze</a>.</p>
+  <p>Konfigurację z tego artykułu sprawdziliśmy 25 grudnia 2026 na Macu z procesorem Apple i LimeSurvey 7.16.0.</p>
+</section>
+
+<section id="wymagania">
+  <h2>Czego potrzebujesz</h2>
+  <ul>
+    <li><strong>Docker Desktop dla macOS</strong> z <a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener">oficjalnej strony</a>, w wersji dla Twojego procesora. Jest bezpłatny do użytku prywatnego, w edukacji i w małych firmach (poniżej 250 osób i 10 mln dolarów przychodu). Większe firmy i urzędy potrzebują subskrypcji, zob. <a href="https://docs.docker.com/subscription/desktop-license/" target="_blank" rel="noopener">warunki licencji</a>.</li>
+    <li><strong>Wolne porty 8080 i 8025.</strong></li>
+  </ul>
+  <p>LimeSurvey nie ma oficjalnego obrazu Dockera. Używamy obrazu społeczności <a href="https://github.com/adamzammit/limesurvey-docker" target="_blank" rel="noopener"><code>adamzammit/limesurvey</code></a>. Ma wersję arm64, więc na procesorach Apple działa bez emulacji, oraz wersję amd64 dla Maców z procesorem Intel.</p>
+</section>
+
+<section id="compose">
+  <h2>Krok 1: plik compose.yaml</h2>
+  <p>Utwórz katalog, np. <code>limesurvey-local</code>, i zapisz w nim plik <code>compose.yaml</code>:</p>
+<pre>name: limesurvey-local
+
+services:
+  limesurvey:
+    image: adamzammit/limesurvey:7.16.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      LIMESURVEY_DB_HOST: db
+      LIMESURVEY_DB_PASSWORD: local-only
+      LIMESURVEY_ADMIN_USER: admin
+      LIMESURVEY_ADMIN_PASSWORD: local-only
+      LIMESURVEY_ADMIN_EMAIL: admin@example.com
+      LIMESURVEY_FROM_EMAIL: admin@example.com
+      LIMESURVEY_SMTP_HOST: mailpit:1025
+      LIMESURVEY_API_MODE: json
+    volumes:
+      - config:/var/www/html/application/config
+      - upload:/var/www/html/upload
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: local-only
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  config:
+  upload:
+  db:</pre>
+  <ul>
+    <li><strong>limesurvey</strong> to aplikacja z PHP i Apache,</li>
+    <li><strong>db</strong> to baza MariaDB, niewystawiona poza sieć Dockera, więc nie koliduje z bazą zainstalowaną na Macu,</li>
+    <li><strong>mailpit</strong> to testowa skrzynka, która przechwytuje całą pocztę.</li>
+  </ul>
+  <div class="callout warn"><p>Hasła są jawne i proste, bo to środowisko testowe. Adres <code>127.0.0.1</code> przy portach sprawia, że inne urządzenia w sieci się z nim nie połączą. Nie usuwaj go i nie wgrywaj tu prawdziwych danych respondentów.</p></div>
+</section>
+
+<section id="start">
+  <h2>Krok 2: uruchomienie LimeSurvey na Macu</h2>
+  <p>Włącz Docker Desktop, a potem w terminalu, w katalogu z plikiem:</p>
+<pre>docker compose up -d
+docker compose logs -f limesurvey</pre>
+  <p>Za pierwszym razem Docker pobiera obrazy. Sama instalacja trwała u nas około 10 sekund. W logach zobaczysz błąd <code>Database version was not found</code>. To normalne: kontener sprawdza, czy baza już istnieje, i zaraz potem ją tworzy. Z logów wyjdziesz skrótem Ctrl+C.</p>
+  <p>Otwórz <code>http://localhost:8080/index.php/admin</code> i zaloguj się jako <code>admin</code> z hasłem <code>local-only</code>. Na początek możesz <a href="{{post:import-szablonu}}">zaimportować gotowy szablon ankiety</a>.</p>
+</section>
+
+<section id="poczta-api">
+  <h2>Krok 3: testowa poczta i API</h2>
+  <p>Zaproszenia wysłane z lokalnego LimeSurvey nie trafią do nikogo. Zobaczysz je w przeglądarce pod adresem <code>http://localhost:8025</code>, razem z działającym linkiem do ankiety. Możesz więc bezpiecznie sprawdzić treść i tokeny, zanim ustawisz prawdziwy SMTP według <a href="{{post:zaproszenia-email}}">poradnika o zaproszeniach</a>. Mailpit nie przechowuje wiadomości po usunięciu kontenera.</p>
+  <p>API RemoteControl 2 włącza zmienna <code>LIMESURVEY_API_MODE: json</code>. Szybki test:</p>
+<pre>curl -s http://localhost:8080/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"get_session_key","params":["admin","local-only"],"id":1}'</pre>
+  <p>W odpowiedzi dostaniesz klucz sesji. Co dalej, opisuje <a href="{{post:api-remotecontrol}}">poradnik o API</a>.</p>
+</section>
+
+<section id="wtyczka">
+  <h2>Praca nad własną wtyczką z dysku</h2>
+  <p>Gotową wtyczkę lub motyw wgrasz z panelu jako ZIP. Jeśli piszesz własną wtyczkę, podepnij jej katalog z Maca, dodając ostatnią linię do usługi <code>limesurvey</code>:</p>
+<pre>    volumes:
+      - config:/var/www/html/application/config
+      - upload:/var/www/html/upload
+      - ./MojaWtyczka:/var/www/html/plugins/MojaWtyczka</pre>
+  <p>Uruchom ponownie <code>docker compose up -d</code>, a w panelu otwórz listę wtyczek, kliknij <strong>Skanuj pliki</strong>, potem <strong>Instaluj</strong> i włącz wtyczkę na liście. Zmiany w kodzie PHP zapisane na Macu działają po około 3 sekundach, bez restartu: tyle trwa odświeżenie pamięci podręcznej PHP.</p>
+</section>
+
+<section id="codziennie">
+  <h2>Zatrzymanie, aktualizacja i reset</h2>
+<pre><span class="c"># koniec pracy i powrót do niej</span>
+docker compose stop
+docker compose start
+
+<span class="c"># reset: usuwa ankiety, odpowiedzi, pliki i klucze</span>
+docker compose down -v</pre>
+  <p>Aby zaktualizować LimeSurvey, zmień numer wersji przy obrazie i wykonaj <code>docker compose up -d</code>. Baza zaktualizuje się przy starcie. Sprawdziliśmy przejście z 7.15.1 na 7.16.0: klucze szyfrowania w <code>security.php</code> pozostały te same, bo katalog <code>config</code> jest w osobnym wolumenie. Do wersji starszej nie wracaj na tej samej bazie. Większą zmianę na serwerze zaplanuj według <a href="{{post:backup-aktualizacja}}">poradnika o aktualizacji z 6 do 7</a>.</p>
+</section>
+
+<section id="problemy">
+  <h2>Typowe problemy na macOS</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Objaw</th><th>Przyczyna i rozwiązanie</th></tr></thead>
+    <tbody>
+      <tr><td><code>Cannot connect to the Docker daemon</code></td><td>Docker Desktop nie działa. Uruchom go i poczekaj na start silnika.</td></tr>
+      <tr><td><code>address already in use</code></td><td>Port zajmuje inny program. Zmień pierwszą liczbę, np. <code>127.0.0.1:8090:80</code>, i używaj portu 8090 w adresach.</td></tr>
+      <tr><td><code>LIMESURVEY_FROM_EMAIL: unbound variable</code></td><td>Kontener wyłącza się, gdy podasz serwer SMTP bez adresu nadawcy. Ustaw obie zmienne.</td></tr>
+      <tr><td>Hasło administratora wraca do starego</td><td>Obraz ustawia hasło z <code>compose.yaml</code> przy każdym starcie. Zmieniaj je w tym pliku.</td></tr>
+    </tbody>
+  </table></div>
+</section>

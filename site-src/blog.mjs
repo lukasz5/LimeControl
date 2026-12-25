@@ -416,7 +416,7 @@ export const PILLAR_POSTS = {
   home: null,
   themes: ['motyw-ankiety', 'logo-kolory-marki', 'dostepnosc-wcag'],
   templates: ['import-szablonu', 'eksport-wynikow', 'ankieta-nps', 'kod-qr-ankieta'],
-  docs: ['api-remotecontrol', 'limesurvey-docker', 'eksport-wynikow', 'aplikacja-mobilna', 'zaproszenia-email', 'czy-limesurvey-darmowy', 'harmonogram-ankiety', 'backup-aktualizacja'],
+  docs: ['api-remotecontrol', 'limesurvey-docker', 'eksport-wynikow', 'aplikacja-mobilna', 'zaproszenia-email', 'czy-limesurvey-darmowy', 'harmonogram-ankiety', 'backup-aktualizacja', 'limesurvey-macos-docker'],
   plugins: ['menu-qr-restauracja', 'logo-kolory-marki', 'zaproszenia-email', 'api-remotecontrol', 'wywiady-cati'],
   menuOrders: ['menu-qr-restauracja'],
 };
