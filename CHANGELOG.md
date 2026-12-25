@@ -46,10 +46,11 @@ The survey themes and the survey templates carry their own version numbers, note
   English, French and German. Source: [limecontrol-participants-export](https://github.com/lukasz5/limecontrol-participants-export);
   package and guides in `site/participants-export/`, card and question on the plugins page.
 
-**LimeControlMcp plugin 0.1.0** (2026-12-25)
-- New free plugin (GPL-2.0-or-later) that adds a read-only MCP server to LimeSurvey CE 6.15+ and 7.10+, so AI
-  assistants and agents can read survey structure, statistics and, when allowed, single responses. Access uses
-  tokens limited to chosen surveys instead of an administrator password. Source:
+**LimeControlMcp plugin 0.2.0** (2026-12-25)
+- New free plugin (GPL-2.0-or-later) that adds an MCP server to LimeSurvey CE 6.15+ and 7.10+, so AI assistants
+  and agents can read survey structure, statistics and, when allowed, single responses. With a separate consent
+  they can create and edit inactive draft surveys; no tool activates, sends or deletes. Access uses tokens limited
+  to chosen surveys instead of an administrator password. Source:
   [limecontrol-mcp](https://github.com/lukasz5/limecontrol-mcp); package and guides in `site/mcp/`, card and
   question on the plugins page in Polish, English and German.
 
