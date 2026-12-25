@@ -60,7 +60,7 @@ szybka statyczna strona i otwarte narzędzia, do których można linkować (apli
 | Filar (strona produktowa) | Słowa kluczowe | Poradniki |
 | --- | --- | --- |
 | Dokumentacja → API RemoteControl 2 | limesurvey api, remotecontrol 2, json-rpc, export_responses, python | API krok po kroku ✔, eksport wyników do CSV/Excel/SPSS ✔, automatyczny eksport do Google Sheets, dodawanie uczestników z CSV przez API, błędy API (CORS, session key) |
-| Strona główna → hosting | limesurvey docker, serwer ankiet, limesurvey kostenlos / free, instalacja limesurvey | Docker krok po kroku ✔, czy LimeSurvey jest darmowy (CE, Cloud, własny serwer), backup i odtwarzanie LimeSurvey ✔, aktualizacja LimeSurvey 6 → 7 ✔, HTTPS i CORS dla LimeSurvey, LimeSurvey za Traefikiem/Nginx |
+| Strona główna → hosting | limesurvey docker, serwer ankiet, limesurvey kostenlos / free, instalacja limesurvey | Docker krok po kroku ✔, LimeSurvey na localhost (macOS) ✔, czy LimeSurvey jest darmowy (CE, Cloud, własny serwer), backup i odtwarzanie LimeSurvey ✔, aktualizacja LimeSurvey 6 → 7 ✔, HTTPS i CORS dla LimeSurvey, LimeSurvey za Traefikiem/Nginx |
 | Strona główna → aplikacja | limesurvey app, limesurvey mobile, zarządzanie ankietami | aplikacja mobilna ✔, harmonogram ankiet (aktywacja/zamknięcie o godzinie) ✔, kod QR do ankiety ✔, wiele serwerów LimeSurvey w jednym miejscu |
 | Szablony ankiet | limesurvey templates, przykładowa ankieta, ankieta NPS/CSAT, lss | import .lss ✔, ankieta NPS (jak ją zbudować i liczyć wynik), ankieta satysfakcji pracowników, ewaluacja szkolenia, SUS — kwestionariusz użyteczności |
 | Motywy ankiet (**najsilniejszy klaster**) | limesurvey themes (download), wygląd ankiety, wcag ankieta | instalacja motywu ✔, logo i kolory marki w ankiecie ✔, dostępność ankiet WCAG 2.2 ✔, motyw ciemny / dla dzieci / dla urzędów |
@@ -92,6 +92,7 @@ wyświetlenia i pozycje 4–26), Docker na koniec pierwszej serii (pozycje 31–
 | 2027-01-15 | `2027-01-15-dostepnosc-wcag` | Dostępność ankiety: WCAG 2.2 w LimeSurvey |
 | 2027-01-18 | `2027-01-18-kod-qr-ankieta` | Kod QR do ankiety: plakaty, ulotki, wydarzenia (link do `/menu-qr/`) |
 | 2027-01-21 | `2027-01-21-backup-aktualizacja` | Backup i aktualizacja LimeSurvey 6 → 7 |
+| 2027-01-24 | `2027-01-24-limesurvey-macos-docker` | LimeSurvey lokalnie na Macu w Dockerze (intencja „localhost / mac”; serwer zostaje przy artykule z 22.12) |
 
 Poradnik może linkować (`{{post:<id>}}`) tylko do artykułów o tej samej lub wcześniejszej dacie —
 przy zmianie kolejności trzeba to sprawdzić (`npm run check:site` po buildzie z `--drafts`).

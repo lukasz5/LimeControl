@@ -1,0 +1,130 @@
+<!--meta
+{
+  "slug": "limesurvey-mac-docker-localhost",
+  "title": "Install LimeSurvey on a Mac: localhost with Docker",
+  "description": "Run LimeSurvey on localhost on macOS: a ready compose.yaml with MariaDB and a test mailbox, the API, a plugin from disk, updates, reset and common errors.",
+  "lead": "Want to try a survey, theme or plugin without touching your server? Run LimeSurvey on your Mac, in Docker, on localhost. It takes one file, and one command removes everything again.",
+  "tags": ["Docker", "macOS", "Testing"]
+}
+-->
+<section id="when">
+  <h2>When LimeSurvey on localhost is useful</h2>
+  <p>A local installation is a place to experiment: a new theme, a plugin, a script that uses the API, or an update you would rather not start in production. It runs only on your computer, so respondents cannot open it. Real surveys need a server with a domain and HTTPS, which is covered in our <a href="{{post:limesurvey-docker}}">LimeSurvey Docker server guide</a>.</p>
+  <p>We tested the setup in this article on 25 December 2026, on a Mac with Apple silicon and LimeSurvey 7.16.0.</p>
+</section>
+
+<section id="requirements">
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>Docker Desktop for Mac</strong> from the <a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener">official site</a>, in the version for your processor. It is free for personal use, education and small businesses (fewer than 250 employees and less than $10 million in revenue). Larger companies and government bodies need a subscription, see the <a href="https://docs.docker.com/subscription/desktop-license/" target="_blank" rel="noopener">licence terms</a>.</li>
+    <li><strong>Ports 8080 and 8025</strong> free.</li>
+  </ul>
+  <p>There is no official LimeSurvey Docker image. We use the community image <a href="https://github.com/adamzammit/limesurvey-docker" target="_blank" rel="noopener"><code>adamzammit/limesurvey</code></a>. It has an arm64 build, so it runs on Apple silicon without emulation, and an amd64 build for Intel Macs.</p>
+</section>
+
+<section id="compose">
+  <h2>Step 1: the compose.yaml file</h2>
+  <p>Create a folder, for example <code>limesurvey-local</code>, and save this as <code>compose.yaml</code>:</p>
+<pre>name: limesurvey-local
+
+services:
+  limesurvey:
+    image: adamzammit/limesurvey:7.16.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      LIMESURVEY_DB_HOST: db
+      LIMESURVEY_DB_PASSWORD: local-only
+      LIMESURVEY_ADMIN_USER: admin
+      LIMESURVEY_ADMIN_PASSWORD: local-only
+      LIMESURVEY_ADMIN_EMAIL: admin@example.com
+      LIMESURVEY_FROM_EMAIL: admin@example.com
+      LIMESURVEY_SMTP_HOST: mailpit:1025
+      LIMESURVEY_API_MODE: json
+    volumes:
+      - config:/var/www/html/application/config
+      - upload:/var/www/html/upload
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: local-only
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  config:
+  upload:
+  db:</pre>
+  <ul>
+    <li><strong>limesurvey</strong> is the application with PHP and Apache,</li>
+    <li><strong>db</strong> is MariaDB, not published outside the Docker network, so it does not clash with a database installed on your Mac,</li>
+    <li><strong>mailpit</strong> is a test mailbox that catches all outgoing email.</li>
+  </ul>
+  <div class="callout warn"><p>The passwords are simple and in plain text because this is a test environment. The <code>127.0.0.1</code> in front of the ports keeps other devices on your network out. Leave it there, and do not load real respondent data.</p></div>
+</section>
+
+<section id="start">
+  <h2>Step 2: start LimeSurvey on your Mac</h2>
+  <p>Start Docker Desktop, then run this in Terminal, in the folder with the file:</p>
+<pre>docker compose up -d
+docker compose logs -f limesurvey</pre>
+  <p>The first run downloads the images. The installation itself took about 10 seconds for us. The logs will show the error <code>Database version was not found</code>. That is expected: the container checks whether a database exists and then creates it. Press Ctrl+C to leave the logs.</p>
+  <p>Open <code>http://localhost:8080/index.php/admin</code> and log in as <code>admin</code> with the password <code>local-only</code>. A good first step is to <a href="{{post:import-szablonu}}">import a ready-made survey template</a>.</p>
+</section>
+
+<section id="email-api">
+  <h2>Step 3: test email and the API</h2>
+  <p>Invitations sent from your local LimeSurvey reach nobody. They appear in the browser at <code>http://localhost:8025</code>, with a working survey link. You can check the text and tokens safely before you set up real SMTP with our <a href="{{post:zaproszenia-email}}">invitation guide</a>. Mailpit does not keep messages once its container is removed.</p>
+  <p>The <code>LIMESURVEY_API_MODE: json</code> variable turns on the RemoteControl 2 API. A quick test:</p>
+<pre>curl -s http://localhost:8080/index.php/admin/remotecontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"method":"get_session_key","params":["admin","local-only"],"id":1}'</pre>
+  <p>The response contains a session key. The <a href="{{post:api-remotecontrol}}">API guide</a> explains what to do with it.</p>
+</section>
+
+<section id="plugin">
+  <h2>Develop your own plugin from disk</h2>
+  <p>You can upload a finished plugin or theme as a ZIP in the admin panel. If you are writing a plugin, mount its folder from your Mac by adding the last line to the <code>limesurvey</code> service:</p>
+<pre>    volumes:
+      - config:/var/www/html/application/config
+      - upload:/var/www/html/upload
+      - ./MyPlugin:/var/www/html/plugins/MyPlugin</pre>
+  <p>Run <code>docker compose up -d</code> again, open the plugin list in the panel, click <strong>Scan files</strong>, then <strong>Install</strong>, and activate the plugin in the list. PHP changes saved on your Mac take effect after about 3 seconds, with no restart: that is how long PHP's code cache takes to refresh.</p>
+</section>
+
+<section id="daily-use">
+  <h2>Stop, update and reset</h2>
+<pre><span class="c"># finish work and come back to it</span>
+docker compose stop
+docker compose start
+
+<span class="c"># reset: deletes surveys, responses, files and keys</span>
+docker compose down -v</pre>
+  <p>To update LimeSurvey, change the version number of the image and run <code>docker compose up -d</code>. The database is updated at startup. We tested 7.15.1 to 7.16.0: the encryption keys in <code>security.php</code> stayed the same, because the <code>config</code> folder has its own volume. Do not go back to an older version on the same database. For a bigger change on a server, follow the <a href="{{post:backup-aktualizacja}}">guide to upgrading from 6 to 7</a>.</p>
+</section>
+
+<section id="troubleshooting">
+  <h2>Common problems on macOS</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>Cannot connect to the Docker daemon</code></td><td>Docker Desktop is not running. Start it and wait for the engine.</td></tr>
+      <tr><td><code>address already in use</code></td><td>Another program uses the port. Change the first number, for example <code>127.0.0.1:8090:80</code>, and use port 8090 in the addresses.</td></tr>
+      <tr><td><code>LIMESURVEY_FROM_EMAIL: unbound variable</code></td><td>The container exits if you set an SMTP server without a sender address. Set both variables.</td></tr>
+      <tr><td>The admin password changes back</td><td>The image sets the password from <code>compose.yaml</code> at every start. Change it in that file.</td></tr>
+    </tbody>
+  </table></div>
+</section>
