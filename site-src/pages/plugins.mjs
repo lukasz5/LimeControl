@@ -428,6 +428,12 @@ const S = {
     listEyebrow: 'Lista wtyczek',
     listH: 'Wszystkie wtyczki w jednej tabeli',
     listP: 'Wszystkie paczki są na licencji GPL-2.0 lub nowszej. Kolumna „Wymagany LimeSurvey” podaje najniższe wydanie linii 6 i 7 (w starszym instalacja zostanie odrzucona) oraz wydania Community Edition, na których testowaliśmy wtyczkę.',
+    filter: {
+      search: 'Szukaj wtyczki', placeholder: 'np. eksport, CRM, telefon', category: 'Kategoria', all: 'Wszystkie',
+      account: 'Konto StrefaAnkiet', accountAny: 'Dowolnie', accountNo: 'Bez konta', accountYes: 'Wymaga konta',
+      ui: 'Język panelu', uiAny: 'Dowolny', uiNames: { pl: 'polski', en: 'angielski', de: 'niemiecki', fr: 'francuski' },
+      count: 'Wyniki: {n} z {total}', empty: 'Żadna wtyczka nie pasuje do tych kryteriów.', reset: 'Wyczyść filtry',
+    },
     listHead: ['Wtyczka', 'Do czego służy', 'Wersja', 'Wymagany LimeSurvey', 'Język panelu', 'Konto StrefaAnkiet', 'Pobierz'],
     listYes: 'tak', listNo: 'nie', listPilot: 'pilotaż', listOutside: 'działa poza LimeSurvey',
     listMin: (a, b) => `od ${a} lub od ${b}`, listTested: 'sprawdzona na', listNoUi: 'wiersz poleceń',
@@ -515,6 +521,12 @@ const S = {
     listEyebrow: 'Plugin list',
     listH: 'All plugins at a glance',
     listP: 'Every package is licensed under GPL-2.0-or-later. “Required LimeSurvey” gives the lowest release of the 6 and 7 lines — LimeSurvey refuses to install the plugin on an older one — and the Community Edition releases we tested it on.',
+    filter: {
+      search: 'Search plugins', placeholder: 'e.g. export, CRM, phone', category: 'Category', all: 'All',
+      account: 'StrefaAnkiet account', accountAny: 'Any', accountNo: 'Not needed', accountYes: 'Required',
+      ui: 'Interface language', uiAny: 'Any', uiNames: { pl: 'Polish', en: 'English', de: 'German', fr: 'French' },
+      count: 'Results: {n} of {total}', empty: 'No plugin matches these criteria.', reset: 'Clear filters',
+    },
     listHead: ['Plugin', 'What it does', 'Version', 'Required LimeSurvey', 'Interface language', 'StrefaAnkiet account', 'Download'],
     listYes: 'yes', listNo: 'no', listPilot: 'pilot', listOutside: 'runs outside LimeSurvey',
     listMin: (a, b) => `${a}+ or ${b}+`, listTested: 'tested on', listNoUi: 'command line',
@@ -602,6 +614,12 @@ const S = {
     listEyebrow: 'Plugin-Liste',
     listH: 'Alle Plugins auf einen Blick',
     listP: 'Alle Pakete stehen unter der Lizenz GPL-2.0 oder neuer. „Benötigtes LimeSurvey“ nennt die Mindestversion der Reihen 6 und 7 — ältere Versionen verweigern die Installation — und die Versionen der Community Edition, mit denen wir das Plugin getestet haben.',
+    filter: {
+      search: 'Plugin suchen', placeholder: 'z. B. Export, CRM, Telefon', category: 'Kategorie', all: 'Alle',
+      account: 'StrefaAnkiet-Konto', accountAny: 'Beliebig', accountNo: 'Ohne Konto', accountYes: 'Konto erforderlich',
+      ui: 'Sprache der Oberfläche', uiAny: 'Beliebig', uiNames: { pl: 'Polnisch', en: 'Englisch', de: 'Deutsch', fr: 'Französisch' },
+      count: 'Ergebnisse: {n} von {total}', empty: 'Kein Plugin entspricht diesen Kriterien.', reset: 'Filter zurücksetzen',
+    },
     listHead: ['Plugin', 'Zweck', 'Version', 'Benötigtes LimeSurvey', 'Sprache der Oberfläche', 'StrefaAnkiet-Konto', 'Download'],
     listYes: 'ja', listNo: 'nein', listPilot: 'Pilot', listOutside: 'läuft außerhalb von LimeSurvey',
     listMin: (a, b) => `ab ${a} oder ab ${b}`, listTested: 'getestet mit', listNoUi: 'Kommandozeile',
@@ -674,6 +692,21 @@ const S = {
   },
 };
 
+/** Kategorie filtra nad tabelą (kolejność = kolejność przycisków). Każda wtyczka należy do dokładnie jednej. */
+const CATEGORIES = [
+  { id: 'fieldwork', label: { pl: 'Realizacja badań', en: 'Fieldwork', de: 'Feldarbeit' }, plugins: ['LimeControlCati', 'StrefaInvitationRelay', 'StrefaWorkspace', 'StrefaResearch'] },
+  { id: 'data', label: { pl: 'Eksport i integracje', en: 'Export and integrations', de: 'Export und Integrationen' }, plugins: ['LimeControlMcp', 'LimeControlParticipantsExport', 'StrefaResponseExport', 'StrefaSurveyExchange', 'StrefaConverters'] },
+  { id: 'questionnaire', label: { pl: 'Pytania i wygląd', en: 'Questions and design', de: 'Fragen und Design' }, plugins: ['LimeControlJsonQuestions', 'LimeControlBranding', 'LimeControlImageRating'] },
+  { id: 'customers', label: { pl: 'Klienci i sprzedaż', en: 'Customers and sales', de: 'Kunden und Verkauf' }, plugins: ['LimeControlMenuOrders', 'LimeControlFeedback', 'LimeControlCrm', 'LimeControlCrmDesk'] },
+  { id: 'campaigns', label: { pl: 'Kampanie i wybory', en: 'Campaigns and elections', de: 'Kampagnen und Wahlen' }, plugins: ['LimeControlCampaigns', 'LimeControlElectionPolls'] },
+];
+const categoryOf = (p) => CATEGORIES.find((c) => c.plugins.includes(p.id));
+for (const p of PLUGINS) {
+  if (CATEGORIES.filter((c) => c.plugins.includes(p.id)).length !== 1) throw new Error(`Wtyczka ${p.id} musi mieć dokładnie jedną kategorię w CATEGORIES (site-src/pages/plugins.mjs)`);
+}
+/** Języki paneli do wyboru w filtrze: najpierw języki strony, potem pozostałe. */
+const UI_LANGS = [...new Set(['pl', 'en', 'de', ...PLUGINS.flatMap((p) => p.ui ?? [])])];
+
 /** Wtyczki z własną stroną linkujemy w tabeli do niej, pozostałe do karty na tej stronie. */
 const rowHref = (p, lang) => (p.page ? ROUTES[p.page][lang] : p.id === menuOrdersCard.id ? ROUTES.menuOrders[lang] : `#${p.id}`);
 const titleOf = (p, lang) => (typeof p.title === 'string' ? p.title : p.title[lang]);
@@ -737,7 +770,8 @@ export function renderPluginsPage(lang) {
     if (p.release) return downloadPanel(p.release, lang);
     return p.suite ? suitePanel(p.suite, lang) : '';
   };
-  const row = (p) => `<tr><th scope="row"><a href="${rowHref(p, lang)}">${esc(titleOf(p, lang))}</a><code class="pname">${p.id}</code></th><td>${esc(p.purpose[lang])}</td><td>${esc(p.version)}${p.pilot ? ` (${s.listPilot})` : ''}</td><td>${p.min ? `${s.listMin(...p.min)}<span class="plugin-tested">${s.listTested} ${p.testedOn.map(esc).join(', ')}</span>` : s.listOutside}</td><td>${p.ui ? p.ui.map((l) => l.toUpperCase()).join(', ') : s.listNoUi}</td><td>${p.group === 'strefa' ? s.listYes : s.listNo}</td><td><a href="${esc(p.zip)}"${p.zip.startsWith('/') ? ' download' : ''} aria-label="${esc(s.zipLabel(p.id))}">ZIP</a></td></tr>`;
+  const searchText = (p) => [titleOf(p, lang), p.id, p.purpose[lang], p.lead[lang], ...(p.points?.[lang] ?? []), categoryOf(p).label[lang]].join(' ');
+  const row = (p) => `<tr data-category="${categoryOf(p).id}" data-account="${p.group === 'strefa' ? 'yes' : 'no'}" data-ui="${(p.ui ?? []).join(' ')}" data-search="${esc(searchText(p))}"><th scope="row"><a href="${rowHref(p, lang)}">${esc(titleOf(p, lang))}</a><code class="pname">${p.id}</code></th><td>${esc(p.purpose[lang])}</td><td>${esc(p.version)}${p.pilot ? ` (${s.listPilot})` : ''}</td><td>${p.min ? `${s.listMin(...p.min)}<span class="plugin-tested">${s.listTested} ${p.testedOn.map(esc).join(', ')}</span>` : s.listOutside}</td><td>${p.ui ? p.ui.map((l) => l.toUpperCase()).join(', ') : s.listNoUi}</td><td>${p.group === 'strefa' ? s.listYes : s.listNo}</td><td><a href="${esc(p.zip)}"${p.zip.startsWith('/') ? ' download' : ''} aria-label="${esc(s.zipLabel(p.id))}">ZIP</a></td></tr>`;
   const card = (p) => {
     if (p.page) return `<a class="card pcard is-open pcard-product" id="${p.id}" href="${ROUTES[p.page][lang]}" aria-labelledby="${p.id}-title">
             <span class="status is-free">${s.kind[p.kind]}</span>
@@ -759,6 +793,23 @@ export function renderPluginsPage(lang) {
             ${direct}${p.more ? `<p><a href="${p.more.href[lang]}">${esc(p.more.label[lang])}</a></p>\n            ` : ''}<p class="pcard-foot"><span>${s.whereLabel[p.group]}</span> ${esc(p.where[lang])}</p>${panel(p) ? `</div>\n            ${panel(p)}` : ''}
           </article>`;
   };
+  const f = s.filter;
+  // Pasek działa dzięki assets/plugin-catalog.js; bez JavaScriptu CSS go ukrywa, a tabela pokazuje wszystko.
+  const filterBar = `<div class="plugin-filter" id="plugin-filter" role="search" aria-label="${f.search}">
+          <div class="plugin-filter-fields">
+            <label class="plugin-filter-search"><span>${f.search}</span><input type="search" id="plugin-search" placeholder="${f.placeholder}" autocomplete="off" spellcheck="false" /></label>
+            <label><span>${f.account}</span><select id="plugin-account"><option value="">${f.accountAny}</option><option value="no">${f.accountNo}</option><option value="yes">${f.accountYes}</option></select></label>
+            <label><span>${f.ui}</span><select id="plugin-ui"><option value="">${f.uiAny}</option>${UI_LANGS.map((l) => `<option value="${l}">${f.uiNames[l]}</option>`).join('')}</select></label>
+          </div>
+          <div class="chips" role="group" aria-label="${f.category}">
+            <button type="button" data-filter="" aria-pressed="true">${f.all}</button>
+            ${CATEGORIES.map((c) => `<button type="button" data-filter="${c.id}" aria-pressed="false">${c.label[lang]}</button>`).join('\n            ')}
+          </div>
+          <div class="plugin-filter-result">
+            <p role="status" id="plugin-count" data-count="${f.count}" data-empty="${f.empty}">${f.count.replace('{n}', PLUGINS.length).replace('{total}', PLUGINS.length)}</p>
+            <button type="button" class="plugin-filter-reset" id="plugin-reset" hidden>${f.reset}</button>
+          </div>
+        </div>`;
   const pluginGroup = (group, id, eyebrow, h, p, cls, after = '') => `<section id="${id}"${cls ? ` class="${cls}"` : ''} aria-labelledby="${id}-h">
       <div class="container">
         <div class="section-head">
@@ -798,6 +849,7 @@ export function renderPluginsPage(lang) {
           <h2 id="${s.ids.list}-h">${s.listH}</h2>
           <p>${s.listP}</p>
         </div>
+        ${filterBar}
         <div class="table-scroll" role="region" aria-labelledby="${s.ids.list}-h" tabindex="0">
           <table class="compare plugin-list">
             <thead>
@@ -908,10 +960,11 @@ export function renderPluginsPage(lang) {
     description: s.description,
     ogTitle: s.ogTitle,
     ogDescription: s.ogDescription,
-    extraHead: '\n  <link rel="stylesheet" href="/assets/plugin-catalog.css?v=3" />',
+    extraHead: '\n  <link rel="stylesheet" href="/assets/plugin-catalog.css?v=4" />',
     jsonLd: jsonLd(lang),
     body,
     footerNote: s.footerNote,
+    scripts: '\n  <script src="/assets/plugin-catalog.js?v=1" defer></script>',
   });
   return { path: outputPath('plugins', lang), html };
 }
