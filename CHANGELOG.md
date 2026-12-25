@@ -40,6 +40,11 @@ The survey themes and the survey templates carry their own version numbers, note
   Version 1.6: background checks for new responses. Version 1.7: the limecontrol.eu server connection and
   device key. Version 1.8: the home screen widget.
 
+**LimeControlParticipantsExport plugin 1.0.0** (2026-12-25)
+- New free plugin (GPL-2.0-or-later) that exports the participants of many surveys to one Excel or CSV file on
+  LimeSurvey CE 6.5+ and 7.10+. Attributes are matched by description. The interface and the guides are in Polish,
+  English, French and German. Package and guides in `site/participants-export/`, card and question on the plugins page.
+
 **LimeControlMcp plugin 0.1.0** (2026-12-25)
 - New free plugin (GPL-2.0-or-later) that adds a read-only MCP server to LimeSurvey CE 6.15+ and 7.10+, so AI
   assistants and agents can read survey structure, statistics and, when allowed, single responses. Access uses

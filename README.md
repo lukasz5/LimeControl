@@ -119,7 +119,7 @@ Tryb wybiera serwer: `AUTH_MODE=local|firebase`, a bez tej zmiennej — `firebas
   Pobieranie: [limecontrol.eu/ankiety.html](https://limecontrol.eu/ankiety.html), format źródeł:
   [survey-templates/README.md](./survey-templates/README.md).
 
-- **Wtyczki dla LimeSurvey** — m.in. CATI, eksport odpowiedzi, [serwer MCP dla systemów AI](https://github.com/lukasz5/limecontrol-mcp), ocena elementów na zdjęciu, logo w ankiecie oraz
+- **Wtyczki dla LimeSurvey** — m.in. CATI, eksport odpowiedzi, [eksport uczestników wielu ankiet](https://limecontrol.eu/wtyczki.html#LimeControlParticipantsExport), [serwer MCP dla systemów AI](https://github.com/lukasz5/limecontrol-mcp), ocena elementów na zdjęciu, logo w ankiecie oraz
   [menu QR i zamówienia do stolika](https://limecontrol.eu/menu-qr/) dla kawiarni i restauracji. Wszystkie na
   licencji GPL: [limecontrol.eu/wtyczki.html](https://limecontrol.eu/wtyczki.html).
 
