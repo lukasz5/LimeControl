@@ -29,11 +29,11 @@ export const STORES_LIVE = { appStore: true, googlePlay: true };
 /**
  * Wersja aplikacji, którą naprawdę wydają sklepy — sprawdzaj w App Store i Google Play, nie w package.json.
  * Dopóki któraś jest starsza niż MOBILE_GUIDE_VERSION (od tej wersji działa to, co opisują dokumentacja
- * i poradnik o aplikacji), pod opisem aplikacji mobilnej widać uwagę o wersji (storeVersionNote).
- * Po wydaniu nowej wersji w sklepach popraw oba pola STORE_VERSIONS: uwaga zniknie sama.
+ * i poradnik o aplikacji), pod opisem aplikacji mobilnej widać uwagę o tym sklepie (storeVersionNote).
+ * Po wydaniu nowej wersji w sklepie popraw jego pole w STORE_VERSIONS i datę: uwaga zniknie sama.
  */
-export const STORE_VERSIONS = { appStore: '1.1.0', googlePlay: '1.1.0' };
-export const STORE_VERSIONS_CHECKED = '2026-12-24';
+export const STORE_VERSIONS = { appStore: '1.1.0', googlePlay: '1.2.0' };
+export const STORE_VERSIONS_CHECKED = '2026-12-25';
 export const MOBILE_GUIDE_VERSION = '1.2.0';
 /** Najstarsze systemy, na których działa aplikacja (IPHONEOS_DEPLOYMENT_TARGET i minSdkVersion 26 w katalogu mobile/). */
 export const MOBILE_OS_MIN = { ios: 'iOS 15', android: 'Android 8.0' };
@@ -49,7 +49,7 @@ export const GA_MEASUREMENT_ID = 'G-C03RCY4KMD';
 export const GSC_VERIFICATION = 'CSUXq2Z5en7Ay8OPV1Wwf4nERbD940QN_3dqoaUd2U0';
 /** Data ostatniej istotnej zmiany treści stron (dateModified i <lastmod> w sitemap.xml). Zmieniaj tylko razem z treścią. */
 export const PAGE_DATES = {
-  home: '2026-12-25', docs: '2026-12-24', templates: '2026-12-24',
+  home: '2026-12-25', docs: '2026-12-25', templates: '2026-12-24',
   themes: '2026-12-23', plugins: '2026-12-25', menuOrders: '2026-12-23',
 };
 
@@ -117,33 +117,43 @@ const olderThan = (a, b) => {
 
 const STORE_NOTES = {
   pl: {
-    full: (date, stores, v) => `<strong>Wersja w sklepach (stan na ${date}):</strong> ${stores}. Hasło z Face ID, Touch ID lub odciskiem palca, skanowanie kodu QR profilu, linki <code>limecontrol://</code>, lista ankiet bez sieci, układ na tablet i niemiecki interfejs pojawią się w aplikacji ze sklepu razem z wersją ${v}. Wersja w przeglądarce ma już numer ${v}.`,
-    short: (stores, v) => `Teraz w sklepach: ${stores}. Hasło z biometrią i niemiecki interfejs dojdą z wersją ${v}.`,
-    german: (stores) => ` W sklepach jest jeszcze starsza wersja bez niemieckiego (${stores}).`,
+    full: (date, old, v) => `<strong>Starsza wersja w sklepie (stan na ${date}):</strong> ${old}. Hasło odblokowywane biometrią, skanowanie kodu QR profilu, linki <code>limecontrol://</code>, lista ankiet bez sieci, układ na tablet i niemiecki interfejs dojdą tam z wersją ${v}.`,
+    short: (old, v) => `Starsza wersja w sklepie: ${old}. Hasło z biometrią i niemiecki interfejs dojdą tam z wersją ${v}.`,
+    german: (old) => ` Starsza wersja w sklepie (${old}) nie ma jeszcze niemieckiego.`,
+    current: (name, v) => ` ${name} ma już wersję ${v}.`,
+    browser: (v) => ` Wersja w przeglądarce ma już numer ${v}.`,
   },
   en: {
-    full: (date, stores, v) => `<strong>Version in the stores (as of ${date}):</strong> ${stores}. Unlocking the password with Face ID, Touch ID or a fingerprint, scanning a profile's QR code, <code>limecontrol://</code> links, the offline survey list, the tablet layout and the German interface reach the store app with version ${v}. The browser version is already at ${v}.`,
-    short: (stores, v) => `Currently in the stores: ${stores}. Biometric unlock and the German interface arrive with version ${v}.`,
-    german: (stores) => ` The stores still carry an older version without German (${stores}).`,
+    full: (date, old, v) => `<strong>Older version in the store (as of ${date}):</strong> ${old}. Biometric unlock for the password, scanning a profile's QR code, <code>limecontrol://</code> links, the offline survey list, the tablet layout and the German interface arrive there with version ${v}.`,
+    short: (old, v) => `Older version in the store: ${old}. Biometric unlock and the German interface arrive there with version ${v}.`,
+    german: (old) => ` The older version in the store (${old}) does not have German yet.`,
+    current: (name, v) => ` ${name} already has version ${v}.`,
+    browser: (v) => ` The browser version is already at ${v}.`,
   },
   de: {
-    full: (date, stores, v) => `<strong>Version in den Stores (Stand: ${date}):</strong> ${stores}. Das Passwort mit Face ID, Touch ID oder Fingerabdruck, der Scan des Profil-QR-Codes, <code>limecontrol://</code>-Links, die Umfrageliste ohne Netz, die Tablet-Ansicht und die deutsche Oberfläche kommen in der Store-App mit Version ${v}. Die Browserversion hat bereits den Stand ${v}.`,
-    short: (stores, v) => `Derzeit in den Stores: ${stores}. Entsperren per Biometrie und die deutsche Oberfläche kommen mit Version ${v}.`,
-    german: (stores) => ` In den Stores liegt noch eine ältere Version ohne Deutsch (${stores}).`,
+    full: (date, old, v) => `<strong>Ältere Version im Store (Stand: ${date}):</strong> ${old}. Das Entsperren des Passworts per Biometrie, der Scan des Profil-QR-Codes, <code>limecontrol://</code>-Links, die Umfrageliste ohne Netz, die Tablet-Ansicht und die deutsche Oberfläche kommen dort mit Version ${v}.`,
+    short: (old, v) => `Ältere Version im Store: ${old}. Entsperren per Biometrie und die deutsche Oberfläche kommen dort mit Version ${v}.`,
+    german: (old) => ` Die ältere Version im Store (${old}) hat noch kein Deutsch.`,
+    current: (name, v) => ` ${name} hat bereits Version ${v}.`,
+    browser: (v) => ` Die Browserversion hat bereits den Stand ${v}.`,
   },
 };
 
 /**
- * Uwaga, że sklepy wydają wersję starszą niż opisana na stronie; pusty tekst, gdy obie są aktualne.
+ * Uwaga o sklepie, który wydaje wersję starszą niż opisana na stronie; pusty tekst, gdy oba są aktualne.
+ * Wymienia tylko sklepy ze starszą wersją, a przy aktualnym mówi, że nową wersję już ma.
  * `full` — ramka w dokumentacji i poradniku, `short` — dopisek pod przyciskami sklepów, `german` — zdanie w FAQ.
  */
 export function storeVersionNote(lang, form = 'full', { appStore, googlePlay } = STORE_VERSIONS) {
-  if (!olderThan(appStore, MOBILE_GUIDE_VERSION) && !olderThan(googlePlay, MOBILE_GUIDE_VERSION)) return '';
-  const stores = `App Store ${appStore}, Google Play ${googlePlay}`;
+  const stores = [['App Store', appStore], ['Google Play', googlePlay]];
+  const isOld = ([, version]) => olderThan(version, MOBILE_GUIDE_VERSION);
+  const old = stores.filter(isOld).map((store) => store.join(' ')).join(', ');
+  if (!old) return '';
   const n = STORE_NOTES[lang];
-  if (form === 'german') return n.german(stores);
-  if (form === 'short') return `<p class="muted small-note">${n.short(stores, MOBILE_GUIDE_VERSION)}</p>`;
-  return `<div class="callout"><p>${n.full(formatDate(STORE_VERSIONS_CHECKED, lang), stores, MOBILE_GUIDE_VERSION)}</p></div>`;
+  if (form === 'german') return n.german(old);
+  const current = stores.filter((store) => !isOld(store)).map((store) => n.current(...store)).join('');
+  if (form === 'short') return `<p class="muted small-note">${n.short(old, MOBILE_GUIDE_VERSION)}${current}</p>`;
+  return `<div class="callout"><p>${n.full(formatDate(STORE_VERSIONS_CHECKED, lang), old, MOBILE_GUIDE_VERSION)}${current}${n.browser(MOBILE_GUIDE_VERSION)}</p></div>`;
 }
 
 const T = {

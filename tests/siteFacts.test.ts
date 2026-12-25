@@ -27,13 +27,16 @@ test('najstarsze systemy podane na stronie zgadzają się z projektami iOS i And
   assert.equal(MOBILE_OS_MIN.android, { 26: 'Android 8.0', 27: 'Android 8.1', 28: 'Android 9' }[sdk], `minSdkVersion ${sdk}`);
 });
 
-test('uwaga o wersji w sklepach znika, gdy oba sklepy wydają opisaną wersję', () => {
+test('uwaga o wersji dotyczy tylko sklepu ze starszą aplikacją i znika, gdy oba są aktualne', () => {
   const current = { appStore: MOBILE_GUIDE_VERSION, googlePlay: MOBILE_GUIDE_VERSION };
   for (const lang of LANGS) {
     for (const form of ['full', 'short', 'german']) {
       assert.equal(storeVersionNote(lang, form, current), '');
       const note = storeVersionNote(lang, form, { ...current, googlePlay: '1.1.0' });
-      assert.ok(note.includes(`App Store ${MOBILE_GUIDE_VERSION}, Google Play 1.1.0`), `${lang}/${form}`);
+      assert.ok(note.includes('Google Play 1.1.0'), `${lang}/${form}: sklep ze starszą wersją`);
+      assert.ok(!note.includes(`App Store ${MOBILE_GUIDE_VERSION}`), `${lang}/${form}: aktualny sklep nie jest „starszy”`);
+      const both = storeVersionNote(lang, form, { appStore: '1.1.0', googlePlay: '1.1.0' });
+      assert.ok(both.includes('App Store 1.1.0, Google Play 1.1.0'), `${lang}/${form}: oba sklepy`);
     }
   }
   assert.equal(storeVersionNote('en', 'full', { appStore: '1.10.0', googlePlay: '2.0.0' }), '', 'numery wersji porównujemy liczbowo');

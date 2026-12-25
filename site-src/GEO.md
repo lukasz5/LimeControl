@@ -23,7 +23,7 @@ Priorytet: **A** — zmienia to, co AI o nas powie, **B** — pomaga znaleźć i
 | Nr | Ustalenie | Dowód | Pr. | Stan |
 | --- | --- | --- | --- | --- |
 | 1 | Aplikacja „tylko PL i EN” na stronie głównej i w dokumentacji, a obok wzmianki o niemieckim | `src/i18n/index.ts` ma `pl, en, de`; niemieckie teksty są też w działającej app.limecontrol.eu | A | poprawione |
-| 2 | Opisujemy wersję 1.2.0, a sklepy wydają 1.1.0 (bez biometrii, skanera QR, listy offline, układu na tablet i niemieckiego) | App Store: 1.1.0 z 1.12.2026; Google Play: aktualizacja z 19.11.2026; `CHANGELOG.md` | A | uwaga na stronie; wydanie 1.2 po stronie właściciela |
+| 2 | Opisujemy wersję 1.2.0, a sklepy wydają 1.1.0 (bez biometrii, skanera QR, listy offline, układu na tablet i niemieckiego) | App Store: 1.1.0 z 1.12.2026; Google Play: aktualizacja z 19.11.2026; `CHANGELOG.md` | A | Google Play ma 1.2.0 (sprawdzone 25.12); uwaga na stronie dotyczy już tylko App Store |
 | 3 | „Działa z LimeSurvey Cloud” bez zastrzeżeń | [cennik LimeSurvey](https://www.limesurvey.org/pricing) (24.12.2026) pokazuje API w planach płatnych | A | poprawione |
 | 4 | Zaplanowany poradnik o harmonogramie obiecywał połączenie aplikacji mobilnej z serwerem limecontrol.eu | ta funkcja jest w `CHANGELOG.md` w części „Unreleased” | A | poprawione przed publikacją 9.01 |
 | 5 | Strona główna nie mówiła w jednym miejscu, czym jest LimeControl, kto go robi i co jest do czego potrzebne | odpowiedź rozrzucona po sekcjach i FAQ | A | nowa sekcja z tabelą |
@@ -92,7 +92,8 @@ Wszystko w PL, EN i DE. Tytuły i opisy stron bez zmian, bo trwa pomiar CTR do 7
 
 ### Zasady na przyszłość
 
-- Po wydaniu aplikacji w sklepach popraw `STORE_VERSIONS` i `STORE_VERSIONS_CHECKED` w `chrome.mjs`. Uwaga o starszej wersji zniknie sama.
+- Po wydaniu aplikacji w sklepie popraw `STORE_VERSIONS` i `STORE_VERSIONS_CHECKED` w `chrome.mjs`. Uwaga wymienia tylko sklep ze starszą
+  wersją i znika sama, gdy oba są aktualne.
 - Pierwsze dwa zdania strony lub poradnika odpowiadają na pytanie z tytułu. Dopiero potem kontekst.
 - Fakt o cudzym produkcie tylko z linkiem do oficjalnego źródła i datą sprawdzenia.
 - Ważny fakt nie może być wyłącznie w rozwijanym FAQ.
@@ -133,8 +134,8 @@ Osobna strona `/cati/` (już zapisana w SEO.md) też pomoże: to najsilniejsza w
 
 Największy wpływ, w tej kolejności. Szerszy plan kanałów jest w SEO.md, rozdz. 8.
 
-1. **Wydać 1.2 w App Store i Google Play.** Przy okazji poprawić opisy: mówią o 12 szablonach, a jest ich 25
-   (`mobile/fastlane/metadata/`).
+1. **Wydać 1.2 w App Store.** Google Play ma ją od 24.12.2026. Jej opis mówi już
+   o 25 szablonach; po wydaniu sprawdzić to samo w App Store (teksty: `mobile/fastlane/metadata/`).
 2. **Search Console**: sprawdzić, że witryna jest dopuszczona do generatywnej wyszukiwarki („Search generative AI” → *included*),
    i zajrzeć do raportu skuteczności w AI.
 3. **[Bing Webmaster Tools](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)**:
