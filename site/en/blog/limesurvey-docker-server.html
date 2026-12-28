@@ -45,7 +45,7 @@
     "description": "Run your own LimeSurvey 7 server in Docker: MariaDB, HTTPS with Let's Encrypt, daily backups and updates — all from a single install.sh script.",
     "inLanguage": "en",
     "datePublished": "2026-12-22",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-28",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://limecontrol.eu/en/blog/limesurvey-docker-server.html"
@@ -97,7 +97,7 @@
   }
   </script>
   <meta property="article:published_time" content="2026-12-22" />
-  <meta property="article:modified_time" content="2026-12-24" />
+  <meta property="article:modified_time" content="2026-12-28" />
   <link rel="alternate" type="application/atom+xml" title="LimeControl blog — LimeSurvey guides" href="/en/blog/feed.xml" />
 </head>
 <body>
@@ -156,12 +156,12 @@
           <nav class="crumbs" aria-label="breadcrumb"><a href="/en/">LimeControl</a> › <a href="/en/blog/">Blog & guides</a></nav>
           <h1>LimeSurvey server in Docker, step by step (HTTPS and backups)</h1>
           <p class="lead-docs">Your own survey server does not have to mean hours of setup. Here is how to run LimeSurvey 7 in Docker containers in a few minutes — with an HTTPS certificate, a hardened admin panel and a daily backup.</p>
-          <p class="post-meta">By <a href="https://strefabadan.pl" rel="author noopener">strefabadan.pl</a> · Published <time datetime="2026-12-22">22 December 2026</time> · Updated <time datetime="2026-12-24">24 December 2026</time> · 3 min read</p>
+          <p class="post-meta">By <a href="https://strefabadan.pl" rel="author noopener">strefabadan.pl</a> · Published <time datetime="2026-12-22">22 December 2026</time> · Updated <time datetime="2026-12-28">28 December 2026</time> · 3 min read</p>
         </header>
 
 <section id="in-short">
   <h2>In short</h2>
-  <p>You need a server with Ubuntu 22.04, 24.04 or Debian 12 and a domain that points to it. Download the free <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> kit, run <code>sudo ./install.sh</code> and answer the wizard's questions. You get LimeSurvey 7.10.0 on PHP 8.3 with a MariaDB 11.4 database, an HTTPS certificate and a daily backup (versions as of 24 December 2026). The kit is made by LimeControl; it is not an official image from LimeSurvey GmbH.</p>
+  <p>You need a server with Ubuntu 22.04, 24.04 or Debian 12 and a domain that points to it. Download the free <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> kit, run <code>sudo ./install.sh</code> and answer the wizard's questions. You get LimeSurvey 7.16.0 on PHP 8.3 with a MariaDB 11.4 database, an HTTPS certificate and a daily backup (versions as of 28 December 2026). The kit is made by LimeControl; it is not an official image from LimeSurvey GmbH.</p>
 </section>
 
 <section id="why-docker">
@@ -215,7 +215,7 @@ sudo ./install.sh</pre>
 <section id="operations">
   <h2>Day-to-day: backups, logs, updates</h2>
   <p>Running <code>sudo ./install.sh</code> again opens a management menu: service status, on-demand backup, restore from a dated list, logs, configuration changes and updates. When updating LimeSurvey the menu suggests the latest version, takes a backup first and refuses to downgrade.</p>
-  <p>Planning to add plugins? Check the <a href="/en/plugins.html#list">plugin table</a> first for the LimeSurvey release each one requires. Our CATI plugin, for example, needs 7.11, so a fresh 7.10.0 installation has to be updated before you add it.</p>
+  <p>Planning to add plugins? Check the <a href="/en/plugins.html#list">plugin table</a> first for the LimeSurvey release each one requires. On LimeSurvey 7, for example, our CATI plugin needs 7.11 or later. A fresh installation from the kit meets that requirement.</p>
   <p>If you prefer commands:</p>
 <pre>docker compose ps                    <span class="c"># service status</span>
 docker compose logs -f limesurvey    <span class="c"># application logs</span></pre>

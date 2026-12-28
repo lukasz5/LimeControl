@@ -30,12 +30,12 @@ Priorytet: **A** — zmienia to, co AI o nas powie, **B** — pomaga znaleźć i
 | 6 | Brak odpowiedzi na częste pytania: czy to oficjalna aplikacja, czy działa offline, jakie języki | w wynikach o aplikacji mobilnej przeważają wątki z forum LimeSurvey o pracy bez internetu | A | nowe pytania w FAQ |
 | 7 | Marki nie ma poza naszą domeną, GitHubem i sklepami | rozdz. 5; tak samo w SEO.md, rozdz. 8 | A | właściciel, rozdz. 7 |
 | 8 | Pięć poradników obiecywało odpowiedź we wstępie zamiast jej udzielić | „W tym poradniku włączysz…” zamiast ścieżki w menu | B | nowe wstępy |
-| 9 | Poradnik o Dockerze bez konkretnych wersji; nie mówił, że wtyczka CATI wymaga LimeSurvey 7.11, a zestaw instaluje 7.10.0 | `.env.example` w limesurvey-stack, tabela wtyczek | B | poprawione |
+| 9 | Poradnik o Dockerze bez konkretnych wersji; nie mówił, że wtyczka CATI wymaga LimeSurvey 7.11 | `.env.example` w limesurvey-stack, tabela wtyczek | B | poprawione; zestaw instaluje 7.16.0 (sprawdzone 28.12), a numer i datę w poradniku trzeba zmieniać razem z nim |
 | 10 | Strona główna, dokumentacja i szablony bez daty zmiany; artykuły bez widocznego autora | brak `<lastmod>`; autor był tylko w JSON-LD | B | poprawione |
 | 11 | Dokumentacja bez opisu w danych strukturalnych, FAQ bez `FAQPage` | JSON-LD na 63 stronach | C | dodane |
 | 12 | Niemieccy czytelnicy trafiali do polskiego dema wtyczki JSON, choć jest angielskie | `pages/json-questions.mjs` | C | poprawione |
 | 13 | README repozytorium: „12 kwestionariuszy” i brak niemieckiego | w `survey-templates/` jest 25 szablonów | C | poprawione |
-| 14 | Repozytorium `limesurvey-stack` nie ma pliku licencji, a strona nazywa je otwartym | API GitHuba: `license: null` | B | właściciel |
+| 14 | Repozytorium `limesurvey-stack` nie ma pliku licencji, a strona nazywa je otwartym | API GitHuba: `license: null` (24.12.2026) | B | zrobione: GPL-2.0-or-later od 24.12.2026 |
 | 15 | Demo `/pytania-json/` bez opisu i danych strukturalnych | źródło jest w repozytorium wtyczki | C | do poprawienia tam |
 
 Bez zastrzeżeń: strony motywów, wtyczek i menu QR mają mocny wstęp, tabele i FAQ w trzech językach. Strony Elections i Campaigns
@@ -142,7 +142,7 @@ Największy wpływ, w tej kolejności. Szerszy plan kanałów jest w SEO.md, roz
    dodać witrynę i mapę. Raport *AI Performance* pokazuje, które strony cytuje Copilot.
 4. **Niezależne wzmianki**: odpowiedzi na forum LimeSurvey (zacząć od wątków o aplikacji mobilnej), zgłoszenie motywów i wtyczek do
    LimeStore, wpis `limesurvey-stack` na listach narzędzi do samodzielnego hostowania.
-5. **GitHub**: plik licencji w `limesurvey-stack`, tam też opis po angielsku i link do poradnika o Dockerze zamiast do `/blog/`.
+5. **GitHub**: w `limesurvey-stack` opis po angielsku i link do poradnika o Dockerze zamiast do `/blog/`.
    W `limecontrol-election-polls` poprawić stary adres `/sondaze-wyborcze/` i dodać tematy.
 6. **Podpis pod poradnikami**: dziś autorem jest strefabadan.pl. Imię i nazwisko z krótkim opisem doświadczenia byłoby
    mocniejszym sygnałem wiarygodności, ale to decyzja właściciela.
