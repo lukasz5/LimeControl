@@ -46,7 +46,7 @@
     "headline": "LimeControl — die Anleitung",
     "description": "RemoteControl-2-API (JSON-RPC) in LimeSurvey aktivieren und testen, ihre Methoden, LimeSurvey in Docker und die Anleitung zur LimeControl-App.",
     "inLanguage": "de",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-28",
     "about": {
       "@type": "Thing",
       "name": "LimeControl",
@@ -176,7 +176,7 @@
         <div class="callout">
           <p><strong>Sprache der App:</strong> Die Oberfläche von LimeControl gibt es auf Deutsch, Englisch und Polnisch. Diese Anleitung nennt Schaltflächen und Tabs meist auf Englisch (z.&nbsp;B. <strong>Instances</strong>, <strong>Surveys</strong>). In der deutschen Oberfläche stehen sie an derselben Stelle mit deutscher Bezeichnung (<strong>Instanzen</strong>, <strong>Umfragen</strong>).</p>
         </div>
-        <p>Die App gehört zu einem Open-Source-Werkzeugkasten, der außerdem <a href="/de/designs.html">Umfrage-Designs</a>, <a href="/de/vorlagen.html">Umfragevorlagen</a> und <a href="#own-limesurvey">Deployment-Kits</a> umfasst. In dieser Anleitung beschriebene App-Version: <strong>1.2.0</strong>. Letzte Änderung: <time datetime="2026-12-25">25. Dezember 2026</time>.</p>
+        <p>Die App gehört zu einem Open-Source-Werkzeugkasten, der außerdem <a href="/de/designs.html">Umfrage-Designs</a>, <a href="/de/vorlagen.html">Umfragevorlagen</a> und <a href="#own-limesurvey">Deployment-Kits</a> umfasst. In dieser Anleitung beschriebene App-Version: <strong>1.2.0</strong>. Letzte Änderung: <time datetime="2026-12-28">28. Dezember 2026</time>.</p>
       </section>
 
       <section id="quick-start">
@@ -553,7 +553,7 @@ docker compose -f compose.yaml -f compose.with-stack.yaml up -d --build</pre>
 
       <section id="own-limesurvey">
         <h2>LimeSurvey-Server in Docker — eigene Instanz</h2>
-        <p>Haben Sie noch keinen LimeSurvey-Server, nutzen Sie den fertigen, gehärteten Docker-Stack: <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.37, MariaDB 11.4, Traefik mit Let's Encrypt, tägliches Backup). Jeder Dienst läuft in einem eigenen Docker-Compose-Container, und das HTTPS-Zertifikat erneuert sich selbst — Sie brauchen nur einen Linux-Server mit Docker und eine Domain, die auf ihn zeigt.</p>
+        <p>Haben Sie noch keinen LimeSurvey-Server, nutzen Sie den fertigen, gehärteten Docker-Stack: <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.38, MariaDB 11.4, Traefik mit Let's Encrypt, tägliches Backup). Jeder Dienst läuft in einem eigenen Docker-Compose-Container, und das HTTPS-Zertifikat erneuert sich selbst — Sie brauchen nur einen Linux-Server mit Docker und eine Domain, die auf ihn zeigt.</p>
 <pre>git clone https://github.com/lukasz5/limesurvey-stack.git
 cd limesurvey-stack
 sudo ./install.sh</pre>

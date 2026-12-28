@@ -447,7 +447,7 @@ docker compose -f compose.yaml -f compose.with-stack.yaml up -d --build</pre>
 
       <section id="wlasna-instancja">
         <h2>Serwer LimeSurvey w Dockerze — własna instancja</h2>
-        <p>Jeśli nie masz jeszcze serwera LimeSurvey, skorzystaj z gotowego, zabezpieczonego stacka Docker: <a href="{{STACK_URL}}" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.37, MariaDB 11.4, Traefik z Let's Encrypt, codzienny backup). Każda usługa działa w osobnym kontenerze Docker Compose, a certyfikat HTTPS odnawia się sam — wystarczy serwer z Linuksem, Dockerem i domeną wskazującą na jego adres.</p>
+        <p>Jeśli nie masz jeszcze serwera LimeSurvey, skorzystaj z gotowego, zabezpieczonego stacka Docker: <a href="{{STACK_URL}}" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.38, MariaDB 11.4, Traefik z Let's Encrypt, codzienny backup). Każda usługa działa w osobnym kontenerze Docker Compose, a certyfikat HTTPS odnawia się sam — wystarczy serwer z Linuksem, Dockerem i domeną wskazującą na jego adres.</p>
 <pre>git clone {{STACK_URL}}.git
 cd limesurvey-stack
 sudo ./install.sh</pre>

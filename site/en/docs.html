@@ -46,7 +46,7 @@
     "headline": "LimeControl — the guide",
     "description": "Enable the LimeSurvey RemoteControl 2 JSON-RPC API step by step, test it with curl, browse its methods, fix CORS and run LimeSurvey in Docker.",
     "inLanguage": "en",
-    "dateModified": "2026-12-25",
+    "dateModified": "2026-12-28",
     "about": {
       "@type": "Thing",
       "name": "LimeControl",
@@ -173,7 +173,7 @@
         <div class="callout">
           <p><strong>Requirements:</strong> LimeSurvey 3.x, 5.x, 6.x or 7.x with the JSON-RPC interface enabled, and a LimeSurvey account with the right permissions. In the <a href="https://app.limecontrol.eu">app.limecontrol.eu</a> service you sign in with a Google account; a <a href="#self-hosting">self-hosted installation</a> uses an access key.</p>
         </div>
-        <p>The app is part of an open-source toolkit that also includes <a href="/en/themes.html">survey themes</a>, <a href="/en/templates.html">survey templates</a> and <a href="#own-limesurvey">deployment kits</a>. App version described in this guide: <strong>1.2.0</strong>. Last changed: <time datetime="2026-12-25">25 December 2026</time>.</p>
+        <p>The app is part of an open-source toolkit that also includes <a href="/en/themes.html">survey themes</a>, <a href="/en/templates.html">survey templates</a> and <a href="#own-limesurvey">deployment kits</a>. App version described in this guide: <strong>1.2.0</strong>. Last changed: <time datetime="2026-12-28">28 December 2026</time>.</p>
       </section>
 
       <section id="quick-start">
@@ -549,7 +549,7 @@ docker compose -f compose.yaml -f compose.with-stack.yaml up -d --build</pre>
 
       <section id="own-limesurvey">
         <h2>LimeSurvey server in Docker — your own instance</h2>
-        <p>If you do not have a LimeSurvey server yet, use the ready-made, hardened Docker stack: <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.37, MariaDB 11.4, Traefik with Let's Encrypt, daily backup). Each service runs in its own Docker Compose container and the HTTPS certificate renews itself — all you need is a Linux server with Docker and a domain pointing at it.</p>
+        <p>If you do not have a LimeSurvey server yet, use the ready-made, hardened Docker stack: <a href="https://github.com/lukasz5/limesurvey-stack" target="_blank" rel="noopener"><code>limesurvey-stack</code></a> (LimeSurvey 7, PHP 8.3.38, MariaDB 11.4, Traefik with Let's Encrypt, daily backup). Each service runs in its own Docker Compose container and the HTTPS certificate renews itself — all you need is a Linux server with Docker and a domain pointing at it.</p>
 <pre>git clone https://github.com/lukasz5/limesurvey-stack.git
 cd limesurvey-stack
 sudo ./install.sh</pre>
