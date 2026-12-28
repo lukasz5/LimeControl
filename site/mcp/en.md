@@ -8,7 +8,7 @@ A free plugin that adds an [MCP](https://modelcontextprotocol.io/) (Model Contex
 - **Read-only by default.** With a consent stored in the token, the AI can create and edit inactive surveys. No tool activates a survey, sends invitations or deletes anything.
 - **Nothing extra to run.** The server is a plugin: no Node.js, Python or Docker. RemoteControl can stay off.
 
-Version 0.2.0 is an early release. It passed automated tests on clean LimeSurvey 6.15.12 and 7.10.0 with MariaDB and PostgreSQL (PHP 8.3). It has not been used in production yet.
+Version 0.2.0 is an early release. It passed automated tests on clean LimeSurvey 6.15.12, 7.10.0 and 7.16.0 with MariaDB and PostgreSQL (PHP 8.3). It has not been used in production yet.
 
 ## Installation
 

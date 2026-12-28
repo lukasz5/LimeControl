@@ -32,6 +32,6 @@ In CSV, values starting with `=`, `+`, `-` or `@` get an apostrophe so that a sp
 
 ## Compatibility
 
-Version 1.0.0 passed tests on LimeSurvey 6.5.1, 6.15.12 and 7.10.0 with PHP 8.3; 6.15.12 and 7.10.0 on both MariaDB and PostgreSQL. It installs on LimeSurvey 6.5 or later in the 6 series and 7.10 or later in the 7 series. Versions in between were not tested separately. LimeSurvey 6.5.1 does not support PHP 8.3, so one deprecated call was corrected in the test copy of that version; on your server use a PHP version your LimeSurvey supports.
+Version 1.0.0 passed tests on LimeSurvey 6.5.1, 6.15.12, 7.10.0 and 7.16.0 with PHP 8.3; 6.15.12, 7.10.0 and 7.16.0 on both MariaDB and PostgreSQL. It installs on LimeSurvey 6.5 or later in the 6 series and 7.10 or later in the 7 series. Versions in between were not tested separately. LimeSurvey 6.5.1 does not support PHP 8.3, so one deprecated call was corrected in the test copy of that version; on your server use a PHP version your LimeSurvey supports.
 
 License: GPL-2.0-or-later.
