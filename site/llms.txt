@@ -24,6 +24,7 @@
 
 ## Guides in English
 
+- [Add your logo and brand colours to a LimeSurvey survey](https://limecontrol.eu/en/blog/limesurvey-survey-logo-brand-colours.html): Add your logo, partner or EU funding logos and a brand colour to a LimeSurvey 6 or 7 survey — no template editing, with WCAG contrast kept intact.
 - [How to export LimeSurvey responses to CSV, Excel and SPSS](https://limecontrol.eu/en/blog/export-limesurvey-responses-csv-excel-spss.html): Export LimeSurvey responses to CSV, Excel, SPSS and R: which options to pick, fixing CSV encoding in Excel, and automatic exports via the API and LimeControl.
 - [LimeSurvey server in Docker, step by step (HTTPS and backups)](https://limecontrol.eu/en/blog/limesurvey-docker-server.html): Run your own LimeSurvey 7 server in Docker: MariaDB, HTTPS with Let's Encrypt, daily backups and updates — all from a single install.sh script.
 - [LimeSurvey mobile app: manage surveys on iPhone and Android](https://limecontrol.eu/en/blog/limesurvey-mobile-app.html): Manage LimeSurvey surveys from your phone: connect a server, unlock with Face ID, scan a QR code, activate surveys, check statistics and export responses.
@@ -48,6 +49,7 @@
 
 ## Poradniki po polsku
 
+- [Logo i kolory marki w ankiecie LimeSurvey: nagłówek i stopka](https://limecontrol.eu/blog/logo-i-kolory-marki-w-ankiecie-limesurvey.html): Jak dodać logo, logotypy partnerów lub funduszy UE i kolor marki do ankiety w LimeSurvey 6 i 7 — bez edycji szablonów, z zachowaniem kontrastu WCAG.
 - [Eksport wyników LimeSurvey do CSV, Excela i SPSS](https://limecontrol.eu/blog/eksport-wynikow-limesurvey-csv-excel-spss.html): Jak pobrać odpowiedzi z LimeSurvey do CSV, Excela, SPSS i R: opcje eksportu, polskie znaki w Excelu, automatyczny eksport przez API i z aplikacji LimeControl.
 - [Serwer LimeSurvey w Dockerze krok po kroku (HTTPS i backup)](https://limecontrol.eu/blog/serwer-limesurvey-docker.html): Jak uruchomić własny serwer LimeSurvey 7 w Dockerze: MariaDB, HTTPS z Let's Encrypt, codzienny backup i aktualizacje — jednym skryptem install.sh.
 - [Aplikacja mobilna do LimeSurvey: ankiety na iPhonie i Androidzie](https://limecontrol.eu/blog/aplikacja-mobilna-limesurvey.html): Jak zarządzać ankietami LimeSurvey z telefonu: podłączenie serwera, Face ID, kod QR, aktywacja ankiet, statystyki i eksport wyników w darmowej aplikacji.
@@ -72,6 +74,7 @@
 
 ## Anleitungen auf Deutsch
 
+- [Logo und Markenfarbe in einer LimeSurvey-Umfrage](https://limecontrol.eu/de/blog/limesurvey-logo-markenfarbe-umfrage.html): Logo, Partner- oder EU-Förderlogos und Markenfarbe in einer Umfrage in LimeSurvey 6 und 7 — ohne Template-Bearbeitung und mit WCAG-Kontrast.
 - [LimeSurvey-Antworten nach CSV, Excel und SPSS exportieren](https://limecontrol.eu/de/blog/limesurvey-export-csv-excel-spss.html): LimeSurvey-Ergebnisse nach CSV, Excel, SPSS und R exportieren: die richtigen Optionen, Umlaute in Excel und automatischer Export per API und mit der LimeControl-App.
 - [LimeSurvey-Server mit Docker Schritt für Schritt (HTTPS, Backup)](https://limecontrol.eu/de/blog/limesurvey-docker-server.html): So betreiben Sie LimeSurvey 7 in Docker: MariaDB, HTTPS mit Let's Encrypt, tägliches Backup und Updates — alles mit einem einzigen install.sh-Skript.
 - [LimeSurvey-App: Umfragen auf iPhone und Android verwalten](https://limecontrol.eu/de/blog/limesurvey-app-iphone-android.html): LimeSurvey-Umfragen vom Smartphone verwalten: Server verbinden, Face ID, QR-Code, Umfragen aktivieren, Statistiken prüfen und Antworten exportieren.

@@ -5,9 +5,20 @@
   <link rel="self" type="application/atom+xml" href="https://limecontrol.eu/en/blog/feed.xml" />
   <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/" />
   <id>https://limecontrol.eu/en/blog/</id>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>LimeControl</name><uri>https://limecontrol.eu/</uri></author>
   <icon>https://limecontrol.eu/apple-touch-icon.png</icon>
+  <entry>
+    <title>Add your logo and brand colours to a LimeSurvey survey</title>
+    <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/limesurvey-survey-logo-brand-colours.html" />
+    <id>https://limecontrol.eu/en/blog/limesurvey-survey-logo-brand-colours.html</id>
+    <published>2026-12-28T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Add your logo, partner or EU funding logos and a brand colour to a LimeSurvey 6 or 7 survey — no template editing, with WCAG contrast kept intact.</summary>
+    <category term="Survey themes" />
+    <category term="Branding" />
+    <category term="Accessibility" />
+  </entry>
   <entry>
     <title>How to export LimeSurvey responses to CSV, Excel and SPSS</title>
     <link rel="alternate" type="text/html" href="https://limecontrol.eu/en/blog/export-limesurvey-responses-csv-excel-spss.html" />

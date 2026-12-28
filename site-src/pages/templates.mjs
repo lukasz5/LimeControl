@@ -32,7 +32,7 @@ const S = {
     ids: { gallery: 'szablony', inside: 'zawartosc', how: 'import', fieldwork: 'cati-capi' },
     galleryEyebrow: 'Biblioteka',
     galleryH: 'Wybierz szablon',
-    galleryP: (tested) => `Każdy szablon zaimportowaliśmy i&nbsp;wypełniliśmy od początku do końca w&nbsp;przeglądarce, w&nbsp;obu językach, na LimeSurvey ${tested}.`,
+    galleryP: `Każdy szablon zaimportowaliśmy i&nbsp;wypełniliśmy od początku do końca w&nbsp;przeglądarce, w&nbsp;obu językach, na LimeSurvey 6.15.12 i&nbsp;7.10.0. Na 7.16.0 sprawdziliśmy import, aktywację i&nbsp;otwarcie każdej ankiety.`,
     filterLabel: 'Filtruj szablony według kategorii',
     all: 'Wszystkie',
     questions: (n) => `${n} ${n === 1 ? 'pytanie' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'pytania' : 'pytań'}`,
@@ -75,7 +75,7 @@ const S = {
     faq: [
       ['Czy mogę zmieniać szablony i&nbsp;używać ich komercyjnie?', 'Tak. Szablony są udostępnione na licencji CC0&nbsp;1.0 — możesz je kopiować, zmieniać i&nbsp;wykorzystywać w&nbsp;dowolnym celu, bez podawania źródła. Kwestionariusz SUS pochodzi od Johna Brooke’a (1986) i&nbsp;jest powszechnie dostępny do użytku.'],
       ['Czym jest plik .lss i&nbsp;czy import nadpisze moje ankiety?', 'Plik <code>.lss</code> to struktura ankiety w&nbsp;formacie XML: grupy, pytania, odpowiedzi, warunki, tłumaczenia, ustawienia i&nbsp;treści e-maili. Nie zawiera odpowiedzi respondentów. Import tworzy nową, nieaktywną ankietę z&nbsp;własnym numerem i&nbsp;nie zmienia istniejących.'],
-      ['Z&nbsp;jakimi wersjami LimeSurvey działają?', 'Sprawdziliśmy je na LimeSurvey 6.15.12 i&nbsp;7.10.0. Pliki mają format struktury ankiety używany od LimeSurvey&nbsp;4, więc powinny zaimportować się także w&nbsp;wersjach 4 i&nbsp;5 — tych jednak nie testowaliśmy.'],
+      ['Z&nbsp;jakimi wersjami LimeSurvey działają?', 'Sprawdziliśmy je na LimeSurvey 6.15.12, 7.10.0 i&nbsp;7.16.0. Pliki mają format struktury ankiety używany od LimeSurvey&nbsp;4, więc powinny zaimportować się także w&nbsp;wersjach 4 i&nbsp;5 — tych jednak nie testowaliśmy.'],
       ['Czy szablony są też w&nbsp;innych językach?', 'Nie, każdy ma polski i&nbsp;angielski. Inny język dodasz po imporcie: w&nbsp;<em>Ustawienia ankiety → Ogólne</em> dopisz go do dodatkowych języków, a&nbsp;teksty przetłumacz w&nbsp;LimeSurvey (<a href="https://www.limesurvey.org/manual/Quick-translation/pl" target="_blank" rel="noopener">instrukcja LimeSurvey</a>). Logika, kody i&nbsp;skale zostają bez zmian.'],
       ['Potrzebuję tylko jednego języka. Jak usunąć drugi?', 'Po imporcie otwórz <em>Ustawienia ankiety → Ogólne</em> i&nbsp;usuń język z&nbsp;listy „Dodatkowe języki”. Aby zmienić język bazowy, skopiuj ankietę i&nbsp;wybierz nowy język bazowy w&nbsp;ustawieniach kopii.'],
       ['Ankieta po imporcie nie ma motywu LimeControl', `Szablon wskazuje sugerowany motyw (np. <code>lc_medical</code>). Jeśli nie jest zainstalowany, LimeSurvey użyje motywu domyślnego. <a href="${ROUTES.themes.pl}">Pobierz motywy</a>, zainstaluj i&nbsp;wybierz motyw w&nbsp;ustawieniach ankiety albo w&nbsp;LimeControl.`],
@@ -104,7 +104,7 @@ const S = {
     ids: { gallery: 'templates', inside: 'whats-inside', how: 'import', fieldwork: 'cati-capi' },
     galleryEyebrow: 'Library',
     galleryH: 'Choose a template',
-    galleryP: (tested) => `We imported every template and completed it from start to finish in a browser, in both languages, on LimeSurvey ${tested}.`,
+    galleryP: `We imported every template and completed it from start to finish in a browser, in both languages, on LimeSurvey 6.15.12 and 7.10.0. On 7.16.0 we checked that every survey imports, activates and opens.`,
     filterLabel: 'Filter templates by category',
     all: 'All',
     questions: (n) => `${n} ${n === 1 ? 'question' : 'questions'}`,
@@ -147,7 +147,7 @@ const S = {
     faq: [
       ['May I modify the templates and use them commercially?', 'Yes. The templates are released under CC0&nbsp;1.0 — you may copy, change and use them for any purpose, without attribution. The SUS questionnaire was created by John Brooke (1986) and is freely available for use.'],
       ['What is an .lss file, and will the import overwrite my surveys?', 'An <code>.lss</code> file holds the structure of a survey as XML: groups, questions, answers, conditions, translations, settings and email texts. It contains no responses. The import creates a new, inactive survey with its own ID and leaves your existing surveys unchanged.'],
-      ['Which LimeSurvey versions do they work with?', 'We tested them on LimeSurvey 6.15.12 and 7.10.0. The files use the survey structure format introduced in LimeSurvey&nbsp;4, so they should also import in versions 4 and 5 — but we have not tested those.'],
+      ['Which LimeSurvey versions do they work with?', 'We tested them on LimeSurvey 6.15.12, 7.10.0 and 7.16.0. The files use the survey structure format introduced in LimeSurvey&nbsp;4, so they should also import in versions 4 and 5 — but we have not tested those.'],
       ['Are the templates available in other languages?', 'No, each one comes in English and Polish. To add a language after the import, open <em>Survey settings → General</em>, put it on the list of additional languages and translate the texts in LimeSurvey (<a href="https://www.limesurvey.org/manual/Quick-translation" target="_blank" rel="noopener">LimeSurvey manual</a>). The logic, codes and scales stay as they are.'],
       ['I only need one language. How do I remove the other?', 'After importing, open <em>Survey settings → General</em> and remove the language from “Additional languages”. To change the base language, copy the survey and choose a new base language in the copy’s settings.'],
       ['The imported survey does not use a LimeControl theme', `The template names a suggested theme (e.g. <code>lc_medical</code>). If it is not installed, LimeSurvey uses the default theme. <a href="${ROUTES.themes.en}">Download the themes</a>, install them and select the theme in the survey settings or in LimeControl.`],
@@ -176,7 +176,7 @@ const S = {
     ids: { gallery: 'vorlagen', inside: 'inhalt', how: 'import', fieldwork: 'cati-capi' },
     galleryEyebrow: 'Bibliothek',
     galleryH: 'Wählen Sie eine Vorlage',
-    galleryP: (tested) => `Jede Vorlage haben wir importiert und im Browser von Anfang bis Ende ausgefüllt, in beiden Sprachen, mit LimeSurvey ${tested}.`,
+    galleryP: `Jede Vorlage haben wir importiert und im Browser von Anfang bis Ende ausgefüllt, in beiden Sprachen, mit LimeSurvey 6.15.12 und 7.10.0. Mit 7.16.0 haben wir Import, Aktivierung und Aufruf jeder Umfrage geprüft.`,
     filterLabel: 'Vorlagen nach Kategorie filtern',
     all: 'Alle',
     questions: (n) => `${n} ${n === 1 ? 'Frage' : 'Fragen'}`,
@@ -219,7 +219,7 @@ const S = {
     faq: [
       ['Darf ich die Vorlagen ändern und kommerziell nutzen?', 'Ja. Die Vorlagen stehen unter CC0&nbsp;1.0 — Sie dürfen sie kopieren, ändern und für jeden Zweck nutzen, ohne Quellenangabe. Der SUS-Fragebogen stammt von John Brooke (1986) und ist frei nutzbar.'],
       ['Was ist eine .lss-Datei, und überschreibt der Import meine Umfragen?', 'Eine <code>.lss</code>-Datei enthält die Struktur einer Umfrage als XML: Gruppen, Fragen, Antworten, Bedingungen, Übersetzungen, Einstellungen und E-Mail-Texte. Antworten von Befragten sind nicht enthalten. Der Import legt eine neue, inaktive Umfrage mit eigener ID an und lässt vorhandene Umfragen unverändert.'],
-      ['Mit welchen LimeSurvey-Versionen funktionieren sie?', 'Getestet haben wir sie mit LimeSurvey 6.15.12 und 7.10.0. Die Dateien nutzen das seit LimeSurvey&nbsp;4 verwendete Strukturformat und sollten sich daher auch in den Versionen 4 und 5 importieren lassen — diese haben wir aber nicht getestet.'],
+      ['Mit welchen LimeSurvey-Versionen funktionieren sie?', 'Getestet haben wir sie mit LimeSurvey 6.15.12, 7.10.0 und 7.16.0. Die Dateien nutzen das seit LimeSurvey&nbsp;4 verwendete Strukturformat und sollten sich daher auch in den Versionen 4 und 5 importieren lassen — diese haben wir aber nicht getestet.'],
       ['Gibt es die Vorlagen auf Deutsch?', 'Noch nicht — die Vorlagen enthalten Englisch und Polnisch. Fügen Sie nach dem Import unter <em>Umfrageeinstellungen → Allgemein</em> Deutsch als zusätzliche Sprache hinzu und übersetzen Sie die Texte in LimeSurvey (<a href="https://www.limesurvey.org/manual/Quick-translation/de" target="_blank" rel="noopener">LimeSurvey-Handbuch</a>); Logik, Codes und Skalen bleiben dabei erhalten.'],
       ['Ich brauche nur eine Sprache. Wie entferne ich die andere?', 'Öffnen Sie nach dem Import <em>Umfrageeinstellungen → Allgemein</em> und entfernen Sie die Sprache aus „Zusätzliche Sprachen“. Um die Basissprache zu ändern, kopieren Sie die Umfrage und wählen in den Einstellungen der Kopie eine neue Basissprache.'],
       ['Die importierte Umfrage nutzt kein LimeControl-Design', `Die Vorlage nennt ein vorgeschlagenes Design (z.&nbsp;B. <code>lc_medical</code>). Ist es nicht installiert, verwendet LimeSurvey das Standarddesign. <a href="${ROUTES.themes.de}">Designs herunterladen</a>, installieren und das Design in den Umfrageeinstellungen oder in LimeControl wählen.`],
@@ -271,7 +271,6 @@ function card(t, catalog, lang) {
  */
 export function renderTemplatesPage({ catalog, zipBytes, lang }) {
   const s = S[lang];
-  const tested = catalog.testedOn.join(s.and);
   const count = NUMBER_WORDS[lang][catalog.templates.length] || String(catalog.templates.length);
   const used = catalog.categories.filter((c) => catalog.templates.some((t) => t.category === c.id));
 
@@ -302,7 +301,7 @@ export function renderTemplatesPage({ catalog, zipBytes, lang }) {
         <div class="section-head">
           <span class="eyebrow">${s.galleryEyebrow}</span>
           <h2 id="gallery-h">${s.galleryH}</h2>
-          <p>${s.galleryP(tested)}</p>
+          <p>${s.galleryP}</p>
         </div>
         <div class="chips" role="group" aria-label="${s.filterLabel}">
           <button type="button" data-filter="" aria-pressed="true">${s.all}</button>
