@@ -5,7 +5,7 @@
   "distPath": "limesurvey-plugins/suite/dist",
   "version": "0.1.0",
   "status": "published",
-  "qualifiedOn": ["6.15.12", "7.11.0"],
+  "qualifiedOn": ["6.15.12", "7.11.0", "7.16.0"],
   "assets": {
     "crm": { "file": "LimeControlCrm-0.1.0.zip", "sha256": "8b219cbc0a5056ff1785e6a368def69ef521da0da811bd6b508538682cbd7757" },
     "crmDesk": { "file": "LimeControlCrmDesk-0.1.0.zip", "sha256": "76f5dccd4a8aeb1228883b244284aca7b176ada2306c56aa08753436f4a097a9" },

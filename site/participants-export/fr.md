@@ -32,6 +32,6 @@ Dans le CSV, les valeurs qui commencent par `=`, `+`, `-` ou `@` reçoivent une 
 
 ## Compatibilité
 
-La version 1.0.0 a été testée avec LimeSurvey 6.5.1, 6.15.12 et 7.10.0 sous PHP 8.3 ; 6.15.12 et 7.10.0 avec MariaDB et PostgreSQL. Elle s’installe à partir de LimeSurvey 6.5 dans la série 6 et de 7.10 dans la série 7. Les versions intermédiaires n’ont pas été testées séparément. LimeSurvey 6.5.1 ne prend pas en charge PHP 8.3 : un appel obsolète a donc été corrigé dans la copie de test. Sur votre serveur, utilisez une version de PHP prise en charge par votre LimeSurvey.
+La version 1.0.0 a été testée avec LimeSurvey 6.5.1, 6.15.12, 7.10.0 et 7.16.0 sous PHP 8.3 ; 6.15.12, 7.10.0 et 7.16.0 avec MariaDB et PostgreSQL. Elle s’installe à partir de LimeSurvey 6.5 dans la série 6 et de 7.10 dans la série 7. Les versions intermédiaires n’ont pas été testées séparément. LimeSurvey 6.5.1 ne prend pas en charge PHP 8.3 : un appel obsolète a donc été corrigé dans la copie de test. Sur votre serveur, utilisez une version de PHP prise en charge par votre LimeSurvey.
 
 Licence : GPL-2.0-or-later.

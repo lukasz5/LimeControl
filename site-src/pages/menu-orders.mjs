@@ -3,7 +3,7 @@
 // Przy nowym wydaniu: podmień ZIP, SHA256SUMS i instrukcje, potem zaktualizuj releases/menu-orders.json.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { ASSET_VERSION, CONTACT_EMAIL, ROUTES, SITE_URL, absolute, esc, homeUrl, layout, outputPath } from '../chrome.mjs';
+import { ASSET_VERSION, CONTACT_EMAIL, ROUTES, SITE_URL, absolute, esc, homeUrl, layout, listWith, outputPath } from '../chrome.mjs';
 
 export const menuOrdersRelease = JSON.parse(readFileSync(new URL('../releases/menu-orders.json', import.meta.url), 'utf8'));
 
@@ -125,7 +125,7 @@ const S = {
       'dźwięku przy nowym zamówieniu albo limitu zamówień od jednej osoby',
       'kilku lokali lub walut w jednym menu (jedna ankieta to jeden lokal i jedna waluta)',
     ],
-    pilot: `<strong>Wersja ${menuOrdersRelease.version} to wczesne wydanie.</strong> Przeszła testy na czystych instalacjach LimeSurvey ${menuOrdersRelease.qualifiedOn.join(' i ')} z MariaDB i PostgreSQL. Wtyczka nie była jeszcze używana w prawdziwym lokalu. Zanim położysz kody na stolikach, złóż kilka próbnych zamówień na swoich telefonach.`,
+    pilot: `<strong>Wersja ${menuOrdersRelease.version} to wczesne wydanie.</strong> Przeszła testy na czystych instalacjach LimeSurvey ${listWith(menuOrdersRelease.qualifiedOn, ' i ')} z MariaDB i PostgreSQL. Wtyczka nie była jeszcze używana w prawdziwym lokalu. Zanim położysz kody na stolikach, złóż kilka próbnych zamówień na swoich telefonach.`,
     installEyebrow: 'Pobieranie i instalacja',
     installH: 'Zainstaluj wtyczkę w swoim LimeSurvey',
     installP: (hosting) => `Potrzebujesz LimeSurvey Community Edition w wersji ${menuOrdersRelease.requires.join(' albo ')} i konta administratora. Nie masz serwera? Zobacz <a href="${hosting}">darmowy zestaw Docker i wdrożenia</a>.`,
@@ -226,7 +226,7 @@ const S = {
       'a sound for new orders or a limit on orders per person',
       'several venues or currencies in one menu (one survey is one venue with one currency)',
     ],
-    pilot: `<strong>Version ${menuOrdersRelease.version} is an early release.</strong> It passed tests on clean installations of LimeSurvey ${menuOrdersRelease.qualifiedOn.join(' and ')} with MariaDB and PostgreSQL. The plugin has not yet been used in a real venue. Place a few trial orders from your own phones before you put the codes on the tables.`,
+    pilot: `<strong>Version ${menuOrdersRelease.version} is an early release.</strong> It passed tests on clean installations of LimeSurvey ${listWith(menuOrdersRelease.qualifiedOn, ' and ')} with MariaDB and PostgreSQL. The plugin has not yet been used in a real venue. Place a few trial orders from your own phones before you put the codes on the tables.`,
     installEyebrow: 'Download and installation',
     installH: 'Install the plugin on your LimeSurvey',
     installP: (hosting) => `You need LimeSurvey Community Edition ${menuOrdersRelease.requires.join(' or ')} and an administrator account. No server yet? See the <a href="${hosting}">free Docker kit and deployment</a>.`,
@@ -327,7 +327,7 @@ const S = {
       'ein akustisches Signal bei neuen Bestellungen oder ein Limit pro Person',
       'mehrere Betriebe oder Währungen in einer Speisekarte (eine Umfrage steht für einen Betrieb mit einer Währung)',
     ],
-    pilot: `<strong>Version ${menuOrdersRelease.version} ist eine frühe Version.</strong> Sie hat die Tests auf frischen Installationen von LimeSurvey ${menuOrdersRelease.qualifiedOn.join(' und ')} mit MariaDB und PostgreSQL bestanden. In einem echten Betrieb war das Plugin noch nicht im Einsatz. Geben Sie einige Probebestellungen mit eigenen Smartphones auf, bevor Sie die Codes auf die Tische legen.`,
+    pilot: `<strong>Version ${menuOrdersRelease.version} ist eine frühe Version.</strong> Sie hat die Tests auf frischen Installationen von LimeSurvey ${listWith(menuOrdersRelease.qualifiedOn, ' und ')} mit MariaDB und PostgreSQL bestanden. In einem echten Betrieb war das Plugin noch nicht im Einsatz. Geben Sie einige Probebestellungen mit eigenen Smartphones auf, bevor Sie die Codes auf die Tische legen.`,
     installEyebrow: 'Download und Installation',
     installH: 'Das Plugin in Ihrem LimeSurvey installieren',
     installP: (hosting) => `Sie brauchen die LimeSurvey Community Edition ${menuOrdersRelease.requires.join(' oder ')} und ein Administratorkonto. Noch kein Server? Sehen Sie sich das <a href="${hosting}">kostenlose Docker-Kit und die Einrichtung</a> an.`,

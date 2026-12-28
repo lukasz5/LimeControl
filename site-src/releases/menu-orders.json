@@ -5,7 +5,7 @@
   "dir": "/menu-orders",
   "repository": "https://github.com/lukasz5/limecontrol-menu-orders",
   "requires": ["6.15+", "7.10+"],
-  "qualifiedOn": ["6.15.12", "7.10.0"],
+  "qualifiedOn": ["6.15.12", "7.10.0", "7.16.0"],
   "php": "8.3",
   "file": "LimeControlMenuOrders-0.1.2.zip",
   "sha256": "8aa45329b8e8330ea2f209247ece2b6f032c621f82a6f4166bdb2c55cb69f7d7"
