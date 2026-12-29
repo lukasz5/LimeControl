@@ -215,8 +215,8 @@ Zgłoszenia błędów, pomysły i poprawki są mile widziane — po polsku lub a
   ([LICENSE](./LICENSE)). Motywy dziedziczą po Fruity TwentyThree © LimeSurvey GmbH.
 - Szablony ankiet (`survey-templates/`, pliki `.lss`): **CC0 1.0** ([survey-templates/LICENSE](./survey-templates/LICENSE)).
 - Strona limecontrol.eu, także jej wersje w historii tego repozytorium, oraz nazwa i logo LimeControl **nie są
-  objęte licencją open source** — wszelkie prawa zastrzeżone. Pobierane ze strony paczki motywów i szablony
-  zachowują licencje podane wyżej.
+  objęte licencją open source** — wszelkie prawa zastrzeżone. Wtyczki (w tym demo pytań JSON), paczki motywów
+  i szablony pobierane ze strony lub zapisane w historii tego repozytorium zachowują własne licencje.
 
 LimeSurvey jest zastrzeżonym znakiem towarowym LimeSurvey GmbH. LimeControl oraz usługi strefabadan.pl są niezależnymi
 projektami i nie są powiązane z LimeSurvey GmbH.

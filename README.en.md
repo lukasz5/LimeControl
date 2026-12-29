@@ -219,8 +219,9 @@ Bug reports, ideas and pull requests are welcome — in English or Polish. Start
 - The survey templates (`survey-templates/`, the `.lss` files): **CC0 1.0**
   ([survey-templates/LICENSE](./survey-templates/LICENSE)).
 - The limecontrol.eu website, including its versions in this repository's history, and the LimeControl name and
-  logo **are not covered by the open-source licence** — all rights reserved. The theme packages and templates
-  downloaded from the website keep the licences listed above.
+  logo **are not covered by the open-source licence** — all rights reserved. Plugins (including the JSON
+  Questions demo), theme packages and templates downloaded from the website or stored in this repository's history
+  keep their own licences.
 
 LimeSurvey is a registered trademark of LimeSurvey GmbH. LimeControl and the strefabadan.pl services are independent
 projects and are not affiliated with LimeSurvey GmbH.
