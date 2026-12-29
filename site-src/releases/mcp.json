@@ -5,7 +5,7 @@
   "dir": "/mcp",
   "repository": "https://github.com/lukasz5/limecontrol-mcp",
   "requires": ["6.15+", "7.10+"],
-  "qualifiedOn": ["6.15.12", "7.10.0"],
+  "qualifiedOn": ["6.15.12", "7.10.0", "7.16.0"],
   "php": "8.3",
   "file": "LimeControlMcp-0.2.0.zip",
   "sha256": "cbcea74d1d4a61b20a6183eda9ee3542cd7be24be44b495e48385ca0a5cb7455"

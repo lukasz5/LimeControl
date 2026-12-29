@@ -38,6 +38,6 @@ The softphone profile only needs a `tel:` application. For the other profiles, c
 
 Before calling a live sample, test an outbound and an inbound call, audio in both directions, and a busy or unanswered call with your carrier. Opening a softphone only confirms the handoff to the app.
 
-**Pilot status for 0.1.0.** Local tests on LimeSurvey CE 6.17.19 and 7.11.0 covered native ZIP installation and update, importing the exercise, resuming after reassignment and saving one complete response. HTTP callback tests used synthetic events and provider signatures. Live calls and audio still need a test on the carrier account.
+**Pilot status for 0.1.0.** Local tests on LimeSurvey CE 6.17.19, 7.11.0 and 7.16.0 covered native ZIP installation and update, importing the exercise, resuming after reassignment and saving one complete response. HTTP callback tests used synthetic events and provider signatures. Live calls and audio still need a test on the carrier account.
 
 [Twilio Voice SDK](https://www.twilio.com/docs/voice/sdks) · [Twilio BYOC](https://www.twilio.com/docs/voice/bring-your-own-carrier-byoc) · [DIDWW phone.systems](https://doc.didww.com/phone-systems/app/additional-resources/integration-protocols.html) · [DIDWW events](https://doc.didww.com/phone-systems/Settings/webhooks/webhook-event-reference.html)

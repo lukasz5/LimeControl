@@ -53,6 +53,7 @@
         "operatingSystem": "iOS, Android, Web",
         "url": "https://limecontrol.eu/",
         "softwareVersion": "{{VERSION}}",
+        "softwareRequirements": "LimeSurvey 3.x–7.x z włączonym interfejsem JSON-RPC; co najmniej {{IOS_MIN}} albo {{ANDROID_MIN}} lub aktualna przeglądarka",
         "inLanguage": [
           "pl",
           "en",
@@ -114,7 +115,7 @@
             <li>Darmowa i open source</li>
             <li>LimeSurvey 3.x – 7.x</li>
             <li>iOS, Android i przeglądarka</li>
-            <li>Po polsku i po angielsku</li>
+            <li>Po polsku, angielsku i niemiecku</li>
           </ul>
         </div>
 
@@ -131,6 +132,31 @@
           <div><b>{{TEMPLATE_COUNT}} szablonów</b><span>ankiet po polsku i&nbsp;angielsku</span></div>
           <div><b>iOS + Android</b><span>aplikacje natywne, a do tego PWA i własny serwer (Docker)</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- W SKRÓCIE -->
+    <section id="w-skrocie" style="padding-top:0;scroll-margin-top:100px">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">W skrócie</span>
+          <h2 id="w-skrocie-h">Czym jest LimeControl i której części potrzebujesz?</h2>
+          <p>LimeControl to niezależny zestaw darmowych narzędzi dla osób i organizacji, które prowadzą ankiety w LimeSurvey. Uzupełnia Twój LimeSurvey, a nie zastępuje go. Tworzy go <a href="{{AUTHOR_URL}}" rel="noopener">strefabadan.pl</a> z Gdańska; producent LimeSurvey, LimeSurvey GmbH, nie bierze w tym udziału. Każda część działa osobno: możesz wziąć sam motyw albo samą aplikację.</p>
+        </div>
+        <div class="table-wrap" role="region" aria-labelledby="w-skrocie-h" tabindex="0">
+          <table style="min-width:680px">
+            <thead><tr><th>Co chcesz zrobić</th><th>Narzędzie</th><th>Wersja LimeSurvey</th><th>Czego potrzebujesz</th></tr></thead>
+            <tbody>
+              <tr><td>Zarządzać ankietami z telefonu, tabletu lub przeglądarki</td><td><a href="{{docs}}">Aplikacja LimeControl</a></td><td>3.x–7.x</td><td>Interfejs JSON-RPC włączony w LimeSurvey i konto LimeSurvey. Na telefonie lub tablecie co najmniej {{IOS_MIN}} albo {{ANDROID_MIN}}, na komputerze aktualna przeglądarka.</td></tr>
+              <tr><td>Zmienić wygląd ankiety</td><td><a href="{{themes}}">{{THEME_COUNT}} {{THEMES_PL}} ankiet</a></td><td>6.x i 7.x</td><td>Uprawnienie do importu motywów w LimeSurvey.</td></tr>
+              <tr><td>Zacząć od gotowego kwestionariusza</td><td><a href="{{templates}}">{{TEMPLATE_COUNT}} szablonów ankiet</a></td><td>6.x i 7.x</td><td>Uprawnienie do tworzenia ankiet.</td></tr>
+              <tr><td>Dodać funkcje, np. wywiady telefoniczne CATI, eksport danych albo menu pod kodem QR</td><td><a href="{{plugins}}">Wtyczki</a></td><td>6.x i 7.x, najniższe wydanie zależy od wtyczki</td><td>LimeSurvey na własnym serwerze i uprawnienie do instalowania wtyczek. Trzy wtyczki wymagają też płatnego konta StrefaAnkiet.</td></tr>
+              <tr><td>Postawić własny serwer ankiet</td><td><a href="{{docs}}#wlasna-instancja">Zestaw Docker z LimeSurvey</a></td><td>instaluje 7.x</td><td>Serwer z Ubuntu 22.04, 24.04 lub Debianem 12 i domena.</td></tr>
+              <tr><td>Uruchomić aplikację u siebie, bez konta Google</td><td><a href="{{docs}}#wlasny-serwer">Zestaw Docker z LimeControl</a></td><td>3.x–7.x</td><td>Serwer z Dockerem i reverse proxy z certyfikatem HTTPS.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small-note">Wszystkie narzędzia z tabeli są bezpłatne. Płacisz tylko za <a href="#darmowe-i-platne">osobne usługi</a>, jeśli z nich korzystasz.</p>
       </div>
     </section>
 
@@ -161,6 +187,7 @@
           <h2>Na telefonie, tablecie i w przeglądarce</h2>
           <p class="muted">Bezpłatna aplikacja mobilna łączy się z Twoim serwerem bezpośrednio — bez konta, bez rejestracji i bez pośredników. Profile serwerów zostają na urządzeniu, hasło zapiszesz tylko w pęku kluczy z biometrią, a eksport wyników trafia do systemowego menu udostępniania.</p>
           {{STORE_BUTTONS}}
+          {{STORE_VERSION_SHORT}}
           <p class="muted small-note">Wolisz bez instalacji? <a href="{{APP_URL}}">Otwórz LimeControl w przeglądarce</a> i dodaj do ekranu głównego jako PWA.</p>
         </div>
       </div>
@@ -500,6 +527,10 @@
             <p>Usługi. <a href="{{plugins}}">Konto StrefaAnkiet</a> daje to, czego nie zapewni samo oprogramowanie: zarządzaną wysyłkę przez Amazon SES, telefonię VoIP do wywiadów CATI, pracę ankieterów w terenie oraz analizy i raporty. Osobno oferujemy <a href="#hosting">wdrożenie i utrzymanie serwera ankietowego</a>. Darmowe narzędzia działają bez żadnej z tych usług.</p>
           </details>
           <details>
+            <summary>Czy LimeControl to oficjalna aplikacja LimeSurvey?</summary>
+            <p>Nie. LimeControl to niezależny projekt strefabadan.pl, niepowiązany z LimeSurvey GmbH. Aplikacja łączy się z LimeSurvey przez RemoteControl 2, czyli udokumentowane API, które jest częścią samego LimeSurvey.</p>
+          </details>
+          <details>
             <summary>Czy kod LimeControl jest otwarty?</summary>
             <p>Tak. Kod aplikacji, motywów ankiet i zestawów wdrożeniowych jest na <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHubie</a> na licencji GPL-2.0-or-later, a szablony ankiet są na CC0. Otwarty kod mają też nasze <a href="{{plugins}}">wtyczki dla LimeSurvey</a>. Zgłoszenia błędów i propozycje zmian są mile widziane. Treść i wygląd tej strony nie są częścią otwartego kodu.</p>
           </details>
@@ -521,11 +552,19 @@
           </details>
           <details>
             <summary>Działa z LimeSurvey Cloud i z własnym serwerem?</summary>
-            <p>Tak — z każdą instancją 3.x–7.x, która ma włączone JSON-RPC i jest dostępna przez HTTPS. Dla serwerów bez nagłówków CORS jest tryb przekaźnika serwerowego.</p>
+            <p>Z własnym serwerem tak: z każdą instancją 3.x–7.x, która ma włączone JSON-RPC i jest dostępna przez HTTPS. W LimeSurvey Cloud potrzebujesz planu z API RemoteControl. <a href="https://www.limesurvey.org/pricing" target="_blank" rel="noopener">Cennik LimeSurvey</a> pokazuje je w planach płatnych (stan na 24 grudnia 2026). Własnych wtyczek w Cloud nie wgrasz. Dla serwerów bez nagłówków CORS jest tryb przekaźnika serwerowego.</p>
           </details>
           <details>
             <summary>Czy LimeControl obsługuje badania CATI i CAPI?</summary>
             <p>Darmowe narzędzia obejmują motywy ankietera, szkielety wywiadów i pętlę wywiadów CAPI w aplikacji. Kolejkę rozmów i oddzwonienia przez własną telefonię daje darmowa <a href="{{plugins}}#LimeControlCati">wtyczka CATI dla LimeSurvey</a> (wydanie pilotażowe). Przydziały ankieterów CAPI, zarządzaną telefonię VoIP i kwoty między trybami zapewnia płatne konto StrefaAnkiet.</p>
+          </details>
+          <details>
+            <summary>Czy w aplikacji można wypełniać ankiety bez internetu?</summary>
+            <p>Nie. LimeControl służy do zarządzania ankietami, a wywiad uruchomiony w aplikacji otwiera ankietę na serwerze LimeSurvey, więc potrzebuje połączenia. Bez sieci zobaczysz tylko ostatnio pobraną listę ankiet (od wersji 1.2). Wywiady terenowe offline umożliwia osobna aplikacja ankietera na płatnej platformie <a href="{{plugins}}#strefaankiet">StrefaAnkiet</a>.</p>
+          </details>
+          <details>
+            <summary>W jakich językach działa LimeControl?</summary>
+            <p>Aplikacja: polski, angielski i niemiecki (od wersji 1.2).{{STORE_GERMAN_NOTE}} Motywy mają teksty dla respondentów po polsku, angielsku, niemiecku, francusku, hiszpańsku i ukraińsku. Szablony ankiet są po polsku i angielsku, a kolejny język dodasz w LimeSurvey po imporcie. Języki panelu wtyczek podaje <a href="{{plugins}}#lista">tabela wtyczek</a>. Twoje własne ankiety mogą być w każdym języku, który obsługuje LimeSurvey.</p>
           </details>
           <details>
             <summary>Jak zaimportować szablon ankiety?</summary>
