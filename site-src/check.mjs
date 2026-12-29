@@ -104,7 +104,7 @@ for (const page of Object.keys(ROUTES)) {
   }
 }
 
-// Długość tytułu i opisu (zasada z SEO.md, rozdz. 5) na stronach, które mają przynosić ruch z wyszukiwarki.
+// Długość tytułu i opisu na stronach, które mają przynosić ruch z wyszukiwarki.
 const decode = (text) => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 for (const page of Object.keys(PAGE_DATES)) {
   for (const lang of LANGS) {

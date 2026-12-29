@@ -37,3 +37,6 @@ mobile/fastlane/metadata/android/*/images/*Screenshots/
 *.jks
 *.keystore
 keystore.properties
+
+# Wewnętrzne notatki SEO — trzymane lokalnie, nigdy w publicznym repozytorium
+site-src/SEO.md

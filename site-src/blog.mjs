@@ -410,7 +410,7 @@ ${entries.join('\n')}
 /**
  * Poradniki pokazywane na stronach produktowych (filarach). Kolejność bez znaczenia — strona pokazuje
  * do trzech najnowszych opublikowanych. `null` = najnowsze artykuły z całego bloga.
- * Nowy artykuł dopisz tu do filaru, którego dotyczy (patrz site-src/SEO.md, „Klastry tematów”).
+ * Nowy artykuł dopisz tu do filaru, którego dotyczy.
  */
 export const PILLAR_POSTS = {
   home: null,
