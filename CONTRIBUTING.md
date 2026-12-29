@@ -35,16 +35,18 @@ instance: several features create, change or delete surveys.
 npm run lint          # TypeScript
 npm test              # unit tests
 npm run build         # the app still builds
-npm run build:site    # only if you touched themes, templates or the website
-npm run check:site    # links, anchors and language versions
+npm run build:themes    # only if you touched themes
+npm run build:templates # only if you touched survey templates
 npm run build:mobile  # only if you touched the mobile app (mobile/, capacitor.config.ts); see mobile/README.en.md
 ```
 
 - Keep a pull request focused on one change; describe what you tested and on which LimeSurvey version.
 - **Both languages.** Every user-visible text needs Polish and English: `t('Polski tekst')` in the code plus a
   key in `src/i18n/en.ts` (a test fails when it is missing), and both `pl` and `en` in templates and themes.
-- **Generated files are committed.** `site/` and `public/szablony-ankiet/` are build output — change the
-  sources (`limesurvey-themes/`, `survey-templates/`), run `npm run build:site` and commit both.
+- **Generated survey templates are committed.** `public/szablony-ankiet/` is build output — change the sources
+  (`survey-templates/`), run `npm run build:templates` and commit both.
+- **Do not commit changes in `site/` or `site-src/`.** The website is no longer deployed from this repository. The builds
+  also write to `site/`; discard those files with `git restore site`.
 - **Accessibility.** The themes target WCAG 2.2 AA; the theme build fails on insufficient contrast. Keep
   touch targets at 44 px or more in the app and label every control.
 - **Security.** Never log or store LimeSurvey passwords, session keys or access tokens. Outbound requests

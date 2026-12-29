@@ -1,5 +1,6 @@
 # Production stack on sb (behind the shared Traefik on the external "web" network).
-# Image tags come from .env (written by deploy.sh): APP_IMAGE, SITE_IMAGE.
+# The image tag comes from .env (written by receive.sh): APP_IMAGE.
+# The website limecontrol.eu is deployed separately; only its /api/campaigns/pilot route leads here.
 name: limecontrol
 
 services:
@@ -35,31 +36,6 @@ services:
       traefik.http.routers.limecontrol-campaigns-pilot.tls: "true"
       traefik.http.routers.limecontrol-campaigns-pilot.tls.certresolver: le
       traefik.http.routers.limecontrol-campaigns-pilot.service: limecontrol-app
-
-  site:
-    image: ${SITE_IMAGE:?SITE_IMAGE is required}
-    restart: unless-stopped
-    read_only: true
-    tmpfs:
-      - /tmp
-    cap_drop: [ALL]
-    security_opt:
-      - no-new-privileges:true
-    mem_limit: 64m
-    networks: [web]
-    labels:
-      traefik.enable: "true"
-      traefik.docker.network: web
-      traefik.http.routers.limecontrol-site.rule: Host(`limecontrol.eu`) || Host(`www.limecontrol.eu`)
-      traefik.http.routers.limecontrol-site.entrypoints: websecure
-      traefik.http.routers.limecontrol-site.tls: "true"
-      traefik.http.routers.limecontrol-site.tls.certresolver: le
-      traefik.http.routers.limecontrol-site.middlewares: limecontrol-www
-      traefik.http.routers.limecontrol-site.service: limecontrol-site
-      traefik.http.middlewares.limecontrol-www.redirectregex.regex: '^https?://www\.limecontrol\.eu(.*)'
-      traefik.http.middlewares.limecontrol-www.redirectregex.replacement: 'https://limecontrol.eu$${1}'
-      traefik.http.middlewares.limecontrol-www.redirectregex.permanent: "true"
-      traefik.http.services.limecontrol-site.loadbalancer.server.port: "8080"
 
 volumes:
   app-data:
