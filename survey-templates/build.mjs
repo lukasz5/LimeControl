@@ -19,11 +19,13 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLss, countQuestions, normalizeTemplate, validateTemplate } from './lib/lss.mjs';
+import { outputDir } from './lib/output-dir.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ROOT, '..');
-const SITE = join(REPO, 'site', 'ankiety');
-const APP = join(REPO, 'public', 'szablony-ankiet');
+/** Domyślne katalogi strony i plików publicznych aplikacji; build({ siteDir, appDir }) może wskazać inne. */
+const SITE_DIR = join(REPO, 'site');
+const APP_DIR = join(REPO, 'public');
 const VERSION = '1.0.0';
 const TESTED_ON = ['6.15.12', '7.10.0', '7.16.0'];
 const MODES = ['cawi', 'cati', 'capi'];
@@ -64,15 +66,25 @@ export function loadTemplates() {
   return { templates, categories, themesCfg };
 }
 
-export function build({ quiet = false } = {}) {
+/**
+ * Buduje pliki szablonów i zwraca katalog dla podstron galerii (generuje je site-src/build.mjs).
+ *
+ * siteDir  katalog strony (domyślnie site/). Build kasuje i tworzy w nim od nowa tylko ankiety/pobierz/.
+ * appDir   katalog plików publicznych aplikacji (domyślnie public/). Build kasuje i tworzy w nim od nowa
+ *          tylko szablony-ankiet/. `null` = nie zapisuj kopii dla aplikacji.
+ */
+export function build({ quiet = false, siteDir = SITE_DIR, appDir = APP_DIR } = {}) {
   const log = quiet ? () => {} : console.log;
+  const site = join(outputDir(siteDir, 'siteDir'), 'ankiety');
+  const app = appDir === null ? null : join(outputDir(appDir, 'appDir'), 'szablony-ankiet');
+  const lssDirs = [join(site, 'pobierz'), ...(app ? [app] : [])];
   const { templates, categories, themesCfg } = loadTemplates();
 
-  for (const dir of [join(SITE, 'pobierz'), APP]) {
+  for (const dir of lssDirs) {
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
   }
-  mkdirSync(join(SITE, 'img'), { recursive: true });
+  mkdirSync(join(site, 'img'), { recursive: true });
 
   const entries = templates.map((def) => {
     // Szablon wskazuje sugerowany motyw LimeControl. Gdy motyw nie jest zainstalowany, LimeSurvey
@@ -80,13 +92,13 @@ export function build({ quiet = false } = {}) {
     const template = def.theme ? `lc_${def.theme}` : 'fruity_twentythree';
     const xml = buildLss({ ...def, settings: { template, ...(def.settings || {}) } }, { sid: 100000 + def.order });
     const file = `${def.id}.lss`;
-    for (const dir of [join(SITE, 'pobierz'), APP]) {
+    for (const dir of lssDirs) {
       writeFileSync(join(dir, file), xml);
       utimesSync(join(dir, file), FIXED_MTIME, FIXED_MTIME);
     }
     const preview = join(ROOT, 'previews', `${def.id}.jpg`);
     const hasPreview = existsSync(preview);
-    if (hasPreview) copyFileSync(preview, join(SITE, 'img', `${def.id}.jpg`));
+    if (hasPreview) copyFileSync(preview, join(site, 'img', `${def.id}.jpg`));
     else if (!quiet) console.warn(`  ! brak podglądu previews/${def.id}.jpg`);
     const entry = {
       id: def.id,
@@ -117,12 +129,12 @@ export function build({ quiet = false } = {}) {
     templates: entries,
   };
   const catalogJson = `${JSON.stringify(catalog, null, 2)}\n`;
-  writeFileSync(join(SITE, 'catalog.json'), catalogJson);
-  writeFileSync(join(APP, 'catalog.json'), catalogJson);
+  writeFileSync(join(site, 'catalog.json'), catalogJson);
+  if (app) writeFileSync(join(app, 'catalog.json'), catalogJson);
 
-  const zip = join(SITE, 'pobierz', 'limecontrol-szablony-ankiet.zip');
+  const zip = join(site, 'pobierz', 'limecontrol-szablony-ankiet.zip');
   // ZIP zapisuje czas lokalny — stała strefa daje identyczne archiwum na każdej maszynie (także w CI).
-  execFileSync('zip', ['-qjX', zip, ...entries.map((e) => join(SITE, 'pobierz', e.file))], { env: { ...process.env, TZ: 'UTC' } });
+  execFileSync('zip', ['-qjX', zip, ...entries.map((e) => join(site, 'pobierz', e.file))], { env: { ...process.env, TZ: 'UTC' } });
   utimesSync(zip, FIXED_MTIME, FIXED_MTIME);
   const zipBytes = statSync(zip).size;
   log(`✓ limecontrol-szablony-ankiet.zip  ${(zipBytes / 1024).toFixed(1)} kB`);
