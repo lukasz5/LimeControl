@@ -10,6 +10,6 @@
 
 - [ ] `npm run lint` and `npm test` pass
 - [ ] User-visible texts are in Polish **and** English (`src/i18n/en.ts`, templates, themes, website pages)
-- [ ] If themes, templates or website sources changed: `npm run build:site` was run, `npm run check:site` passes and the generated files are committed
+- [ ] If survey templates changed: `npm run build:templates` was run and `public/szablony-ankiet/` is committed (no changes in `site/` or `site-src/`)
 - [ ] No passwords, keys or participant data in code, tests, logs or screenshots
 - [ ] `CHANGELOG.md` updated for a user-visible change
