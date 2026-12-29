@@ -26,7 +26,7 @@ Pozostałe pliki:
 
 ```
 site/
-├── assets/            # style.css, site.js, logo (kopie z public/brand) — edytowane ręcznie
+├── assets/            # style.css, site.js, plugin-catalog.css i .js, logo (kopie z public/brand) — edytowane ręcznie
 ├── szablony/          # zrzuty i paczki ZIP motywów (generowane)
 ├── ankiety/           # pliki .lss, katalog i zrzuty szablonów ankiet (generowane)
 ├── sitemap.xml        # generowany, z wersjami językowymi (hreflang)
