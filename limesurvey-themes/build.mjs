@@ -18,11 +18,13 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSyn
 import { execFileSync } from 'node:child_process';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { outputDir } from '../survey-templates/lib/output-dir.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ROOT, '..');
+/** Domyślny katalog strony; build({ siteDir }) może wskazać inny. */
+const SITE_DIR = join(REPO, 'site');
 const DIST = join(ROOT, 'dist');
-const SITE = join(REPO, 'site', 'szablony');
 const cfg = JSON.parse(readFileSync(join(ROOT, 'themes.json'), 'utf8'));
 // Fonty (SIL OFL 1.1) skopiowane z pakietów @fontsource przez fonts/vendor.mjs — pakowane do motywów, bez CDN.
 const FONTS = JSON.parse(readFileSync(join(ROOT, 'fonts', 'fonts.json'), 'utf8'));
@@ -421,14 +423,14 @@ export function fontRoles(t, lang) {
  * Pakuje wtyczkę: ZIP z katalogiem wtyczki w korzeniu (jak oczekuje menedżer wtyczek LS) i kopiuje jej zrzuty.
  * Testy i narzędzia trzymaj obok katalogu wtyczki (plugin/tests/), nie w nim — tu trafia wszystko, co w nim jest.
  */
-function buildPlugin({ name, dir, shots }, log) {
+function buildPlugin({ name, dir, shots }, out, log) {
   const manifest = join(dir, 'config.xml');
   if (!existsSync(manifest)) {
     console.warn(`  ! brak plugin/${name}/config.xml — pomijam wtyczkę ${name}`);
     return null;
   }
   const version = (readFileSync(manifest, 'utf8').match(/<version>([^<]+)<\/version>/) || [])[1];
-  const outDir = join(SITE, 'pobierz');
+  const outDir = join(out, 'pobierz');
   mkdirSync(outDir, { recursive: true });
   const zip = join(outDir, `${name}.zip`);
   const files = stampedFiles(dir, name);
@@ -440,7 +442,7 @@ function buildPlugin({ name, dir, shots }, log) {
   const size = statSync(zip).size;
   log(`✓ ${name}.zip ${version}  ${(size / 1024).toFixed(1)} kB`);
   const images = readdirSync(join(ROOT, 'previews')).filter((f) => shots.test(f)).sort();
-  for (const f of images) copyFileSync(join(ROOT, 'previews', f), join(SITE, 'img', f));
+  for (const f of images) copyFileSync(join(ROOT, 'previews', f), join(out, 'img', f));
   return { name, version, size, file: `/szablony/pobierz/${name}.zip`, shots: images };
 }
 
@@ -451,12 +453,15 @@ const PLUGIN_FILE_TYPES = new Set('gif ico jpg png css js map json eot otf ttf w
 /**
  * Buduje paczki motywów i kopiuje zrzuty do site/szablony/. Zwraca dane potrzebne podstronom
  * z motywami (generuje je site-src/build.mjs).
+ *
+ * siteDir  katalog strony (domyślnie site/). Build kasuje i tworzy w nim od nowa tylko szablony/.
  */
-export function build({ quiet = false } = {}) {
+export function build({ quiet = false, siteDir = SITE_DIR } = {}) {
   const log = quiet ? () => {} : console.log;
+  const out = join(outputDir(siteDir, 'siteDir'), 'szablony');
   rmSync(DIST, { recursive: true, force: true });
-  rmSync(SITE, { recursive: true, force: true });
-  mkdirSync(join(SITE, 'img'), { recursive: true });
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(join(out, 'img'), { recursive: true });
 
   const report = [];
   for (const t of cfg.themes) {
@@ -471,15 +476,15 @@ export function build({ quiet = false } = {}) {
       // JPG dla przeglądarek bez WebP i podglądów linków; WebP (cwebp -q 80, desktop także w szerokości 720 px) dla reszty.
       for (const file of [`${t.id}-${v}.jpg`, `${t.id}-${v}.webp`, ...(v === 'desktop' ? [`${t.id}-${v}-720.webp`] : [])]) {
         const img = join(ROOT, 'previews', file);
-        if (existsSync(img)) copyFileSync(img, join(SITE, 'img', file));
+        if (existsSync(img)) copyFileSync(img, join(out, 'img', file));
       }
     }
 
     // Fonty motywu: do paczki (fonts/) i na stronę (próbki pisma w galerii).
     const fonts = themeFonts(t);
     for (const f of fonts) {
-      mkdirSync(join(SITE, 'fonts'), { recursive: true });
-      for (const face of f.faces) copyFileSync(join(ROOT, 'fonts', f.slug, face.file), join(SITE, 'fonts', face.file));
+      mkdirSync(join(out, 'fonts'), { recursive: true });
+      for (const face of f.faces) copyFileSync(join(ROOT, 'fonts', f.slug, face.file), join(out, 'fonts', face.file));
     }
     rep.fonts = t.fonts ? Object.fromEntries(Object.entries(t.fonts).map(([role, slug]) => [role, FONTS[slug].family])) : null;
 
@@ -505,7 +510,7 @@ export function build({ quiet = false } = {}) {
       copyFileSync(join(ROOT, 'shared/scripts/lc-a11y.js'), join(dir, 'scripts/lc-a11y.js'));
       if (existsSync(preview)) copyFileSync(preview, join(dir, 'files/preview.png'));
 
-      const outDir = join(SITE, 'pobierz', variant.id);
+      const outDir = join(out, 'pobierz', variant.id);
       mkdirSync(outDir, { recursive: true });
       const zip = join(outDir, `lc_${t.id}.zip`);
       // Pliki w korzeniu archiwum (jak eksport z LimeSurvey); bez metadanych macOS, w stałej kolejności i ze stałą datą.
@@ -520,8 +525,8 @@ export function build({ quiet = false } = {}) {
   // Paczki zbiorcze: ZIP-y wszystkich motywów danej wersji (każdy importuje się osobno).
   const bundles = {};
   for (const variant of VARIANTS) {
-    const all = join(SITE, 'pobierz', variant.id, `limecontrol-motywy-ankiet-${variant.id}.zip`);
-    execFileSync('zip', ['-qjX', all, ...cfg.themes.map((t) => join(SITE, 'pobierz', variant.id, `lc_${t.id}.zip`))], { env: ZIP_ENV });
+    const all = join(out, 'pobierz', variant.id, `limecontrol-motywy-ankiet-${variant.id}.zip`);
+    execFileSync('zip', ['-qjX', all, ...cfg.themes.map((t) => join(out, 'pobierz', variant.id, `lc_${t.id}.zip`))], { env: ZIP_ENV });
     utimesSync(all, today, today);
     bundles[variant.id] = statSync(all).size;
     log(`✓ ${variant.id}/limecontrol-motywy-ankiet-${variant.id}.zip  ${(bundles[variant.id] / 1024).toFixed(1)} kB`);
@@ -534,12 +539,12 @@ export function build({ quiet = false } = {}) {
     .replace(/font-family: '([^']+)'/g, "font-family: 'LC $1'"));
   const uniqueFaces = [...new Set(specimen.join('\n\n').split(/\n\n(?=@font-face)/).map((b) => b.trim()))].filter(Boolean);
   if (uniqueFaces.length) {
-    writeFileSync(join(SITE, 'fonts', 'specimens.css'), `/* Fonty motywów LimeControl (SIL OFL 1.1) — próbki pisma w galerii motywów. */\n${uniqueFaces.join('\n\n')}\n`);
-    utimesSync(join(SITE, 'fonts', 'specimens.css'), today, today);
+    writeFileSync(join(out, 'fonts', 'specimens.css'), `/* Fonty motywów LimeControl (SIL OFL 1.1) — próbki pisma w galerii motywów. */\n${uniqueFaces.join('\n\n')}\n`);
+    utimesSync(join(out, 'fonts', 'specimens.css'), today, today);
   }
 
   // plugin = LimeControlBranding, imageRating = LimeControlImageRating (null, gdy wtyczki nie ma w repozytorium)
-  const plugins = Object.fromEntries(PLUGINS.map((p) => [p.key, buildPlugin(p, log)]));
+  const plugins = Object.fromEntries(PLUGINS.map((p) => [p.key, buildPlugin(p, out, log)]));
   return { cfg, report, bundles, ...plugins, fonts: FONTS };
 }
 

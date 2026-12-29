@@ -47,6 +47,9 @@ Budowanie jest powtarzalne: daty w paczkach pochodzą z pola `released` w `theme
 uruchomienie bez zmian nie zmienia plików ZIP. Po zmianie motywu podbij `version` i `released`.
 Wymaga polecenia `zip`.
 
+Z kodu możesz wskazać inny, istniejący katalog strony: `build({ siteDir })`. Budowanie czyści w nim tylko `szablony/`.
+From code you can pass another existing site directory: `build({ siteDir })`. The build clears only `szablony/` inside it.
+
 ## Struktura
 
 | Ścieżka | Zawartość |

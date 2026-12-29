@@ -34,6 +34,12 @@ Wynik trafia do `site/ankiety/` (strona) i `public/szablony-ankiet/` (biblioteka
 w repozytorium — po zmianie szablonu zatwierdź także wygenerowane pliki. Identyfikator ankiety (SID) jest
 wyliczany z `id` szablonu, więc budowanie jest powtarzalne.
 
+Z kodu możesz wskazać inne, istniejące katalogi: `build({ siteDir, appDir })`. Budowanie czyści w nich tylko
+`ankiety/pobierz/` i `szablony-ankiet/`, a `appDir: null` pomija kopię dla aplikacji.
+
+From code you can pass other existing directories: `build({ siteDir, appDir })`. The build clears only
+`ankiety/pobierz/` and `szablony-ankiet/` inside them; `appDir: null` skips the copy for the app.
+
 ## Format definicji / definition format
 
 Teksty widoczne dla respondenta to pary `["po polsku", "in English"]` w kolejności z pola `languages`.

@@ -62,7 +62,7 @@ for (const def of selected) {
   const problems = [];
   let sid = null;
   try {
-    const xml = readFileSync(join(REPO, 'site', 'ankiety', 'pobierz', `${def.id}.lss`));
+    const xml = readFileSync(join(REPO, 'public', 'szablony-ankiet', `${def.id}.lss`));
     sid = await rpc('import_survey', [key, xml.toString('base64'), 'lss']);
     if (typeof sid !== 'number') throw new Error(`import_survey: ${JSON.stringify(sid)}`);
 
