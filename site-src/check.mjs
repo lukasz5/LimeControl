@@ -107,7 +107,7 @@ for (const page of Object.keys(ROUTES)) {
   }
 }
 
-// Długość tytułu i opisu (zasada z SEO.md, rozdz. 5) na stronach, które mają przynosić ruch z wyszukiwarki.
+// Długość tytułu i opisu na stronach, które mają przynosić ruch z wyszukiwarki.
 const decode = (text) => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 // Strona główna, dokumentacja i szablony mają od dawna dłuższe tytuły lub opisy; nie zmieniamy ich przed
 // pomiarem CTR z 7.01.2027, więc na razie ich tu nie ma.

@@ -58,8 +58,7 @@ node site-src/blog.mjs --drafts   # podgląd wszystkich artykułów, także zapl
 ```
 
 Publikacja jest automatyczna: workflow „Deploy (sb)” uruchamia się codziennie o 06:15 (czasu zimowego),
-renderuje artykuły z datą ≤ dziś i wdraża stronę tylko wtedy, gdy pojawiło się coś nowego. Strategia, kalendarz
-tematów i zasady pisania: [`site-src/SEO.md`](../site-src/SEO.md).
+renderuje artykuły z datą ≤ dziś i wdraża stronę tylko wtedy, gdy pojawiło się coś nowego.
 
 ## Wersja aplikacji w sklepach
 
