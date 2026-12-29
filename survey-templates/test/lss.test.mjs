@@ -245,14 +245,3 @@ test('szablony mają unikalną kolejność (z niej powstaje SID) i używane kate
     assert.ok(templates.some((t) => t.category === c.id), `kategoria ${c.id} ma co najmniej jeden szablon`);
   }
 });
-
-test('każdy szablon i każda kategoria ma niemiecki opis na stronie', async () => {
-  const { TEMPLATES_DE, CATEGORIES_DE } = await import('../../site-src/pages/data.de.mjs');
-  const { templates, categories } = loadTemplates();
-  for (const t of templates) {
-    assert.ok(TEMPLATES_DE[t.id]?.title?.trim(), `${t.id}: brak TEMPLATES_DE.title`);
-    assert.ok(TEMPLATES_DE[t.id]?.summary?.trim(), `${t.id}: brak TEMPLATES_DE.summary`);
-  }
-  for (const c of categories) assert.ok(CATEGORIES_DE[c.id], `${c.id}: brak CATEGORIES_DE`);
-  for (const id of Object.keys(TEMPLATES_DE)) assert.ok(templates.some((t) => t.id === id), `TEMPLATES_DE.${id}: nie ma takiego szablonu`);
-});

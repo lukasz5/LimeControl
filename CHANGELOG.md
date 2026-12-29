@@ -121,6 +121,11 @@ The survey themes and the survey templates carry their own version numbers, note
   unused for 180 days and without jobs expire. `/api/config` reports `deviceKeys`. Enabled for
   app.limecontrol.eu in `deploy/compose.yaml`.
 
+### Removed
+
+- The limecontrol.eu website sources (`site/`, `site-src/`): the website is developed outside this repository.
+  `npm run build:themes` and `npm run build:templates` write their packages to `dist-packages/` (not committed).
+
 ### Fixed
 
 - Mobile app: the Google sign-in screen no longer flashes for a moment when the app starts without a

@@ -20,8 +20,8 @@ szablony ankiet i gotowe wdrożenia.
 Zabezpieczony LimeSurvey 7 w Dockerze (Traefik, Let's Encrypt, kopie zapasowe) jest w osobnym repozytorium:
 [limesurvey-stack](https://github.com/lukasz5/limesurvey-stack).
 
-Katalogi `site/` i `site-src/` zawierają stronę limecontrol.eu. Budują się razem z projektem, ale **nie są
-częścią otwartego oprogramowania** — patrz [Licencja](#licencja).
+Strona limecontrol.eu powstaje poza tym repozytorium i **nie jest częścią otwartego oprogramowania** —
+patrz [Licencja](#licencja).
 
 ## Darmowe i płatne
 
@@ -143,14 +143,13 @@ npm run lint           # sprawdzenie typów TypeScript
 npm test               # testy jednostkowe (node:test)
 npm run build          # produkcyjna wersja PWA (dist/)
 npm run build:mobile   # paczka aplikacji mobilnej (dist-mobile/) + synchronizacja projektów iOS i Android
-npm run build:themes   # paczki motywów ankiet (ZIP)
-npm run build:templates # pliki szablonów ankiet (.lss)
-npm run build:site     # powyższe + podstrony limecontrol.eu → site/, public/szablony-ankiet/
-npm run check:site     # linki, kotwice i wersje językowe wygenerowanej strony
+npm run build:themes   # paczki motywów ankiet (ZIP) → dist-packages/szablony/
+npm run build:templates # pliki szablonów ankiet (.lss) → public/szablony-ankiet/, dist-packages/ankiety/
 ```
 
-Wygenerowane pliki (`site/`, `public/szablony-ankiet/`) są w repozytorium — po zmianie źródeł uruchom
-`npm run build:site` i zatwierdź wynik. Pakowanie motywów wymaga polecenia `zip`.
+Wygenerowane szablony (`public/szablony-ankiet/`) są w repozytorium — po zmianie ich źródeł uruchom
+`npm run build:templates` i zatwierdź wynik. Katalog `dist-packages/` nie trafia do repozytorium. Pakowanie wymaga
+polecenia `zip`.
 
 | Katalog | Zawartość |
 | --- | --- |
@@ -161,7 +160,6 @@ Wygenerowane pliki (`site/`, `public/szablony-ankiet/`) są w repozytorium — p
 | `survey-templates/` | definicje szablonów (JSON) i generator plików `.lss` |
 | `mobile/` | aplikacja mobilna: projekty iOS i Android, opisy i grafiki do sklepów, [instrukcja wydania](./mobile/README.md) |
 | `deploy/` | wdrożenie produkcyjne i zestaw self-hosted |
-| `site-src/`, `site/` | strona limecontrol.eu (poza licencją open source) |
 
 Teksty interfejsu są kluczowane polskim brzmieniem (`t('…')`); tłumaczenia angielskie są w `src/i18n/en.ts`,
 a test nie przejdzie, gdy tłumaczenia brakuje.
@@ -216,9 +214,9 @@ Zgłoszenia błędów, pomysły i poprawki są mile widziane — po polsku lub a
 - Aplikacja, serwer, aplikacja mobilna, motywy ankiet i zestawy wdrożeniowe: **GPL-2.0-or-later**
   ([LICENSE](./LICENSE)). Motywy dziedziczą po Fruity TwentyThree © LimeSurvey GmbH.
 - Szablony ankiet (`survey-templates/`, pliki `.lss`): **CC0 1.0** ([survey-templates/LICENSE](./survey-templates/LICENSE)).
-- Strona limecontrol.eu (`site/`, `site-src/`) oraz nazwa i logo LimeControl **nie są objęte licencją open
-  source** — wszelkie prawa zastrzeżone ([site-src/LICENSE.md](./site-src/LICENSE.md)). Paczki motywów
-  i szablony przechowywane w `site/` zachowują licencje podane wyżej.
+- Strona limecontrol.eu, także jej wersje w historii tego repozytorium, oraz nazwa i logo LimeControl **nie są
+  objęte licencją open source** — wszelkie prawa zastrzeżone. Pobierane ze strony paczki motywów i szablony
+  zachowują licencje podane wyżej.
 
 LimeSurvey jest zastrzeżonym znakiem towarowym LimeSurvey GmbH. LimeControl oraz usługi strefabadan.pl są niezależnymi
 projektami i nie są powiązane z LimeSurvey GmbH.

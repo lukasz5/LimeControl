@@ -1,5 +1,13 @@
-import { statSync } from 'node:fs';
+import { mkdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Domyślny katalog paczek: dist-packages/ w katalogu repozytorium (poza kontrolą wersji). Tworzy go, gdy nie istnieje. */
+export function packagesDir() {
+  const dir = fileURLToPath(new URL('../../dist-packages', import.meta.url));
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
 
 /**
  * Sprawdza katalog wyjściowy podany do build() i zwraca jego pełną ścieżkę.

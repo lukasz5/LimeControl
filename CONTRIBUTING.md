@@ -11,8 +11,8 @@ Thank you for helping! Issues and pull requests are welcome **in English or Poli
 - **Add a survey template** — one JSON file, see [survey-templates/README.md](./survey-templates/README.md).
 - **Improve a theme** or add a new one — see [limesurvey-themes/README.md](./limesurvey-themes/README.md).
 - **Translate** — the interface texts are in `src/i18n/en.ts`.
-- **Spot a mistake on limecontrol.eu?** Open an issue. The website (`site/`, `site-src/`) is maintained by
-  the authors and is not open source, so please do not send pull requests that rewrite its content.
+- **Spot a mistake on limecontrol.eu?** Open an issue. The website is maintained by the authors
+  outside this repository and is not open source.
 - **Report a security problem privately** — see [SECURITY.md](./SECURITY.md); please do not open a public issue.
 
 ## Development setup
@@ -45,8 +45,7 @@ npm run build:mobile  # only if you touched the mobile app (mobile/, capacitor.c
   key in `src/i18n/en.ts` (a test fails when it is missing), and both `pl` and `en` in templates and themes.
 - **Generated survey templates are committed.** `public/szablony-ankiet/` is build output — change the sources
   (`survey-templates/`), run `npm run build:templates` and commit both.
-- **Do not commit changes in `site/` or `site-src/`.** The website is no longer deployed from this repository. The builds
-  also write to `site/`; discard those files with `git restore site`.
+  Theme packages land in `dist-packages/`, which is not committed.
 - **Accessibility.** The themes target WCAG 2.2 AA; the theme build fails on insufficient contrast. Keep
   touch targets at 44 px or more in the app and label every control.
 - **Security.** Never log or store LimeSurvey passwords, session keys or access tokens. Outbound requests
@@ -56,12 +55,11 @@ npm run build:mobile  # only if you touched the mobile app (mobile/, capacitor.c
 ## Commit messages
 
 Short, imperative, in English, with a conventional prefix where it fits:
-`feat: …`, `fix: …`, `docs: …`, `style: …`, `test: …`, `chore: …` (optionally with a scope, e.g. `feat(site): …`).
+`feat: …`, `fix: …`, `docs: …`, `style: …`, `test: …`, `chore: …` (optionally with a scope, e.g. `feat(themes): …`).
 
 ## Licensing of contributions
 
 By contributing you agree that your work is released under the licence of the part you change:
 **GPL-2.0-or-later** for the app, the server, the mobile app, the themes and the deployment kits, and
-**CC0 1.0** for survey templates (`survey-templates/`). The website (`site/`, `site-src/`) is not open
-source — see `site-src/LICENSE.md`. Only submit content you have the right to share —
+**CC0 1.0** for survey templates (`survey-templates/`). Only submit content you have the right to share —
 in particular, do not copy questionnaires that are under someone else's copyright.

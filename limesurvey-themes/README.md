@@ -24,8 +24,8 @@ i **LimeSurvey 6.x**. Logotypy w nagłówku i stopce oraz kolor marki dodaje wty
 [LimeControlBranding](plugin/LimeControlBranding/README.md), a ocenianie elementów zaznaczonych na zdjęciu —
 [LimeControlImageRating](plugin/LimeControlImageRating/README.md).
 
-Paczki: `site/szablony/pobierz/<ls7|ls6>/`. Strony pobierania (`site/szablony.html`, `site/en/themes.html`)
-generuje `site-src/build.mjs` — `npm run build:site`.
+Zbudowane paczki trafiają do `dist-packages/szablony/pobierz/<ls7|ls6>/` (poza repozytorium). Gotowe do pobrania są na
+<https://limecontrol.eu/szablony.html>.
 
 ## Budowanie
 
@@ -38,17 +38,17 @@ Skrypt:
 1. sprawdza kontrast każdej palety (tekst ≥ 4.5:1, obramowania i fokus ≥ 3:1) i przerywa przy błędzie,
 2. tworzy `dist/<ls7|ls6>/lc_<id>/` z fontami motywu (`fonts/`, `css/lc-fonts.css`, licencje OFL) i pakuje
    ZIP-y (pliki w korzeniu archiwum, jak eksport z LS),
-3. pakuje wtyczki z listy `PLUGINS` do `site/szablony/pobierz/<nazwa>.zip` (LimeControlBranding,
+3. pakuje wtyczki z listy `PLUGINS` do `dist-packages/szablony/pobierz/<nazwa>.zip` (LimeControlBranding,
    LimeControlImageRating; wtyczkę bez `config.xml` pomija z ostrzeżeniem),
-4. kopiuje zrzuty z `previews/` do `site/szablony/img/` i fonty do `site/szablony/fonts/` (próbki pisma na
-   stronie, `specimens.css`).
+4. kopiuje zrzuty z `previews/` do `dist-packages/szablony/img/` i fonty do `dist-packages/szablony/fonts/`
+   (próbki pisma na stronie limecontrol.eu, `specimens.css`).
 
 Budowanie jest powtarzalne: daty w paczkach pochodzą z pola `released` w `themes.json`, więc ponowne
 uruchomienie bez zmian nie zmienia plików ZIP. Po zmianie motywu podbij `version` i `released`.
 Wymaga polecenia `zip`.
 
-Z kodu możesz wskazać inny, istniejący katalog strony: `build({ siteDir })`. Budowanie czyści w nim tylko `szablony/`.
-From code you can pass another existing site directory: `build({ siteDir })`. The build clears only `szablony/` inside it.
+Z kodu możesz wskazać inny, istniejący katalog wyjściowy: `build({ siteDir })`. Budowanie czyści w nim tylko `szablony/`.
+From code you can pass another existing output directory: `build({ siteDir })`. The build clears only `szablony/` inside it.
 
 ## Struktura
 

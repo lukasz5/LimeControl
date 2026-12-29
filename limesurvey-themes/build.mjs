@@ -5,11 +5,9 @@
  *
  * 1. Sprawdza kontrast kolorów każdego motywu (WCAG 2.2 AA) — przerywa przy błędzie.
  * 2. Tworzy limesurvey-themes/dist/<ls6|ls7>/lc_<id>/ (config.xml, css, scripts, files, views).
- * 3. Pakuje ZIP-y do site/szablony/pobierz/<ls6|ls7>/ (nazwa pliku = nazwa motywu w LS).
- * 4. Kopiuje zrzuty z previews/ do site/szablony/img/ i fonty motywów do site/szablony/fonts/ (próbki na stronie).
- * 5. Pakuje wtyczki z PLUGINS (LimeControlBranding, LimeControlImageRating) do site/szablony/pobierz/.
- *
- * Podstrony z motywami (PL i EN) generuje osobno site-src/build.mjs — `npm run build:site`.
+ * 3. Pakuje ZIP-y do dist-packages/szablony/pobierz/<ls6|ls7>/ (nazwa pliku = nazwa motywu w LS).
+ * 4. Kopiuje zrzuty z previews/ do szablony/img/ i fonty motywów do szablony/fonts/ (próbki na stronie limecontrol.eu).
+ * 5. Pakuje wtyczki z PLUGINS (LimeControlBranding, LimeControlImageRating) do szablony/pobierz/.
  *
  * Wynik jest deterministyczny: daty w paczkach pochodzą z pola „released” w themes.json,
  * więc ponowne uruchomienie bez zmian nie zmienia ZIP-ów.
@@ -18,12 +16,9 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSyn
 import { execFileSync } from 'node:child_process';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { outputDir } from '../survey-templates/lib/output-dir.mjs';
+import { outputDir, packagesDir } from '../survey-templates/lib/output-dir.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const REPO = join(ROOT, '..');
-/** Domyślny katalog strony; build({ siteDir }) może wskazać inny. */
-const SITE_DIR = join(REPO, 'site');
 const DIST = join(ROOT, 'dist');
 const cfg = JSON.parse(readFileSync(join(ROOT, 'themes.json'), 'utf8'));
 // Fonty (SIL OFL 1.1) skopiowane z pakietów @fontsource przez fonts/vendor.mjs — pakowane do motywów, bez CDN.
@@ -451,12 +446,12 @@ const PLUGIN_FILE_TYPES = new Set('gif ico jpg png css js map json eot otf ttf w
 
 // ---------- build ----------
 /**
- * Buduje paczki motywów i kopiuje zrzuty do site/szablony/. Zwraca dane potrzebne podstronom
- * z motywami (generuje je site-src/build.mjs).
+ * Buduje paczki motywów i kopiuje zrzuty do <siteDir>/szablony/. Zwraca dane potrzebne galerii motywów
+ * na limecontrol.eu (strona powstaje poza tym repozytorium).
  *
- * siteDir  katalog strony (domyślnie site/). Build kasuje i tworzy w nim od nowa tylko szablony/.
+ * siteDir  katalog wyjściowy (domyślnie dist-packages/). Build kasuje i tworzy w nim od nowa tylko szablony/.
  */
-export function build({ quiet = false, siteDir = SITE_DIR } = {}) {
+export function build({ quiet = false, siteDir = packagesDir() } = {}) {
   const log = quiet ? () => {} : console.log;
   const out = join(outputDir(siteDir, 'siteDir'), 'szablony');
   rmSync(DIST, { recursive: true, force: true });

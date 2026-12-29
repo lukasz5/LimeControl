@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-packages
 dev-dist
 data
 .git
@@ -7,13 +8,11 @@ data
 .claude
 .env*
 !.env.example
-site
 limesurvey-themes
 deploy
 *.log
 .DS_Store
 survey-templates
-site-src
 tests
 *.md
 mobile

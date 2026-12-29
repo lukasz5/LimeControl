@@ -13,11 +13,15 @@ firebase-applet-config.json
 # vite-plugin-pwa dev service worker
 dev-dist/
 
-# Motywy LimeSurvey — katalog roboczy builda (paczki trafiają do site/szablony)
+# Motywy LimeSurvey — katalog roboczy builda
 limesurvey-themes/dist/
 
-# Wewnętrzne notatki o widoczności w wyszukiwaniu AI — trzymane lokalnie, nigdy w publicznym repozytorium
-site-src/GEO.md
+# Paczki motywów i szablonów (`npm run build:themes`, `npm run build:templates`)
+/dist-packages/
+
+# Strona limecontrol.eu powstaje poza tym repozytorium
+/site/
+/site-src/
 
 # Dane serwera: kolejka harmonogramu, klucz dostępu i klucz szyfrujący — nigdy do repozytorium
 /data/
@@ -40,6 +44,3 @@ mobile/fastlane/metadata/android/*/images/*Screenshots/
 *.jks
 *.keystore
 keystore.properties
-
-# Wewnętrzne notatki SEO — trzymane lokalnie, nigdy w publicznym repozytorium
-site-src/SEO.md
