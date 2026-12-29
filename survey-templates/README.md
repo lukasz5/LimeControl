@@ -30,8 +30,8 @@ node survey-templates/build.mjs     # albo: npm run build:templates
 npm test                            # testy generatora
 ```
 
-Wynik trafia do `site/ankiety/` (strona) i `public/szablony-ankiet/` (biblioteka w aplikacji). Oba katalogi są
-w repozytorium — po zmianie szablonu zatwierdź także wygenerowane pliki. Identyfikator ankiety (SID) jest
+Wynik trafia do `public/szablony-ankiet/` (biblioteka w aplikacji) i `dist-packages/ankiety/` (paczka ZIP i zrzuty).
+W repozytorium jest tylko pierwszy katalog — po zmianie szablonu zatwierdź także te wygenerowane pliki. Identyfikator ankiety (SID) jest
 wyliczany z `id` szablonu, więc budowanie jest powtarzalne.
 
 Z kodu możesz wskazać inne, istniejące katalogi: `build({ siteDir, appDir })`. Budowanie czyści w nich tylko
@@ -138,7 +138,7 @@ publiczną w obu językach i na koniec ją usuwa (`--keep` zostawia ankiety). **
 ## Jak dodać szablon / adding a template
 
 1. Skopiuj najbliższy istniejący plik z `templates/` i zmień `id`, teksty oraz pytania.
-2. Uruchom `npm run build:site` i `npm test`.
+2. Uruchom `npm run build:templates` i `npm test`.
 3. Zaimportuj wynik do testowego LimeSurvey (`verify.mjs` albo ręcznie) i przejdź ankietę w obu językach.
 4. Zatwierdź definicję razem z wygenerowanymi plikami.
 

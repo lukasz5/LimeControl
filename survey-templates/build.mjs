@@ -4,12 +4,10 @@
  *   node survey-templates/build.mjs
  *
  * 1. Wczytuje definicje z templates/*.json, rozwija skróty (scales.json) i je waliduje.
- * 2. Generuje pliki struktury LimeSurvey (.lss) do site/ankiety/pobierz/ (strona)
+ * 2. Generuje pliki struktury LimeSurvey (.lss) do dist-packages/ankiety/pobierz/
  *    oraz public/szablony-ankiet/ (aplikacja — import jednym kliknięciem).
  * 3. Zapisuje katalog (catalog.json) używany przez stronę i aplikację.
  * 4. Pakuje wszystkie szablony do jednego ZIP-a.
- *
- * Podstrony galerii (PL i EN) generuje osobno site-src/build.mjs — `npm run build:site`.
  *
  * Wynik jest deterministyczny: ponowne uruchomienie bez zmian w definicjach nie zmienia plików.
  */
@@ -19,12 +17,11 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLss, countQuestions, normalizeTemplate, validateTemplate } from './lib/lss.mjs';
-import { outputDir } from './lib/output-dir.mjs';
+import { outputDir, packagesDir } from './lib/output-dir.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ROOT, '..');
-/** Domyślne katalogi strony i plików publicznych aplikacji; build({ siteDir, appDir }) może wskazać inne. */
-const SITE_DIR = join(REPO, 'site');
+/** Domyślny katalog plików publicznych aplikacji; build({ appDir }) może wskazać inny. */
 const APP_DIR = join(REPO, 'public');
 const VERSION = '1.0.0';
 const TESTED_ON = ['6.15.12', '7.10.0', '7.16.0'];
@@ -67,13 +64,13 @@ export function loadTemplates() {
 }
 
 /**
- * Buduje pliki szablonów i zwraca katalog dla podstron galerii (generuje je site-src/build.mjs).
+ * Buduje pliki szablonów i zwraca katalog dla galerii na limecontrol.eu (strona powstaje poza tym repozytorium).
  *
- * siteDir  katalog strony (domyślnie site/). Build kasuje i tworzy w nim od nowa tylko ankiety/pobierz/.
+ * siteDir  katalog wyjściowy (domyślnie dist-packages/). Build kasuje i tworzy w nim od nowa tylko ankiety/pobierz/.
  * appDir   katalog plików publicznych aplikacji (domyślnie public/). Build kasuje i tworzy w nim od nowa
  *          tylko szablony-ankiet/. `null` = nie zapisuj kopii dla aplikacji.
  */
-export function build({ quiet = false, siteDir = SITE_DIR, appDir = APP_DIR } = {}) {
+export function build({ quiet = false, siteDir = packagesDir(), appDir = APP_DIR } = {}) {
   const log = quiet ? () => {} : console.log;
   const site = join(outputDir(siteDir, 'siteDir'), 'ankiety');
   const app = appDir === null ? null : join(outputDir(appDir, 'appDir'), 'szablony-ankiet');

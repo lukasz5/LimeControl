@@ -20,8 +20,8 @@ survey templates and ready-made deployments.
 A hardened LimeSurvey 7 on Docker (Traefik, Let's Encrypt, backups) lives in a separate repository:
 [limesurvey-stack](https://github.com/lukasz5/limesurvey-stack).
 
-The `site/` and `site-src/` directories hold the limecontrol.eu website. They build together with the project
-but **are not part of the open-source software** — see [Licence](#licence).
+The limecontrol.eu website is developed outside this repository and **is not part of the open-source software** —
+see [Licence](#licence).
 
 ## Free and paid
 
@@ -146,14 +146,13 @@ npm run lint           # TypeScript type check
 npm test               # unit tests (node:test)
 npm run build          # production PWA build (dist/)
 npm run build:mobile   # mobile app bundle (dist-mobile/) + sync of the iOS and Android projects
-npm run build:themes   # survey theme packages (ZIP)
-npm run build:templates # survey template files (.lss)
-npm run build:site     # the above + the limecontrol.eu pages → site/, public/szablony-ankiet/
-npm run check:site     # links, anchors and language versions of the generated website
+npm run build:themes   # survey theme packages (ZIP) → dist-packages/szablony/
+npm run build:templates # survey template files (.lss) → public/szablony-ankiet/, dist-packages/ankiety/
 ```
 
-The generated files (`site/`, `public/szablony-ankiet/`) are committed — after changing the sources run
-`npm run build:site` and commit the result. Packaging the themes needs the `zip` command.
+The generated templates (`public/szablony-ankiet/`) are committed — after changing their sources run
+`npm run build:templates` and commit the result. The `dist-packages/` directory is not committed. Packaging needs
+the `zip` command.
 
 | Directory | Contents |
 | --- | --- |
@@ -164,7 +163,6 @@ The generated files (`site/`, `public/szablony-ankiet/`) are committed — after
 | `survey-templates/` | template definitions (JSON) and the `.lss` generator |
 | `mobile/` | the mobile app: iOS and Android projects, store listings and graphics, [release guide](./mobile/README.en.md) |
 | `deploy/` | production deployment and the self-hosted kit |
-| `site-src/`, `site/` | the limecontrol.eu website (not under the open-source licence) |
 
 The interface texts are keyed by their Polish wording (`t('…')`); English translations live in
 `src/i18n/en.ts`, and a test fails when a translation is missing.
@@ -220,9 +218,10 @@ Bug reports, ideas and pull requests are welcome — in English or Polish. Start
   ([LICENSE](./LICENSE)). The themes inherit from Fruity TwentyThree © LimeSurvey GmbH.
 - The survey templates (`survey-templates/`, the `.lss` files): **CC0 1.0**
   ([survey-templates/LICENSE](./survey-templates/LICENSE)).
-- The limecontrol.eu website (`site/`, `site-src/`) and the LimeControl name and logo **are not covered by the
-  open-source licence** — all rights reserved ([site-src/LICENSE.md](./site-src/LICENSE.md)). The theme
-  packages and templates stored under `site/` keep the licences listed above.
+- The limecontrol.eu website, including its versions in this repository's history, and the LimeControl name and
+  logo **are not covered by the open-source licence** — all rights reserved. Plugins (including the JSON
+  Questions demo), theme packages and templates downloaded from the website or stored in this repository's history
+  keep their own licences.
 
 LimeSurvey is a registered trademark of LimeSurvey GmbH. LimeControl and the strefabadan.pl services are independent
 projects and are not affiliated with LimeSurvey GmbH.
