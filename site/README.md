@@ -69,9 +69,6 @@ widać uwagę o wersji. **Po wydaniu w App Store i Google Play popraw oba numery
 
 ## SEO, statystyki i pliki cookie
 
-- **Widoczność w wyszukiwaniu AI** (ChatGPT, Perplexity, AI Overviews…): audyt, zasady i pomiar w
-  [`site-src/GEO.md`](../site-src/GEO.md).
-
 - **Google Search Console** — w `site-src/chrome.mjs` wpisz wartość metatagu weryfikacyjnego w `GSC_VERIFICATION`
   (albo zweryfikuj domenę rekordem DNS TXT i zostaw pole puste). W Search Console zgłoś `https://limecontrol.eu/sitemap.xml`.
 - **Google Analytics 4** — identyfikator strumienia (`G-…`) wpisz w `GA_MEASUREMENT_ID`. Pusty = brak statystyk

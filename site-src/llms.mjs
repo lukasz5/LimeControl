@@ -4,7 +4,6 @@
  * Tytuły i opisy bierzemy z gotowych stron w site/, więc plik nie może mówić czegoś innego niż one.
  * Składa go blog.mjs przy każdym przebiegu (także codziennym), bo lista poradników rośnie z datą.
  * Nie wpisuj tu daty budowania: plik musi być taki sam, dopóki nie zmienią się strony.
- * Ile to daje i dlaczego nie więcej: GEO.md, rozdz. 3.
  */
 import {
   APP_STORE_URL, APP_URL, AUTHOR_URL, GITHUB_URL, LANGS, PLAY_STORE_URL, ROUTES, STACK_URL,

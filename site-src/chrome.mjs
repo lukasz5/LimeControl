@@ -313,7 +313,7 @@ export const plainText = (html) => html
 /**
  * Pytania i odpowiedzi strony (schema.org FAQPage) zbierane z widocznych bloków <div class="faq …">,
  * więc dane strukturalne zawsze zgadzają się z treścią. Google nie pokazuje już dla nich osobnego wyniku
- * (od 7.05.2026); zostają jako tani opis treści dla innych wyszukiwarek — patrz GEO.md.
+ * (od 7.05.2026); zostają jako tani opis treści dla innych wyszukiwarek.
  */
 export function faqPage(body, lang, page) {
   const items = [];
