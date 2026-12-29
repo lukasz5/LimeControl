@@ -85,6 +85,97 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/menu-qr/#faqpage",
+    "url": "https://limecontrol.eu/menu-qr/",
+    "inLanguage": "pl",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ile to kosztuje i czy są prowizje od zamówień?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wtyczka jest darmowa na licencji GPL-2.0 lub nowszej, bez limitu zamówień, abonamentu i prowizji. Płacisz tylko za własny serwer, na którym działa LimeSurvey."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy goście muszą instalować aplikację?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nie. Kod QR otwiera stronę w przeglądarce telefonu. Gość nie zakłada konta i nie musi podawać danych osobowych."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy po zmianie cen lub dań trzeba drukować nowe kody QR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nie. Kod otwiera ankietę z numerem stolika, a po zeskanowaniu gość widzi aktualne menu. Nowe kody są potrzebne dopiero, gdy zmienisz adres strony, ankietę albo nazwy stolików. Jeśli przyjmujesz tylko podpisane kody, wydrukuj je ponownie także po odinstalowaniu i ponownej instalacji wtyczki."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jak gość płaci?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak jak dotąd: przy barze lub u kelnera. Ta wersja nie ma płatności online i nie zastępuje kasy fiskalnej."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy w menu można oznaczyć alergeny?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak. Każda pozycja może mieć zaznaczone alergeny z listy 14 z rozporządzenia UE 1169/2011, a także oznaczenia: wegetariańskie, wegańskie, bez glutenu, bez laktozy, z alkoholem i stopień ostrości. Za poprawność danych odpowiada lokal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy ktoś może zamówić na cudzy stolik?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Możesz przyjmować numer stolika tylko z podpisanych kodów QR. Wtedy nie da się go zmienić w adresie. Jeśli włączysz też wymaganie numeru stolika, zamówienie na miejscu przejdzie tylko po zeskanowaniu kodu. Podpis nie wygasa i nie chroni przed kimś, kto ma zdjęcie kodu, dlatego obsługa powinna potwierdzać nietypowe zamówienia."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jakie dane zapisuje wtyczka?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pozycje, stolik i uwagi wpisane przez gościa. Są w odpowiedzi ankiety i w jednej dodatkowej tabeli z listą dla obsługi. Z tej listy wtyczka usuwa wpisy starsze niż ustawiona liczba dni (domyślnie 90), gdy otworzysz tablicę i gdy przyjdzie kolejne zamówienie. Gdy włączysz szyfrowanie pytania, pozycje i uwagi są zaszyfrowane w obu miejscach. Nic nie trafia do zewnętrznych usług poza powiadomieniami e-mail, jeśli je ustawisz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy menu jest dostępne dla osób z niepełnosprawnościami?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Widok gościa zaprojektowaliśmy według WCAG 2.2 AA i przechodzi nasze testy automatyczne, w tym obsługę klawiaturą. Ręczne testy z czytnikiem ekranu są jeszcze przed nami."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy mogę zmieniać wtyczkę i używać jej komercyjnie?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak, licencja GPL na to pozwala. Kod źródłowy jest w paczce ZIP i w repozytorium na GitHubie. Tam też możesz zgłosić błąd albo zaproponować zmianę."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Co stanie się z zamówieniami po wyłączeniu wtyczki?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Odpowiedzi zostają w LimeSurvey. Przed wyłączeniem odłącz menu od pytania w edytorze; wtyczka o tym przypomni i nie pozwoli wyłączyć się wcześniej."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {

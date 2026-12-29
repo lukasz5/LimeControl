@@ -85,6 +85,97 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://limecontrol.eu/de/qr-bestellsystem/#faqpage",
+    "url": "https://limecontrol.eu/de/qr-bestellsystem/",
+    "inLanguage": "de",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Was kostet das Bestellsystem, und fällt eine Provision an?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Das Plugin ist kostenlos und steht unter der Lizenz GPL-2.0 oder neuer, ohne Bestelllimit, Abo oder Provision. Sie bezahlen nur Ihren eigenen Server, auf dem LimeSurvey läuft."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Müssen Gäste eine App installieren?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Der QR-Code öffnet eine Seite im Browser des Smartphones. Gäste legen kein Konto an und müssen keine personenbezogenen Daten angeben."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Müssen die QR-Codes neu gedruckt werden, wenn sich Speisekarte oder Preise ändern?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein. Der Code öffnet die Umfrage mit der Tischnummer, und nach dem Scannen sehen Gäste die aktuelle Speisekarte. Neue Codes brauchen Sie nur, wenn sich die Adresse der Website, die Umfrage oder die Tischnamen ändern. Wenn Sie nur signierte Codes annehmen, drucken Sie sie auch nach einer Deinstallation und Neuinstallation des Plugins neu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie bezahlen die Gäste?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wie bisher: an der Theke oder beim Service. Diese Version bietet keine Online-Zahlung und ersetzt kein Kassensystem."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Lassen sich Allergene angeben?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Jede Position lässt sich mit den 14 Allergenen der EU-Verordnung 1169/2011 kennzeichnen, außerdem als vegetarisch, vegan, glutenfrei, laktosefrei oder alkoholhaltig und mit einem Schärfegrad. Für die Richtigkeit der Angaben ist der Betrieb verantwortlich."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kann jemand für einen fremden Tisch bestellen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sie können Tischnummern nur aus signierten QR-Codes annehmen. Dann lässt sich die Nummer in der Adresse nicht ändern. Verlangen Sie zusätzlich eine Tischnummer, sind Bestellungen vor Ort nur nach dem Scannen eines Codes möglich. Die Signatur läuft nicht ab und hilft nicht gegen jemanden, der ein Foto des Codes hat. Ungewöhnliche Bestellungen sollte das Personal deshalb bestätigen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welche Daten speichert das Plugin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Positionen, Tisch und die Anmerkungen der Gäste. Sie stehen in der Umfrageantwort und in einer zusätzlichen Tabelle mit der Liste für das Personal. Aus dieser Liste entfernt das Plugin Einträge, die älter als die eingestellte Zahl von Tagen sind (Standard: 90), sobald Sie die Übersicht öffnen und wenn die nächste Bestellung eingeht. Verschlüsseln Sie die Frage, sind Positionen und Anmerkungen an beiden Stellen verschlüsselt. An externe Dienste geht nichts, außer den E-Mail-Benachrichtigungen, wenn Sie diese einrichten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ist die Speisekarte barrierefrei?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Gästeansicht ist nach WCAG 2.2 AA gestaltet und besteht unsere automatischen Tests, auch bei Bedienung mit der Tastatur. Manuelle Tests mit Screenreadern stehen noch aus."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Darf ich das Plugin ändern und gewerblich nutzen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, die GPL erlaubt das. Der Quellcode liegt im ZIP-Paket und im Repository auf GitHub. Dort können Sie auch Fehler melden oder Änderungen vorschlagen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Was passiert mit den Bestellungen, wenn ich das Plugin deaktiviere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Antworten bleiben in LimeSurvey. Trennen Sie vorher im Editor die Speisekarte von der Frage; das Plugin weist Sie darauf hin und lässt sich nicht früher deaktivieren."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       {

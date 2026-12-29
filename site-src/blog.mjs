@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Blog i poradniki limecontrol.eu (PL, EN, DE) oraz sitemap.xml.
+ * Blog i poradniki limecontrol.eu (PL, EN, DE) oraz sitemap.xml i llms.txt.
  *
- *   node site-src/blog.mjs              buduje tylko blog i sitemap.xml (szybko, bez paczek motywów)
+ *   node site-src/blog.mjs              buduje tylko blog, sitemap.xml i llms.txt (szybko, bez paczek motywów)
  *   node site-src/blog.mjs --drafts     to samo, ale razem z artykułami zaplanowanymi na później (podgląd)
  *   BLOG_TODAY=2026-12-24 node …        buduje stronę tak, jak będzie wyglądać danego dnia
  *
@@ -19,7 +19,8 @@
  * a dalej zawiera sekcje <section id="…"><h2>…</h2>…</section> — z nich powstaje spis treści.
  *
  * Znaczniki w treści: {{APP_URL}}, {{GITHUB_URL}}, {{STACK_URL}}, {{STREFAANKIET_URL}}, {{CONTACT_EMAIL}},
- * adresy podstron w języku artykułu ({{docs}}, {{themes}}, {{templates}}, {{plugins}}, {{blog}}, {{home}})
+ * adresy podstron w języku artykułu ({{docs}}, {{themes}}, {{templates}}, {{plugins}}, {{blog}}, {{home}}),
+ * {{IOS_MIN}} i {{ANDROID_MIN}} (najstarsze systemy), {{STORE_VERSION_NOTE}} (uwaga o wersji w sklepach, patrz chrome.mjs)
  * oraz {{post:<id>}} — adres innego artykułu w tym samym języku. Link może prowadzić tylko do artykułu
  * opublikowanego najpóźniej tego samego dnia, więc nigdy nie wskaże strony, której jeszcze nie ma.
  */
@@ -27,9 +28,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  APP_URL, AUTHOR_URL, CONTACT_EMAIL, GITHUB_URL, LANGS, PAGE_DATES, ROUTES, SITE_URL, STACK_URL, STREFAANKIET_URL,
-  absolute, chromeText, defaultOgImage, esc, layout, outputPath,
+  APP_URL, AUTHOR_URL, CONTACT_EMAIL, GITHUB_URL, LANGS, MOBILE_OS_MIN, PAGE_DATES, ROUTES, SITE_URL, STACK_URL, STREFAANKIET_URL,
+  absolute, chromeText, defaultOgImage, esc, formatDate, layout, outputPath, storeVersionNote,
 } from './chrome.mjs';
+import { llmsTxt } from './llms.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = join(ROOT, '..', 'site');
@@ -43,6 +45,7 @@ const S = {
     h1: 'Poradniki LimeSurvey i LimeControl',
     lead: 'Konkretne instrukcje krok po kroku: jak skonfigurować LimeSurvey, połączyć go z aplikacją, przygotować ankietę i zebrać wyniki. Nowy poradnik co kilka dni.',
     read: (m) => `${m} min czytania`,
+    by: 'Autor:',
     published: 'Opublikowano',
     updated: 'Zaktualizowano',
     toc: 'W tym poradniku',
@@ -56,7 +59,6 @@ const S = {
     empty: 'Pierwszy poradnik pojawi się wkrótce.',
     feedTitle: 'Blog LimeControl — poradniki LimeSurvey',
     guidesH: 'Poradniki krok po kroku',
-    dateLocale: 'pl-PL',
   },
   en: {
     indexTitle: 'LimeControl blog — step-by-step LimeSurvey guides',
@@ -65,6 +67,7 @@ const S = {
     h1: 'LimeSurvey and LimeControl guides',
     lead: 'Hands-on, step-by-step instructions: set up LimeSurvey, connect it to the app, prepare a survey and collect the results. A new guide every few days.',
     read: (m) => `${m} min read`,
+    by: 'By',
     published: 'Published',
     updated: 'Updated',
     toc: 'In this guide',
@@ -78,7 +81,6 @@ const S = {
     empty: 'The first guide is coming soon.',
     feedTitle: 'LimeControl blog — LimeSurvey guides',
     guidesH: 'Step-by-step guides',
-    dateLocale: 'en-GB',
   },
   de: {
     indexTitle: 'LimeControl-Blog — LimeSurvey-Anleitungen Schritt für Schritt',
@@ -87,6 +89,7 @@ const S = {
     h1: 'Anleitungen für LimeSurvey und LimeControl',
     lead: 'Konkrete Schritt-für-Schritt-Anleitungen: LimeSurvey einrichten, mit der App verbinden, eine Umfrage vorbereiten und die Ergebnisse auswerten. Alle paar Tage eine neue Anleitung.',
     read: (m) => `${m} Min. Lesezeit`,
+    by: 'Von',
     published: 'Veröffentlicht',
     updated: 'Aktualisiert',
     toc: 'In dieser Anleitung',
@@ -100,7 +103,6 @@ const S = {
     empty: 'Die erste Anleitung erscheint in Kürze.',
     feedTitle: 'LimeControl-Blog — LimeSurvey-Anleitungen',
     guidesH: 'Anleitungen Schritt für Schritt',
-    dateLocale: 'de-DE',
   },
 };
 
@@ -166,14 +168,12 @@ export function registerRoutes(posts) {
   for (const p of posts) ROUTES[`post:${p.id}`] = postRoute(p);
 }
 
-const formatDate = (iso, lang) =>
-  new Intl.DateTimeFormat(S[lang].dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
-
 const minutes = (html) => Math.max(2, Math.round(html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 
 function applyTokens(text, lang, post, all) {
   const values = {
     APP_URL, GITHUB_URL, STACK_URL, STREFAANKIET_URL, CONTACT_EMAIL,
+    IOS_MIN: MOBILE_OS_MIN.ios, ANDROID_MIN: MOBILE_OS_MIN.android, STORE_VERSION_NOTE: storeVersionNote(lang),
     ...Object.fromEntries(Object.keys(ROUTES).filter((k) => !k.startsWith('post:')).map((k) => [k, ROUTES[k][lang]])),
   };
   return text.replace(/\{\{([A-Za-z_]+|post:[a-z0-9-]+)\}\}/g, (_m, key) => {
@@ -275,7 +275,7 @@ ${sections.map((x) => `        <li><a href="#${x.id}">${x.title}</a></li>`).join
           <nav class="crumbs" aria-label="breadcrumb"><a href="${ROUTES.home[lang]}">LimeControl</a> › <a href="${ROUTES.blog[lang]}">${names.blog}</a></nav>
           <h1>${esc(m.title)}</h1>
           <p class="lead-docs">${m.lead}</p>
-          <p class="post-meta">${s.published} <time datetime="${post.date}">${formatDate(post.date, lang)}</time>${updated ? ` · ${s.updated} <time datetime="${updated}">${formatDate(updated, lang)}</time>` : ''} · ${s.read(minutes(content))}</p>
+          <p class="post-meta">${s.by} <a href="${AUTHOR_URL}" rel="author noopener">strefabadan.pl</a> · ${s.published} <time datetime="${post.date}">${formatDate(post.date, lang)}</time>${updated ? ` · ${s.updated} <time datetime="${updated}">${formatDate(updated, lang)}</time>` : ''} · ${s.read(minutes(content))}</p>
         </header>
 
 ${content}
@@ -478,7 +478,7 @@ function updatePillars(posts, log) {
   }
 }
 
-/** Buduje blog, kanały Atom, poradniki na stronach-filarach i sitemap.xml w katalogu site/. Zwraca listę opublikowanych artykułów. */
+/** Buduje blog, kanały Atom, poradniki na stronach-filarach, sitemap.xml i llms.txt w katalogu site/. Zwraca listę opublikowanych artykułów. */
 export function buildBlog({ drafts = false, log = console.log } = {}) {
   const posts = loadPosts({ drafts });
   // Katalogi bloga są w całości generowane — czyścimy je, żeby nie zostały strony szkiców ani usuniętych artykułów.
@@ -494,6 +494,8 @@ export function buildBlog({ drafts = false, log = console.log } = {}) {
   }
   updatePillars(posts, log);
   writeFileSync(join(SITE, 'sitemap.xml'), sitemap(posts));
+  writeFileSync(join(SITE, 'llms.txt'), llmsTxt(posts, (path) => readFileSync(join(SITE, path), 'utf8')));
+  log('✓ site/llms.txt');
   log(`✓ site/sitemap.xml (artykuły: ${posts.length}, stan na ${drafts ? 'wszystkie szkice' : today()})`);
   return posts;
 }

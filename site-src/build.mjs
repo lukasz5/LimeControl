@@ -14,7 +14,7 @@
  *        pages/not-found.mjs            → site/404.html,        site/en/404.html,       site/de/404.html
  *        pages/templates.mjs            → site/ankiety.html,    site/en/templates.html, site/de/vorlagen.html
  *   4. blog/<RRRR-MM-DD>-<id>/<lang>.html → site/blog/, site/en/blog/, site/de/blog/ (site-src/blog.mjs)
- *      oraz site/sitemap.xml ze wszystkimi podstronami i ich wersjami językowymi
+ *      oraz site/sitemap.xml i site/llms.txt ze wszystkimi podstronami i ich wersjami językowymi
  *
  * Kroki 1–2 to otwarte oprogramowanie (motywy i szablony); krok 3 — treść i szkielet strony — jest
  * w całości w tym katalogu i nie jest częścią otwartego kodu (patrz LICENSE.md obok).
@@ -34,9 +34,9 @@ import { fileURLToPath } from 'node:url';
 import { build as buildThemes } from '../limesurvey-themes/build.mjs';
 import { build as buildTemplates } from '../survey-templates/build.mjs';
 import {
-  APP_STORE_URL, APP_URL, ASSET_VERSION, AUTHOR_URL, CONTACT_EMAIL, GITHUB_URL, LANGS, PLAY_STORE_URL, PLUGINS_URL, ROUTES, STACK_URL,
-  STORES_LIVE, STREFAANKIET_PRICING_URL, STREFAANKIET_URL, SUPPORT_URL,
-  absolute, esc, layout, outputPath,
+  APP_STORE_URL, APP_URL, ASSET_VERSION, AUTHOR_URL, CONTACT_EMAIL, GITHUB_URL, LANGS, MOBILE_OS_MIN, PAGE_DATES, PLAY_STORE_URL, PLUGINS_URL,
+  ROUTES, STACK_URL, STORES_LIVE, STREFAANKIET_PRICING_URL, STREFAANKIET_URL, SUPPORT_URL,
+  absolute, esc, formatDate, layout, outputPath, storeVersionNote,
 } from './chrome.mjs';
 import { buildBlog } from './blog.mjs';
 import { copyShowcase } from './showcase.mjs';
@@ -151,7 +151,7 @@ const SCREEN_CAPTIONS = {
     instances: ['Mehrere Instanzen', 'LimeSurvey-Serverprofile und das RPC-Aufrufprotokoll.'],
   },
 };
-/** Die App-Oberfläche gibt es auf Polnisch und Englisch — die deutsche Seite zeigt die englischen Screenshots. */
+/** Aplikacja działa też po niemiecku (od wersji 1.2.0), ale zrzuty mamy tylko PL i EN — niemiecka strona pokazuje angielskie. */
 const SCREEN_LANG = { pl: 'pl', en: 'en', de: 'en' };
 const screenSrc = (lang, name) => `/assets/screens/${SCREEN_LANG[lang]}/${name}.webp?v=${ASSET_VERSION}`;
 
@@ -189,10 +189,19 @@ function screenGallery(lang) {
 }
 
 /** Wartości znaczników {{…}} dostępnych w pages/*.html. */
-function tokens(lang) {
+function tokens(page, lang) {
   return {
     MOBILE_AVAILABILITY: mobileAvailability(lang),
     STORE_BUTTONS: storeButtons(lang),
+    /** Uwagi o starszej wersji w sklepach (puste, gdy sklepy są aktualne) — patrz STORE_VERSIONS w chrome.mjs. */
+    STORE_VERSION_NOTE: storeVersionNote(lang),
+    STORE_VERSION_SHORT: storeVersionNote(lang, 'short'),
+    STORE_GERMAN_NOTE: storeVersionNote(lang, 'german'),
+    IOS_MIN: MOBILE_OS_MIN.ios,
+    ANDROID_MIN: MOBILE_OS_MIN.android,
+    /** Data ostatniej zmiany treści tej podstrony (PAGE_DATES): do danych strukturalnych i słownie. */
+    PAGE_DATE: PAGE_DATES[page] ?? '',
+    PAGE_DATE_TEXT: PAGE_DATES[page] ? formatDate(PAGE_DATES[page], lang) : '',
     HERO_DEVICE: heroDevice(lang),
     SCREEN_GALLERY: screenGallery(lang),
     IPAD_SCREEN: screenSrc(lang, 'ipad-surveys'),
@@ -206,7 +215,7 @@ function tokens(lang) {
     CONTACT_EMAIL,
     SUPPORT_URL,
     // adresy podstron w bieżącym języku: {{home}}, {{themes}}, {{templates}}, {{plugins}}, {{docs}}, {{privacy}}
-    ...Object.fromEntries(Object.keys(ROUTES).map((page) => [page, ROUTES[page][lang]])),
+    ...Object.fromEntries(Object.keys(ROUTES).map((route) => [route, ROUTES[route][lang]])),
     VERSION: readJson('package.json').version,
     THEMES_VERSION: themes.cfg.version,
     THEME_COUNT: String(themes.cfg.themes.length),
@@ -216,8 +225,8 @@ function tokens(lang) {
   };
 }
 
-function applyTokens(text, lang, file) {
-  const values = tokens(lang);
+function applyTokens(text, page, lang, file) {
+  const values = tokens(page, lang);
   return text.replace(/\{\{([A-Za-z_]+)\}\}/g, (_m, key) => {
     if (!(key in values)) throw new Error(`${file}: nieznany znacznik {{${key}}}`);
     return values[key];
@@ -226,7 +235,7 @@ function applyTokens(text, lang, file) {
 
 function renderFragment(page, lang) {
   const file = join(ROOT, 'pages', `${page}.${lang}.html`);
-  const raw = applyTokens(readFileSync(file, 'utf8'), lang, file);
+  const raw = applyTokens(readFileSync(file, 'utf8'), page, lang, file);
   const match = raw.match(/^<!--meta\s*([\s\S]*?)\s*-->\s*/);
   if (!match) throw new Error(`${file}: brak bloku <!--meta … --> na początku pliku`);
   let meta;
@@ -254,5 +263,5 @@ for (const lang of LANGS) {
   ]) write(rendered.path, rendered.html);
 }
 
-// ---------- 4: blog (artykuły z datą publikacji ≤ dziś) i sitemap.xml z wersjami językowymi ----------
+// ---------- 4: blog (artykuły z datą publikacji ≤ dziś), sitemap.xml z wersjami językowymi i llms.txt ----------
 buildBlog({ drafts: process.argv.includes('--drafts') });

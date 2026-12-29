@@ -125,6 +125,9 @@ jobs:
           curl -fsS "$site/en/plugins.html" -o "$RUNNER_TEMP/catalog.en.html"
           curl -fsS -D "$RUNNER_TEMP/sitemap.headers" "$site/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"
           grep -Eiq '^Content-Type: application/xml([[:space:];]|$)' "$RUNNER_TEMP/sitemap.headers"
+          curl -fsS -D "$RUNNER_TEMP/llms.headers" "$site/llms.txt" -o "$RUNNER_TEMP/llms.txt"
+          grep -Eiq '^Content-Type: text/plain; charset=utf-8' "$RUNNER_TEMP/llms.headers"
+          grep -Fxq '# LimeControl' "$RUNNER_TEMP/llms.txt"
           for pair in 'sondaze-wyborcze elections' 'sondaze-wyborcze/polska elections/poland' 'en/election-polls en/elections' 'en/election-polls/poland en/elections/poland' 'de/wahlumfragen de/elections' 'de/wahlumfragen/polen de/elections/poland'; do
             read -r old current <<< "$pair"
             for alias in "$old" "$old/" "$old/index.html" "$current" "$current/index.html"; do
