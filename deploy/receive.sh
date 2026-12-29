@@ -11,7 +11,6 @@ set -eu
 
 DEPLOY_PATH=/home/lukasz/opt/web/limecontrol
 APP_URL=https://app.limecontrol.eu
-KEEP_IMAGES=3
 
 log() { printf '[deploy] %s\n' "$*"; }
 fail() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
@@ -97,11 +96,12 @@ if [ ! -f "$DEPLOY_PATH/.skip-public-smoke" ]; then
   log 'Public smoke tests passed.'
 fi
 
-# Keep only the newest $KEEP_IMAGES tags of the app image (disk on sb is tight).
-for repo in limecontrol-app; do
-  docker image ls "$repo" --format '{{.CreatedAt}}\t{{.Repository}}:{{.Tag}}' \
-    | sort -r | tail -n +$((KEEP_IMAGES + 1)) | cut -f2 \
-    | xargs -r docker image rm >/dev/null 2>&1 || true
+# Keep only the current and the previous app image (disk on sb is tight). Do not sort by creation date:
+# a fully cached build has an old date, and the running release would lose its tag.
+PREVIOUS_IMAGE=
+[ -f .env.previous ] && PREVIOUS_IMAGE=$(sed -n 's/^APP_IMAGE=//p' .env.previous)
+docker image ls limecontrol-app --format '{{.Repository}}:{{.Tag}}' | while read -r old; do
+  case "$old" in "$APP_IMAGE"|"$PREVIOUS_IMAGE") ;; *) docker image rm "$old" >/dev/null 2>&1 || true ;; esac
 done
 
 log "Deployed $TAG"
